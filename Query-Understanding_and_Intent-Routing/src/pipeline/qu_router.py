@@ -22,7 +22,7 @@ CFG = load_config()
 RESIDUAL_STOP = STOPWORDS | {"recommend", "anyone", "know", "help", "pick", "can", "you", "am", "shopping", "searching", "thanks",
                              "if", "possible", "asap", "really", "nice", "friend", "recommended", "affordable", "mens", "women's",
                              "women", "womens", "men", "shipping", "free", "sale", "delivery", "fast", "ships", "today",
-                             "decent", "what", "recommending", "would", "like", "buy", "get", "got", "bit", "kind"}
+                             "decent", "what", "things", "stuff", "lot", "much", "very", "recommending", "would", "like", "buy", "get", "got", "bit", "kind"}
 HARD_KEYS = ("category", "color", "material", "brand")
 
 
@@ -150,7 +150,7 @@ class QURouter:
         path_name = self.backend.execution_path
         reasons: list[str] = []
         if conf < thr:
-            reasons.append(f"confidence {conf:.2f} < {thr:.2f}")
+            reasons.append(f"confidence {conf:.4f} < {thr:.4f}")
         if len(words) > self.max_tokens:
             reasons.append(f"{len(words)} tokens > {self.max_tokens}")
         llm_used = False

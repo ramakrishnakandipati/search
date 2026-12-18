@@ -131,7 +131,7 @@ class Normalizer:
         w = word.lower()
         if not self.spell or len(w) < 5 or not w.isalpha() or w in self.vocab:
             return w
-        hit = process.extractOne(w, self._long_vocab, scorer=fuzz.ratio, score_cutoff=86)
+        hit = process.extractOne(w, self._long_vocab, scorer=fuzz.ratio, score_cutoff=82)
         if hit and hit[0][0] == w[0] and abs(len(hit[0]) - len(w)) <= 1:
             return hit[0]
         return w

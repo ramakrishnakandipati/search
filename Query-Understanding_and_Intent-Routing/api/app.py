@@ -12,7 +12,7 @@ from flask_cors import CORS
 from pydantic import ValidationError
 from werkzeug.exceptions import HTTPException
 
-from api.schemas import BatchParseRequest, ConfigUpdate, DistillRequest, ParseRequest
+from api.schemas import BatchParseRequest, ConfigUpdate, DistillRequest, ParseRequest, TraceRequest
 from src.config import load_config, path
 from src.pipeline.qu_router import QURouter, summarize
 from src.utils.gpu_monitor import gpu_stats
@@ -208,6 +208,44 @@ def create_app(router: QURouter | None = None) -> Flask:
         req = ConfigUpdate.model_validate(body())
         get_router().threshold = req.confidence_threshold
         return jsonify({"confidence_threshold": req.confidence_threshold})
+
+    @app.get("/api/v1/flows")
+    def flows_report():
+        """Saved end-to-end flows report (stage metrics, worked examples, overall scorecard).
+        ---
+        tags: [flows]
+        responses:
+          200: {description: flows report}
+          404: {description: report not generated yet}
+        """
+        from src.flows import load_report
+        rep = load_report()
+        if rep is None:
+            return err("report_missing", "Run `python -m src.flows` (or scripts/run_e2e.sh) to generate outputs/metrics/flows_report.json", 404)
+        return jsonify(rep)
+
+    @app.post("/api/v1/flows/trace")
+    def flows_trace():
+        """Stage-by-stage trace of one query with per-stage latency. `teacher=simulated` uses a dictionary-based stand-in, NOT Qwen.
+        ---
+        tags: [flows]
+        parameters:
+          - in: body
+            name: body
+            required: true
+            schema:
+              type: object
+              required: [query]
+              properties:
+                query: {type: string, example: "under $50 red dress for summer wedding"}
+                confidence_threshold: {type: number, example: 0.7}
+                teacher: {type: string, enum: [offline, simulated], default: offline}
+        responses:
+          200: {description: trace}
+        """
+        from src.flows import trace_query
+        req = TraceRequest.model_validate(body())
+        return jsonify(trace_query(get_router(), req.query, req.confidence_threshold, req.teacher))
 
     return app
 

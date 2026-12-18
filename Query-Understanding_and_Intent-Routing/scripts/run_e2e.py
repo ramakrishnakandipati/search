@@ -13,6 +13,8 @@ STEPS = [
     ("teacher distillation", [sys.executable, "-m", "src.data_gen.llm_distiller", "--limit", "200"]),
     ("train", [sys.executable, "-m", "src.train.trainer"]),
     ("onnx export + benchmark", [sys.executable, "-m", "src.models.onnx_exporter"]),
+    ("flows report", [sys.executable, "-m", "src.flows"]),
+    ("render README flows", [sys.executable, "scripts/render_readme_flows.py"]),
     ("pytest", [sys.executable, "-m", "pytest", "-q"]),
 ]
 

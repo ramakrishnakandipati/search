@@ -129,7 +129,7 @@ if "thr" not in st.session_state:
 
 st.title("Query Understanding & Intent Routing")
 st.caption(f"Backend mode: **{client.mode}** | student: **{client.health().get('active_backend')}** | threshold: **{st.session_state.thr:.2f}**")
-tabs = st.tabs(["1 Query Inspector", "2 Batch Analyzer", "3 LLM Teacher Distillation", "4 Evaluation & Latency", "5 GPU Telemetry & Config"])
+tabs = st.tabs(["1 Query Inspector", "2 Batch Analyzer", "3 LLM Teacher Distillation", "4 Evaluation & Latency", "5 GPU Telemetry & Config", "6 End-to-End Flows"])
 
 # ------------------------------------------------------------------ tab 1
 with tabs[0]:
@@ -280,3 +280,85 @@ with tabs[4]:
     tax = json.loads(open(path("data", "taxonomy.json"), encoding="utf-8").read())
     sec = st.selectbox("Taxonomy", ["verticals", "colors", "materials", "occasions", "attributes"])
     st.json(tax[sec])
+
+# ------------------------------------------------------------------ tab 6
+def fmt(v: Any) -> str:
+    if v is None:
+        return "-"
+    return f"{v:.3f}" if isinstance(v, float) and abs(v) <= 1.0 else str(v)
+
+
+def stage_md(stages: list[dict[str, Any]]) -> str:
+    rows = ["| Stage | Metrics |", "|---|---|"]
+    for s in stages:
+        rows.append(f"| **{s['stage']}** | " + " &middot; ".join(f"{k.replace('_', ' ')} **{fmt(v)}**" for k, v in s["metrics"].items()) + " |")
+    return "\n".join(rows)
+
+
+def show_trace(tr: dict[str, Any]) -> None:
+    st.markdown(chips(tr["token_spans"]), unsafe_allow_html=True)
+    res = tr["result"]
+    sim = " | **teacher: SIMULATED (not Qwen)**" if tr.get("teacher_simulated") else ""
+    st.caption(f"threshold {tr['threshold']} | path `{res['execution_path']}` | filter mode `{res['filter_mode']}` | total {tr['total_ms']} ms{sim}")
+    st.dataframe(pd.DataFrame([{"stage": s["stage"], "ms": s["ms"], "output": json.dumps(s["output"], ensure_ascii=False)[:420]} for s in tr["stages"]]),
+                 width="stretch", hide_index=True)
+    a, b, c = st.columns(3)
+    a.markdown("**Hard filters**"); a.json(res["hard_filters"])
+    b.markdown("**Exclude / soft boosts**"); b.json({"exclude": res["exclude_filters"], "soft": res["soft_boosts"]})
+    c.markdown(f"**Residual:** `{res['residual_semantic_query']}`  \n**Ranker:** `{res['routing_target']}`  \n"
+               f"**Vertical:** `{res['intent_vertical']}` ({res['confidence']:.4f})  \n**Matches:** {res['matched_count']}")
+
+
+with tabs[5]:
+    from src.flows import FLOWS, load_report, run_all_flows, trace_query
+    rep = load_report()
+    st.subheader("End-to-end flows")
+    st.warning("Flow B uses a **simulated** teacher (a dictionary tagger) because no real qwen3-vl-30b-a3b-instruct server is reachable. "
+               "Its numbers show the pipeline mechanics, not Qwen quality or latency.")
+    if st.button("Recompute flows report (about 1 min)"):
+        with st.spinner("Running 5 flows over the held-out sets..."):
+            rep = run_all_flows(local_router())
+    if not rep:
+        st.info("No report yet - click recompute, or run `python -m src.flows`.")
+    else:
+        o = rep["overall"]
+        st.caption(f"{o['rows_evaluated']} held-out queries (test + out-of-template) | student `{o['backend']}` | threshold {o['threshold']} | {rep['gpu']} | {rep['generated_at']}")
+        h = o["headline"]
+        m1 = st.columns(5)
+        m1[0].metric("Intent accuracy", fmt(h["intent_accuracy"])); m1[1].metric("Entity span-F1", fmt(h["entity_span_f1"]))
+        m1[2].metric("Hard-filter exact match", fmt(h["hard_filter_exact_match"])); m1[3].metric("Ranker accuracy", fmt(h["ranker_accuracy"]))
+        m1[4].metric("Precision@8 vs oracle", fmt(h["precision_at_8_vs_oracle_constraints"]))
+        m2 = st.columns(5)
+        m2[0].metric("Zero-result: naive keyword", fmt(h["zero_result_rate_naive_keyword"])); m2[1].metric("Zero-result: routed", fmt(h["zero_result_rate_routed"]))
+        m2[2].metric("Latency p50 / p99 (ms)", f"{o['latency_single_query_ms']['p50']} / {o['latency_single_query_ms']['p99']}")
+        m2[3].metric("Batched throughput", f"{o['throughput_qps_batched']} qps"); m2[4].metric("Fallback trigger rate", fmt(h["fallback_trigger_rate"]))
+        st.dataframe(pd.DataFrame(o["per_flow"]).rename(columns={"population_share": "share of eval set"}), width="stretch", hide_index=True)
+        st.caption("Zero-result rates are dominated by the 150-item mock catalog; compare routed vs oracle (same pipeline with gold tags) per flow, not in absolute terms.")
+        ftabs = st.tabs([f["name"] for f in rep["flows"]])
+        for ft, f in zip(ftabs, rep["flows"]):
+            with ft:
+                st.markdown(f"**{f['description']}**")
+                st.caption(f"threshold {f['threshold']} | teacher: {f['teacher']} | typo noise p={f['noise_p']} | population {f['population']} queries ({f['population_share']:.1%})")
+                dot = next(x for x in FLOWS if x["id"] == f["id"])["diagram"]["dot"]
+                st.graphviz_chart(dot, width="stretch")
+                st.markdown("##### Metrics at each stage")
+                st.markdown(stage_md(f["stages"]))
+                st.markdown("##### Worked examples")
+                for i, ex in enumerate(f["examples"], 1):
+                    st.markdown(f"**Example {i}:** `{ex['query']}`")
+                    show_trace(ex)
+    st.divider()
+    st.subheader("Trace any query")
+    tq = st.text_input("Query to trace", PRESETS[0], key="trace_q")
+    tc1, tc2 = st.columns(2)
+    tthr = tc1.slider("Threshold for this trace", 0.50, 1.0, st.session_state.thr, 0.01, key="trace_thr")
+    tmode = tc2.radio("Teacher", ["offline", "simulated"], horizontal=True, help="simulated = dictionary tagger stand-in, NOT Qwen")
+    if tq.strip():
+        if client.http:
+            tr = requests.post(f"{API_URL}/api/v1/flows/trace", json={"query": tq, "confidence_threshold": tthr, "teacher": tmode}, timeout=60).json()
+        else:
+            tr = trace_query(local_router(), tq, tthr, tmode)
+        if "error" in tr:
+            st.error(tr["error"]["message"])
+        else:
+            show_trace(tr)

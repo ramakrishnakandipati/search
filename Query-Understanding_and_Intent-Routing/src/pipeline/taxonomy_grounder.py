@@ -86,6 +86,11 @@ class TaxonomyGrounder:
         if hit:
             c, v = idx[hit[0]]
             return GroundMatch(etype, c, hit[1] / 100.0, "fuzzy", v)
+        if len(q) >= 7:  # long words tolerate more edits ("headfones" -> "headphones"), anchored on the first letter
+            hit = process.extractOne(q, [a for a in idx if a[:1] == q[:1]], scorer=fuzz.ratio, score_cutoff=80)
+            if hit:
+                c, v = idx[hit[0]]
+                return GroundMatch(etype, c, hit[1] / 100.0, "fuzzy", v)
         if etype in self._vec:
             vec, mat, aliases = self._vec[etype]
             sims = (vec.transform([q]) @ mat.T).toarray()[0]

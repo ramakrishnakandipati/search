@@ -48,6 +48,13 @@ class DistillRequest(BaseModel):
     append_to_train: bool = False
 
 
+class TraceRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    query: str = Field(min_length=1, max_length=500)
+    confidence_threshold: float | None = Field(default=None, ge=0.0, le=1.0)
+    teacher: Literal["offline", "simulated"] = "offline"
+
+
 class TokenSpan(BaseModel):
     word: str
     tag: str

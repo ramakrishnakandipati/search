@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 import time
@@ -17,7 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 UI_PORT = 8511
 OUT = ROOT / "outputs" / "screenshots"
 OUT.mkdir(parents=True, exist_ok=True)
-TABS = ["query_inspector", "batch_analyzer", "teacher_distillation", "evaluation_latency", "gpu_telemetry"]
+TABS = ["01_query_inspector", "02_batch_analyzer", "03_teacher_distillation", "04_evaluation_latency", "05_gpu_telemetry"]
+FLOW_SHOTS = {"A": "06a_flow_A_high_confidence", "B": "06b_flow_B_teacher_fallback", "C": "06c_flow_C_soft_downgrade",
+              "D": "06d_flow_D_general_intent", "E": "06e_flow_E_noisy_queries"}
 
 
 def wait(url: str, timeout: int = 240) -> None:
@@ -29,6 +32,15 @@ def wait(url: str, timeout: int = 240) -> None:
         except requests.RequestException:
             time.sleep(1)
     raise TimeoutError(url)
+
+
+def shoot(page, name: str) -> None:
+    """Streamlit scrolls inside its own container, so size the viewport to the content before capturing."""
+    h = page.evaluate("""() => { const m = document.querySelector('[data-testid="stMain"]') || document.documentElement; return m.scrollHeight; }""")
+    page.set_viewport_size({"width": 1500, "height": int(min(max(h + 60, 900), 9000))})
+    time.sleep(1.5)
+    page.screenshot(path=str(OUT / f"{name}.png"))
+    page.set_viewport_size({"width": 1500, "height": 1100})
 
 
 def main() -> None:
@@ -46,14 +58,22 @@ def main() -> None:
             page.goto(f"http://127.0.0.1:{UI_PORT}")
             page.wait_for_selector("text=Query Understanding", timeout=120000)
             time.sleep(6)
-            page.screenshot(path=str(OUT / f"{TABS[0]}.png"), full_page=True)
+            shoot(page, TABS[0])
             for i, name in enumerate(TABS[1:], start=1):
                 page.get_by_role("tab").nth(i).click()
-                if name == "batch_analyzer":
+                if name.endswith("batch_analyzer"):
                     page.get_by_role("button", name="Run synthetic traffic").click()
                     time.sleep(8)
                 time.sleep(3)
-                page.screenshot(path=str(OUT / f"{name}.png"), full_page=True)
+                shoot(page, name)
+            # tab 6: overall scorecard + one capture per flow (graphviz needs a moment to render)
+            page.get_by_role("tab").nth(5).click()
+            time.sleep(6)
+            shoot(page, "06_end_to_end_overall")
+            for fid, fname in FLOW_SHOTS.items():
+                page.get_by_role("tab", name=re.compile(rf"^{fid} ·")).click()
+                time.sleep(5)
+                shoot(page, fname)
             br.close()
         print("screenshots:", sorted(p.name for p in OUT.glob("*.png")))
     finally:
