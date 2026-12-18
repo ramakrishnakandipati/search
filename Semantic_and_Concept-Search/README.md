@@ -149,7 +149,7 @@ vllm serve Qwen/Qwen3-Coder-30B-A3B-Instruct --served-model-name qwen3-coder-30b
 llama-server -m Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf --alias qwen3-coder-30b-a3b-instruct --port 8000 -ngl 99
 ```
 
-Check with `curl http://localhost:8000/v1/models`. Health is probed with a 2 s timeout and cached for 30 s, so an offline server adds no per-request delay. Results record `source: llm|fallback`.
+Check with `curl http://localhost:8000/v1/models`. Health is probed with a short timeout (2 s configured; about 4 s observed when the server is down) and cached for 30 s, so an offline server costs one slow probe rather than one per request. Results record `source: llm|fallback`.
 
 ## Evaluation protocol (read before quoting numbers)
 
@@ -207,3 +207,10 @@ The UI calls the Flask API at `API_URL`; if it is not running it transparently f
 
 `outputs/` is committed except model weight files (`*.safetensors`, `*.bin`, `*.pt`; the fine-tuned BGE weights are ~1.3 GB, over GitHub's file limit).
 On a fresh clone the encoder falls back to the base `BAAI/bge-large-en-v1.5` and rebuilds the index automatically; run `python -m src.trainer` to regenerate the fine-tuned checkpoint.
+
+## Presentation
+
+`presentation/Semantic_Concept_Search_Deck.pptx` - 51 slides: executive summary, high-level documentation and flow, the 7 stages with
+metrics and two examples each, all five models compared across the flow, six Streamlit-screenshot scenarios, appendix and glossary.
+Rebuild with `python presentation/collect_metrics.py` then `cd presentation && npm install && node build_deck.js`
+(numbers are read from `outputs/metrics/` and `presentation/data/deck_metrics.json`). `presentation/check_fit.py` estimates text overflow with real font metrics.

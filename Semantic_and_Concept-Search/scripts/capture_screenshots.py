@@ -77,6 +77,11 @@ def main() -> None:
                 page.wait_for_timeout(500)
             settle(page, 4000)
             shot(page, "00_end_to_end_flow.png")
+            (OUT / "parts").mkdir(parents=True, exist_ok=True)
+            graphs = page.locator('[data-testid="stGraphVizChart"]')
+            for i, nm in enumerate(["flow_overview", "flow_example_1", "flow_example_2"]):
+                if graphs.count() > i:
+                    graphs.nth(i).screenshot(path=str(OUT / "parts" / f"{nm}.png"))
 
             tab("Search Explorer").click(); settle(page)
             shot(page, "01_search_explorer.png")
@@ -85,8 +90,8 @@ def main() -> None:
             shot(page, "02_model_comparison.png")
 
             tab("Enrichment").click(); settle(page)
-            page.get_by_role("button", name="Enrich", exact=True).click(); settle(page, 4000)
             page.get_by_role("button", name="Generate sample pairs").click(); settle(page, 4000)
+            page.get_by_role("button", name="Enrich", exact=True).click(); settle(page, 4000)  # last: a rerun would clear its output
             shot(page, "03_enrichment_finetuning.png")
 
             tab("Evaluation").click(); settle(page, 4000)

@@ -334,8 +334,8 @@ with tabs[2]:
                                                          "terrain": terrain, "waterproof": wpf, "use_llm": use_llm_e})
             if code == 200:
                 st.success(f"Enrichment source: {out['source']}")
-                st.markdown("**Before**"); st.code(out["before"], language=None)
-                st.markdown("**After**"); st.code(out["after"], language=None)
+                st.markdown("**Before**"); st.markdown("> " + out["before"].replace("\n", " "))
+                st.markdown("**After**"); st.markdown("> " + out["after"].replace("\n", " "))
             else:
                 st.error(out)
     with b:
