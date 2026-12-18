@@ -1,4 +1,6 @@
-outputs/
+outputs/models/**/*.safetensors
+outputs/models/**/*.bin
+outputs/models/**/*.pt
 data/enriched/cache/
 .env
 __pycache__/

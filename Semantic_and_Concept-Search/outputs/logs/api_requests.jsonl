@@ -1,0 +1,81 @@
+{"ts": "2026-12-18T09:07:20", "request_id": "c280db542e", "method": "GET", "endpoint": "/api/v1/health", "status": 200, "latency_ms": 5953.83}
+{"ts": "2026-12-18T09:07:25", "request_id": "30242fd931", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 4166.24, "mode": "dense", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:07:25", "request_id": "3d6cd13dec", "method": "POST", "endpoint": "/api/v1/search", "status": 400, "latency_ms": 0.66, "mode": null, "query": null}
+{"ts": "2026-12-18T09:07:25", "request_id": "bb56e1ff0b", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 14.97, "mode": "hybrid", "query": "waterproof jacket under $200 in stock"}
+{"ts": "2026-12-18T09:07:58", "request_id": "1555c24405", "method": "GET", "endpoint": "/api/v1/health", "status": 200, "latency_ms": 4388.51}
+{"ts": "2026-12-18T09:07:58", "request_id": "d5340527e3", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 218.41, "mode": "dense", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:07:58", "request_id": "215a892b0c", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 0.77, "mode": "lexical", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:07:58", "request_id": "2d0d86f70c", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 14.22, "mode": "hybrid", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:07:59", "request_id": "caf6bd16bd", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 17.66, "mode": null, "query": "rain shell under $200"}
+{"ts": "2026-12-18T09:07:59", "request_id": "d33971d3bf", "method": "POST", "endpoint": "/api/v1/search", "status": 400, "latency_ms": 0.15, "mode": null, "query": null}
+{"ts": "2026-12-18T09:07:59", "request_id": "bb07a2de7b", "method": "POST", "endpoint": "/api/v1/search", "status": 400, "latency_ms": 0.12, "mode": null, "query": null}
+{"ts": "2026-12-18T09:07:59", "request_id": "030783087c", "method": "POST", "endpoint": "/api/v1/search", "status": 400, "latency_ms": 0.11, "mode": null, "query": "x"}
+{"ts": "2026-12-18T09:07:59", "request_id": "a024c004b9", "method": "POST", "endpoint": "/api/v1/search", "status": 400, "latency_ms": 0.1, "mode": "bogus", "query": "x"}
+{"ts": "2026-12-18T09:07:59", "request_id": "d56bcbf603", "method": "POST", "endpoint": "/api/v1/enrich", "status": 200, "latency_ms": 0.89, "mode": null, "query": null}
+{"ts": "2026-12-18T09:07:59", "request_id": "ebac3ae5a8", "method": "POST", "endpoint": "/api/v1/enrich", "status": 400, "latency_ms": 0.08, "mode": null, "query": null}
+{"ts": "2026-12-18T09:07:59", "request_id": "0ddb398ae4", "method": "GET", "endpoint": "/api/v1/evaluate", "status": 200, "latency_ms": 0.58}
+{"ts": "2026-12-18T09:07:59", "request_id": "3890b297b2", "method": "GET", "endpoint": "/api/v1/artifacts", "status": 200, "latency_ms": 2.2}
+{"ts": "2026-12-18T09:07:59", "request_id": "a477843c02", "method": "GET", "endpoint": "/api/v1/logs", "status": 200, "latency_ms": 0.35}
+{"ts": "2026-12-18T09:07:59", "request_id": "14139500f7", "method": "GET", "endpoint": "/api/v1/logs", "status": 400, "latency_ms": 0.06}
+{"ts": "2026-12-18T09:07:59", "request_id": "56848b69b2", "method": "POST", "endpoint": "/api/v1/index/build", "status": 400, "latency_ms": 0.08, "mode": null, "query": null}
+{"ts": "2026-12-18T09:08:39", "request_id": "51a30f6192", "method": "GET", "endpoint": "/api/v1/health", "status": 200, "latency_ms": 5801.66}
+{"ts": "2026-12-18T09:08:44", "request_id": "83773372c6", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 4132.35, "mode": "dense", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:08:44", "request_id": "fe49fb0729", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 2.18, "mode": "lexical", "query": "jacket that keeps me dry in a downpour"}
+{"ts": "2026-12-18T09:08:44", "request_id": "5be677cfa8", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 17.01, "mode": "hybrid", "query": "jacket that keeps me dry in a downpour"}
+{"ts": "2026-12-18T09:08:44", "request_id": "edd3a04eb5", "method": "POST", "endpoint": "/api/v1/search", "status": 400, "latency_ms": 0.13, "mode": null, "query": null}
+{"ts": "2026-12-18T09:08:44", "request_id": "88d9b4b6d7", "method": "POST", "endpoint": "/api/v1/enrich", "status": 200, "latency_ms": 0.89, "mode": null, "query": null}
+{"ts": "2026-12-18T09:08:44", "request_id": "c6ea9cbbcb", "method": "GET", "endpoint": "/api/v1/evaluate", "status": 200, "latency_ms": 0.63}
+{"ts": "2026-12-18T09:08:44", "request_id": "8046438b90", "method": "GET", "endpoint": "/api/v1/artifacts", "status": 200, "latency_ms": 2.14}
+{"ts": "2026-12-18T09:08:44", "request_id": "5d9f93c5cf", "method": "GET", "endpoint": "/api/v1/logs", "status": 200, "latency_ms": 0.33}
+{"ts": "2026-12-18T09:08:44", "request_id": "182961f29d", "method": "POST", "endpoint": "/api/v1/index/build", "status": 400, "latency_ms": 0.08, "mode": null, "query": null}
+{"ts": "2026-12-18T09:09:37", "request_id": "72ad6f5529", "method": "GET", "endpoint": "/api/v1/health", "status": 200, "latency_ms": 5696.79}
+{"ts": "2026-12-18T09:09:43", "request_id": "b9b46a3b1e", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 4032.09, "mode": "dense", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:09:45", "request_id": "2261362cd0", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 0.91, "mode": "lexical", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:09:47", "request_id": "5c56256779", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 15.1, "mode": "dense", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:09:49", "request_id": "86bedec1f6", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 20.96, "mode": "hybrid", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:09:51", "request_id": "b57a6e98a4", "method": "GET", "endpoint": "/api/v1/evaluate", "status": 200, "latency_ms": 0.75}
+{"ts": "2026-12-18T09:09:54", "request_id": "af74887081", "method": "GET", "endpoint": "/api/v1/health", "status": 200, "latency_ms": 0.34}
+{"ts": "2026-12-18T09:09:56", "request_id": "677d324404", "method": "GET", "endpoint": "/api/v1/logs", "status": 200, "latency_ms": 0.65}
+{"ts": "2026-12-18T09:09:58", "request_id": "4b4180c5cf", "method": "GET", "endpoint": "/api/v1/logs", "status": 200, "latency_ms": 0.37}
+{"ts": "2026-12-18T09:10:39", "request_id": "459c6b75ff", "method": "GET", "endpoint": "/api/v1/health", "status": 200, "latency_ms": 4390.75}
+{"ts": "2026-12-18T09:10:39", "request_id": "ce490105f6", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 233.94, "mode": "dense", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:10:39", "request_id": "c75429b722", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 0.75, "mode": "lexical", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:10:39", "request_id": "622e6c6114", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 14.12, "mode": "hybrid", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:10:39", "request_id": "923305e913", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 16.54, "mode": null, "query": "rain shell under $200"}
+{"ts": "2026-12-18T09:10:39", "request_id": "eada57e406", "method": "POST", "endpoint": "/api/v1/search", "status": 400, "latency_ms": 0.15, "mode": null, "query": null}
+{"ts": "2026-12-18T09:10:39", "request_id": "7e335d2a62", "method": "POST", "endpoint": "/api/v1/search", "status": 400, "latency_ms": 0.11, "mode": null, "query": null}
+{"ts": "2026-12-18T09:10:39", "request_id": "5c1b0317bc", "method": "POST", "endpoint": "/api/v1/search", "status": 400, "latency_ms": 0.1, "mode": null, "query": "x"}
+{"ts": "2026-12-18T09:10:39", "request_id": "cf7124f68c", "method": "POST", "endpoint": "/api/v1/search", "status": 400, "latency_ms": 0.09, "mode": "bogus", "query": "x"}
+{"ts": "2026-12-18T09:10:39", "request_id": "f8c918018f", "method": "POST", "endpoint": "/api/v1/enrich", "status": 200, "latency_ms": 0.88, "mode": null, "query": null}
+{"ts": "2026-12-18T09:10:39", "request_id": "58beb17554", "method": "POST", "endpoint": "/api/v1/enrich", "status": 400, "latency_ms": 0.08, "mode": null, "query": null}
+{"ts": "2026-12-18T09:10:39", "request_id": "a47b9c21ee", "method": "GET", "endpoint": "/api/v1/evaluate", "status": 200, "latency_ms": 0.58}
+{"ts": "2026-12-18T09:10:39", "request_id": "f005c9b0a2", "method": "GET", "endpoint": "/api/v1/artifacts", "status": 200, "latency_ms": 2.24}
+{"ts": "2026-12-18T09:10:39", "request_id": "954a78a6d7", "method": "GET", "endpoint": "/api/v1/logs", "status": 200, "latency_ms": 0.35}
+{"ts": "2026-12-18T09:10:39", "request_id": "a7bd839254", "method": "GET", "endpoint": "/api/v1/logs", "status": 400, "latency_ms": 0.06}
+{"ts": "2026-12-18T09:10:39", "request_id": "9bee384875", "method": "POST", "endpoint": "/api/v1/index/build", "status": 400, "latency_ms": 0.08, "mode": null, "query": null}
+{"ts": "2026-12-18T09:11:06", "request_id": "67279e50f7", "method": "GET", "endpoint": "/api/v1/health", "status": 200, "latency_ms": 5926.07}
+{"ts": "2026-12-18T09:11:10", "request_id": "569790e84b", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 4061.69, "mode": "dense", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:11:10", "request_id": "30145517dc", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 2.11, "mode": "lexical", "query": "jacket that keeps me dry in a downpour"}
+{"ts": "2026-12-18T09:11:10", "request_id": "eebc575aab", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 19.87, "mode": "hybrid", "query": "jacket that keeps me dry in a downpour"}
+{"ts": "2026-12-18T09:11:10", "request_id": "442c8c85f0", "method": "POST", "endpoint": "/api/v1/search", "status": 400, "latency_ms": 0.13, "mode": null, "query": null}
+{"ts": "2026-12-18T09:11:10", "request_id": "3d36377c61", "method": "POST", "endpoint": "/api/v1/enrich", "status": 200, "latency_ms": 1.01, "mode": null, "query": null}
+{"ts": "2026-12-18T09:11:10", "request_id": "5dd53a8f85", "method": "GET", "endpoint": "/api/v1/evaluate", "status": 200, "latency_ms": 0.8}
+{"ts": "2026-12-18T09:11:10", "request_id": "8948db4570", "method": "GET", "endpoint": "/api/v1/artifacts", "status": 200, "latency_ms": 2.32}
+{"ts": "2026-12-18T09:11:10", "request_id": "c7d5a115f7", "method": "GET", "endpoint": "/api/v1/logs", "status": 200, "latency_ms": 0.34}
+{"ts": "2026-12-18T09:11:10", "request_id": "790188d1ee", "method": "POST", "endpoint": "/api/v1/index/build", "status": 400, "latency_ms": 0.08, "mode": null, "query": null}
+{"ts": "2026-12-18T09:24:12", "request_id": "e02f9e6c44", "method": "GET", "endpoint": "/api/v1/health", "status": 200, "latency_ms": 4449.01}
+{"ts": "2026-12-18T09:24:12", "request_id": "ab5ce36c1d", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 219.85, "mode": "dense", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:24:12", "request_id": "6240db39be", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 0.87, "mode": "lexical", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:24:12", "request_id": "72548d46b9", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 14.53, "mode": "hybrid", "query": "footwear for muddy trails"}
+{"ts": "2026-12-18T09:24:12", "request_id": "149e026f3c", "method": "POST", "endpoint": "/api/v1/search", "status": 200, "latency_ms": 16.68, "mode": null, "query": "rain shell under $200"}
+{"ts": "2026-12-18T09:24:12", "request_id": "84fcf6c65e", "method": "POST", "endpoint": "/api/v1/search", "status": 400, "latency_ms": 0.14, "mode": null, "query": null}
+{"ts": "2026-12-18T09:24:12", "request_id": "d158beb062", "method": "POST", "endpoint": "/api/v1/search", "status": 400, "latency_ms": 0.1, "mode": null, "query": null}
+{"ts": "2026-12-18T09:24:12", "request_id": "fc0bc8d9ac", "method": "POST", "endpoint": "/api/v1/search", "status": 400, "latency_ms": 0.09, "mode": null, "query": "x"}
+{"ts": "2026-12-18T09:24:12", "request_id": "5e94e93cd9", "method": "POST", "endpoint": "/api/v1/search", "status": 400, "latency_ms": 0.08, "mode": "bogus", "query": "x"}
+{"ts": "2026-12-18T09:24:12", "request_id": "a648aab1e0", "method": "POST", "endpoint": "/api/v1/enrich", "status": 200, "latency_ms": 0.84, "mode": null, "query": null}
+{"ts": "2026-12-18T09:24:12", "request_id": "5cafcf3b98", "method": "POST", "endpoint": "/api/v1/enrich", "status": 400, "latency_ms": 0.09, "mode": null, "query": null}
+{"ts": "2026-12-18T09:24:12", "request_id": "f65186ebda", "method": "GET", "endpoint": "/api/v1/evaluate", "status": 200, "latency_ms": 0.57}
+{"ts": "2026-12-18T09:24:12", "request_id": "1cf7254f37", "method": "GET", "endpoint": "/api/v1/artifacts", "status": 200, "latency_ms": 2.34}
+{"ts": "2026-12-18T09:24:12", "request_id": "8683fce046", "method": "GET", "endpoint": "/api/v1/logs", "status": 200, "latency_ms": 0.49}
+{"ts": "2026-12-18T09:24:12", "request_id": "80089a60cb", "method": "GET", "endpoint": "/api/v1/logs", "status": 400, "latency_ms": 0.07}
+{"ts": "2026-12-18T09:24:12", "request_id": "320e22023b", "method": "POST", "endpoint": "/api/v1/index/build", "status": 400, "latency_ms": 0.11, "mode": null, "query": null}

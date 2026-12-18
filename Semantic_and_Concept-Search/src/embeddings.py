@@ -31,7 +31,8 @@ def pick_dtype():
 def resolve_model_path(prefer_finetuned: bool | None = None) -> str:
     s = get_settings()
     use_ft = s.use_finetuned if prefer_finetuned is None else prefer_finetuned
-    if use_ft and (s.finetuned_dir / "config.json").exists():
+    has_weights = any((s.finetuned_dir / f).exists() for f in ("model.safetensors", "pytorch_model.bin"))
+    if use_ft and (s.finetuned_dir / "config.json").exists() and has_weights:
         return str(s.finetuned_dir)
     return s.embed_model_name
 

@@ -1,0 +1,61 @@
+qid,query,parse_ms,encode_ms,ann_ms,total_ms,gpu_vram_mb
+e001,footwear for muddy trails,0.032,12.265,0.126,12.68,639.6
+e002,cushioned kicks for ultra-distance mountain races,0.035,12.744,0.134,13.111,639.6
+e003,roomy toe-splay sneakers that keep pebbles out,0.031,11.848,0.133,12.214,639.6
+e004,grippy footwear for scrambling over sharp boulders,0.03,12.492,0.127,12.865,639.6
+e005,sneakers that keep socks dry when crossing creeks,0.029,13.001,0.18,13.45,639.6
+e006,sneakers that handle both pavement and gravel paths on one outing,0.049,13.996,0.175,14.446,639.6
+e007,featherweight footwear for bounding down forest singletrack,0.037,14.385,0.162,14.818,639.6
+e008,plush footwear for all-day 100 km mountain events,0.036,11.568,0.146,11.961,639.6
+e009,spiked kicks for cross-country races on churned-up wet fields,0.034,11.846,0.123,12.216,639.6
+e010,sneakers for splashing through puddles without soggy feet,0.032,11.781,0.138,12.154,639.6
+e011,light alpine footwear for racing up craggy peaks,0.031,11.917,0.123,12.268,639.6
+e012,comfortable footwear for long days with swollen feet,0.029,11.329,0.125,11.689,639.6
+e013,super-fast carbon footwear for a personal-best 42 km race,0.034,11.391,0.121,11.735,639.6
+e014,dependable everyday pair for easy daily miles,0.028,12.882,0.123,13.219,639.6
+e015,pillowy sneakers for sore joints on long easy efforts,0.029,12.266,0.132,12.647,639.6
+e016,snappy sneakers for fast interval sessions at the track,0.032,12.101,0.136,12.478,639.6
+e017,soft rocker-sole footwear for beginners hitting the sidewalk,0.035,12.256,0.13,12.622,639.6
+e018,do-it-all speedy sneakers for hot summer tempo workouts,0.032,12.596,0.145,12.979,639.6
+e019,breathable sneakers for hot pavement,0.029,11.595,0.125,11.967,639.6
+e020,stable neutral footwear for tired legs on morning commutes,0.031,11.334,0.119,11.678,639.6
+e021,bouncy footwear that gives energy back on fast long efforts,0.03,11.663,0.113,11.994,639.6
+e022,natural-feel flat footwear that lets my toes splay,0.028,11.761,0.123,12.113,639.6
+e023,lightweight kicks for sprinting a 5 km fun race,0.03,12.743,0.133,13.123,639.6
+e024,supportive sneakers for overpronators who log weekly mileage,0.043,11.702,0.137,12.088,639.6
+e025,sturdy ankle-high footwear for carrying a heavy load over several days,0.035,11.885,0.126,12.254,639.6
+e026,comfy-from-day-one footwear for casual weekend ramblings,0.032,12.162,0.185,12.605,639.6
+e027,durable lifetime footwear for hauling gear up mountains,0.041,12.56,0.154,12.999,639.6
+e028,rigid footwear for icy summit approaches that fit crampons,0.038,11.95,0.167,12.371,639.6
+e029,foot-cradling support for aching arches on weekend treks,0.034,11.438,0.118,11.776,639.6
+e030,roomy-toed footwear for wide feet on damp paths,0.027,12.309,0.167,12.772,639.6
+e031,classic repairable leather footwear that looks good at the pub afterwards,0.043,11.855,0.143,12.243,639.6
+e032,inexpensive waterproof footwear for occasional strolls,0.031,11.731,0.16,12.227,639.6
+e033,flat-soled lightweight footwear for thru-walkers who hate stiff soles,0.033,11.811,0.139,12.172,639.6
+e034,frostbite-proof heavyweight footwear for glacier expeditions,0.032,12.576,0.128,12.917,639.6
+e035,jacket that keeps me dry in a downpour,0.029,12.43,0.127,12.782,639.6
+e036,affordable layer for drizzle on the daily commute,0.027,11.588,0.128,11.933,639.6
+e037,feather-light storm protection that stuffs into a fist-sized pouch,0.034,11.953,0.122,12.297,639.6
+e038,budget coat to stay dry on rainy dog walks,0.031,12.75,0.143,13.124,639.6
+e039,light coat for blistering mountain days when sleet hits,0.036,11.748,0.141,12.119,639.6
+e040,stormproof outer layer for a damp city walking holiday,0.032,12.034,0.12,12.376,639.6
+e041,elastic storm layer that doesn't restrict arm swing while climbing,0.033,11.494,0.116,11.84,639.6
+e042,roomy coat for subarctic trips with room for layers,0.028,11.871,0.135,12.241,639.6
+e043,cheap emergency cover to toss in a daypack,0.028,12.595,0.134,12.947,639.6
+e044,warm breathable midlayer to wear while skinning uphill in winter,0.035,12.298,0.134,12.662,639.6
+e045,ultralight pack for weekend trek,0.027,11.398,0.125,11.74,639.6
+e046,tiny two-person shelter that weighs next to nothing,0.03,12.364,0.147,12.726,639.6
+e047,inflatable mat for cold nights that squashes small,0.033,12.63,0.141,12.982,639.6
+e048,gadget that brews coffee in under two minutes at the summit,0.033,11.784,0.121,12.105,639.6
+e049,gear for drinking safely from streams,0.026,11.378,0.148,11.744,639.6
+e050,foldable sticks to take weight off knees on steep descents,0.036,11.61,0.164,12.043,639.6
+e051,illumination for finding the latrine at 3 a.m. in the wilderness,0.039,14.028,0.175,14.452,639.6
+e052,feathery quilted cocoon for slumbering outdoors in near-freezing overnights,0.04,15.632,0.154,16.052,639.6
+e053,rainproof lodging for two people riding out a coastal storm,0.038,15.867,0.185,16.398,639.6
+e054,emergency gadget for calling for help in zero-cell-service wilderness,0.044,12.22,0.151,12.599,639.6
+e055,tree-slung bed for sleeping off the ground in bug season,0.034,13.182,0.175,13.571,639.6
+e056,cushy pool-deck footwear for tired feet after a marathon,0.038,13.24,0.189,13.703,639.6
+e057,shock-absorbing flip-flops after leg day,0.043,13.444,0.156,13.868,639.6
+e058,cozy warm footwear for padding around on chilly mornings,0.038,13.035,0.169,13.476,639.6
+e059,slip-on pair for gym lockers and sore soles,0.033,11.896,0.135,12.262,639.6
+e060,open footwear for kayaking and river wading,0.03,11.804,0.137,12.175,639.6

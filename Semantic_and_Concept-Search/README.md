@@ -136,3 +136,8 @@ The UI calls the Flask API at `API_URL`; if it is not running it transparently f
 * HNSW is CPU-only; the optional GPU index is exact flat search.
 * Encoding uses SentenceTransformers' batching; explicit pinned-memory staging is not implemented.
 * Training uses micro-batch 32 x 2 accumulation steps, so in-batch negatives are 31 per query (accumulation does not enlarge the negative pool).
+
+## Note on committed artifacts
+
+`outputs/` is committed except model weight files (`*.safetensors`, `*.bin`, `*.pt`; the fine-tuned BGE weights are ~1.3 GB, over GitHub's file limit).
+On a fresh clone the encoder falls back to the base `BAAI/bge-large-en-v1.5` and rebuilds the index automatically; run `python -m src.trainer` to regenerate the fine-tuned checkpoint.

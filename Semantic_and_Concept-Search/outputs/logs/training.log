@@ -1,0 +1,60 @@
+2026-12-18 09:02:02,070 | INFO    | trainer:training.log | Baseline val MRR@10 = 0.4297 | pairs=2490 | total_steps=117 | dtype=torch.bfloat16
+2026-12-18 09:02:35,269 | INFO    | trainer:training.log | Baseline val MRR@10 = 0.4297 | pairs=2490 | total_steps=117 | dtype=torch.bfloat16
+2026-12-18 09:03:09,440 | INFO    | trainer:training.log | Baseline val MRR@10 = 0.4297 | pairs=2490 | total_steps=117 | dtype=torch.bfloat16
+2026-12-18 09:03:15,569 | INFO    | trainer:training.log | ep 1 step 1/117 loss 2.1807 lr 9.09e-07 vram 3850MB
+2026-12-18 09:03:19,750 | INFO    | trainer:training.log | ep 1 step 5/117 loss 1.8293 lr 4.55e-06 vram 3849MB
+2026-12-18 09:03:22,423 | INFO    | trainer:training.log | ep 1 step 10/117 loss 1.5003 lr 9.09e-06 vram 3850MB
+2026-12-18 09:03:25,044 | INFO    | trainer:training.log | ep 1 step 15/117 loss 1.3437 lr 9.62e-06 vram 3849MB
+2026-12-18 09:03:27,665 | INFO    | trainer:training.log | ep 1 step 20/117 loss 1.1652 lr 9.15e-06 vram 3850MB
+2026-12-18 09:03:30,313 | INFO    | trainer:training.log | ep 1 step 25/117 loss 1.1043 lr 8.68e-06 vram 3849MB
+2026-12-18 09:03:32,912 | INFO    | trainer:training.log | ep 1 step 30/117 loss 1.1421 lr 8.21e-06 vram 3849MB
+2026-12-18 09:03:35,512 | INFO    | trainer:training.log | ep 1 step 35/117 loss 1.0975 lr 7.74e-06 vram 3849MB
+2026-12-18 09:03:38,525 | INFO    | trainer:training.log | Epoch 1 done: train_loss=1.3715 val_MRR@10=0.1595 (baseline 0.4297)
+2026-12-18 09:03:39,060 | INFO    | trainer:training.log | ep 2 step 40/117 loss 1.1758 lr 7.26e-06 vram 3850MB
+2026-12-18 09:03:41,771 | INFO    | trainer:training.log | ep 2 step 45/117 loss 1.0324 lr 6.79e-06 vram 3850MB
+2026-12-18 09:03:44,519 | INFO    | trainer:training.log | ep 2 step 50/117 loss 1.0184 lr 6.32e-06 vram 3849MB
+2026-12-18 09:03:47,256 | INFO    | trainer:training.log | ep 2 step 55/117 loss 1.0922 lr 5.85e-06 vram 3849MB
+2026-12-18 09:03:49,857 | INFO    | trainer:training.log | ep 2 step 60/117 loss 1.0444 lr 5.38e-06 vram 3849MB
+2026-12-18 09:03:52,467 | INFO    | trainer:training.log | ep 2 step 65/117 loss 1.0090 lr 4.91e-06 vram 3849MB
+2026-12-18 09:03:55,078 | INFO    | trainer:training.log | ep 2 step 70/117 loss 1.1045 lr 4.43e-06 vram 3849MB
+2026-12-18 09:03:57,682 | INFO    | trainer:training.log | ep 2 step 75/117 loss 0.9528 lr 3.96e-06 vram 3850MB
+2026-12-18 09:04:00,072 | INFO    | trainer:training.log | Epoch 2 done: train_loss=1.0788 val_MRR@10=0.1748 (baseline 0.4297)
+2026-12-18 09:04:01,153 | INFO    | trainer:training.log | ep 3 step 80/117 loss 0.9750 lr 3.49e-06 vram 3850MB
+2026-12-18 09:04:03,787 | INFO    | trainer:training.log | ep 3 step 85/117 loss 1.0906 lr 3.02e-06 vram 3849MB
+2026-12-18 09:04:06,404 | INFO    | trainer:training.log | ep 3 step 90/117 loss 1.1356 lr 2.55e-06 vram 3849MB
+2026-12-18 09:04:09,056 | INFO    | trainer:training.log | ep 3 step 95/117 loss 0.9873 lr 2.08e-06 vram 3850MB
+2026-12-18 09:04:11,662 | INFO    | trainer:training.log | ep 3 step 100/117 loss 1.2252 lr 1.60e-06 vram 3849MB
+2026-12-18 09:04:14,302 | INFO    | trainer:training.log | ep 3 step 105/117 loss 0.9977 lr 1.13e-06 vram 3850MB
+2026-12-18 09:04:16,901 | INFO    | trainer:training.log | ep 3 step 110/117 loss 1.1305 lr 6.60e-07 vram 3850MB
+2026-12-18 09:04:19,591 | INFO    | trainer:training.log | ep 3 step 115/117 loss 1.0672 lr 1.89e-07 vram 3849MB
+2026-12-18 09:04:21,531 | INFO    | trainer:training.log | Epoch 3 done: train_loss=1.0071 val_MRR@10=0.1834 (baseline 0.4297)
+2026-12-18 09:04:25,225 | INFO    | trainer:training.log | Saved fine-tuned model to D:\Ramakrishna_D\Python\GitProjects\search\Semantic_and_Concept-Search\outputs\models\bge-large-finetuned
+2026-12-18 09:05:27,718 | INFO    | trainer:training.log | Baseline val MRR@10 = 0.4297 | pairs=2490 | total_steps=117 | dtype=torch.bfloat16
+2026-12-18 09:05:28,509 | INFO    | trainer:training.log | ep 1 step 1/117 loss 1.7780 lr 9.09e-07 vram 3855MB
+2026-12-18 09:05:30,682 | INFO    | trainer:training.log | ep 1 step 5/117 loss 1.4286 lr 4.55e-06 vram 3855MB
+2026-12-18 09:05:33,407 | INFO    | trainer:training.log | ep 1 step 10/117 loss 1.0905 lr 9.09e-06 vram 3855MB
+2026-12-18 09:05:36,130 | INFO    | trainer:training.log | ep 1 step 15/117 loss 0.9311 lr 9.62e-06 vram 3854MB
+2026-12-18 09:05:38,875 | INFO    | trainer:training.log | ep 1 step 20/117 loss 0.6827 lr 9.15e-06 vram 3855MB
+2026-12-18 09:05:41,622 | INFO    | trainer:training.log | ep 1 step 25/117 loss 0.6435 lr 8.68e-06 vram 3855MB
+2026-12-18 09:05:44,310 | INFO    | trainer:training.log | ep 1 step 30/117 loss 0.6735 lr 8.21e-06 vram 3855MB
+2026-12-18 09:05:46,954 | INFO    | trainer:training.log | ep 1 step 35/117 loss 0.5038 lr 7.74e-06 vram 3855MB
+2026-12-18 09:05:49,943 | INFO    | trainer:training.log | Epoch 1 done: train_loss=0.8587 val_MRR@10=0.4288 (baseline 0.4297)
+2026-12-18 09:05:50,465 | INFO    | trainer:training.log | ep 2 step 40/117 loss 0.6617 lr 7.26e-06 vram 3856MB
+2026-12-18 09:05:53,121 | INFO    | trainer:training.log | ep 2 step 45/117 loss 0.6234 lr 6.79e-06 vram 3856MB
+2026-12-18 09:05:55,761 | INFO    | trainer:training.log | ep 2 step 50/117 loss 0.4796 lr 6.32e-06 vram 3854MB
+2026-12-18 09:05:58,423 | INFO    | trainer:training.log | ep 2 step 55/117 loss 0.6059 lr 5.85e-06 vram 3855MB
+2026-12-18 09:06:01,111 | INFO    | trainer:training.log | ep 2 step 60/117 loss 0.4877 lr 5.38e-06 vram 3855MB
+2026-12-18 09:06:03,781 | INFO    | trainer:training.log | ep 2 step 65/117 loss 0.4875 lr 4.91e-06 vram 3855MB
+2026-12-18 09:06:06,441 | INFO    | trainer:training.log | ep 2 step 70/117 loss 0.5069 lr 4.43e-06 vram 3854MB
+2026-12-18 09:06:09,089 | INFO    | trainer:training.log | ep 2 step 75/117 loss 0.4368 lr 3.96e-06 vram 3855MB
+2026-12-18 09:06:11,507 | INFO    | trainer:training.log | Epoch 2 done: train_loss=0.5533 val_MRR@10=0.4362 (baseline 0.4297)
+2026-12-18 09:06:12,550 | INFO    | trainer:training.log | ep 3 step 80/117 loss 0.5697 lr 3.49e-06 vram 3856MB
+2026-12-18 09:06:15,226 | INFO    | trainer:training.log | ep 3 step 85/117 loss 0.5985 lr 3.02e-06 vram 3855MB
+2026-12-18 09:06:17,878 | INFO    | trainer:training.log | ep 3 step 90/117 loss 0.5552 lr 2.55e-06 vram 3855MB
+2026-12-18 09:06:20,570 | INFO    | trainer:training.log | ep 3 step 95/117 loss 0.5848 lr 2.08e-06 vram 3854MB
+2026-12-18 09:06:23,218 | INFO    | trainer:training.log | ep 3 step 100/117 loss 0.7164 lr 1.60e-06 vram 3855MB
+2026-12-18 09:06:25,889 | INFO    | trainer:training.log | ep 3 step 105/117 loss 0.5779 lr 1.13e-06 vram 3855MB
+2026-12-18 09:06:28,563 | INFO    | trainer:training.log | ep 3 step 110/117 loss 0.3731 lr 6.60e-07 vram 3855MB
+2026-12-18 09:06:31,255 | INFO    | trainer:training.log | ep 3 step 115/117 loss 0.5099 lr 1.89e-07 vram 3855MB
+2026-12-18 09:06:33,164 | INFO    | trainer:training.log | Epoch 3 done: train_loss=0.5191 val_MRR@10=0.4842 (baseline 0.4297)
+2026-12-18 09:06:36,678 | INFO    | trainer:training.log | Saved fine-tuned model to D:\Ramakrishna_D\Python\GitProjects\search\Semantic_and_Concept-Search\outputs\models\bge-large-finetuned
