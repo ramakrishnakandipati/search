@@ -1,0 +1,17 @@
+torch>=2.2            # install the CUDA build: pip install torch --index-url https://download.pytorch.org/whl/cu128
+transformers>=4.40
+sentence-transformers>=3.0
+rank-bm25>=0.2.2
+faiss-cpu>=1.8        # optional on Linux/CUDA: faiss-gpu (auto-detected, falls back to CPU)
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+pyyaml>=6.0
+matplotlib>=3.8
+flask>=3.0
+flask-cors>=4.0
+flasgger>=0.9.7
+pydantic>=2.6
+requests>=2.31
+streamlit>=1.50
+pytest>=8.0

@@ -1,0 +1,400 @@
+{"query": "zu4167r3", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D01646": 2}, "qid": "Q0000"}
+{"query": "73U 4987 A", "slice": "exact_sku", "variant": "spaced", "relevant": {"D02493": 2}, "qid": "Q0001"}
+{"query": "vhn941671", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D01866": 2}, "qid": "Q0002"}
+{"query": "76U-9610/C", "slice": "exact_sku", "variant": "exact", "relevant": {"D02474": 2}, "qid": "Q0003"}
+{"query": "YP1500R3", "slice": "exact_sku", "variant": "exact", "relevant": {"D02612": 2}, "qid": "Q0004"}
+{"query": "JV7418R1", "slice": "exact_sku", "variant": "exact", "relevant": {"D02319": 2}, "qid": "Q0005"}
+{"query": "ZU6215R3", "slice": "exact_sku", "variant": "exact", "relevant": {"D01673": 2}, "qid": "Q0006"}
+{"query": "ZU4167R2", "slice": "exact_sku", "variant": "stripped", "relevant": {"D01645": 2}, "qid": "Q0007"}
+{"query": "ed093-rev3", "slice": "exact_sku", "variant": "lower", "relevant": {"D01760": 2}, "qid": "Q0008"}
+{"query": "15U-5461/C", "slice": "exact_sku", "variant": "exact", "relevant": {"D02471": 2}, "qid": "Q0009"}
+{"query": "kx92316c", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D01922": 2}, "qid": "Q0010"}
+{"query": "hs992-rev2", "slice": "exact_sku", "variant": "lower", "relevant": {"D01108": 2}, "qid": "Q0011"}
+{"query": "hs460-rev1", "slice": "exact_sku", "variant": "lower", "relevant": {"D01098": 2}, "qid": "Q0012"}
+{"query": "PRT9881C", "slice": "exact_sku", "variant": "stripped", "relevant": {"D02366": 2}, "qid": "Q0013"}
+{"query": "ED973-REV2", "slice": "exact_sku", "variant": "exact", "relevant": {"D01768": 2}, "qid": "Q0014"}
+{"query": "PRT-0785-C", "slice": "exact_sku", "variant": "exact", "relevant": {"D01694": 2}, "qid": "Q0015"}
+{"query": "KS4428R3", "slice": "exact_sku", "variant": "exact", "relevant": {"D02009": 2}, "qid": "Q0016"}
+{"query": "KS9898R1", "slice": "exact_sku", "variant": "exact", "relevant": {"D01977": 2}, "qid": "Q0017"}
+{"query": "prt6245b", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D02344": 2}, "qid": "Q0018"}
+{"query": "HS382 REV1", "slice": "exact_sku", "variant": "spaced", "relevant": {"D01101": 2}, "qid": "Q0019"}
+{"query": "PBG14005-1", "slice": "exact_sku", "variant": "exact", "relevant": {"D00912": 2}, "qid": "Q0020"}
+{"query": "KX-948.98C", "slice": "exact_sku", "variant": "exact", "relevant": {"D01634": 2}, "qid": "Q0021"}
+{"query": "ay7029r1", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D01341": 2}, "qid": "Q0022"}
+{"query": "cr2908r3", "slice": "exact_sku", "variant": "lower", "relevant": {"D01010": 2}, "qid": "Q0023"}
+{"query": "pbg92299-3", "slice": "exact_sku", "variant": "lower", "relevant": {"D00905": 2}, "qid": "Q0024"}
+{"query": "75t7067c", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D01823": 2}, "qid": "Q0025"}
+{"query": "PRT2431C", "slice": "exact_sku", "variant": "stripped", "relevant": {"D02378": 2}, "qid": "Q0026"}
+{"query": "VDL95331-3", "slice": "exact_sku", "variant": "exact", "relevant": {"D02543": 2}, "qid": "Q0027"}
+{"query": "05z7678b", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D02140": 2}, "qid": "Q0028"}
+{"query": "PRT9595A", "slice": "exact_sku", "variant": "stripped", "relevant": {"D02019": 2}, "qid": "Q0029"}
+{"query": "qo916rev2", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D00805": 2}, "qid": "Q0030"}
+{"query": "KX-330.09B", "slice": "exact_sku", "variant": "exact", "relevant": {"D01939": 2}, "qid": "Q0031"}
+{"query": "QAG793112", "slice": "exact_sku", "variant": "stripped", "relevant": {"D01531": 2}, "qid": "Q0032"}
+{"query": "ZU7671R1", "slice": "exact_sku", "variant": "exact", "relevant": {"D01647": 2}, "qid": "Q0033"}
+{"query": "PRT 7934 B", "slice": "exact_sku", "variant": "spaced", "relevant": {"D02059": 2}, "qid": "Q0034"}
+{"query": "KX-119.07B", "slice": "exact_sku", "variant": "exact", "relevant": {"D02233": 2}, "qid": "Q0035"}
+{"query": "ks0014r1", "slice": "exact_sku", "variant": "lower", "relevant": {"D01980": 2}, "qid": "Q0036"}
+{"query": "PRT-6582-C", "slice": "exact_sku", "variant": "exact", "relevant": {"D02051": 2}, "qid": "Q0037"}
+{"query": "cr6068r2", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D01042": 2}, "qid": "Q0038"}
+{"query": "KS6306R2", "slice": "exact_sku", "variant": "exact", "relevant": {"D01996": 2}, "qid": "Q0039"}
+{"query": "PRT 8932 A", "slice": "exact_sku", "variant": "spaced", "relevant": {"D00750": 2}, "qid": "Q0040"}
+{"query": "IO717-REV3", "slice": "exact_sku", "variant": "exact", "relevant": {"D02423": 2}, "qid": "Q0041"}
+{"query": "34T-0053/C", "slice": "exact_sku", "variant": "exact", "relevant": {"D01802": 2}, "qid": "Q0042"}
+{"query": "11V 6154 A", "slice": "exact_sku", "variant": "spaced", "relevant": {"D00849": 2}, "qid": "Q0043"}
+{"query": "32V 7294 B", "slice": "exact_sku", "variant": "spaced", "relevant": {"D00841": 2}, "qid": "Q0044"}
+{"query": "qo127rev2", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D00793": 2}, "qid": "Q0045"}
+{"query": "HS992-REV3", "slice": "exact_sku", "variant": "exact", "relevant": {"D01109": 2}, "qid": "Q0046"}
+{"query": "VDL10576 2", "slice": "exact_sku", "variant": "spaced", "relevant": {"D02521": 2}, "qid": "Q0047"}
+{"query": "QZS705211", "slice": "exact_sku", "variant": "stripped", "relevant": {"D01215": 2}, "qid": "Q0048"}
+{"query": "KX02465B", "slice": "exact_sku", "variant": "stripped", "relevant": {"D01948": 2}, "qid": "Q0049"}
+{"query": "qo839rev2", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D00781": 2}, "qid": "Q0050"}
+{"query": "JV6488R1", "slice": "exact_sku", "variant": "exact", "relevant": {"D02313": 2}, "qid": "Q0051"}
+{"query": "ZU0271R3", "slice": "exact_sku", "variant": "stripped", "relevant": {"D01670": 2}, "qid": "Q0052"}
+{"query": "PRT-0419-C", "slice": "exact_sku", "variant": "exact", "relevant": {"D01388": 2}, "qid": "Q0053"}
+{"query": "KX-282.18C", "slice": "exact_sku", "variant": "exact", "relevant": {"D01622": 2}, "qid": "Q0054"}
+{"query": "KX-402.55B", "slice": "exact_sku", "variant": "exact", "relevant": {"D01930": 2}, "qid": "Q0055"}
+{"query": "IO193-REV1", "slice": "exact_sku", "variant": "exact", "relevant": {"D02445": 2}, "qid": "Q0056"}
+{"query": "hs326rev2", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D01120": 2}, "qid": "Q0057"}
+{"query": "ed566-rev2", "slice": "exact_sku", "variant": "lower", "relevant": {"D01783": 2}, "qid": "Q0058"}
+{"query": "35D-5673/B", "slice": "exact_sku", "variant": "exact", "relevant": {"D01198": 2}, "qid": "Q0059"}
+{"query": "PRT 3133 A", "slice": "exact_sku", "variant": "spaced", "relevant": {"D02031": 2}, "qid": "Q0060"}
+{"query": "AY1121R3", "slice": "exact_sku", "variant": "spaced", "relevant": {"D01322": 2}, "qid": "Q0061"}
+{"query": "PRT3436A", "slice": "exact_sku", "variant": "stripped", "relevant": {"D01743": 2}, "qid": "Q0062"}
+{"query": "prt-9372-a", "slice": "exact_sku", "variant": "lower", "relevant": {"D00729": 2}, "qid": "Q0063"}
+{"query": "AH434REV1", "slice": "exact_sku", "variant": "stripped", "relevant": {"D02076": 2}, "qid": "Q0064"}
+{"query": "pbg297151", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D00894": 2}, "qid": "Q0065"}
+{"query": "ZU6194R1", "slice": "exact_sku", "variant": "stripped", "relevant": {"D01656": 2}, "qid": "Q0066"}
+{"query": "prt-8060-a", "slice": "exact_sku", "variant": "lower", "relevant": {"D02061": 2}, "qid": "Q0067"}
+{"query": "kx94899c", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D01289": 2}, "qid": "Q0068"}
+{"query": "QAG49264-3", "slice": "exact_sku", "variant": "exact", "relevant": {"D01553": 2}, "qid": "Q0069"}
+{"query": "70T 9144 A", "slice": "exact_sku", "variant": "spaced", "relevant": {"D01848": 2}, "qid": "Q0070"}
+{"query": "YP3219R1", "slice": "exact_sku", "variant": "exact", "relevant": {"D02628": 2}, "qid": "Q0071"}
+{"query": "IO798-REV2", "slice": "exact_sku", "variant": "exact", "relevant": {"D02440": 2}, "qid": "Q0072"}
+{"query": "PBG73821-3", "slice": "exact_sku", "variant": "exact", "relevant": {"D00890": 2}, "qid": "Q0073"}
+{"query": "97Z7710A", "slice": "exact_sku", "variant": "stripped", "relevant": {"D02169": 2}, "qid": "Q0074"}
+{"query": "qzs163152", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D01240": 2}, "qid": "Q0075"}
+{"query": "AY4553R1", "slice": "exact_sku", "variant": "spaced", "relevant": {"D01365": 2}, "qid": "Q0076"}
+{"query": "kx35253b", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D02272": 2}, "qid": "Q0077"}
+{"query": "19d7583c", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D01190": 2}, "qid": "Q0078"}
+{"query": "ED954-REV1", "slice": "exact_sku", "variant": "exact", "relevant": {"D01770": 2}, "qid": "Q0079"}
+{"query": "kx-871.14a", "slice": "exact_sku", "variant": "lower", "relevant": {"D01311": 2}, "qid": "Q0080"}
+{"query": "QO839-REV1", "slice": "exact_sku", "variant": "exact", "relevant": {"D00780": 2}, "qid": "Q0081"}
+{"query": "94V-9562/C", "slice": "exact_sku", "variant": "exact", "relevant": {"D00863": 2}, "qid": "Q0082"}
+{"query": "VHN37012 2", "slice": "exact_sku", "variant": "spaced", "relevant": {"D01873": 2}, "qid": "Q0083"}
+{"query": "JV2940R1", "slice": "exact_sku", "variant": "exact", "relevant": {"D02289": 2}, "qid": "Q0084"}
+{"query": "KX-410.14C", "slice": "exact_sku", "variant": "exact", "relevant": {"D00941": 2}, "qid": "Q0085"}
+{"query": "qag99533-2", "slice": "exact_sku", "variant": "lower", "relevant": {"D01540": 2}, "qid": "Q0086"}
+{"query": "KX41014B", "slice": "exact_sku", "variant": "stripped", "relevant": {"D00940": 2}, "qid": "Q0087"}
+{"query": "06U0313C", "slice": "exact_sku", "variant": "stripped", "relevant": {"D02453": 2}, "qid": "Q0088"}
+{"query": "AY6493R2", "slice": "exact_sku", "variant": "exact", "relevant": {"D01315": 2}, "qid": "Q0089"}
+{"query": "67G-3640/C", "slice": "exact_sku", "variant": "exact", "relevant": {"D01511": 2}, "qid": "Q0090"}
+{"query": "18V-3572/B", "slice": "exact_sku", "variant": "exact", "relevant": {"D00856": 2}, "qid": "Q0091"}
+{"query": "PRT-2584-B", "slice": "exact_sku", "variant": "exact", "relevant": {"D00754": 2}, "qid": "Q0092"}
+{"query": "33u-0967/b", "slice": "exact_sku", "variant": "lower", "relevant": {"D02455": 2}, "qid": "Q0093"}
+{"query": "ah326-rev2", "slice": "exact_sku", "variant": "lower", "relevant": {"D02122": 2}, "qid": "Q0094"}
+{"query": "prt4494b", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D00721": 2}, "qid": "Q0095"}
+{"query": "18d3804c", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D01157": 2}, "qid": "Q0096"}
+{"query": "HS361-REV1", "slice": "exact_sku", "variant": "exact", "relevant": {"D01149": 2}, "qid": "Q0097"}
+{"query": "YP6733R3", "slice": "exact_sku", "variant": "exact", "relevant": {"D02618": 2}, "qid": "Q0098"}
+{"query": "kx-228.59b", "slice": "exact_sku", "variant": "lower", "relevant": {"D02584": 2}, "qid": "Q0099"}
+{"query": "QO261-REV3", "slice": "exact_sku", "variant": "exact", "relevant": {"D00827": 2}, "qid": "Q0100"}
+{"query": "ZU1216R3", "slice": "exact_sku", "variant": "stripped", "relevant": {"D01682": 2}, "qid": "Q0101"}
+{"query": "22g-3289/a", "slice": "exact_sku", "variant": "lower", "relevant": {"D01488": 2}, "qid": "Q0102"}
+{"query": "97Z 7710 C", "slice": "exact_sku", "variant": "spaced", "relevant": {"D02171": 2}, "qid": "Q0103"}
+{"query": "QAG47182 1", "slice": "exact_sku", "variant": "spaced", "relevant": {"D01533": 2}, "qid": "Q0104"}
+{"query": "QAG81415 2", "slice": "exact_sku", "variant": "spaced", "relevant": {"D01579": 2}, "qid": "Q0105"}
+{"query": "31v4699c", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D00869": 2}, "qid": "Q0106"}
+{"query": "vhn790912", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D01879": 2}, "qid": "Q0107"}
+{"query": "HS251-REV2", "slice": "exact_sku", "variant": "exact", "relevant": {"D01126": 2}, "qid": "Q0108"}
+{"query": "jv6488r2", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D02314": 2}, "qid": "Q0109"}
+{"query": "AH265-REV3", "slice": "exact_sku", "variant": "exact", "relevant": {"D02102": 2}, "qid": "Q0110"}
+{"query": "KX-862.11A", "slice": "exact_sku", "variant": "exact", "relevant": {"D01272": 2}, "qid": "Q0111"}
+{"query": "PRT3886C", "slice": "exact_sku", "variant": "stripped", "relevant": {"D01409": 2}, "qid": "Q0112"}
+{"query": "pbg10926-2", "slice": "exact_sku", "variant": "lower", "relevant": {"D00898": 2}, "qid": "Q0113"}
+{"query": "AY3443R2", "slice": "exact_sku", "variant": "spaced", "relevant": {"D01357": 2}, "qid": "Q0114"}
+{"query": "prt-9280-a", "slice": "exact_sku", "variant": "lower", "relevant": {"D01401": 2}, "qid": "Q0115"}
+{"query": "PRT-8932-B", "slice": "exact_sku", "variant": "exact", "relevant": {"D00751": 2}, "qid": "Q0116"}
+{"query": "QAG35755-3", "slice": "exact_sku", "variant": "exact", "relevant": {"D01559": 2}, "qid": "Q0117"}
+{"query": "kx28184c", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D02609": 2}, "qid": "Q0118"}
+{"query": "KX 015 07B", "slice": "exact_sku", "variant": "spaced", "relevant": {"D00961": 2}, "qid": "Q0119"}
+{"query": "MYR-YO4924", "slice": "exact_sku", "variant": "exact", "relevant": {"D00137": 2}, "qid": "Q0120"}
+{"query": "VEXES8184", "slice": "exact_sku", "variant": "stripped", "relevant": {"D00252": 2}, "qid": "Q0121"}
+{"query": "BRA-DO8225", "slice": "exact_sku", "variant": "exact", "relevant": {"D00103": 2}, "qid": "Q0122"}
+{"query": "NOR TR8465", "slice": "exact_sku", "variant": "spaced", "relevant": {"D00011": 2}, "qid": "Q0123"}
+{"query": "sum-fo0445", "slice": "exact_sku", "variant": "lower", "relevant": {"D00061": 2}, "qid": "Q0124"}
+{"query": "sum-wi4422", "slice": "exact_sku", "variant": "lower", "relevant": {"D00476": 2}, "qid": "Q0125"}
+{"query": "TAV-EX0261", "slice": "exact_sku", "variant": "exact", "relevant": {"D00498": 2}, "qid": "Q0126"}
+{"query": "DRA-JU6937", "slice": "exact_sku", "variant": "exact", "relevant": {"D00181": 2}, "qid": "Q0127"}
+{"query": "NOR-BI1385", "slice": "exact_sku", "variant": "exact", "relevant": {"D00698": 2}, "qid": "Q0128"}
+{"query": "ZENAU4702", "slice": "exact_sku", "variant": "stripped", "relevant": {"D00572": 2}, "qid": "Q0129"}
+{"query": "zenju3204", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D00192": 2}, "qid": "Q0130"}
+{"query": "ape-po4226", "slice": "exact_sku", "variant": "lower", "relevant": {"D00458": 2}, "qid": "Q0131"}
+{"query": "BRA US2172", "slice": "exact_sku", "variant": "spaced", "relevant": {"D00521": 2}, "qid": "Q0132"}
+{"query": "ZEN-FI2073", "slice": "exact_sku", "variant": "exact", "relevant": {"D00195": 2}, "qid": "Q0133"}
+{"query": "ORB AD8749", "slice": "exact_sku", "variant": "spaced", "relevant": {"D00134": 2}, "qid": "Q0134"}
+{"query": "EVE NO0351", "slice": "exact_sku", "variant": "spaced", "relevant": {"D00429": 2}, "qid": "Q0135"}
+{"query": "SUM DR4300", "slice": "exact_sku", "variant": "spaced", "relevant": {"D00659": 2}, "qid": "Q0136"}
+{"query": "EVE-WE0248", "slice": "exact_sku", "variant": "exact", "relevant": {"D00392": 2}, "qid": "Q0137"}
+{"query": "hal-wa5418", "slice": "exact_sku", "variant": "lower", "relevant": {"D00119": 2}, "qid": "Q0138"}
+{"query": "orb-we8032", "slice": "exact_sku", "variant": "lower", "relevant": {"D00404": 2}, "qid": "Q0139"}
+{"query": "EVE-NO1817", "slice": "exact_sku", "variant": "exact", "relevant": {"D00430": 2}, "qid": "Q0140"}
+{"query": "KRO CA3266", "slice": "exact_sku", "variant": "spaced", "relevant": {"D00217": 2}, "qid": "Q0141"}
+{"query": "NORTR6018", "slice": "exact_sku", "variant": "stripped", "relevant": {"D00000": 2}, "qid": "Q0142"}
+{"query": "VEX-ST0865", "slice": "exact_sku", "variant": "exact", "relevant": {"D00276": 2}, "qid": "Q0143"}
+{"query": "SUMCA2798", "slice": "exact_sku", "variant": "stripped", "relevant": {"D00606": 2}, "qid": "Q0144"}
+{"query": "APE-CO0883", "slice": "exact_sku", "variant": "exact", "relevant": {"D00311": 2}, "qid": "Q0145"}
+{"query": "ORBUL3363", "slice": "exact_sku", "variant": "stripped", "relevant": {"D00020": 2}, "qid": "Q0146"}
+{"query": "kesca6956", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D00215": 2}, "qid": "Q0147"}
+{"query": "APE-JU4593", "slice": "exact_sku", "variant": "exact", "relevant": {"D00191": 2}, "qid": "Q0148"}
+{"query": "zenwe4558", "slice": "exact_sku", "variant": "stripped_lower", "relevant": {"D00403": 2}, "qid": "Q0149"}
+{"query": "QHK700891", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D02076": 2}, "qid": "Q0150"}
+{"query": "BXI509489", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01503": 2}, "qid": "Q0151"}
+{"query": "KDF431859", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01496": 2}, "qid": "Q0152"}
+{"query": "CEO491040", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01913": 2}, "qid": "Q0153"}
+{"query": "RIW851986", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D00745": 2}, "qid": "Q0154"}
+{"query": "SFY845536", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01966": 2}, "qid": "Q0155"}
+{"query": "NUZ247367", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D00867": 2}, "qid": "Q0156"}
+{"query": "ATO464886", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D00884": 2}, "qid": "Q0157"}
+{"query": "IYE571527", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D00905": 2}, "qid": "Q0158"}
+{"query": "ZKZ859985", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D02029": 2}, "qid": "Q0159"}
+{"query": "QQN019746", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D00956": 2}, "qid": "Q0160"}
+{"query": "QFA311503", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01246": 2}, "qid": "Q0161"}
+{"query": "OTP495282", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D02521": 2}, "qid": "Q0162"}
+{"query": "HNZ149693", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01572": 2}, "qid": "Q0163"}
+{"query": "OGD895392", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D02211": 2}, "qid": "Q0164"}
+{"query": "JZJ009860", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01396": 2}, "qid": "Q0165"}
+{"query": "KFA456620", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01515": 2}, "qid": "Q0166"}
+{"query": "XOY990217", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D02633": 2}, "qid": "Q0167"}
+{"query": "WDE392945", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D02225": 2}, "qid": "Q0168"}
+{"query": "OHC544456", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D02141": 2}, "qid": "Q0169"}
+{"query": "IUK495639", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01909": 2}, "qid": "Q0170"}
+{"query": "AIH815221", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01657": 2}, "qid": "Q0171"}
+{"query": "YVG061505", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01622": 2}, "qid": "Q0172"}
+{"query": "DKS892497", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01667": 2}, "qid": "Q0173"}
+{"query": "UGW756950", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D02436": 2}, "qid": "Q0174"}
+{"query": "BUM131678", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01828": 2}, "qid": "Q0175"}
+{"query": "ZZP569508", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D00891": 2}, "qid": "Q0176"}
+{"query": "GXH928770", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01782": 2}, "qid": "Q0177"}
+{"query": "ZGG940825", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D02256": 2}, "qid": "Q0178"}
+{"query": "ECI784202", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01773": 2}, "qid": "Q0179"}
+{"query": "HMK629799", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D00781": 2}, "qid": "Q0180"}
+{"query": "AQK337003", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01355": 2}, "qid": "Q0181"}
+{"query": "QSY914243", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01951": 2}, "qid": "Q0182"}
+{"query": "ECX702734", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D00899": 2}, "qid": "Q0183"}
+{"query": "VKK918415", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01704": 2}, "qid": "Q0184"}
+{"query": "PGW480356", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D00765": 2}, "qid": "Q0185"}
+{"query": "HUZ508284", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01191": 2}, "qid": "Q0186"}
+{"query": "QWJ588790", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D02150": 2}, "qid": "Q0187"}
+{"query": "XCO881919", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D00951": 2}, "qid": "Q0188"}
+{"query": "DRI854319", "slice": "exact_sku", "variant": "oem_xref", "relevant": {"D01738": 2}, "qid": "Q0189"}
+{"query": "PRT-4092-B", "slice": "exact_sku", "variant": "exact", "relevant": {"D02665": 2}, "qid": "Q0190"}
+{"query": "PRT4092B", "slice": "exact_sku", "variant": "stripped", "relevant": {"D02665": 2}, "qid": "Q0191"}
+{"query": "XJ900-REV2", "slice": "exact_sku", "variant": "exact", "relevant": {"D02668": 2}, "qid": "Q0192"}
+{"query": "XJ900REV2", "slice": "exact_sku", "variant": "stripped", "relevant": {"D02668": 2}, "qid": "Q0193"}
+{"query": "Quillon limit switch", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D01746": 2, "D01747": 2, "D01748": 2}, "qid": "Q0194"}
+{"query": "Brannoch rod wiper seal", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00804": 2, "D00805": 2, "D00806": 2}, "qid": "Q0195"}
+{"query": "Vexilon solenoid valve", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D01041": 2, "D01042": 2, "D01043": 2}, "qid": "Q0196"}
+{"query": "Brannoch cat scratching tower", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00601": 2}, "qid": "Q0197"}
+{"query": "Krova robot vacuum", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00317": 2, "D00319": 2}, "qid": "Q0198"}
+{"query": "Ostrelle terminal block", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D02532": 2, "D02533": 2, "D02534": 2}, "qid": "Q0199"}
+{"query": "Dravenko trail running shoes", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00012": 2}, "qid": "Q0200"}
+{"query": "Norrlandia wireless earbuds", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00473": 2}, "qid": "Q0201"}
+{"query": "Lumeris led desk lamp", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00374": 2}, "qid": "Q0202"}
+{"query": "Dravenko jump rope", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00181": 2}, "qid": "Q0203"}
+{"query": "Dravenko check valve", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D01131": 2, "D01132": 2, "D01133": 2}, "qid": "Q0204"}
+{"query": "Tavrix rod wiper seal", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00789": 2, "D00790": 2, "D00791": 2}, "qid": "Q0205"}
+{"query": "Lumeris espresso machine", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00253": 2, "D00254": 2}, "qid": "Q0206"}
+{"query": "Vexilon robotic lawn mower", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00639": 2}, "qid": "Q0207"}
+{"query": "Ostrelle fitness tracker watch", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00208": 2}, "qid": "Q0208"}
+{"query": "Ostrelle flexible coupling", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D01620": 2, "D01621": 2, "D01622": 2}, "qid": "Q0209"}
+{"query": "Vexilon mechanical keyboard", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00443": 2}, "qid": "Q0210"}
+{"query": "Brannoch heat exchanger gasket", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D02661": 2, "D02662": 2, "D02663": 2}, "qid": "Q0211"}
+{"query": "Brannoch folding stroller", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00556": 2}, "qid": "Q0212"}
+{"query": "Tavrix raised garden bed", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00620": 2}, "qid": "Q0213"}
+{"query": "Brannoch countertop blender", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00301": 2}, "qid": "Q0214"}
+{"query": "Halvorsen-Pike cordless drill", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00416": 2, "D00418": 2}, "qid": "Q0215"}
+{"query": "Brannoch usb-c hub", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00511": 2, "D00517": 2, "D00521": 2}, "qid": "Q0216"}
+{"query": "Dravenko ball valve", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D01074": 2, "D01075": 2, "D01076": 2}, "qid": "Q0217"}
+{"query": "Quillon robot vacuum", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00315": 2}, "qid": "Q0218"}
+{"query": "Dravenko espresso machine", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00247": 2}, "qid": "Q0219"}
+{"query": "Norrlandia tapered roller bearing", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00897": 2, "D00898": 2, "D00899": 2}, "qid": "Q0220"}
+{"query": "Vexilon video baby monitor", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00540": 2}, "qid": "Q0221"}
+{"query": "Tavrix circuit breaker", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D01905": 2, "D01906": 2, "D01907": 2}, "qid": "Q0222"}
+{"query": "Tavrix servo motor", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D01911": 2, "D01912": 2, "D01913": 2}, "qid": "Q0223"}
+{"query": "Halvorsen-Pike flexible coupling", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D01635": 2, "D01636": 2, "D01637": 2}, "qid": "Q0224"}
+{"query": "Tavrix espresso machine", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00248": 2}, "qid": "Q0225"}
+{"query": "Quillon air fryer", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00267": 2}, "qid": "Q0226"}
+{"query": "Lumeris 4k webcam", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00488": 2}, "qid": "Q0227"}
+{"query": "Dravenko stand mixer", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00272": 2, "D00282": 2}, "qid": "Q0228"}
+{"query": "Dravenko carry-on spinner suitcase", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00706": 2, "D00711": 2}, "qid": "Q0229"}
+{"query": "Zentrik weighted blanket", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00399": 2, "D00403": 2}, "qid": "Q0230"}
+{"query": "Zentrik air fryer", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00262": 2}, "qid": "Q0231"}
+{"query": "Myrkwood foam roller", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00166": 2}, "qid": "Q0232"}
+{"query": "Brannoch resistance bands", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00163": 2, "D00164": 2}, "qid": "Q0233"}
+{"query": "Quillon raised garden bed", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00618": 2}, "qid": "Q0234"}
+{"query": "Dravenko portable power bank", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00451": 2}, "qid": "Q0235"}
+{"query": "Krova quick disconnect coupler", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D02142": 2, "D02143": 2, "D02144": 2}, "qid": "Q0236"}
+{"query": "Krova waterproof hiking jacket", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00042": 2}, "qid": "Q0237"}
+{"query": "Dravenko air filter cartridge", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D01335": 2, "D01336": 2, "D01337": 2}, "qid": "Q0238"}
+{"query": "Brannoch four-season tent", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00069": 2}, "qid": "Q0239"}
+{"query": "Lumeris smart thermostat", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00350": 2, "D00352": 2}, "qid": "Q0240"}
+{"query": "Lumeris gearbox reducer", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D02046": 2, "D02047": 2, "D02048": 2}, "qid": "Q0241"}
+{"query": "Norrlandia cable gland", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D02469": 2, "D02470": 2, "D02471": 2}, "qid": "Q0242"}
+{"query": "Myrkwood yoga mat", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00137": 2}, "qid": "Q0243"}
+{"query": "Halvorsen-Pike folding stroller", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00562": 2}, "qid": "Q0244"}
+{"query": "Tavrix automatic pet feeder", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00582": 2}, "qid": "Q0245"}
+{"query": "Quillon smart thermostat", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00346": 2}, "qid": "Q0246"}
+{"query": "Ostrelle compression fitting", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D02268": 2, "D02269": 2, "D02270": 2}, "qid": "Q0247"}
+{"query": "Tavrix usb-c hub", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00522": 2}, "qid": "Q0248"}
+{"query": "Norrlandia 4k webcam", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00486": 2}, "qid": "Q0249"}
+{"query": "Ostrelle deep groove ball bearing", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00867": 2, "D00868": 2, "D00869": 2}, "qid": "Q0250"}
+{"query": "Myrkwood robotic lawn mower", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00641": 2}, "qid": "Q0251"}
+{"query": "Tavrix cat scratching tower", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00613": 2}, "qid": "Q0252"}
+{"query": "Krova check valve", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D01107": 2, "D01108": 2, "D01109": 2}, "qid": "Q0253"}
+{"query": "Myrkwood weighted blanket", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00397": 2}, "qid": "Q0254"}
+{"query": "Tavrix air filter cartridge", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D01359": 2, "D01360": 2, "D01361": 2}, "qid": "Q0255"}
+{"query": "Halvorsen-Pike deep groove ball bearing", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00852": 2, "D00853": 2, "D00854": 2}, "qid": "Q0256"}
+{"query": "Norrlandia folding stroller", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00563": 2}, "qid": "Q0257"}
+{"query": "Tavrix cordless drill", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00409": 2}, "qid": "Q0258"}
+{"query": "Tavrix down sleeping bag", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00090": 2, "D00099": 2}, "qid": "Q0259"}
+{"query": "Lumeris waterproof hiking jacket", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00035": 2}, "qid": "Q0260"}
+{"query": "Dravenko smart thermostat", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00351": 2, "D00355": 2}, "qid": "Q0261"}
+{"query": "Norrlandia hydraulic seal kit", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00765": 2, "D00766": 2, "D00767": 2}, "qid": "Q0262"}
+{"query": "Quillon insulated water bottle", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00046": 2}, "qid": "Q0263"}
+{"query": "Halvorsen-Pike terminal block", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D02547": 2, "D02548": 2, "D02549": 2}, "qid": "Q0264"}
+{"query": "Zentrik hydraulic filter element", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D01302": 2, "D01303": 2, "D01304": 2}, "qid": "Q0265"}
+{"query": "Vexilon smart thermostat", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00353": 2}, "qid": "Q0266"}
+{"query": "Ostrelle bike repair stand", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00695": 2}, "qid": "Q0267"}
+{"query": "Zentrik portable power bank", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00455": 2, "D00462": 2}, "qid": "Q0268"}
+{"query": "Norrlandia memory foam pillow", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00382": 2}, "qid": "Q0269"}
+{"query": "Brannoch pillow block bearing", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00960": 2, "D00961": 2, "D00962": 2}, "qid": "Q0270"}
+{"query": "Ostrelle portable jump starter", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00688": 2}, "qid": "Q0271"}
+{"query": "Lumeris ultralight backpacking stove", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00018": 2}, "qid": "Q0272"}
+{"query": "Vexilon tapered roller bearing", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00921": 2, "D00922": 2, "D00923": 2}, "qid": "Q0273"}
+{"query": "Brannoch quick disconnect coupler", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D02172": 2, "D02173": 2, "D02174": 2}, "qid": "Q0274"}
+{"query": "Krova pressure transducer", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D02385": 2, "D02386": 2, "D02387": 2}, "qid": "Q0275"}
+{"query": "Zentrik folding stroller", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00568": 2}, "qid": "Q0276"}
+{"query": "Myrkwood chef knife", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00232": 2}, "qid": "Q0277"}
+{"query": "Zentrik ultralight backpacking stove", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00026": 2}, "qid": "Q0278"}
+{"query": "Halvorsen-Pike air purifier", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00339": 2}, "qid": "Q0279"}
+{"query": "Vexilon pressure cooker", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00295": 2}, "qid": "Q0280"}
+{"query": "Norrlandia foam roller", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00171": 2}, "qid": "Q0281"}
+{"query": "Myrkwood insulated water bottle", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00049": 2, "D00057": 2}, "qid": "Q0282"}
+{"query": "Zentrik tapered roller bearing", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00882": 2, "D00883": 2, "D00884": 2}, "qid": "Q0283"}
+{"query": "Vexilon yoga mat", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00145": 2}, "qid": "Q0284"}
+{"query": "Dravenko folding stroller", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00558": 2}, "qid": "Q0285"}
+{"query": "Lumeris yoga mat", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00135": 2, "D00148": 2}, "qid": "Q0286"}
+{"query": "Lumeris sprocket", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D01560": 2, "D01561": 2, "D01562": 2}, "qid": "Q0287"}
+{"query": "Quillon drip irrigation kit", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00658": 2}, "qid": "Q0288"}
+{"query": "Halvorsen-Pike pillow block bearing", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00981": 2, "D00982": 2, "D00983": 2}, "qid": "Q0289"}
+{"query": "Quillon tapered roller bearing", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00918": 2, "D00919": 2, "D00920": 2}, "qid": "Q0290"}
+{"query": "Vexilon fuse cartridge", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D02577": 2, "D02578": 2, "D02579": 2}, "qid": "Q0291"}
+{"query": "Norrlandia down sleeping bag", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00093": 2, "D00096": 2}, "qid": "Q0292"}
+{"query": "Krova pressure relief valve", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D01155": 2, "D01156": 2, "D01157": 2}, "qid": "Q0293"}
+{"query": "Dravenko pressure transducer", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D02370": 2, "D02371": 2, "D02372": 2}, "qid": "Q0294"}
+{"query": "Dravenko compression fitting", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D02271": 2, "D02272": 2, "D02273": 2}, "qid": "Q0295"}
+{"query": "Tavrix orthopedic dog bed", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00585": 2}, "qid": "Q0296"}
+{"query": "Halvorsen-Pike robot vacuum", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00321": 2, "D00328": 2}, "qid": "Q0297"}
+{"query": "Krova cast iron skillet", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00217": 2, "D00219": 2}, "qid": "Q0298"}
+{"query": "Zentrik air filter cartridge", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D01338": 2, "D01339": 2, "D01340": 2}, "qid": "Q0299"}
+{"query": "Quillon fuse cartridge", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D02583": 2, "D02584": 2, "D02585": 2}, "qid": "Q0300"}
+{"query": "Zentrik gearbox reducer", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D02022": 2, "D02023": 2, "D02024": 2}, "qid": "Q0301"}
+{"query": "Dravenko drip irrigation kit", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00655": 2}, "qid": "Q0302"}
+{"query": "Norrlandia waterproof hiking jacket", "slice": "rare_brand", "variant": "brand_noun", "relevant": {"D00037": 2}, "qid": "Q0303"}
+{"query": "footwear for muddy trails", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00000": 2, "D00001": 2, "D00002": 2, "D00003": 2, "D00004": 2, "D00005": 2, "D00006": 2, "D00007": 2, "D00008": 2, "D00009": 2, "D00010": 2, "D00011": 2, "D00012": 2, "D00013": 2, "D00014": 2}, "qid": "Q0304"}
+{"query": "shoes that grip on slippery wet paths", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00000": 2, "D00001": 2, "D00002": 2, "D00003": 2, "D00004": 2, "D00005": 2, "D00006": 2, "D00007": 2, "D00008": 2, "D00009": 2, "D00010": 2, "D00011": 2, "D00012": 2, "D00013": 2, "D00014": 2}, "qid": "Q0305"}
+{"query": "compact burner to cook meals while hiking", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00015": 2, "D00016": 2, "D00017": 2, "D00018": 2, "D00019": 2, "D00020": 2, "D00021": 2, "D00022": 2, "D00023": 2, "D00024": 2, "D00025": 2, "D00026": 2, "D00027": 2, "D00028": 2, "D00029": 2}, "qid": "Q0306"}
+{"query": "tiny gas cooker for camping trips", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00015": 2, "D00016": 2, "D00017": 2, "D00018": 2, "D00019": 2, "D00020": 2, "D00021": 2, "D00022": 2, "D00023": 2, "D00024": 2, "D00025": 2, "D00026": 2, "D00027": 2, "D00028": 2, "D00029": 2}, "qid": "Q0307"}
+{"query": "rain protection layer for mountain walks", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00030": 2, "D00031": 2, "D00032": 2, "D00033": 2, "D00034": 2, "D00035": 2, "D00036": 2, "D00037": 2, "D00038": 2, "D00039": 2, "D00040": 2, "D00041": 2, "D00042": 2, "D00043": 2, "D00044": 2}, "qid": "Q0308"}
+{"query": "coat that keeps me dry in storms", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00030": 2, "D00031": 2, "D00032": 2, "D00033": 2, "D00034": 2, "D00035": 2, "D00036": 2, "D00037": 2, "D00038": 2, "D00039": 2, "D00040": 2, "D00041": 2, "D00042": 2, "D00043": 2, "D00044": 2}, "qid": "Q0309"}
+{"query": "flask that keeps drinks cold all day", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00045": 2, "D00046": 2, "D00047": 2, "D00048": 2, "D00049": 2, "D00050": 2, "D00051": 2, "D00052": 2, "D00053": 2, "D00054": 2, "D00055": 2, "D00056": 2, "D00057": 2, "D00058": 2, "D00059": 2}, "qid": "Q0310"}
+{"query": "thermos for hot coffee on the go", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00045": 2, "D00046": 2, "D00047": 2, "D00048": 2, "D00049": 2, "D00050": 2, "D00051": 2, "D00052": 2, "D00053": 2, "D00054": 2, "D00055": 2, "D00056": 2, "D00057": 2, "D00058": 2, "D00059": 2}, "qid": "Q0311"}
+{"query": "shelter for winter mountaineering", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00060": 2, "D00061": 2, "D00062": 2, "D00063": 2, "D00064": 2, "D00065": 2, "D00066": 2, "D00067": 2, "D00068": 2, "D00069": 2, "D00070": 2, "D00071": 2, "D00072": 2, "D00073": 2, "D00074": 2}, "qid": "Q0312"}
+{"query": "sleeping shelter that survives blizzards", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00060": 2, "D00061": 2, "D00062": 2, "D00063": 2, "D00064": 2, "D00065": 2, "D00066": 2, "D00067": 2, "D00068": 2, "D00069": 2, "D00070": 2, "D00071": 2, "D00072": 2, "D00073": 2, "D00074": 2}, "qid": "Q0313"}
+{"query": "light to wear on my forehead for night hiking", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00075": 2, "D00076": 2, "D00077": 2, "D00078": 2, "D00079": 2, "D00080": 2, "D00081": 2, "D00082": 2, "D00083": 2, "D00084": 2, "D00085": 2, "D00086": 2, "D00087": 2, "D00088": 2, "D00089": 2}, "qid": "Q0314"}
+{"query": "hands free lamp for camping", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00075": 2, "D00076": 2, "D00077": 2, "D00078": 2, "D00079": 2, "D00080": 2, "D00081": 2, "D00082": 2, "D00083": 2, "D00084": 2, "D00085": 2, "D00086": 2, "D00087": 2, "D00088": 2, "D00089": 2}, "qid": "Q0315"}
+{"query": "warm bedding for freezing nights outdoors", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00090": 2, "D00091": 2, "D00092": 2, "D00093": 2, "D00094": 2, "D00095": 2, "D00096": 2, "D00097": 2, "D00098": 2, "D00099": 2, "D00100": 2, "D00101": 2, "D00102": 2, "D00103": 2, "D00104": 2}, "qid": "Q0316"}
+{"query": "cozy bag to sleep under the stars", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00090": 2, "D00091": 2, "D00092": 2, "D00093": 2, "D00094": 2, "D00095": 2, "D00096": 2, "D00097": 2, "D00098": 2, "D00099": 2, "D00100": 2, "D00101": 2, "D00102": 2, "D00103": 2, "D00104": 2}, "qid": "Q0317"}
+{"query": "make river water safe to drink", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00105": 2, "D00106": 2, "D00107": 2, "D00108": 2, "D00109": 2, "D00110": 2, "D00111": 2, "D00112": 2, "D00113": 2, "D00114": 2, "D00115": 2, "D00116": 2, "D00117": 2, "D00118": 2, "D00119": 2}, "qid": "Q0318"}
+{"query": "purify drinking water in the wilderness", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00105": 2, "D00106": 2, "D00107": 2, "D00108": 2, "D00109": 2, "D00110": 2, "D00111": 2, "D00112": 2, "D00113": 2, "D00114": 2, "D00115": 2, "D00116": 2, "D00117": 2, "D00118": 2, "D00119": 2}, "qid": "Q0319"}
+{"query": "weights I can change quickly for home workouts", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00120": 2, "D00121": 2, "D00122": 2, "D00123": 2, "D00124": 2, "D00125": 2, "D00126": 2, "D00127": 2, "D00128": 2, "D00129": 2, "D00130": 2, "D00131": 2, "D00132": 2, "D00133": 2, "D00134": 2}, "qid": "Q0320"}
+{"query": "space saving strength training equipment", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00120": 2, "D00121": 2, "D00122": 2, "D00123": 2, "D00124": 2, "D00125": 2, "D00126": 2, "D00127": 2, "D00128": 2, "D00129": 2, "D00130": 2, "D00131": 2, "D00132": 2, "D00133": 2, "D00134": 2}, "qid": "Q0321"}
+{"query": "cushioned surface for stretching and poses", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00135": 2, "D00136": 2, "D00137": 2, "D00138": 2, "D00139": 2, "D00140": 2, "D00141": 2, "D00142": 2, "D00143": 2, "D00144": 2, "D00145": 2, "D00146": 2, "D00147": 2, "D00148": 2, "D00149": 2}, "qid": "Q0322"}
+{"query": "non slip pad for floor exercises", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00135": 2, "D00136": 2, "D00137": 2, "D00138": 2, "D00139": 2, "D00140": 2, "D00141": 2, "D00142": 2, "D00143": 2, "D00144": 2, "D00145": 2, "D00146": 2, "D00147": 2, "D00148": 2, "D00149": 2}, "qid": "Q0323"}
+{"query": "elastic loops for strength training and physical therapy", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00150": 2, "D00151": 2, "D00152": 2, "D00153": 2, "D00154": 2, "D00155": 2, "D00156": 2, "D00157": 2, "D00158": 2, "D00159": 2, "D00160": 2, "D00161": 2, "D00162": 2, "D00163": 2, "D00164": 2}, "qid": "Q0324"}
+{"query": "stretchy exercise straps", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00150": 2, "D00151": 2, "D00152": 2, "D00153": 2, "D00154": 2, "D00155": 2, "D00156": 2, "D00157": 2, "D00158": 2, "D00159": 2, "D00160": 2, "D00161": 2, "D00162": 2, "D00163": 2, "D00164": 2}, "qid": "Q0325"}
+{"query": "tool to massage sore muscles after exercise", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00165": 2, "D00166": 2, "D00167": 2, "D00168": 2, "D00169": 2, "D00170": 2, "D00171": 2, "D00172": 2, "D00173": 2, "D00174": 2, "D00175": 2, "D00176": 2, "D00177": 2, "D00178": 2, "D00179": 2}, "qid": "Q0326"}
+{"query": "roll out tight legs", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00165": 2, "D00166": 2, "D00167": 2, "D00168": 2, "D00169": 2, "D00170": 2, "D00171": 2, "D00172": 2, "D00173": 2, "D00174": 2, "D00175": 2, "D00176": 2, "D00177": 2, "D00178": 2, "D00179": 2}, "qid": "Q0327"}
+{"query": "skipping cord for cardio", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00180": 2, "D00181": 2, "D00182": 2, "D00183": 2, "D00184": 2, "D00185": 2, "D00186": 2, "D00187": 2, "D00188": 2, "D00189": 2, "D00190": 2, "D00191": 2, "D00192": 2, "D00193": 2, "D00194": 2}, "qid": "Q0328"}
+{"query": "cheap way to get my heart rate up", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00180": 2, "D00181": 2, "D00182": 2, "D00183": 2, "D00184": 2, "D00185": 2, "D00186": 2, "D00187": 2, "D00188": 2, "D00189": 2, "D00190": 2, "D00191": 2, "D00192": 2, "D00193": 2, "D00194": 2}, "qid": "Q0329"}
+{"query": "wristband that monitors my heartbeat and sleep", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00195": 2, "D00196": 2, "D00197": 2, "D00198": 2, "D00199": 2, "D00200": 2, "D00201": 2, "D00202": 2, "D00203": 2, "D00204": 2, "D00205": 2, "D00206": 2, "D00207": 2, "D00208": 2, "D00209": 2}, "qid": "Q0330"}
+{"query": "gadget counting daily steps", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00195": 2, "D00196": 2, "D00197": 2, "D00198": 2, "D00199": 2, "D00200": 2, "D00201": 2, "D00202": 2, "D00203": 2, "D00204": 2, "D00205": 2, "D00206": 2, "D00207": 2, "D00208": 2, "D00209": 2}, "qid": "Q0331"}
+{"query": "heavy pan for searing meat", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00210": 2, "D00211": 2, "D00212": 2, "D00213": 2, "D00214": 2, "D00215": 2, "D00216": 2, "D00217": 2, "D00218": 2, "D00219": 2, "D00220": 2, "D00221": 2, "D00222": 2, "D00223": 2, "D00224": 2}, "qid": "Q0332"}
+{"query": "old fashioned frying pan that lasts generations", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00210": 2, "D00211": 2, "D00212": 2, "D00213": 2, "D00214": 2, "D00215": 2, "D00216": 2, "D00217": 2, "D00218": 2, "D00219": 2, "D00220": 2, "D00221": 2, "D00222": 2, "D00223": 2, "D00224": 2}, "qid": "Q0333"}
+{"query": "sharp blade for chopping vegetables", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00225": 2, "D00226": 2, "D00227": 2, "D00228": 2, "D00229": 2, "D00230": 2, "D00231": 2, "D00232": 2, "D00233": 2, "D00234": 2, "D00235": 2, "D00236": 2, "D00237": 2, "D00238": 2, "D00239": 2}, "qid": "Q0334"}
+{"query": "all purpose cutting tool for cooking", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00225": 2, "D00226": 2, "D00227": 2, "D00228": 2, "D00229": 2, "D00230": 2, "D00231": 2, "D00232": 2, "D00233": 2, "D00234": 2, "D00235": 2, "D00236": 2, "D00237": 2, "D00238": 2, "D00239": 2}, "qid": "Q0335"}
+{"query": "make cafe style coffee at home", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00240": 2, "D00241": 2, "D00242": 2, "D00243": 2, "D00244": 2, "D00245": 2, "D00246": 2, "D00247": 2, "D00248": 2, "D00249": 2, "D00250": 2, "D00251": 2, "D00252": 2, "D00253": 2, "D00254": 2}, "qid": "Q0336"}
+{"query": "machine for lattes and cappuccinos", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00240": 2, "D00241": 2, "D00242": 2, "D00243": 2, "D00244": 2, "D00245": 2, "D00246": 2, "D00247": 2, "D00248": 2, "D00249": 2, "D00250": 2, "D00251": 2, "D00252": 2, "D00253": 2, "D00254": 2}, "qid": "Q0337"}
+{"query": "cook crispy food without deep frying", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00255": 2, "D00256": 2, "D00257": 2, "D00258": 2, "D00259": 2, "D00260": 2, "D00261": 2, "D00262": 2, "D00263": 2, "D00264": 2, "D00265": 2, "D00266": 2, "D00267": 2, "D00268": 2, "D00269": 2}, "qid": "Q0338"}
+{"query": "countertop oven for healthier fried snacks", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00255": 2, "D00256": 2, "D00257": 2, "D00258": 2, "D00259": 2, "D00260": 2, "D00261": 2, "D00262": 2, "D00263": 2, "D00264": 2, "D00265": 2, "D00266": 2, "D00267": 2, "D00268": 2, "D00269": 2}, "qid": "Q0339"}
+{"query": "appliance for kneading dough and whipping", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00270": 2, "D00271": 2, "D00272": 2, "D00273": 2, "D00274": 2, "D00275": 2, "D00276": 2, "D00277": 2, "D00278": 2, "D00279": 2, "D00280": 2, "D00281": 2, "D00282": 2, "D00283": 2, "D00284": 2}, "qid": "Q0340"}
+{"query": "bakers helper for cakes and bread", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00270": 2, "D00271": 2, "D00272": 2, "D00273": 2, "D00274": 2, "D00275": 2, "D00276": 2, "D00277": 2, "D00278": 2, "D00279": 2, "D00280": 2, "D00281": 2, "D00282": 2, "D00283": 2, "D00284": 2}, "qid": "Q0341"}
+{"query": "cook beans and stew quickly", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00285": 2, "D00286": 2, "D00287": 2, "D00288": 2, "D00289": 2, "D00290": 2, "D00291": 2, "D00292": 2, "D00293": 2, "D00294": 2, "D00295": 2, "D00296": 2, "D00297": 2, "D00298": 2, "D00299": 2}, "qid": "Q0342"}
+{"query": "pot that speeds up slow cooked meals", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00285": 2, "D00286": 2, "D00287": 2, "D00288": 2, "D00289": 2, "D00290": 2, "D00291": 2, "D00292": 2, "D00293": 2, "D00294": 2, "D00295": 2, "D00296": 2, "D00297": 2, "D00298": 2, "D00299": 2}, "qid": "Q0343"}
+{"query": "machine for making smoothies and crushing ice", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00300": 2, "D00301": 2, "D00302": 2, "D00303": 2, "D00304": 2, "D00305": 2, "D00306": 2, "D00307": 2, "D00308": 2, "D00309": 2, "D00310": 2, "D00311": 2, "D00312": 2, "D00313": 2, "D00314": 2}, "qid": "Q0344"}
+{"query": "puree fruit drinks", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00300": 2, "D00301": 2, "D00302": 2, "D00303": 2, "D00304": 2, "D00305": 2, "D00306": 2, "D00307": 2, "D00308": 2, "D00309": 2, "D00310": 2, "D00311": 2, "D00312": 2, "D00313": 2, "D00314": 2}, "qid": "Q0345"}
+{"query": "automatic floor cleaner that runs by itself", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00315": 2, "D00316": 2, "D00317": 2, "D00318": 2, "D00319": 2, "D00320": 2, "D00321": 2, "D00322": 2, "D00323": 2, "D00324": 2, "D00325": 2, "D00326": 2, "D00327": 2, "D00328": 2, "D00329": 2}, "qid": "Q0346"}
+{"query": "gadget that cleans my carpets while I am away", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00315": 2, "D00316": 2, "D00317": 2, "D00318": 2, "D00319": 2, "D00320": 2, "D00321": 2, "D00322": 2, "D00323": 2, "D00324": 2, "D00325": 2, "D00326": 2, "D00327": 2, "D00328": 2, "D00329": 2}, "qid": "Q0347"}
+{"query": "clean the air in my room from allergens", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00330": 2, "D00331": 2, "D00332": 2, "D00333": 2, "D00334": 2, "D00335": 2, "D00336": 2, "D00337": 2, "D00338": 2, "D00339": 2, "D00340": 2, "D00341": 2, "D00342": 2, "D00343": 2, "D00344": 2}, "qid": "Q0348"}
+{"query": "filter for dust and smoke indoors", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00330": 2, "D00331": 2, "D00332": 2, "D00333": 2, "D00334": 2, "D00335": 2, "D00336": 2, "D00337": 2, "D00338": 2, "D00339": 2, "D00340": 2, "D00341": 2, "D00342": 2, "D00343": 2, "D00344": 2}, "qid": "Q0349"}
+{"query": "control house temperature from phone to save energy", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00345": 2, "D00346": 2, "D00347": 2, "D00348": 2, "D00349": 2, "D00350": 2, "D00351": 2, "D00352": 2, "D00353": 2, "D00354": 2, "D00355": 2, "D00356": 2, "D00357": 2, "D00358": 2, "D00359": 2}, "qid": "Q0350"}
+{"query": "programmable heating controller", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00345": 2, "D00346": 2, "D00347": 2, "D00348": 2, "D00349": 2, "D00350": 2, "D00351": 2, "D00352": 2, "D00353": 2, "D00354": 2, "D00355": 2, "D00356": 2, "D00357": 2, "D00358": 2, "D00359": 2}, "qid": "Q0351"}
+{"query": "light for reading at night without tiring eyes", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00360": 2, "D00361": 2, "D00362": 2, "D00363": 2, "D00364": 2, "D00365": 2, "D00366": 2, "D00367": 2, "D00368": 2, "D00369": 2, "D00370": 2, "D00371": 2, "D00372": 2, "D00373": 2, "D00374": 2}, "qid": "Q0352"}
+{"query": "lamp for my study table", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00360": 2, "D00361": 2, "D00362": 2, "D00363": 2, "D00364": 2, "D00365": 2, "D00366": 2, "D00367": 2, "D00368": 2, "D00369": 2, "D00370": 2, "D00371": 2, "D00372": 2, "D00373": 2, "D00374": 2}, "qid": "Q0353"}
+{"query": "cushion that helps with neck pain while sleeping", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00375": 2, "D00376": 2, "D00377": 2, "D00378": 2, "D00379": 2, "D00380": 2, "D00381": 2, "D00382": 2, "D00383": 2, "D00384": 2, "D00385": 2, "D00386": 2, "D00387": 2, "D00388": 2, "D00389": 2}, "qid": "Q0354"}
+{"query": "pillow for better sleep posture", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00375": 2, "D00376": 2, "D00377": 2, "D00378": 2, "D00379": 2, "D00380": 2, "D00381": 2, "D00382": 2, "D00383": 2, "D00384": 2, "D00385": 2, "D00386": 2, "D00387": 2, "D00388": 2, "D00389": 2}, "qid": "Q0355"}
+{"query": "heavy cover that helps me relax and sleep", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00390": 2, "D00391": 2, "D00392": 2, "D00393": 2, "D00394": 2, "D00395": 2, "D00396": 2, "D00397": 2, "D00398": 2, "D00399": 2, "D00400": 2, "D00401": 2, "D00402": 2, "D00403": 2, "D00404": 2}, "qid": "Q0356"}
+{"query": "calming bedding for anxiety", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00390": 2, "D00391": 2, "D00392": 2, "D00393": 2, "D00394": 2, "D00395": 2, "D00396": 2, "D00397": 2, "D00398": 2, "D00399": 2, "D00400": 2, "D00401": 2, "D00402": 2, "D00403": 2, "D00404": 2}, "qid": "Q0357"}
+{"query": "tool for making holes and driving screws without a plug", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00405": 2, "D00406": 2, "D00407": 2, "D00408": 2, "D00409": 2, "D00410": 2, "D00411": 2, "D00412": 2, "D00413": 2, "D00414": 2, "D00415": 2, "D00416": 2, "D00417": 2, "D00418": 2, "D00419": 2}, "qid": "Q0358"}
+{"query": "battery powered power tool for diy", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00405": 2, "D00406": 2, "D00407": 2, "D00408": 2, "D00409": 2, "D00410": 2, "D00411": 2, "D00412": 2, "D00413": 2, "D00414": 2, "D00415": 2, "D00416": 2, "D00417": 2, "D00418": 2, "D00419": 2}, "qid": "Q0359"}
+{"query": "headset to block out airplane noise", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00420": 2, "D00421": 2, "D00422": 2, "D00423": 2, "D00424": 2, "D00425": 2, "D00426": 2, "D00427": 2, "D00428": 2, "D00429": 2, "D00430": 2, "D00431": 2, "D00432": 2, "D00433": 2, "D00434": 2}, "qid": "Q0360"}
+{"query": "over ear audio that blocks background sound", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00420": 2, "D00421": 2, "D00422": 2, "D00423": 2, "D00424": 2, "D00425": 2, "D00426": 2, "D00427": 2, "D00428": 2, "D00429": 2, "D00430": 2, "D00431": 2, "D00432": 2, "D00433": 2, "D00434": 2}, "qid": "Q0361"}
+{"query": "clicky typing board for programmers", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00435": 2, "D00436": 2, "D00437": 2, "D00438": 2, "D00439": 2, "D00440": 2, "D00441": 2, "D00442": 2, "D00443": 2, "D00444": 2, "D00445": 2, "D00446": 2, "D00447": 2, "D00448": 2, "D00449": 2}, "qid": "Q0362"}
+{"query": "keys with satisfying feel for writing all day", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00435": 2, "D00436": 2, "D00437": 2, "D00438": 2, "D00439": 2, "D00440": 2, "D00441": 2, "D00442": 2, "D00443": 2, "D00444": 2, "D00445": 2, "D00446": 2, "D00447": 2, "D00448": 2, "D00449": 2}, "qid": "Q0363"}
+{"query": "battery pack to recharge my phone on the road", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00450": 2, "D00451": 2, "D00452": 2, "D00453": 2, "D00454": 2, "D00455": 2, "D00456": 2, "D00457": 2, "D00458": 2, "D00459": 2, "D00460": 2, "D00461": 2, "D00462": 2, "D00463": 2, "D00464": 2}, "qid": "Q0364"}
+{"query": "charge devices away from an outlet", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00450": 2, "D00451": 2, "D00452": 2, "D00453": 2, "D00454": 2, "D00455": 2, "D00456": 2, "D00457": 2, "D00458": 2, "D00459": 2, "D00460": 2, "D00461": 2, "D00462": 2, "D00463": 2, "D00464": 2}, "qid": "Q0365"}
+{"query": "cordless in ear music buds for the gym", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00465": 2, "D00466": 2, "D00467": 2, "D00468": 2, "D00469": 2, "D00470": 2, "D00471": 2, "D00472": 2, "D00473": 2, "D00474": 2, "D00475": 2, "D00476": 2, "D00477": 2, "D00478": 2, "D00479": 2}, "qid": "Q0366"}
+{"query": "small bluetooth audio for commuting", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00465": 2, "D00466": 2, "D00467": 2, "D00468": 2, "D00469": 2, "D00470": 2, "D00471": 2, "D00472": 2, "D00473": 2, "D00474": 2, "D00475": 2, "D00476": 2, "D00477": 2, "D00478": 2, "D00479": 2}, "qid": "Q0367"}
+{"query": "camera for video meetings and streaming", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00480": 2, "D00481": 2, "D00482": 2, "D00483": 2, "D00484": 2, "D00485": 2, "D00486": 2, "D00487": 2, "D00488": 2, "D00489": 2, "D00490": 2, "D00491": 2, "D00492": 2, "D00493": 2, "D00494": 2}, "qid": "Q0368"}
+{"query": "clear picture for zoom calls", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00480": 2, "D00481": 2, "D00482": 2, "D00483": 2, "D00484": 2, "D00485": 2, "D00486": 2, "D00487": 2, "D00488": 2, "D00489": 2, "D00490": 2, "D00491": 2, "D00492": 2, "D00493": 2, "D00494": 2}, "qid": "Q0369"}
+{"query": "fast drive to back up my photos and videos", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00495": 2, "D00496": 2, "D00497": 2, "D00498": 2, "D00499": 2, "D00500": 2, "D00501": 2, "D00502": 2, "D00503": 2, "D00504": 2, "D00505": 2, "D00506": 2, "D00507": 2, "D00508": 2, "D00509": 2}, "qid": "Q0370"}
+{"query": "portable storage that is shock resistant", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00495": 2, "D00496": 2, "D00497": 2, "D00498": 2, "D00499": 2, "D00500": 2, "D00501": 2, "D00502": 2, "D00503": 2, "D00504": 2, "D00505": 2, "D00506": 2, "D00507": 2, "D00508": 2, "D00509": 2}, "qid": "Q0371"}
+{"query": "adapter to connect many devices to my thin laptop", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00510": 2, "D00511": 2, "D00512": 2, "D00513": 2, "D00514": 2, "D00515": 2, "D00516": 2, "D00517": 2, "D00518": 2, "D00519": 2, "D00520": 2, "D00521": 2, "D00522": 2, "D00523": 2, "D00524": 2}, "qid": "Q0372"}
+{"query": "dongle that adds ports", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00510": 2, "D00511": 2, "D00512": 2, "D00513": 2, "D00514": 2, "D00515": 2, "D00516": 2, "D00517": 2, "D00518": 2, "D00519": 2, "D00520": 2, "D00521": 2, "D00522": 2, "D00523": 2, "D00524": 2}, "qid": "Q0373"}
+{"query": "safe seat for toddler in the vehicle", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00525": 2, "D00526": 2, "D00527": 2, "D00528": 2, "D00529": 2, "D00530": 2, "D00531": 2, "D00532": 2, "D00533": 2, "D00534": 2, "D00535": 2, "D00536": 2, "D00537": 2, "D00538": 2, "D00539": 2}, "qid": "Q0374"}
+{"query": "child restraint for the back seat", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00525": 2, "D00526": 2, "D00527": 2, "D00528": 2, "D00529": 2, "D00530": 2, "D00531": 2, "D00532": 2, "D00533": 2, "D00534": 2, "D00535": 2, "D00536": 2, "D00537": 2, "D00538": 2, "D00539": 2}, "qid": "Q0375"}
+{"query": "watch my newborn from another room", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00540": 2, "D00541": 2, "D00542": 2, "D00543": 2, "D00544": 2, "D00545": 2, "D00546": 2, "D00547": 2, "D00548": 2, "D00549": 2, "D00550": 2, "D00551": 2, "D00552": 2, "D00553": 2, "D00554": 2}, "qid": "Q0376"}
+{"query": "device to hear and see my sleeping child", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00540": 2, "D00541": 2, "D00542": 2, "D00543": 2, "D00544": 2, "D00545": 2, "D00546": 2, "D00547": 2, "D00548": 2, "D00549": 2, "D00550": 2, "D00551": 2, "D00552": 2, "D00553": 2, "D00554": 2}, "qid": "Q0377"}
+{"query": "wheeled carriage for walking with an infant", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00555": 2, "D00556": 2, "D00557": 2, "D00558": 2, "D00559": 2, "D00560": 2, "D00561": 2, "D00562": 2, "D00563": 2, "D00564": 2, "D00565": 2, "D00566": 2, "D00567": 2, "D00568": 2, "D00569": 2}, "qid": "Q0378"}
+{"query": "pushchair that folds up small", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00555": 2, "D00556": 2, "D00557": 2, "D00558": 2, "D00559": 2, "D00560": 2, "D00561": 2, "D00562": 2, "D00563": 2, "D00564": 2, "D00565": 2, "D00566": 2, "D00567": 2, "D00568": 2, "D00569": 2}, "qid": "Q0379"}
+{"query": "dispense dog food on a schedule when I am out", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00570": 2, "D00571": 2, "D00572": 2, "D00573": 2, "D00574": 2, "D00575": 2, "D00576": 2, "D00577": 2, "D00578": 2, "D00579": 2, "D00580": 2, "D00581": 2, "D00582": 2, "D00583": 2, "D00584": 2}, "qid": "Q0380"}
+{"query": "gadget to feed my cat at fixed times", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00570": 2, "D00571": 2, "D00572": 2, "D00573": 2, "D00574": 2, "D00575": 2, "D00576": 2, "D00577": 2, "D00578": 2, "D00579": 2, "D00580": 2, "D00581": 2, "D00582": 2, "D00583": 2, "D00584": 2}, "qid": "Q0381"}
+{"query": "comfortable cushion for my elderly dog's joints", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00585": 2, "D00586": 2, "D00587": 2, "D00588": 2, "D00589": 2, "D00590": 2, "D00591": 2, "D00592": 2, "D00593": 2, "D00594": 2, "D00595": 2, "D00596": 2, "D00597": 2, "D00598": 2, "D00599": 2}, "qid": "Q0382"}
+{"query": "bed for arthritic pets", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00585": 2, "D00586": 2, "D00587": 2, "D00588": 2, "D00589": 2, "D00590": 2, "D00591": 2, "D00592": 2, "D00593": 2, "D00594": 2, "D00595": 2, "D00596": 2, "D00597": 2, "D00598": 2, "D00599": 2}, "qid": "Q0383"}
+{"query": "stop my kitten from shredding the sofa", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00600": 2, "D00601": 2, "D00602": 2, "D00603": 2, "D00604": 2, "D00605": 2, "D00606": 2, "D00607": 2, "D00608": 2, "D00609": 2, "D00610": 2, "D00611": 2, "D00612": 2, "D00613": 2, "D00614": 2}, "qid": "Q0384"}
+{"query": "climbing furniture for indoor cats", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00600": 2, "D00601": 2, "D00602": 2, "D00603": 2, "D00604": 2, "D00605": 2, "D00606": 2, "D00607": 2, "D00608": 2, "D00609": 2, "D00610": 2, "D00611": 2, "D00612": 2, "D00613": 2, "D00614": 2}, "qid": "Q0385"}
+{"query": "box to grow vegetables off the ground", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00615": 2, "D00616": 2, "D00617": 2, "D00618": 2, "D00619": 2, "D00620": 2, "D00621": 2, "D00622": 2, "D00623": 2, "D00624": 2, "D00625": 2, "D00626": 2, "D00627": 2, "D00628": 2, "D00629": 2}, "qid": "Q0386"}
+{"query": "planter for growing herbs in my yard", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00615": 2, "D00616": 2, "D00617": 2, "D00618": 2, "D00619": 2, "D00620": 2, "D00621": 2, "D00622": 2, "D00623": 2, "D00624": 2, "D00625": 2, "D00626": 2, "D00627": 2, "D00628": 2, "D00629": 2}, "qid": "Q0387"}
+{"query": "machine that cuts the grass by itself", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00630": 2, "D00631": 2, "D00632": 2, "D00633": 2, "D00634": 2, "D00635": 2, "D00636": 2, "D00637": 2, "D00638": 2, "D00639": 2, "D00640": 2, "D00641": 2, "D00642": 2, "D00643": 2, "D00644": 2}, "qid": "Q0388"}
+{"query": "self driving mower for my yard", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00630": 2, "D00631": 2, "D00632": 2, "D00633": 2, "D00634": 2, "D00635": 2, "D00636": 2, "D00637": 2, "D00638": 2, "D00639": 2, "D00640": 2, "D00641": 2, "D00642": 2, "D00643": 2, "D00644": 2}, "qid": "Q0389"}
+{"query": "watering system that saves water for plants", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00645": 2, "D00646": 2, "D00647": 2, "D00648": 2, "D00649": 2, "D00650": 2, "D00651": 2, "D00652": 2, "D00653": 2, "D00654": 2, "D00655": 2, "D00656": 2, "D00657": 2, "D00658": 2, "D00659": 2}, "qid": "Q0390"}
+{"query": "automatic way to hydrate my flower beds", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00645": 2, "D00646": 2, "D00647": 2, "D00648": 2, "D00649": 2, "D00650": 2, "D00651": 2, "D00652": 2, "D00653": 2, "D00654": 2, "D00655": 2, "D00656": 2, "D00657": 2, "D00658": 2, "D00659": 2}, "qid": "Q0391"}
+{"query": "camera that records my driving for accidents", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00660": 2, "D00661": 2, "D00662": 2, "D00663": 2, "D00664": 2, "D00665": 2, "D00666": 2, "D00667": 2, "D00668": 2, "D00669": 2, "D00670": 2, "D00671": 2, "D00672": 2, "D00673": 2, "D00674": 2}, "qid": "Q0392"}
+{"query": "video recorder for my car windshield", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00660": 2, "D00661": 2, "D00662": 2, "D00663": 2, "D00664": 2, "D00665": 2, "D00666": 2, "D00667": 2, "D00668": 2, "D00669": 2, "D00670": 2, "D00671": 2, "D00672": 2, "D00673": 2, "D00674": 2}, "qid": "Q0393"}
+{"query": "revive a dead car battery without another car", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00675": 2, "D00676": 2, "D00677": 2, "D00678": 2, "D00679": 2, "D00680": 2, "D00681": 2, "D00682": 2, "D00683": 2, "D00684": 2, "D00685": 2, "D00686": 2, "D00687": 2, "D00688": 2, "D00689": 2}, "qid": "Q0394"}
+{"query": "emergency booster for a car that will not start", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00675": 2, "D00676": 2, "D00677": 2, "D00678": 2, "D00679": 2, "D00680": 2, "D00681": 2, "D00682": 2, "D00683": 2, "D00684": 2, "D00685": 2, "D00686": 2, "D00687": 2, "D00688": 2, "D00689": 2}, "qid": "Q0395"}
+{"query": "hold my bicycle up while I fix it", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00690": 2, "D00691": 2, "D00692": 2, "D00693": 2, "D00694": 2, "D00695": 2, "D00696": 2, "D00697": 2, "D00698": 2, "D00699": 2, "D00700": 2, "D00701": 2, "D00702": 2, "D00703": 2, "D00704": 2}, "qid": "Q0396"}
+{"query": "workshop support for tuning a bike", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00690": 2, "D00691": 2, "D00692": 2, "D00693": 2, "D00694": 2, "D00695": 2, "D00696": 2, "D00697": 2, "D00698": 2, "D00699": 2, "D00700": 2, "D00701": 2, "D00702": 2, "D00703": 2, "D00704": 2}, "qid": "Q0397"}
+{"query": "luggage that fits in the airplane cabin", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00705": 2, "D00706": 2, "D00707": 2, "D00708": 2, "D00709": 2, "D00710": 2, "D00711": 2, "D00712": 2, "D00713": 2, "D00714": 2, "D00715": 2, "D00716": 2, "D00717": 2, "D00718": 2, "D00719": 2}, "qid": "Q0398"}
+{"query": "small rolling bag for short trips", "slice": "semantic_intent", "variant": "paraphrase", "relevant": {"D00705": 2, "D00706": 2, "D00707": 2, "D00708": 2, "D00709": 2, "D00710": 2, "D00711": 2, "D00712": 2, "D00713": 2, "D00714": 2, "D00715": 2, "D00716": 2, "D00717": 2, "D00718": 2, "D00719": 2}, "qid": "Q0399"}

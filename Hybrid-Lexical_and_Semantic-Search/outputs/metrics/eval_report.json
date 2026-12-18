@@ -1,0 +1,199 @@
+{
+  "generated_at": "2026-12-18T10:35:42",
+  "n_queries": 400,
+  "slice_counts": {
+    "exact_sku": 194,
+    "rare_brand": 110,
+    "semantic_intent": 96
+  },
+  "catalog_size": 2670,
+  "rrf": {
+    "k": 60,
+    "candidate_pool": 100,
+    "routing": "auto SKU router (sku 2.0/0.5, natural 1.0/1.2)"
+  },
+  "faiss": "faiss-cpu/flat",
+  "eval_seconds": 38.5,
+  "metrics": {
+    "bm25": {
+      "exact_sku": {
+        "recall@5": 1.0,
+        "recall@20": 1.0,
+        "mrr@10": 0.994,
+        "ndcg@10": 0.9955,
+        "n": 194
+      },
+      "overall": {
+        "recall@5": 0.8,
+        "recall@20": 0.8948,
+        "mrr@10": 0.8731,
+        "ndcg@10": 0.8781,
+        "n": 400
+      },
+      "rare_brand": {
+        "recall@5": 1.0,
+        "recall@20": 1.0,
+        "mrr@10": 0.9909,
+        "ndcg@10": 0.9951,
+        "n": 110
+      },
+      "semantic_intent": {
+        "recall@5": 0.1667,
+        "recall@20": 0.5618,
+        "mrr@10": 0.4937,
+        "ndcg@10": 0.5068,
+        "n": 96
+      }
+    },
+    "dense": {
+      "exact_sku": {
+        "recall@5": 0.5722,
+        "recall@20": 0.6856,
+        "mrr@10": 0.4449,
+        "ndcg@10": 0.4845,
+        "n": 194
+      },
+      "overall": {
+        "recall@5": 0.6293,
+        "recall@20": 0.8375,
+        "mrr@10": 0.722,
+        "ndcg@10": 0.7366,
+        "n": 400
+      },
+      "rare_brand": {
+        "recall@5": 1.0,
+        "recall@20": 1.0,
+        "mrr@10": 0.9955,
+        "ndcg@10": 0.9974,
+        "n": 110
+      },
+      "semantic_intent": {
+        "recall@5": 0.3201,
+        "recall@20": 0.9583,
+        "mrr@10": 0.9687,
+        "ndcg@10": 0.9471,
+        "n": 96
+      }
+    },
+    "splade": {
+      "exact_sku": {
+        "recall@5": 0.9175,
+        "recall@20": 0.9639,
+        "mrr@10": 0.8298,
+        "ndcg@10": 0.8555,
+        "n": 194
+      },
+      "overall": {
+        "recall@5": 0.7878,
+        "recall@20": 0.9523,
+        "mrr@10": 0.8814,
+        "ndcg@10": 0.8943,
+        "n": 400
+      },
+      "rare_brand": {
+        "recall@5": 1.0,
+        "recall@20": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "n": 110
+      },
+      "semantic_intent": {
+        "recall@5": 0.2826,
+        "recall@20": 0.8743,
+        "mrr@10": 0.8497,
+        "ndcg@10": 0.8515,
+        "n": 96
+      }
+    },
+    "hybrid_bm25": {
+      "exact_sku": {
+        "recall@5": 0.9897,
+        "recall@20": 1.0,
+        "mrr@10": 0.9613,
+        "ndcg@10": 0.9708,
+        "n": 194
+      },
+      "overall": {
+        "recall@5": 0.8178,
+        "recall@20": 0.9595,
+        "mrr@10": 0.9317,
+        "ndcg@10": 0.9343,
+        "n": 400
+      },
+      "rare_brand": {
+        "recall@5": 1.0,
+        "recall@20": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "n": 110
+      },
+      "semantic_intent": {
+        "recall@5": 0.2618,
+        "recall@20": 0.8312,
+        "mrr@10": 0.7938,
+        "ndcg@10": 0.7852,
+        "n": 96
+      }
+    },
+    "hybrid_bm25_rerank": {
+      "exact_sku": {
+        "recall@5": 1.0,
+        "recall@20": 1.0,
+        "mrr@10": 0.9734,
+        "ndcg@10": 0.98,
+        "n": 194
+      },
+      "overall": {
+        "recall@5": 0.8343,
+        "recall@20": 0.9787,
+        "mrr@10": 0.9753,
+        "ndcg@10": 0.972,
+        "n": 400
+      },
+      "rare_brand": {
+        "recall@5": 1.0,
+        "recall@20": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "n": 110
+      },
+      "semantic_intent": {
+        "recall@5": 0.3097,
+        "recall@20": 0.9111,
+        "mrr@10": 0.9507,
+        "ndcg@10": 0.9237,
+        "n": 96
+      }
+    },
+    "hybrid_splade": {
+      "exact_sku": {
+        "recall@5": 0.8969,
+        "recall@20": 0.9742,
+        "mrr@10": 0.7175,
+        "ndcg@10": 0.7743,
+        "n": 194
+      },
+      "overall": {
+        "recall@5": 0.7825,
+        "recall@20": 0.9683,
+        "mrr@10": 0.843,
+        "ndcg@10": 0.8668,
+        "n": 400
+      },
+      "rare_brand": {
+        "recall@5": 1.0,
+        "recall@20": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "n": 110
+      },
+      "semantic_intent": {
+        "recall@5": 0.3021,
+        "recall@20": 0.9201,
+        "mrr@10": 0.9167,
+        "ndcg@10": 0.9013,
+        "n": 96
+      }
+    }
+  }
+}

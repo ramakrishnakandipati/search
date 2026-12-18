@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+outputs/indexes/*
+!outputs/indexes/.gitkeep
+outputs/logs/*.log*

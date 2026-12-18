@@ -1,0 +1,34 @@
+models:
+  splade: naver/splade-cocondenser-ensembledistil
+  dense: BAAI/bge-large-en-v1.5
+  reranker: BAAI/bge-reranker-large
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  dense_batch_size: 64
+  splade_batch_size: 32
+  rerank_batch_size: 32
+  max_doc_len: 256
+  fp16: true
+faiss:
+  index_type: flat          # flat | hnsw
+  hnsw_m: 32
+  hnsw_ef_construction: 200
+  hnsw_ef_search: 128
+  use_gpu: true
+rrf:
+  k: 60
+  sparse_weight: 1.0
+  dense_weight: 1.2
+  sku_sparse_weight: 2.0
+  sku_dense_weight: 0.5
+  candidate_pool: 100
+  rerank_top_n: 30
+search:
+  sparse_mode: bm25         # bm25 | splade
+  top_k: 10
+paths:
+  catalog: data/catalog.jsonl
+  queries: data/queries.jsonl
+  index_dir: outputs/indexes
+  metrics_dir: outputs/metrics
+  plots_dir: outputs/plots
+  log_dir: outputs/logs
