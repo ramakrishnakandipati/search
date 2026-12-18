@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T10:35:42",
+  "generated_at": "2026-12-18T10:53:33",
   "n_queries": 400,
   "slice_counts": {
     "exact_sku": 194,
@@ -13,7 +13,7 @@
     "routing": "auto SKU router (sku 2.0/0.5, natural 1.0/1.2)"
   },
   "faiss": "faiss-cpu/flat",
-  "eval_seconds": 38.5,
+  "eval_seconds": 38.8,
   "metrics": {
     "bm25": {
       "exact_sku": {

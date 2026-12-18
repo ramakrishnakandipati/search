@@ -19,6 +19,7 @@ from werkzeug.exceptions import HTTPException
 from api.schemas import BuildRequest, CompareRequest, EvaluateRequest, SearchRequest, UpsertRequest
 from src.config import ROOT, Settings, load_settings
 from src.evaluator import Evaluator, load_queries, plot_report, save_report
+from src.flows import FLOW_BLURBS, FLOW_ORDER, FLOW_TITLES, run_all_flows, run_flow
 from src.gpu_utils import gpu_info
 from src.pipeline import HybridSearchPipeline, PipelineNotReady
 
@@ -314,6 +315,46 @@ def create_app(pipeline: HybridSearchPipeline | None = None, settings: Settings 
             report["report_path"] = str(save_report(report, settings.paths.abs("metrics_dir")))
             report["plots"] = [str(p) for p in plot_report(report, settings.paths.abs("plots_dir"))]
         return jsonify(report)
+
+    @app.get("/api/v1/flows")
+    def flows_index():
+        """List the end-to-end flows (A-E) and which HTTP method runs each.
+        ---
+        tags: [flows]
+        responses:
+          200: {description: Flow catalogue}
+        """
+        return jsonify({"flows": [{"name": n, "title": FLOW_TITLES[n], "description": FLOW_BLURBS[n],
+                                   "method": "POST" if n == "live_ingestion" else "GET",
+                                   "url": f"/api/v1/flows/{n}"} for n in FLOW_ORDER]
+                        + [{"name": "all", "title": "All flows + overall scorecard", "method": "POST",
+                            "url": "/api/v1/flows/all"}]})
+
+    @app.route("/api/v1/flows/<name>", methods=["GET", "POST"])
+    def flow_run(name: str):
+        """Run one flow (or `all`) and return per-stage metrics, worked examples and the overall scorecard.
+        Flow `live_ingestion` (and `all`) upserts demo documents on a snapshot and rolls the index back, so it needs POST.
+        ---
+        tags: [flows]
+        parameters:
+          - {in: path, name: name, required: true, type: string,
+             enum: [data_generation, index_build, hybrid_search, evaluation, live_ingestion, all]}
+          - {in: query, name: use_reranker, type: boolean, default: true}
+        responses:
+          200: {description: Flow report}
+          400: {description: Unknown flow or wrong HTTP method}
+          503: {description: Index not ready}
+        """
+        if name not in FLOW_ORDER + ["all"]:
+            raise ValueError(f"unknown flow {name!r}; choose from {FLOW_ORDER + ['all']}")
+        if request.method == "GET" and name in ("live_ingestion", "all"):
+            raise ValueError(f"flow {name!r} modifies the live index (then rolls back); use POST")
+        if not pipe.ready:
+            raise PipelineNotReady("index not built")
+        rerank = request.args.get("use_reranker", "true").lower() not in ("0", "false", "no")
+        if name == "all":
+            return jsonify(run_all_flows(pipe, use_reranker=rerank))
+        return jsonify(run_flow(pipe, name, **({"use_reranker": rerank} if name == "hybrid_search" else {})))
 
     return app
 

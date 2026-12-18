@@ -172,22 +172,31 @@ class HybridSearchPipeline:
                 return {"added": 0, "replaced": 0, "catalog_size": self.active_count()}
             texts = [document_text(d) for d in new]
             start = len(self.docs)
+            stage: dict[str, float] = {}
+            t0 = time.perf_counter()
             if start == 0 or len(self.bm25) == 0:  # first docs ever: behave like a build
                 self.bm25.build(texts)
             else:
                 self.bm25.add(texts)
+            stage["bm25_ms"] = _ms(t0)
+            t0 = time.perf_counter()
             if len(self.splade) or start == 0:
                 self.splade.add(texts)
+            stage["splade_ms"] = _ms(t0)
+            t0 = time.perf_counter()
             self.dense.add(texts)
+            stage["dense_ms"] = _ms(t0)
             self.docs.extend(new)
             self._texts.extend(texts)
             for j, d in enumerate(new):
                 self.id_to_pos[d["doc_id"]] = start + j
             self.meta["ready"] = True
+            t0 = time.perf_counter()
             if persist:
                 self.save()
+            stage["persist_ms"] = _ms(t0) if persist else 0.0
             return {"added": len(new), "replaced": replaced, "doc_ids": [d["doc_id"] for d in new],
-                    "catalog_size": self.active_count()}
+                    "catalog_size": self.active_count(), "timings": stage}
 
     # ------------------------------------------------------------------ retrieval
     def _check_ready(self) -> None:

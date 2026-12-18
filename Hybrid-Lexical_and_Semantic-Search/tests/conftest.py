@@ -131,11 +131,14 @@ class SubPipeline(HybridSearchPipeline):
     def save(self, directory=None):
         d = super().save(directory)
         self.splade.save(d)
+        self.dense.save(d)
         return d
 
     def load(self, directory=None, warmup=False):
         d = Path(directory) if directory else self.index_dir
         info = super().load(d, warmup)
+        if (d / "fake_dense.npy").exists():
+            self.dense.load(d)
         p = d / "fake_splade.json"
         if p.exists():
             self.splade.rows = json.loads(p.read_text())

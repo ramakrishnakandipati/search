@@ -1,0 +1,1875 @@
+{
+  "search_sku_query": {
+    "candidate_pool": 100,
+    "hits": [
+      {
+        "badge": "Sparse #1 + Dense #17 -> RRF #1",
+        "brand": "Vexilon",
+        "category": "hydraulics",
+        "dense_rank": 17,
+        "dense_score": 0.5856,
+        "description": "Complete repair kit of U-cup, O-rings and backup rings to stop oil weeping from a worn hydraulic cylinder. Revision 2. Cross-reference OEM-VX-40920; supersedes SHW234462.",
+        "doc_id": "D02665",
+        "family": "S00",
+        "matched_tokens": [
+          "prt-4092-b",
+          "prt4092b",
+          "prt",
+          "4092"
+        ],
+        "noun": "hydraulic seal kit",
+        "oem_codes": [
+          "OEM-VX-40920",
+          "SHW234462"
+        ],
+        "rank": 1,
+        "rerank_score": null,
+        "rrf_rank": 1,
+        "rrf_score": 0.03928,
+        "sku": "PRT-4092-B",
+        "sparse_rank": 1,
+        "sparse_score": 32.7682,
+        "title": "Vexilon Hydraulic Seal Kit PRT-4092-B"
+      },
+      {
+        "badge": "Sparse #3 + Dense #30 -> RRF #2",
+        "brand": "Vexilon",
+        "category": "hydraulics",
+        "dense_rank": 30,
+        "dense_score": 0.5709,
+        "description": "Complete repair kit of U-cup, O-rings and backup rings to stop oil weeping from a worn hydraulic cylinder. Revision 1. Cross-reference OEM-VX-40920; supersedes SHW535690.",
+        "doc_id": "D02664",
+        "family": "S00",
+        "matched_tokens": [
+          "prt",
+          "4092"
+        ],
+        "noun": "hydraulic seal kit",
+        "oem_codes": [
+          "OEM-VX-40920",
+          "SHW535690"
+        ],
+        "rank": 2,
+        "rerank_score": null,
+        "rrf_rank": 2,
+        "rrf_score": 0.037302,
+        "sku": "PRT-4092-A",
+        "sparse_rank": 3,
+        "sparse_score": 11.9606,
+        "title": "Vexilon Hydraulic Seal Kit PRT-4092-A"
+      },
+      {
+        "badge": "Sparse #2 + Dense #70 -> RRF #3",
+        "brand": "Vexilon",
+        "category": "hydraulics",
+        "dense_rank": 70,
+        "dense_score": 0.5561,
+        "description": "Complete repair kit of U-cup, O-rings and backup rings to stop oil weeping from a worn hydraulic cylinder. Revision 3. Cross-reference OEM-VX-40920; supersedes SHW421831.",
+        "doc_id": "D02666",
+        "family": "S00",
+        "matched_tokens": [
+          "prt",
+          "4092"
+        ],
+        "noun": "hydraulic seal kit",
+        "oem_codes": [
+          "OEM-VX-40920",
+          "SHW421831"
+        ],
+        "rank": 3,
+        "rerank_score": null,
+        "rrf_rank": 3,
+        "rrf_score": 0.036104,
+        "sku": "PRT-4092-C",
+        "sparse_rank": 2,
+        "sparse_score": 11.9606,
+        "title": "Vexilon Hydraulic Seal Kit PRT-4092-C"
+      }
+    ],
+    "query": "PRT-4092-B",
+    "reranked": false,
+    "routing": {
+      "dense_weight": 0.5,
+      "detected_codes": [
+        "prt-4092-b"
+      ],
+      "route": "sku",
+      "sparse_weight": 2.0
+    },
+    "rrf_k": 60,
+    "sparse_mode": "bm25",
+    "timings": {
+      "bm25_ms": 2.82,
+      "dense_ms": 2491.89,
+      "rerank_ms": 0.0,
+      "rrf_ms": 0.18,
+      "sparse_ms": 2.82,
+      "total_ms": 2492.92
+    },
+    "top_k": 3
+  },
+  "search_semantic_query": {
+    "candidate_pool": 100,
+    "hits": [
+      {
+        "badge": "Sparse #4 + Dense #10 -> RRF #8",
+        "brand": "Vexilon",
+        "category": "outdoor",
+        "dense_rank": 10,
+        "dense_score": 0.647,
+        "description": "Lugged outsoles bite into wet dirt and slick rock so your footing stays sure when the path turns to mud. Available in midnight blue, 784 g. Designed by Vexilon in Germany.",
+        "doc_id": "D00014",
+        "family": "C00",
+        "matched_tokens": [],
+        "noun": "trail running shoes",
+        "oem_codes": [],
+        "rank": 1,
+        "rerank_score": 0.14,
+        "rrf_rank": 8,
+        "rrf_score": 0.032768,
+        "sku": "VEX-TR7603",
+        "sparse_rank": 4,
+        "sparse_score": 0.0156,
+        "title": "Vexilon Trail Running Shoes Lite 5"
+      },
+      {
+        "badge": "Sparse #9 + Dense #12 -> RRF #13",
+        "brand": "Lumeris",
+        "category": "outdoor",
+        "dense_rank": 12,
+        "dense_score": 0.6446,
+        "description": "Lugged outsoles bite into wet dirt and slick rock so your footing stays sure when the path turns to mud. Available in charcoal, 2297 g. Designed by Lumeris in Italy.",
+        "doc_id": "D00004",
+        "family": "C00",
+        "matched_tokens": [],
+        "noun": "trail running shoes",
+        "oem_codes": [],
+        "rank": 2,
+        "rerank_score": -0.0696,
+        "rrf_rank": 13,
+        "rrf_score": 0.031159,
+        "sku": "LUM-TR1909",
+        "sparse_rank": 9,
+        "sparse_score": 0.0145,
+        "title": "Lumeris Trail Running Shoes Core 9"
+      },
+      {
+        "badge": "Sparse #14 + Dense #11 -> RRF #15",
+        "brand": "Tavrix",
+        "category": "outdoor",
+        "dense_rank": 11,
+        "dense_score": 0.6448,
+        "description": "Lugged outsoles bite into wet dirt and slick rock so your footing stays sure when the path turns to mud. Available in teal, 627 g. Designed by Tavrix in Canada.",
+        "doc_id": "D00001",
+        "family": "C00",
+        "matched_tokens": [],
+        "noun": "trail running shoes",
+        "oem_codes": [],
+        "rank": 3,
+        "rerank_score": -0.1378,
+        "rrf_rank": 15,
+        "rrf_score": 0.030415,
+        "sku": "TAV-TR6131",
+        "sparse_rank": 14,
+        "sparse_score": 0.0135,
+        "title": "Tavrix Trail Running Shoes Edge 2"
+      }
+    ],
+    "query": "footwear for muddy trails",
+    "reranked": true,
+    "routing": {
+      "dense_weight": 1.2,
+      "detected_codes": [],
+      "route": "natural",
+      "sparse_weight": 1.0
+    },
+    "rrf_k": 60,
+    "sparse_mode": "both",
+    "timings": {
+      "bm25_ms": 0.03,
+      "dense_ms": 172.19,
+      "rerank_ms": 3480.82,
+      "rrf_ms": 0.36,
+      "sparse_ms": 348.19,
+      "splade_ms": 348.19,
+      "total_ms": 3831.04
+    },
+    "top_k": 3
+  },
+  "compare": {
+    "dense_only": [
+      {
+        "badge": "Dense #1",
+        "brand": "Krova",
+        "category": "outdoor",
+        "dense_rank": 1,
+        "dense_score": 0.8202,
+        "description": "Boils a litre of water in minutes on a tiny canister burner that packs into a cooking pot for long treks. Available in sand, 224 g. Designed by Krova in Germany.",
+        "doc_id": "D00015",
+        "family": "C01",
+        "matched_tokens": [
+          "krova",
+          "ultralight",
+          "stove"
+        ],
+        "noun": "ultralight backpacking stove",
+        "oem_codes": [],
+        "rank": 1,
+        "rerank_score": null,
+        "rrf_rank": null,
+        "rrf_score": 0.0,
+        "sku": "KRO-UL1092",
+        "sparse_rank": null,
+        "sparse_score": null,
+        "title": "Krova Ultralight Backpacking Stove Lite 7"
+      },
+      {
+        "badge": "Dense #2",
+        "brand": "Myrkwood",
+        "category": "outdoor",
+        "dense_rank": 2,
+        "dense_score": 0.6636,
+        "description": "Boils a litre of water in minutes on a tiny canister burner that packs into a cooking pot for long treks. Available in forest green, 1254 g. Designed by Myrkwood in Norway.",
+        "doc_id": "D00029",
+        "family": "C01",
+        "matched_tokens": [
+          "ultralight",
+          "stove"
+        ],
+        "noun": "ultralight backpacking stove",
+        "oem_codes": [],
+        "rank": 2,
+        "rerank_score": null,
+        "rrf_rank": null,
+        "rrf_score": 0.0,
+        "sku": "MYR-UL8871",
+        "sparse_rank": null,
+        "sparse_score": null,
+        "title": "Myrkwood Ultralight Backpacking Stove Pro 5"
+      },
+      {
+        "badge": "Dense #3",
+        "brand": "Zentrik",
+        "category": "outdoor",
+        "dense_rank": 3,
+        "dense_score": 0.6635,
+        "description": "Boils a litre of water in minutes on a tiny canister burner that packs into a cooking pot for long treks. Available in teal, 1455 g. Designed by Zentrik in Czechia.",
+        "doc_id": "D00026",
+        "family": "C01",
+        "matched_tokens": [
+          "ultralight",
+          "stove"
+        ],
+        "noun": "ultralight backpacking stove",
+        "oem_codes": [],
+        "rank": 3,
+        "rerank_score": null,
+        "rrf_rank": null,
+        "rrf_score": 0.0,
+        "sku": "ZEN-UL3043",
+        "sparse_rank": null,
+        "sparse_score": null,
+        "title": "Zentrik Ultralight Backpacking Stove Max 5"
+      }
+    ],
+    "hybrid": [
+      {
+        "badge": "Sparse #1 + Dense #1 -> RRF #1",
+        "brand": "Krova",
+        "category": "outdoor",
+        "dense_rank": 1,
+        "dense_score": 0.8202,
+        "description": "Boils a litre of water in minutes on a tiny canister burner that packs into a cooking pot for long treks. Available in sand, 224 g. Designed by Krova in Germany.",
+        "doc_id": "D00015",
+        "family": "C01",
+        "matched_tokens": [
+          "krova",
+          "ultralight",
+          "stove"
+        ],
+        "noun": "ultralight backpacking stove",
+        "oem_codes": [],
+        "rank": 1,
+        "rerank_score": null,
+        "rescued": false,
+        "rescued_vs_dense": false,
+        "rescued_vs_sparse": false,
+        "rrf_rank": 1,
+        "rrf_score": 0.036066,
+        "sku": "KRO-UL1092",
+        "sparse_rank": 1,
+        "sparse_score": 17.4475,
+        "title": "Krova Ultralight Backpacking Stove Lite 7"
+      },
+      {
+        "badge": "Sparse #6 + Dense #3 -> RRF #2",
+        "brand": "Zentrik",
+        "category": "outdoor",
+        "dense_rank": 3,
+        "dense_score": 0.6635,
+        "description": "Boils a litre of water in minutes on a tiny canister burner that packs into a cooking pot for long treks. Available in teal, 1455 g. Designed by Zentrik in Czechia.",
+        "doc_id": "D00026",
+        "family": "C01",
+        "matched_tokens": [
+          "ultralight",
+          "stove"
+        ],
+        "noun": "ultralight backpacking stove",
+        "oem_codes": [],
+        "rank": 2,
+        "rerank_score": null,
+        "rescued": true,
+        "rescued_vs_dense": false,
+        "rescued_vs_sparse": true,
+        "rrf_rank": 2,
+        "rrf_score": 0.034199,
+        "sku": "ZEN-UL3043",
+        "sparse_rank": 6,
+        "sparse_score": 12.0597,
+        "title": "Zentrik Ultralight Backpacking Stove Max 5"
+      },
+      {
+        "badge": "Sparse #4 + Dense #6 -> RRF #3",
+        "brand": "Everline",
+        "category": "outdoor",
+        "dense_rank": 6,
+        "dense_score": 0.655,
+        "description": "Boils a litre of water in minutes on a tiny canister burner that packs into a cooking pot for long treks. Available in teal, 1032 g. Designed by Everline in Finland.",
+        "doc_id": "D00019",
+        "family": "C01",
+        "matched_tokens": [
+          "ultralight",
+          "stove"
+        ],
+        "noun": "ultralight backpacking stove",
+        "oem_codes": [],
+        "rank": 3,
+        "rerank_score": null,
+        "rescued": true,
+        "rescued_vs_dense": true,
+        "rescued_vs_sparse": true,
+        "rrf_rank": 3,
+        "rrf_score": 0.033807,
+        "sku": "EVE-UL1485",
+        "sparse_rank": 4,
+        "sparse_score": 12.0597,
+        "title": "Everline Ultralight Backpacking Stove Trek 7"
+      }
+    ],
+    "query": "Krova ultralight stove",
+    "routing": {
+      "dense_weight": 1.2,
+      "detected_codes": [],
+      "route": "natural",
+      "sparse_weight": 1.0
+    },
+    "sparse_mode": "bm25",
+    "sparse_only": [
+      {
+        "badge": "Sparse #1",
+        "brand": "Krova",
+        "category": "outdoor",
+        "dense_rank": null,
+        "dense_score": null,
+        "description": "Boils a litre of water in minutes on a tiny canister burner that packs into a cooking pot for long treks. Available in sand, 224 g. Designed by Krova in Germany.",
+        "doc_id": "D00015",
+        "family": "C01",
+        "matched_tokens": [
+          "krova",
+          "ultralight",
+          "stove"
+        ],
+        "noun": "ultralight backpacking stove",
+        "oem_codes": [],
+        "rank": 1,
+        "rerank_score": null,
+        "rrf_rank": null,
+        "rrf_score": 0.0,
+        "sku": "KRO-UL1092",
+        "sparse_rank": 1,
+        "sparse_score": 17.4475,
+        "title": "Krova Ultralight Backpacking Stove Lite 7"
+      },
+      {
+        "badge": "Sparse #2",
+        "brand": "Northpoint",
+        "category": "outdoor",
+        "dense_rank": null,
+        "dense_score": null,
+        "description": "Boils a litre of water in minutes on a tiny canister burner that packs into a cooking pot for long treks. Available in charcoal, 1523 g. Designed by Northpoint in Czechia.",
+        "doc_id": "D00017",
+        "family": "C01",
+        "matched_tokens": [
+          "ultralight",
+          "stove"
+        ],
+        "noun": "ultralight backpacking stove",
+        "oem_codes": [],
+        "rank": 2,
+        "rerank_score": null,
+        "rrf_rank": null,
+        "rrf_score": 0.0,
+        "sku": "NOR-UL7741",
+        "sparse_rank": 2,
+        "sparse_score": 12.0597,
+        "title": "Northpoint Ultralight Backpacking Stove Trek 3"
+      },
+      {
+        "badge": "Sparse #3",
+        "brand": "Lumeris",
+        "category": "outdoor",
+        "dense_rank": null,
+        "dense_score": null,
+        "description": "Boils a litre of water in minutes on a tiny canister burner that packs into a cooking pot for long treks. Available in charcoal, 2344 g. Designed by Lumeris in Norway.",
+        "doc_id": "D00018",
+        "family": "C01",
+        "matched_tokens": [
+          "ultralight",
+          "stove"
+        ],
+        "noun": "ultralight backpacking stove",
+        "oem_codes": [],
+        "rank": 3,
+        "rerank_score": null,
+        "rrf_rank": null,
+        "rrf_score": 0.0,
+        "sku": "LUM-UL2803",
+        "sparse_rank": 3,
+        "sparse_score": 12.0597,
+        "title": "Lumeris Ultralight Backpacking Stove Nova 4"
+      }
+    ],
+    "timings": {
+      "bm25_ms": 2.41,
+      "dense_ms": 14.84,
+      "rrf_ms": 0.17,
+      "sparse_ms": 2.41,
+      "total_ms": 15.9
+    },
+    "top_k": 3
+  },
+  "health_gpu": {
+    "compute_capability": "8.6",
+    "cuda_available": true,
+    "cuda_version": "13.2",
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 3090",
+    "faiss_gpu": false,
+    "precision": "FP16",
+    "torch_version": "2.15.0+cu132",
+    "vram_allocated_mb": 1931.3,
+    "vram_max_allocated_mb": 3481.8,
+    "vram_reserved_mb": 3512.0,
+    "vram_total_mb": 24575.5
+  },
+  "flows_index_build": {
+    "artifacts_mb": {
+      "bm25_tokens.json": 1.232,
+      "catalog.jsonl": 1.053,
+      "dense.faiss": 10.43,
+      "meta.json": 0.0,
+      "splade_csr.npz": 1.177
+    },
+    "blurb": "SKU-aware tokens -> BM25, GPU SPLADE (CSR) and GPU BGE + FAISS -> artifacts persisted so restarts reload in well under 2 s.",
+    "examples": [
+      {
+        "input": {
+          "indexed_as": [
+            "prt-4092-b",
+            "prt4092b",
+            "prt",
+            "4092"
+          ],
+          "matches_each_other": true,
+          "shared_tokens": [
+            "prt4092b"
+          ],
+          "typed_as": [
+            "prt4092b"
+          ]
+        },
+        "kind": "tokenizer",
+        "label": "PRT-4092-B  vs  PRT4092B"
+      },
+      {
+        "input": {
+          "indexed_as": [
+            "xj900-rev2",
+            "xj900rev2",
+            "xj900",
+            "rev2"
+          ],
+          "matches_each_other": true,
+          "shared_tokens": [
+            "xj900rev2"
+          ],
+          "typed_as": [
+            "xj900rev2"
+          ]
+        },
+        "kind": "tokenizer",
+        "label": "XJ900-REV2  vs  XJ900REV2"
+      },
+      {
+        "input": {
+          "top_terms": [
+            "muddy (2.492)",
+            "foot (1.8724)",
+            "trail (1.7307)",
+            "trails (1.7005)",
+            "mud (1.3321)",
+            "##wear (1.3144)",
+            "clothing (1.221)",
+            "wearing (1.0809)"
+          ]
+        },
+        "kind": "SPLADE expansion",
+        "label": "footwear for muddy trails"
+      },
+      {
+        "input": {
+          "top_terms": [
+            "oil (2.4085)",
+            "hydraulic (2.1182)",
+            "stop (1.8591)",
+            "cylinder (1.7362)",
+            "leaking (1.6832)",
+            "leak (1.6715)",
+            "prevent (1.4185)",
+            "cylinders (1.3824)"
+          ]
+        },
+        "kind": "SPLADE expansion",
+        "label": "stops oil leaking from a hydraulic cylinder"
+      }
+    ],
+    "name": "index_build",
+    "seconds": 0.67,
+    "stages": [
+      {
+        "metrics": {
+          "avg_tokens_per_doc": 46.0,
+          "code_like_tokens": 9204,
+          "documents": 2670
+        },
+        "stage": "1 \u00b7 SKU-aware tokenization"
+      },
+      {
+        "metrics": {
+          "build_seconds": 0.15,
+          "title_to_doc_recall@1": 1.0,
+          "vocabulary": 12463
+        },
+        "stage": "2 \u00b7 BM25 index"
+      },
+      {
+        "metrics": {
+          "avg_nonzero_terms_per_doc": 136.8,
+          "build_seconds": 2.54,
+          "docs": 2670,
+          "sparsity_pct": 99.55,
+          "vocab_dim": 30522
+        },
+        "stage": "3 \u00b7 SPLADE index (GPU)"
+      },
+      {
+        "metrics": {
+          "backend": "faiss-cpu/flat",
+          "build_seconds": 3.2,
+          "dim": 1024,
+          "precision": "FP16",
+          "title_to_doc_recall@1": 0.875,
+          "vectors": 2670
+        },
+        "stage": "4 \u00b7 BGE + FAISS index (GPU)"
+      },
+      {
+        "metrics": {
+          "artifacts": 5,
+          "disk_mb": 13.89,
+          "reload_seconds": 0.106,
+          "tombstoned_slots": 0
+        },
+        "stage": "5 \u00b7 Persistence & reload"
+      }
+    ],
+    "summary": {
+      "documents": 2670,
+      "reload_seconds": 0.106,
+      "total_build_seconds": 5.89
+    },
+    "title": "B \u00b7 Dual-index build & persistence"
+  },
+  "flows_all": {
+    "flows": {
+      "data_generation": {
+        "blurb": "Seeded generator -> products with tricky SKUs, OEM cross-refs and rare brands, plus graded relevance labels in three query slices.",
+        "examples": [
+          {
+            "explain": "SKU format AAA-9999-A; shares OEM code OEM-VX-40920 with its sibling revisions",
+            "input": {
+              "brand": "Vexilon",
+              "category": "hydraulics",
+              "description": "Complete repair kit of U-cup, O-rings and backup rings to stop oil weeping from a worn hydraulic cylinder. Revision 2. Cross-reference OEM-VX-40920; supersedes SHW234462.",
+              "doc_id": "D02665",
+              "oem_codes": [
+                "OEM-VX-40920",
+                "SHW234462"
+              ],
+              "sku": "PRT-4092-B",
+              "title": "Vexilon Hydraulic Seal Kit PRT-4092-B"
+            },
+            "kind": "catalog document",
+            "label": "Vexilon Hydraulic Seal Kit PRT-4092-B"
+          },
+          {
+            "explain": "SKU format AA999-AAA9; shares OEM code OEM-KR-90002 with its sibling revisions",
+            "input": {
+              "brand": "Krova",
+              "category": "motion",
+              "description": "Brushless motor with encoder feedback for accurate positioning in automation. Revision 2. Cross-reference OEM-KR-90002; supersedes SHW672375.",
+              "doc_id": "D02668",
+              "oem_codes": [
+                "OEM-KR-90002",
+                "SHW672375"
+              ],
+              "sku": "XJ900-REV2",
+              "title": "Krova Servo Motor XJ900-REV2"
+            },
+            "kind": "catalog document",
+            "label": "Krova Servo Motor XJ900-REV2"
+          },
+          {
+            "input": {
+              "query": "PRT-4092-B",
+              "relevant_docs": 1,
+              "relevant_examples": [
+                "Vexilon Hydraulic Seal Kit PRT-4092-B"
+              ],
+              "slice": "exact_sku",
+              "variant": "exact"
+            },
+            "kind": "benchmark query",
+            "label": "Exact SKU \u00b7 PRT-4092-B"
+          },
+          {
+            "input": {
+              "query": "XJ900REV2",
+              "relevant_docs": 1,
+              "relevant_examples": [
+                "Krova Servo Motor XJ900-REV2"
+              ],
+              "slice": "exact_sku",
+              "variant": "stripped"
+            },
+            "kind": "benchmark query",
+            "label": "Exact SKU \u00b7 XJ900REV2"
+          },
+          {
+            "input": {
+              "query": "Quillon limit switch",
+              "relevant_docs": 3,
+              "relevant_examples": [
+                "Quillon Limit Switch ED077-REV1",
+                "Quillon Limit Switch ED077-REV2",
+                "Quillon Limit Switch ED077-REV3"
+              ],
+              "slice": "rare_brand",
+              "variant": "brand_noun"
+            },
+            "kind": "benchmark query",
+            "label": "Rare Brand \u00b7 Quillon limit switch"
+          },
+          {
+            "input": {
+              "query": "Brannoch rod wiper seal",
+              "relevant_docs": 3,
+              "relevant_examples": [
+                "Brannoch Rod Wiper Seal QO916-REV1",
+                "Brannoch Rod Wiper Seal QO916-REV2",
+                "Brannoch Rod Wiper Seal QO916-REV3"
+              ],
+              "slice": "rare_brand",
+              "variant": "brand_noun"
+            },
+            "kind": "benchmark query",
+            "label": "Rare Brand \u00b7 Brannoch rod wiper seal"
+          },
+          {
+            "input": {
+              "query": "footwear for muddy trails",
+              "relevant_docs": 15,
+              "relevant_examples": [
+                "Norrlandia Trail Running Shoes Lite 7",
+                "Tavrix Trail Running Shoes Edge 2",
+                "Orbit Trail Running Shoes Pro 5"
+              ],
+              "slice": "semantic_intent",
+              "variant": "paraphrase"
+            },
+            "kind": "benchmark query",
+            "label": "Semantic Intent \u00b7 footwear for muddy trails"
+          },
+          {
+            "input": {
+              "query": "make river water safe to drink",
+              "relevant_docs": 15,
+              "relevant_examples": [
+                "Orbit Water Filter Pump Core 9",
+                "Myrkwood Water Filter Pump Trek 5",
+                "Kestrel Water Filter Pump Flex 6"
+              ],
+              "slice": "semantic_intent",
+              "variant": "paraphrase"
+            },
+            "kind": "benchmark query",
+            "label": "Semantic Intent \u00b7 make river water safe to drink"
+          }
+        ],
+        "name": "data_generation",
+        "seconds": 0.02,
+        "stages": [
+          {
+            "metrics": {
+              "avg_description_words": 25.5,
+              "brands": 18,
+              "consumer_products": 720,
+              "distinct_sku_formats": 8,
+              "industrial_parts": 1950,
+              "products": 2670,
+              "rare_brand_share_pct": 51.9,
+              "unique_skus": 2670
+            },
+            "stage": "1 \u00b7 Catalog synthesis"
+          },
+          {
+            "metrics": {
+              "avg_revisions_per_group": 3.0,
+              "oem_cross_ref_codes": 3900,
+              "sibling_groups": 650,
+              "top_sku_formats": "AAA-AA9999 \u00d7705, AAA-9999-A \u00d7327, AA999-AAA9 \u00d7327, 99A-9999/A \u00d7324"
+            },
+            "stage": "2 \u00b7 SKU hard negatives"
+          },
+          {
+            "metrics": {
+              "avg_relevant_exact_sku": 1.0,
+              "avg_relevant_rare_brand": 1.89,
+              "avg_relevant_semantic_intent": 15.0,
+              "exact_sku_queries": 194,
+              "exact_sku_variants": "exact \u00d760, oem_xref \u00d740, stripped_lower \u00d726, spaced \u00d723, stripped \u00d723, lower \u00d722",
+              "queries": 400,
+              "rare_brand_queries": 110,
+              "semantic_intent_queries": 96
+            },
+            "stage": "3 \u00b7 Benchmark labelling"
+          }
+        ],
+        "summary": {
+          "products": 2670,
+          "queries": 400,
+          "slices": {
+            "exact_sku": 194,
+            "rare_brand": 110,
+            "semantic_intent": 96
+          }
+        },
+        "title": "A \u00b7 Synthetic data & benchmark generation"
+      },
+      "evaluation": {
+        "blurb": "Recall@5/20, MRR@10, NDCG@10 per slice for every method; mined examples where fusion rescues or hurts a query.",
+        "examples": [
+          {
+            "bm25_rank": 1,
+            "dense_rank": 20,
+            "ground_truth": "Vexilon Limit Switch ED093-REV3",
+            "hybrid_rank": 1,
+            "kind": "hybrid rescues the weaker branch",
+            "label": "ed093-rev3",
+            "query": "ed093-rev3",
+            "slice": "Exact SKU"
+          },
+          {
+            "bm25_rank": 1,
+            "dense_rank": 2,
+            "ground_truth": "Dravenko Check Valve HS854-REV1",
+            "hybrid_rank": 1,
+            "kind": "hybrid rescues the weaker branch",
+            "label": "Dravenko check valve",
+            "query": "Dravenko check valve",
+            "slice": "Rare Brand"
+          },
+          {
+            "bm25_rank": null,
+            "dense_rank": 1,
+            "ground_truth": "Norrlandia Trail Running Shoes Lite 7",
+            "hybrid_rank": 1,
+            "kind": "hybrid rescues the weaker branch",
+            "label": "footwear for muddy trails",
+            "query": "footwear for muddy trails",
+            "slice": "Semantic Intent"
+          },
+          {
+            "bm25_rank": null,
+            "dense_rank": 1,
+            "ground_truth": "Apex Led Desk Lamp Flex 5",
+            "hybrid_rank": 27,
+            "kind": "hybrid worse than the better branch",
+            "label": "light for reading at night without tiring eyes",
+            "query": "light for reading at night without tiring eyes",
+            "slice": "Semantic Intent"
+          },
+          {
+            "bm25_rank": null,
+            "dense_rank": 1,
+            "ground_truth": "Krova Portable Power Bank Max 7",
+            "hybrid_rank": 16,
+            "kind": "hybrid worse than the better branch",
+            "label": "battery pack to recharge my phone on the road",
+            "query": "battery pack to recharge my phone on the road",
+            "slice": "Semantic Intent"
+          }
+        ],
+        "ladder": [
+          {
+            "method": "BM25",
+            "mrr@10": 0.8731,
+            "ndcg@10": 0.8781,
+            "ndcg@10 Exact SKU": 0.9955,
+            "ndcg@10 Rare Brand": 0.9951,
+            "ndcg@10 Semantic Intent": 0.5068,
+            "recall@20": 0.8948,
+            "recall@5": 0.8
+          },
+          {
+            "method": "SPLADE",
+            "mrr@10": 0.8814,
+            "ndcg@10": 0.8943,
+            "ndcg@10 Exact SKU": 0.8555,
+            "ndcg@10 Rare Brand": 1.0,
+            "ndcg@10 Semantic Intent": 0.8515,
+            "recall@20": 0.9523,
+            "recall@5": 0.7878
+          },
+          {
+            "method": "BGE dense",
+            "mrr@10": 0.722,
+            "ndcg@10": 0.7366,
+            "ndcg@10 Exact SKU": 0.4845,
+            "ndcg@10 Rare Brand": 0.9974,
+            "ndcg@10 Semantic Intent": 0.9471,
+            "recall@20": 0.8375,
+            "recall@5": 0.6293
+          },
+          {
+            "method": "Hybrid RRF (BM25)",
+            "mrr@10": 0.9317,
+            "ndcg@10": 0.9343,
+            "ndcg@10 Exact SKU": 0.9708,
+            "ndcg@10 Rare Brand": 1.0,
+            "ndcg@10 Semantic Intent": 0.7852,
+            "recall@20": 0.9595,
+            "recall@5": 0.8178
+          },
+          {
+            "method": "Hybrid RRF (SPLADE)",
+            "mrr@10": 0.843,
+            "ndcg@10": 0.8668,
+            "ndcg@10 Exact SKU": 0.7743,
+            "ndcg@10 Rare Brand": 1.0,
+            "ndcg@10 Semantic Intent": 0.9013,
+            "recall@20": 0.9683,
+            "recall@5": 0.7825
+          },
+          {
+            "method": "Hybrid + Reranker",
+            "mrr@10": 0.9753,
+            "ndcg@10": 0.972,
+            "ndcg@10 Exact SKU": 0.98,
+            "ndcg@10 Rare Brand": 1.0,
+            "ndcg@10 Semantic Intent": 0.9237,
+            "recall@20": 0.9787,
+            "recall@5": 0.8343
+          }
+        ],
+        "name": "evaluation",
+        "report": {
+          "catalog_size": 2670,
+          "generated_at": "2026-12-18T10:53:33",
+          "n_queries": 400,
+          "slice_counts": {
+            "exact_sku": 194,
+            "rare_brand": 110,
+            "semantic_intent": 96
+          }
+        },
+        "seconds": 2.06,
+        "stages": [
+          {
+            "metrics": {
+              "catalog_size": 2670,
+              "eval_seconds": 38.8,
+              "exact_sku": 194,
+              "queries": 400,
+              "rare_brand": 110,
+              "semantic_intent": 96
+            },
+            "stage": "1 \u00b7 Benchmark (eval_report.json)"
+          },
+          {
+            "metrics": {
+              "BGE dense": 0.7366,
+              "BM25": 0.8781,
+              "Hybrid + Reranker": 0.972,
+              "Hybrid RRF (BM25)": 0.9343,
+              "Hybrid RRF (SPLADE)": 0.8668,
+              "SPLADE": 0.8943
+            },
+            "stage": "2 \u00b7 Quality ladder (overall NDCG@10)"
+          },
+          {
+            "metrics": {
+              "beats_weaker_branch": 44,
+              "matches_better_branch": 113,
+              "queries_mined": 120,
+              "worse_than_better_branch": 7
+            },
+            "stage": "3 \u00b7 Hybrid vs each branch (per-query, mined sample)"
+          }
+        ],
+        "summary": {
+          "beats_weaker_branch": 44,
+          "best_method": "Hybrid + Reranker",
+          "best_ndcg@10": 0.972,
+          "matches_better_branch": 113,
+          "queries_mined": 120,
+          "worse_than_better_branch": 7
+        },
+        "title": "D \u00b7 Offline IR evaluation"
+      },
+      "hybrid_search": {
+        "blurb": "Query router -> sparse and dense retrieval in parallel -> weighted RRF with zero-hit guard -> optional cross-encoder rerank.",
+        "examples": [
+          {
+            "ground_truth": [
+              "Vexilon Hydraulic Seal Kit PRT-4092-B"
+            ],
+            "kind": "Exact SKU",
+            "label": "PRT-4092-B",
+            "query": "PRT-4092-B",
+            "slice": "exact_sku",
+            "stages": [
+              {
+                "metrics": {
+                  "dense_weight": 0.5,
+                  "detected_codes": "prt-4092-b",
+                  "route": "sku",
+                  "sparse_weight": 2.0
+                },
+                "stage": "route"
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 2.69
+                },
+                "stage": "sparse (BM25)",
+                "top3": [
+                  "Vexilon Hydraulic Seal Kit PRT-4092-B [PRT-4092-B]",
+                  "Vexilon Hydraulic Seal Kit PRT-4092-C [PRT-4092-C]",
+                  "Vexilon Hydraulic Seal Kit PRT-4092-A [PRT-4092-A]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 17,
+                  "ms": 14.17
+                },
+                "stage": "dense (BGE+FAISS)",
+                "top3": [
+                  "Apex V-Belt PRT-4086-B [PRT-4086-B]",
+                  "Summit V-Belt PRT-4137-B [PRT-4137-B]",
+                  "Tavrix V-Belt PRT-3886-B [PRT-3886-B]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 0.17
+                },
+                "stage": "RRF fusion",
+                "top3": [
+                  "Vexilon Hydraulic Seal Kit PRT-4092-B [PRT-4092-B]",
+                  "Vexilon Hydraulic Seal Kit PRT-4092-A [PRT-4092-A]",
+                  "Vexilon Hydraulic Seal Kit PRT-4092-C [PRT-4092-C]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 148.7
+                },
+                "stage": "rerank (cross-encoder)",
+                "top3": [
+                  "Vexilon Hydraulic Seal Kit PRT-4092-B [PRT-4092-B]",
+                  "Orbit Gearbox Reducer PRT-3092-B [PRT-3092-B]",
+                  "Lumeris Pressure Transducer PRT-4042-B [PRT-4042-B]"
+                ]
+              }
+            ],
+            "total_ms": 165.94,
+            "trace": "Sparse #1 \u2192 Dense #17 \u2192 RRF #1 \u2192 Rerank #1"
+          },
+          {
+            "ground_truth": [
+              "Krova Servo Motor XJ900-REV2"
+            ],
+            "kind": "Exact SKU",
+            "label": "XJ900REV2",
+            "query": "XJ900REV2",
+            "slice": "exact_sku",
+            "stages": [
+              {
+                "metrics": {
+                  "dense_weight": 0.5,
+                  "detected_codes": "xj900rev2",
+                  "route": "sku",
+                  "sparse_weight": 2.0
+                },
+                "stage": "route"
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 0.62
+                },
+                "stage": "sparse (BM25)",
+                "top3": [
+                  "Krova Servo Motor XJ900-REV2 [XJ900-REV2]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 12.29
+                },
+                "stage": "dense (BGE+FAISS)",
+                "top3": [
+                  "Krova Servo Motor XJ900-REV2 [XJ900-REV2]",
+                  "Krova Servo Motor XJ900-REV1 [XJ900-REV1]",
+                  "Krova Servo Motor XJ900-REV3 [XJ900-REV3]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 0.09
+                },
+                "stage": "RRF fusion",
+                "top3": [
+                  "Krova Servo Motor XJ900-REV2 [XJ900-REV2]",
+                  "Krova Servo Motor XJ900-REV1 [XJ900-REV1]",
+                  "Krova Servo Motor XJ900-REV3 [XJ900-REV3]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 146.97
+                },
+                "stage": "rerank (cross-encoder)",
+                "top3": [
+                  "Krova Servo Motor XJ900-REV2 [XJ900-REV2]",
+                  "Krova Check Valve HS992-REV2 [HS992-REV2]",
+                  "Krova Servo Motor XJ900-REV1 [XJ900-REV1]"
+                ]
+              }
+            ],
+            "total_ms": 162.01,
+            "trace": "Sparse #1 \u2192 Dense #1 \u2192 RRF #1 \u2192 Rerank #1"
+          },
+          {
+            "ground_truth": [
+              "Norrlandia Trail Running Shoes Lite 7",
+              "Tavrix Trail Running Shoes Edge 2"
+            ],
+            "kind": "Semantic Intent",
+            "label": "footwear for muddy trails",
+            "query": "footwear for muddy trails",
+            "slice": "semantic_intent",
+            "stages": [
+              {
+                "metrics": {
+                  "dense_weight": 1.2,
+                  "detected_codes": "-",
+                  "route": "natural",
+                  "sparse_weight": 1.0
+                },
+                "stage": "route"
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": null,
+                  "ms": 0.01
+                },
+                "stage": "sparse (BM25)",
+                "top3": []
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 11.11
+                },
+                "stage": "dense (BGE+FAISS)",
+                "top3": [
+                  "Dravenko Trail Running Shoes Trek 6 [DRA-TR3079]",
+                  "Ostrelle Trail Running Shoes Lite 2 [OST-TR1147]",
+                  "Myrkwood Trail Running Shoes Lite 3 [MYR-TR7574]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 0.09
+                },
+                "stage": "RRF fusion",
+                "top3": [
+                  "Dravenko Trail Running Shoes Trek 6 [DRA-TR3079]",
+                  "Ostrelle Trail Running Shoes Lite 2 [OST-TR1147]",
+                  "Myrkwood Trail Running Shoes Lite 3 [MYR-TR7574]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 144.62
+                },
+                "stage": "rerank (cross-encoder)",
+                "top3": [
+                  "Vexilon Trail Running Shoes Lite 5 [VEX-TR7603]",
+                  "Lumeris Trail Running Shoes Core 9 [LUM-TR1909]",
+                  "Tavrix Trail Running Shoes Edge 2 [TAV-TR6131]"
+                ]
+              }
+            ],
+            "total_ms": 158.23,
+            "trace": "Sparse \u2014 \u2192 Dense #1 \u2192 RRF #1 \u2192 Rerank #1"
+          },
+          {
+            "ground_truth": [
+              "Orbit Water Filter Pump Core 9",
+              "Myrkwood Water Filter Pump Trek 5"
+            ],
+            "kind": "Semantic Intent",
+            "label": "make river water safe to drink",
+            "query": "make river water safe to drink",
+            "slice": "semantic_intent",
+            "stages": [
+              {
+                "metrics": {
+                  "dense_weight": 1.2,
+                  "detected_codes": "-",
+                  "route": "natural",
+                  "sparse_weight": 1.0
+                },
+                "stage": "route"
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 2.8
+                },
+                "stage": "sparse (BM25)",
+                "top3": [
+                  "Myrkwood Water Filter Pump Trek 5 [MYR-WA2651]",
+                  "Everline Water Filter Pump Lite 6 [EVE-WA7889]",
+                  "Norrlandia Water Filter Pump Max 3 [NOR-WA4562]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 14.52
+                },
+                "stage": "dense (BGE+FAISS)",
+                "top3": [
+                  "Myrkwood Water Filter Pump Trek 5 [MYR-WA2651]",
+                  "Myrkwood Water Filter Pump Core 7 [MYR-WA7394]",
+                  "Summit Water Filter Pump Max 4 [SUM-WA3159]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 0.17
+                },
+                "stage": "RRF fusion",
+                "top3": [
+                  "Myrkwood Water Filter Pump Trek 5 [MYR-WA2651]",
+                  "Northpoint Water Filter Pump Trek 9 [NOR-WA6850]",
+                  "Kestrel Water Filter Pump Flex 6 [KES-WA0516]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 133.89
+                },
+                "stage": "rerank (cross-encoder)",
+                "top3": [
+                  "Tavrix Water Filter Pump Flex 4 [TAV-WA6578]",
+                  "Ostrelle Water Filter Pump Edge 3 [OST-WA9727]",
+                  "Myrkwood Water Filter Pump Lite 5 [MYR-WA6201]"
+                ]
+              }
+            ],
+            "total_ms": 151.24,
+            "trace": "Sparse #1 \u2192 Dense #1 \u2192 RRF #1 \u2192 Rerank #1"
+          },
+          {
+            "ground_truth": [
+              "Vexilon Solenoid Valve CR6068R1",
+              "Vexilon Solenoid Valve CR6068R2"
+            ],
+            "kind": "Rare Brand",
+            "label": "Vexilon solenoid valve",
+            "query": "Vexilon solenoid valve",
+            "slice": "rare_brand",
+            "stages": [
+              {
+                "metrics": {
+                  "dense_weight": 1.2,
+                  "detected_codes": "-",
+                  "route": "natural",
+                  "sparse_weight": 1.0
+                },
+                "stage": "route"
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 1.69
+                },
+                "stage": "sparse (BM25)",
+                "top3": [
+                  "Vexilon Solenoid Valve CR6068R3 [CR6068R3]",
+                  "Vexilon Solenoid Valve CR6068R1 [CR6068R1]",
+                  "Vexilon Solenoid Valve CR6068R2 [CR6068R2]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 14.28
+                },
+                "stage": "dense (BGE+FAISS)",
+                "top3": [
+                  "Vexilon Solenoid Valve CR6068R1 [CR6068R1]",
+                  "Vexilon Solenoid Valve CR6068R3 [CR6068R3]",
+                  "Vexilon Solenoid Valve CR6068R2 [CR6068R2]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 0.15
+                },
+                "stage": "RRF fusion",
+                "top3": [
+                  "Vexilon Solenoid Valve CR6068R1 [CR6068R1]",
+                  "Vexilon Solenoid Valve CR6068R3 [CR6068R3]",
+                  "Vexilon Solenoid Valve CR6068R2 [CR6068R2]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 147.47
+                },
+                "stage": "rerank (cross-encoder)",
+                "top3": [
+                  "Vexilon Solenoid Valve CR6068R1 [CR6068R1]",
+                  "Vexilon Solenoid Valve CR6068R2 [CR6068R2]",
+                  "Vexilon Solenoid Valve CR6068R3 [CR6068R3]"
+                ]
+              }
+            ],
+            "total_ms": 164.69,
+            "trace": "Sparse #1 \u2192 Dense #1 \u2192 RRF #1 \u2192 Rerank #1"
+          },
+          {
+            "ground_truth": [
+              "Krova Robot Vacuum Flex 5",
+              "Krova Robot Vacuum Nova 3"
+            ],
+            "kind": "Rare Brand",
+            "label": "Krova robot vacuum",
+            "query": "Krova robot vacuum",
+            "slice": "rare_brand",
+            "stages": [
+              {
+                "metrics": {
+                  "dense_weight": 1.2,
+                  "detected_codes": "-",
+                  "route": "natural",
+                  "sparse_weight": 1.0
+                },
+                "stage": "route"
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 1.86
+                },
+                "stage": "sparse (BM25)",
+                "top3": [
+                  "Krova Robot Vacuum Flex 5 [KRO-RO7325]",
+                  "Krova Robot Vacuum Nova 3 [KRO-RO2428]",
+                  "Ostrelle Robot Vacuum Max 4 [OST-RO3927]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 12.87
+                },
+                "stage": "dense (BGE+FAISS)",
+                "top3": [
+                  "Krova Robot Vacuum Nova 3 [KRO-RO2428]",
+                  "Krova Robot Vacuum Flex 5 [KRO-RO7325]",
+                  "Everline Robot Vacuum Lite 2 [EVE-RO2044]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 0.18
+                },
+                "stage": "RRF fusion",
+                "top3": [
+                  "Krova Robot Vacuum Nova 3 [KRO-RO2428]",
+                  "Krova Robot Vacuum Flex 5 [KRO-RO7325]",
+                  "Everline Robot Vacuum Lite 2 [EVE-RO2044]"
+                ]
+              },
+              {
+                "metrics": {
+                  "ground_truth_rank": 1,
+                  "ms": 144.8
+                },
+                "stage": "rerank (cross-encoder)",
+                "top3": [
+                  "Krova Robot Vacuum Nova 3 [KRO-RO2428]",
+                  "Krova Robot Vacuum Flex 5 [KRO-RO7325]",
+                  "Krova Insulated Water Bottle Flex 6 [KRO-IN7413]"
+                ]
+              }
+            ],
+            "total_ms": 160.61,
+            "trace": "Sparse #1 \u2192 Dense #1 \u2192 RRF #1 \u2192 Rerank #1"
+          }
+        ],
+        "latency": {
+          "dense_ms": {
+            "mean": 14.14,
+            "p50": 13.73,
+            "p95": 18.99
+          },
+          "rerank_ms": {
+            "mean": 145.65,
+            "p50": 146.58,
+            "p95": 165.07
+          },
+          "rrf_ms": {
+            "mean": 0.14,
+            "p50": 0.15,
+            "p95": 0.19
+          },
+          "sparse_ms": {
+            "mean": 1.89,
+            "p50": 1.92,
+            "p95": 3.37
+          },
+          "total_ms": {
+            "mean": 162.96,
+            "p50": 162.73,
+            "p95": 184.02
+          }
+        },
+        "name": "hybrid_search",
+        "reranker_used": true,
+        "sample_queries": 36,
+        "seconds": 6.98,
+        "stage_quality": {
+          "RRF fusion": {
+            "top1": 0.917,
+            "top10": 0.944
+          },
+          "dense (BGE)": {
+            "top1": 0.833,
+            "top10": 0.889
+          },
+          "rerank": {
+            "top1": 0.944,
+            "top10": 1.0
+          },
+          "sparse (BM25)": {
+            "top1": 0.833,
+            "top10": 0.833
+          }
+        },
+        "stages": [
+          {
+            "metrics": {
+              "dense": 14.14,
+              "rerank": 145.65,
+              "rrf": 0.14,
+              "sparse": 1.89,
+              "total": 162.96
+            },
+            "stage": "Per-stage latency \u00b7 mean ms"
+          },
+          {
+            "metrics": {
+              "dense": 18.99,
+              "rerank": 165.07,
+              "rrf": 0.19,
+              "sparse": 3.37,
+              "total": 184.02
+            },
+            "stage": "Per-stage latency \u00b7 p95 ms"
+          },
+          {
+            "metrics": {
+              "RRF fusion": 0.917,
+              "dense (BGE)": 0.833,
+              "rerank": 0.944,
+              "sparse (BM25)": 0.833
+            },
+            "stage": "Ground truth ranked #1, by stage"
+          },
+          {
+            "metrics": {
+              "RRF fusion": 0.944,
+              "dense (BGE)": 0.889,
+              "rerank": 1.0,
+              "sparse (BM25)": 0.833
+            },
+            "stage": "Ground truth in top-10, by stage"
+          }
+        ],
+        "summary": {
+          "mean_total_ms": 162.96,
+          "p95_total_ms": 184.02,
+          "sample_queries": 36
+        },
+        "title": "C \u00b7 Hybrid search & ablation"
+      },
+      "index_build": {
+        "artifacts_mb": {
+          "bm25_tokens.json": 1.232,
+          "catalog.jsonl": 1.053,
+          "dense.faiss": 10.43,
+          "meta.json": 0.0,
+          "splade_csr.npz": 1.177
+        },
+        "blurb": "SKU-aware tokens -> BM25, GPU SPLADE (CSR) and GPU BGE + FAISS -> artifacts persisted so restarts reload in well under 2 s.",
+        "examples": [
+          {
+            "input": {
+              "indexed_as": [
+                "prt-4092-b",
+                "prt4092b",
+                "prt",
+                "4092"
+              ],
+              "matches_each_other": true,
+              "shared_tokens": [
+                "prt4092b"
+              ],
+              "typed_as": [
+                "prt4092b"
+              ]
+            },
+            "kind": "tokenizer",
+            "label": "PRT-4092-B  vs  PRT4092B"
+          },
+          {
+            "input": {
+              "indexed_as": [
+                "xj900-rev2",
+                "xj900rev2",
+                "xj900",
+                "rev2"
+              ],
+              "matches_each_other": true,
+              "shared_tokens": [
+                "xj900rev2"
+              ],
+              "typed_as": [
+                "xj900rev2"
+              ]
+            },
+            "kind": "tokenizer",
+            "label": "XJ900-REV2  vs  XJ900REV2"
+          },
+          {
+            "input": {
+              "top_terms": [
+                "muddy (2.492)",
+                "foot (1.8724)",
+                "trail (1.7307)",
+                "trails (1.7005)",
+                "mud (1.3321)",
+                "##wear (1.3144)",
+                "clothing (1.221)",
+                "wearing (1.0809)"
+              ]
+            },
+            "kind": "SPLADE expansion",
+            "label": "footwear for muddy trails"
+          },
+          {
+            "input": {
+              "top_terms": [
+                "oil (2.4085)",
+                "hydraulic (2.1182)",
+                "stop (1.8591)",
+                "cylinder (1.7362)",
+                "leaking (1.6832)",
+                "leak (1.6715)",
+                "prevent (1.4185)",
+                "cylinders (1.3824)"
+              ]
+            },
+            "kind": "SPLADE expansion",
+            "label": "stops oil leaking from a hydraulic cylinder"
+          }
+        ],
+        "name": "index_build",
+        "seconds": 0.61,
+        "stages": [
+          {
+            "metrics": {
+              "avg_tokens_per_doc": 46.0,
+              "code_like_tokens": 9204,
+              "documents": 2670
+            },
+            "stage": "1 \u00b7 SKU-aware tokenization"
+          },
+          {
+            "metrics": {
+              "build_seconds": 0.15,
+              "title_to_doc_recall@1": 1.0,
+              "vocabulary": 12463
+            },
+            "stage": "2 \u00b7 BM25 index"
+          },
+          {
+            "metrics": {
+              "avg_nonzero_terms_per_doc": 136.8,
+              "build_seconds": 2.54,
+              "docs": 2670,
+              "sparsity_pct": 99.55,
+              "vocab_dim": 30522
+            },
+            "stage": "3 \u00b7 SPLADE index (GPU)"
+          },
+          {
+            "metrics": {
+              "backend": "faiss-cpu/flat",
+              "build_seconds": 3.2,
+              "dim": 1024,
+              "precision": "FP16",
+              "title_to_doc_recall@1": 0.875,
+              "vectors": 2670
+            },
+            "stage": "4 \u00b7 BGE + FAISS index (GPU)"
+          },
+          {
+            "metrics": {
+              "artifacts": 5,
+              "disk_mb": 13.89,
+              "reload_seconds": 0.106,
+              "tombstoned_slots": 0
+            },
+            "stage": "5 \u00b7 Persistence & reload"
+          }
+        ],
+        "summary": {
+          "documents": 2670,
+          "reload_seconds": 0.106,
+          "total_build_seconds": 5.89
+        },
+        "title": "B \u00b7 Dual-index build & persistence"
+      },
+      "live_ingestion": {
+        "blurb": "New or changed product -> all three indexes updated in place -> found by the very next query. Run on a snapshot and rolled back.",
+        "examples": [
+          {
+            "catalog_after": 2671,
+            "catalog_before": 2670,
+            "document": {
+              "brand": "Krova",
+              "doc_id": "FLOW-DEMO-1",
+              "sku": "FLW-4410-Z",
+              "title": "Krova Pressure Relief Valve FLW-4410-Z"
+            },
+            "expectation": "found within the top 3 right after upsert",
+            "kind": "New part number",
+            "label": "New part number: Krova Pressure Relief Valve FLW-4410-Z",
+            "passed": true,
+            "queries": [
+              "FLW-4410-Z",
+              "flw4410z"
+            ],
+            "query_ms_after": [
+              15.38,
+              12.45
+            ],
+            "rank1_hits": 2,
+            "rank_after": [
+              1,
+              1
+            ],
+            "rank_before": [
+              null,
+              null
+            ],
+            "replaced": 0,
+            "stage_ms": {
+              "bm25_ms": 24.42,
+              "dense_ms": 14.14,
+              "persist_ms": 0.0,
+              "splade_ms": 8.7
+            },
+            "upsert_ms": 47.3
+          },
+          {
+            "catalog_after": 2672,
+            "catalog_before": 2671,
+            "document": {
+              "brand": "Tavrix",
+              "doc_id": "FLOW-DEMO-2",
+              "sku": "TVX-GS0042",
+              "title": "Tavrix Glacier Soup Flask"
+            },
+            "expectation": "found within the top 3 right after upsert",
+            "kind": "New product, semantic query",
+            "label": "New product, semantic query: Tavrix Glacier Soup Flask",
+            "passed": true,
+            "queries": [
+              "flask for hot soup on a glacier",
+              "keep my soup warm on an ice expedition"
+            ],
+            "query_ms_after": [
+              19.72,
+              23.79
+            ],
+            "rank1_hits": 2,
+            "rank_after": [
+              1,
+              1
+            ],
+            "rank_before": [
+              null,
+              null
+            ],
+            "replaced": 0,
+            "stage_ms": {
+              "bm25_ms": 25.4,
+              "dense_ms": 13.93,
+              "persist_ms": 0.0,
+              "splade_ms": 8.16
+            },
+            "upsert_ms": 47.5
+          },
+          {
+            "catalog_after": 2672,
+            "catalog_before": 2672,
+            "document": {
+              "brand": "Krova",
+              "doc_id": "FLOW-DEMO-1",
+              "sku": "FLW-4411-Z",
+              "title": "Krova Pressure Relief Valve FLW-4411-Z"
+            },
+            "expectation": "old revision is tombstoned (0 stale hits); rank = position of this doc_id, now the revised version, and the new SKU ranks #1",
+            "kind": "Revise an existing doc (replace)",
+            "label": "Revise an existing doc (replace): Krova Pressure Relief Valve FLW-4411-Z",
+            "passed": true,
+            "queries": [
+              "FLW-4410-Z",
+              "FLW-4411-Z"
+            ],
+            "query_ms_after": [
+              16.33,
+              16.66
+            ],
+            "rank1_hits": 2,
+            "rank_after": [
+              1,
+              1
+            ],
+            "rank_before": [
+              1,
+              1
+            ],
+            "replaced": 1,
+            "stage_ms": {
+              "bm25_ms": 27.24,
+              "dense_ms": 10.84,
+              "persist_ms": 0.0,
+              "splade_ms": 12.38
+            },
+            "stale_hits": 0,
+            "upsert_ms": 50.5
+          }
+        ],
+        "name": "live_ingestion",
+        "seconds": 0.55,
+        "stages": [
+          {
+            "metrics": {
+              "documents_ingested": 3,
+              "replaced": 1
+            },
+            "stage": "1 \u00b7 Validate & normalise"
+          },
+          {
+            "metrics": {
+              "mean_bm25_ms": 25.7,
+              "mean_dense_ms": 13.0,
+              "mean_splade_ms": 9.7,
+              "mean_upsert_ms": 48.4
+            },
+            "stage": "2 \u00b7 Update BM25 / SPLADE / dense in place"
+          },
+          {
+            "metrics": {
+              "found_at_rank_1": "6/6",
+              "mean_query_ms": 17.4,
+              "scenarios_passed": "3/3"
+            },
+            "stage": "3 \u00b7 Query immediately"
+          },
+          {
+            "metrics": {
+              "catalog_after_rollback": 2670,
+              "catalog_before": 2670,
+              "tombstones_after_rollback": 0
+            },
+            "stage": "4 \u00b7 Roll back to snapshot"
+          }
+        ],
+        "summary": {
+          "all_passed": true,
+          "mean_query_ms": 17.4,
+          "mean_upsert_ms": 48.4
+        },
+        "title": "E \u00b7 Live ingestion & query"
+      }
+    },
+    "generated_at": "2026-12-18T10:58:00",
+    "overall": {
+      "all_checks_passed": true,
+      "benchmark_queries": 400,
+      "build_seconds": 5.89,
+      "catalog_products": 2670,
+      "checks": [
+        {
+          "check": "indexes reload in < 2 s",
+          "passed": true
+        },
+        {
+          "check": "exact-SKU examples rank the part #1 after fusion",
+          "passed": true
+        },
+        {
+          "check": "hybrid overall NDCG@10 beats every single index",
+          "passed": true
+        },
+        {
+          "check": "ingested documents are searchable immediately",
+          "passed": true
+        },
+        {
+          "check": "data_generation: >= 2 worked examples",
+          "passed": true
+        },
+        {
+          "check": "index_build: >= 2 worked examples",
+          "passed": true
+        },
+        {
+          "check": "hybrid_search: >= 2 worked examples",
+          "passed": true
+        },
+        {
+          "check": "evaluation: >= 2 worked examples",
+          "passed": true
+        },
+        {
+          "check": "live_ingestion: >= 2 worked examples",
+          "passed": true
+        }
+      ],
+      "gpu": {
+        "device_name": "NVIDIA GeForce RTX 3090",
+        "faiss_gpu": false,
+        "precision": "FP16",
+        "vram_allocated_mb": 1931.3,
+        "vram_reserved_mb": 3516.0
+      },
+      "hybrid_vs_branches": {
+        "beats_weaker_branch": 44,
+        "matches_better_branch": 113,
+        "queries_mined": 120,
+        "worse_than_better_branch": 7
+      },
+      "ingest_ms": 48.4,
+      "latency_ms": {
+        "dense_ms": 14.14,
+        "rerank_ms": 145.65,
+        "rrf_ms": 0.14,
+        "sparse_ms": 1.89,
+        "total_ms": 162.96
+      },
+      "p95_total_ms": 184.02,
+      "quality": {
+        "BGE dense": {
+          "mrr@10": 0.722,
+          "ndcg@10": 0.7366,
+          "recall@20": 0.8375
+        },
+        "BM25": {
+          "mrr@10": 0.8731,
+          "ndcg@10": 0.8781,
+          "recall@20": 0.8948
+        },
+        "Hybrid + Reranker": {
+          "mrr@10": 0.9753,
+          "ndcg@10": 0.972,
+          "recall@20": 0.9787
+        },
+        "Hybrid RRF (BM25)": {
+          "mrr@10": 0.9317,
+          "ndcg@10": 0.9343,
+          "recall@20": 0.9595
+        },
+        "Hybrid RRF (SPLADE)": {
+          "mrr@10": 0.843,
+          "ndcg@10": 0.8668,
+          "recall@20": 0.9683
+        },
+        "SPLADE": {
+          "mrr@10": 0.8814,
+          "ndcg@10": 0.8943,
+          "recall@20": 0.9523
+        }
+      },
+      "query_after_ingest_ms": 17.4,
+      "reload_seconds": 0.106
+    },
+    "total_seconds": 10.2
+  }
+}

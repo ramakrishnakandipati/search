@@ -18,6 +18,7 @@ from data.generate_catalog import main as generate  # noqa: E402
 from src.config import load_settings  # noqa: E402
 from src.evaluator import (METHOD_LABELS, METRICS, SLICE_LABELS, Evaluator, load_queries,  # noqa: E402
                            plot_report, save_report)
+from src.flows import run_all_flows  # noqa: E402
 from src.gpu_utils import gpu_info  # noqa: E402
 from src.pipeline import HybridSearchPipeline  # noqa: E402
 
@@ -55,7 +56,7 @@ def main() -> int:
     if a.index_type:
         settings.faiss.index_type = a.index_type
 
-    step("1/5 generate synthetic catalog + benchmark")
+    step("1/6 generate synthetic catalog + benchmark")
     if a.skip_generate and settings.paths.abs("catalog").exists():
         print("  skipped (existing files)")
     else:
@@ -64,7 +65,7 @@ def main() -> int:
     queries = load_queries(settings.paths.abs("queries"))
     check(len(docs) >= 2500, f"catalog has {len(docs)} docs (>= 2500)", failures)
 
-    step("2/5 build BM25 + SPLADE + BGE/FAISS indexes")
+    step("2/6 build BM25 + SPLADE + BGE/FAISS indexes")
     print("  gpu:", {k: v for k, v in gpu_info().items() if k in ("device_name", "precision", "faiss_gpu")})
     pipe = HybridSearchPipeline(settings)
     build = pipe.build(docs)
@@ -77,7 +78,7 @@ def main() -> int:
     check(reload_pipe.active_count() == len(docs), "reloaded catalog size matches", failures)
     pipe = reload_pipe
 
-    step("3/5 hybrid search + zero-hit guard")
+    step("3/6 hybrid search + zero-hit guard")
     for q in ["footwear for muddy trails", "PRT-4092-B", "Krova ultralight stove", "XJ900REV2"]:
         r = pipe.search(q, top_k=3, sparse_mode="both")
         print(f"  {q!r} [{r['routing']['route']}] total={r['timings']['total_ms']}ms")
@@ -91,7 +92,7 @@ def main() -> int:
     check(all(h["sparse_rank"] is None or (h["sparse_score"] or 0) > 0 for h in r["hits"]),
           "zero-hit guard: no sparse rank without a sparse score", failures)
 
-    step("4/5 offline IR evaluation")
+    step("4/6 offline IR evaluation")
     qs = queries[:a.max_queries] if a.max_queries else queries
     report = Evaluator(pipe).run(qs, with_rerank=not a.no_rerank)
     path = save_report(report, settings.paths.abs("metrics_dir"))
@@ -116,7 +117,7 @@ def main() -> int:
         best = max(singles, key=lambda m: nd(m, sl))
         print(f"  info {sl}: hybrid {nd('hybrid_bm25', sl):.3f} vs best single ({best}) {nd(best, sl):.3f}")
 
-    step("5/5 verify Flask API")
+    step("5/6 verify Flask API")
     app = create_app(pipeline=pipe, settings=settings)
     c = app.test_client()
     check(c.get("/api/v1/health").get_json()["index_ready"], "GET /api/v1/health", failures)
@@ -136,6 +137,16 @@ def main() -> int:
     check(ev.status_code == 200, "POST /api/v1/evaluate", failures)
     # undo the demo upsert so the persisted index equals the generated catalog
     pipe.build(docs)
+
+    step("6/6 end-to-end flows A-E (stage metrics, examples, overall scorecard)")
+    flows = run_all_flows(pipe, use_reranker=not a.no_rerank)
+    fpath = settings.paths.abs("metrics_dir") / "flows_report.json"
+    fpath.write_text(json.dumps(flows, indent=2), encoding="utf-8")
+    for name, f in flows["flows"].items():
+        print(f"  {f['title']}: {len(f['stages'])} stages, {len(f['examples'])} examples ({f['seconds']}s)")
+    for c in flows["overall"]["checks"]:
+        check(c["passed"], c["check"], failures)
+    print(f"  report -> {fpath}")
 
     print(f"\nDone in {time.perf_counter() - t_start:.0f}s - {'ALL CHECKS PASSED' if not failures else 'FAILED: ' + '; '.join(failures)}")
     return 1 if failures else 0
