@@ -25,6 +25,7 @@ from src.utils.gpu_monitor import amp_dtype, get_device, gpu_stats, use_grad_sca
 from src.utils.logger import get_logger
 
 log = get_logger("trainer")
+SUF = ""  # output-name suffix when training an extra model with --tag (keeps the main checkpoint intact)
 
 
 def seed_all(seed: int) -> None:
@@ -101,7 +102,7 @@ def plot_curves(hist: list[dict[str, float]]) -> None:
     ax[1].plot(ep, [h["val_span_f1"] for h in hist], marker="s", label="entity span-F1")
     ax[1].set_title("Validation F1"); ax[1].set_xlabel("epoch"); ax[1].legend()
     ax[2].plot(ep, [h["lr"] for h in hist], marker="o"); ax[2].set_title("LR (heads)"); ax[2].set_xlabel("epoch")
-    fig.tight_layout(); fig.savefig(out_dir("plots") / "training_curves.png", dpi=140); plt.close(fig)
+    fig.tight_layout(); fig.savefig(out_dir("plots") / f"training_curves{SUF}.png", dpi=140); plt.close(fig)
 
 
 def plot_confusion(out: dict[str, Any], verticals: list[str], name: str) -> None:
@@ -114,7 +115,7 @@ def plot_confusion(out: dict[str, Any], verticals: list[str], name: str) -> None
             ax.text(j, i, cm[i, j], ha="center", va="center", color="white" if cm[i, j] > cm.max() / 2 else "black", fontsize=8)
     ax.set_xlabel("predicted"); ax.set_ylabel("true"); ax.set_title(f"Intent confusion matrix ({name})")
     fig.colorbar(im, ax=ax, fraction=0.046); fig.tight_layout()
-    fig.savefig(out_dir("plots") / f"confusion_matrix_{name}.png", dpi=140); plt.close(fig)
+    fig.savefig(out_dir("plots") / f"confusion_matrix_{name}{SUF}.png", dpi=140); plt.close(fig)
 
 
 def plot_tag_f1(report: dict[str, Any], name: str) -> None:
@@ -125,7 +126,7 @@ def plot_tag_f1(report: dict[str, Any], name: str) -> None:
     ax.set_ylim(0, 1.05); ax.set_ylabel("span F1"); ax.set_title(f"Entity span-F1 per tag ({name})")
     for b, v in zip(bars, f1):
         ax.text(b.get_x() + b.get_width() / 2, v + 0.01, f"{v:.2f}", ha="center", fontsize=8)
-    fig.tight_layout(); fig.savefig(out_dir("plots") / f"entity_f1_{name}.png", dpi=140); plt.close(fig)
+    fig.tight_layout(); fig.savefig(out_dir("plots") / f"entity_f1_{name}{SUF}.png", dpi=140); plt.close(fig)
 
 
 def main() -> None:
@@ -135,7 +136,10 @@ def main() -> None:
     ap.add_argument("--epochs", type=int, default=tc["epochs"])
     ap.add_argument("--batch-size", type=int, default=tc["batch_size"])
     ap.add_argument("--backbone", default=mc["backbone"])
+    ap.add_argument("--tag", default="", help="train an extra model into outputs/checkpoints_<tag>")
     args = ap.parse_args()
+    global SUF
+    SUF = f"_{args.tag}" if args.tag else ""
 
     seed_all(tc["seed"])
     device = get_device()
@@ -156,7 +160,7 @@ def main() -> None:
     sched = get_cosine_schedule_with_warmup(opt, int(tc["warmup_ratio"] * steps), steps)
     scaler = torch.amp.GradScaler("cuda", enabled=use_grad_scaler())
 
-    ckpt = out_dir("checkpoints")
+    ckpt = out_dir(f"checkpoints{SUF}")
     best, bad, hist = -1.0, 0, []
     t0 = time.time()
     for epoch in range(1, args.epochs + 1):
@@ -209,7 +213,7 @@ def main() -> None:
         results[name]["mean_confidence"] = float(conf.mean())
         results[name]["frac_below_0.70"] = float((conf < 0.70).float().mean())
     plot_curves(hist)
-    (out_dir("metrics") / "train_metrics.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    (out_dir("metrics") / f"train_metrics{SUF}.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(json.dumps({k: results[k] for k in ("val", "test", "ood_test")}, indent=2))
 
 

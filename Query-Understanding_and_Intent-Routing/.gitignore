@@ -5,3 +5,4 @@ __pycache__/
 outputs/checkpoints/
 outputs/onnx/*.onnx
 outputs/logs/
+outputs/checkpoints_base/

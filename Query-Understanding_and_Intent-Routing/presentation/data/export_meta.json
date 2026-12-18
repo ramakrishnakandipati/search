@@ -1,0 +1,22 @@
+{
+  "opset": 17,
+  "exporter": "torch.onnx.export (TorchScript exporter)",
+  "size_mb": 539.5,
+  "inputs": [
+    "input_ids",
+    "attention_mask",
+    "word_index"
+  ],
+  "outputs": [
+    "intent_logits",
+    "emissions"
+  ],
+  "dynamic_axes": [
+    "input_ids",
+    "attention_mask",
+    "word_index",
+    "intent_logits",
+    "emissions"
+  ],
+  "quantization": "none (fp32 graph; fp16/bf16 via AMP in eager only)"
+}

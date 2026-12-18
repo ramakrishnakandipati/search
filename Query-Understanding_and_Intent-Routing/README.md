@@ -458,3 +458,16 @@ scripts/              run_e2e.sh|py, build_taxonomy_catalog.py, capture_screensh
 tests/                test_pipeline.py, test_api.py, test_flows.py (53 tests)
 outputs/              checkpoints/ onnx/ plots/ metrics/ logs/ screenshots/
 ```
+
+## Model comparison and presentation
+
+`python -m src.train.trainer --backbone microsoft/deberta-v3-base --tag base` trains the larger student without touching the default checkpoint; `python scripts/compare_models.py` evaluates small (ONNX and PyTorch), base and the dictionary heuristic through the same five flows and writes `outputs/metrics/model_comparison.json` plus `outputs/plots/model_comparison_*.png`.
+
+| Model | Span-F1 test | Span-F1 OOD | Hard-filter EM | Precision@8 | Batch-8 P50 |
+|---|---|---|---|---|---|
+| small ONNX GPU | 0.990 | 0.905 | 0.950 | 0.921 | 5.9 ms |
+| small PyTorch | 0.990 | 0.906 | 0.950 | 0.921 | 7.6 ms |
+| base PyTorch | 0.994 | 0.970 | 0.990 | 0.983 | 14.1 ms |
+| dictionary heuristic | 0.948 | 0.927 | 0.996 | 0.992 | n/a (no encoder) |
+
+The heuristic scores high only because the synthetic data and the heuristic share the taxonomy dictionary; it is weak on negation (F1 0.63-0.68). The Qwen teacher was not run. A 50-slide deck covering the end-to-end flow, all models, overall / flow / stage metrics, the Streamlit story, appendix, glossary and abbreviations is in [`presentation/`](presentation/).

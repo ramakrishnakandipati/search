@@ -1,0 +1,162 @@
+{
+  "backbone": "microsoft/deberta-v3-base",
+  "device": "cuda",
+  "amp_dtype": "torch.bfloat16",
+  "train_seconds": 119.7,
+  "epochs_run": 11,
+  "temperature": 1.7143950462341309,
+  "ece_before": 0.0065105401114512185,
+  "ece_after": 0.006955428684645298,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 6.7466307160748515,
+      "val_intent_macro_f1": 0.549940199836966,
+      "val_span_f1": 0.9695290858725762,
+      "val_joint": 0.7597346428547711,
+      "lr": 0.0008333333333333334,
+      "elapsed_s": 12.5
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6171770411823188,
+      "val_intent_macro_f1": 0.9812285301025061,
+      "val_span_f1": 0.9938854919399667,
+      "val_joint": 0.9875570110212364,
+      "lr": 0.0009865224352899118,
+      "elapsed_s": 25.5
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.10742730478666158,
+      "val_intent_macro_f1": 0.9883363199983474,
+      "val_span_f1": 0.9994441356309061,
+      "val_joint": 0.9938902278146267,
+      "lr": 0.0009330127018922195,
+      "elapsed_s": 38.5
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.050004293573120556,
+      "val_intent_macro_f1": 0.9883958647250566,
+      "val_span_f1": 0.9988876529477196,
+      "val_joint": 0.9936417588363882,
+      "lr": 0.0008431208189343669,
+      "elapsed_s": 51.1
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.020865000857893796,
+      "val_intent_macro_f1": 0.9883528150888261,
+      "val_span_f1": 0.9983324068927181,
+      "val_joint": 0.9933426109907721,
+      "lr": 0.0007243995901002312,
+      "elapsed_s": 61.4
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.01759609162902299,
+      "val_intent_macro_f1": 0.9918261562998406,
+      "val_span_f1": 0.9983324068927181,
+      "val_joint": 0.9950792815962793,
+      "lr": 0.0005868240888334653,
+      "elapsed_s": 71.5
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.003238486294183569,
+      "val_intent_macro_f1": 0.9883528150888261,
+      "val_span_f1": 1.0,
+      "val_joint": 0.994176407544413,
+      "lr": 0.0004419535429373848,
+      "elapsed_s": 84.3
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0022495912662895724,
+      "val_intent_macro_f1": 0.9918261562998406,
+      "val_span_f1": 0.9988876529477196,
+      "val_joint": 0.9953569046237801,
+      "lr": 0.0003019601169804216,
+      "elapsed_s": 94.6
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0009064721301630839,
+      "val_intent_macro_f1": 0.9918261562998406,
+      "val_span_f1": 0.9988876529477196,
+      "val_joint": 0.9953569046237801,
+      "lr": 0.0001786061951567303,
+      "elapsed_s": 103.0
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0008058436337418309,
+      "val_intent_macro_f1": 0.9918261562998406,
+      "val_span_f1": 0.9988876529477196,
+      "val_joint": 0.9953569046237801,
+      "lr": 8.225609429353187e-05,
+      "elapsed_s": 109.3
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.001688870766738736,
+      "val_intent_macro_f1": 0.9918261562998406,
+      "val_span_f1": 0.9988876529477196,
+      "val_joint": 0.9953569046237801,
+      "lr": 2.100524384225555e-05,
+      "elapsed_s": 115.3
+    }
+  ],
+  "val": {
+    "intent_acc": 0.9916317991631799,
+    "intent_macro_f1": 0.9918261562998406,
+    "span_f1": 0.9988876529477196,
+    "joint": 0.9953569046237801,
+    "per_tag_f1": {
+      "BRAND": 1.0,
+      "CATEGORY": 1.0,
+      "COLOR": 1.0,
+      "MATERIAL": 1.0,
+      "NEGATION": 1.0,
+      "OCCASION": 0.9913,
+      "PRICE_EXPR": 1.0
+    },
+    "mean_confidence": 0.994669497013092,
+    "frac_below_0.70": 0.0041841003112494946
+  },
+  "test": {
+    "intent_acc": 0.99581589958159,
+    "intent_macro_f1": 0.9873598369011214,
+    "span_f1": 0.9940054495912807,
+    "joint": 0.990682643246201,
+    "per_tag_f1": {
+      "BRAND": 0.9905,
+      "CATEGORY": 0.9914,
+      "COLOR": 0.9909,
+      "MATERIAL": 0.9821,
+      "NEGATION": 1.0,
+      "OCCASION": 1.0,
+      "PRICE_EXPR": 1.0
+    },
+    "mean_confidence": 0.9908691048622131,
+    "frac_below_0.70": 0.0041841003112494946
+  },
+  "ood_test": {
+    "intent_acc": 0.9916666666666667,
+    "intent_macro_f1": 0.9890417290504061,
+    "span_f1": 0.9697351828499369,
+    "joint": 0.9793884559501715,
+    "per_tag_f1": {
+      "BRAND": 0.9536,
+      "CATEGORY": 0.9978,
+      "COLOR": 0.9937,
+      "MATERIAL": 0.9533,
+      "NEGATION": 0.9917,
+      "OCCASION": 0.8841,
+      "PRICE_EXPR": 1.0
+    },
+    "mean_confidence": 0.9907363057136536,
+    "frac_below_0.70": 0.008333333767950535
+  }
+}

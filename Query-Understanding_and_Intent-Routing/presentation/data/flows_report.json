@@ -1,0 +1,2150 @@
+{
+  "generated_at": "2026-12-18T18:58:18+00:00",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "data": "test + ood_test held-out sets (synthetic, template-labelled)",
+  "teacher_note": "No real qwen3-vl-30b-a3b-instruct server was reachable; flow B uses a SIMULATED teacher (dictionary tagger). Its accuracy and latency say nothing about real Qwen.",
+  "overall": {
+    "rows_evaluated": 479,
+    "backend": "onnx_gpu",
+    "threshold": 0.7,
+    "headline": {
+      "intent_accuracy": 1.0,
+      "entity_span_f1": 0.9574,
+      "hard_filter_exact_match": 0.9499,
+      "exclude_exact_match": 0.9248,
+      "residual_exact_match": 0.9541,
+      "ranker_accuracy": 1.0,
+      "zero_result_rate_routed": 0.5491,
+      "zero_result_rate_naive_keyword": 1.0,
+      "precision_at_8_vs_oracle_constraints": 0.9207,
+      "fallback_trigger_rate": 0.0042
+    },
+    "latency_single_query_ms": {
+      "p50": 8.51,
+      "p95": 17.18,
+      "p99": 22.82,
+      "mean": 9.81
+    },
+    "throughput_qps_batched": 243.4,
+    "per_flow": [
+      {
+        "id": "A",
+        "name": "A \u00b7 High-confidence student path",
+        "population": 477,
+        "population_share": 0.9958,
+        "teacher": "offline",
+        "threshold": 0.7,
+        "noise_p": 0.0
+      },
+      {
+        "id": "B",
+        "name": "B \u00b7 Low confidence / long query \u2192 teacher fallback",
+        "population": 479,
+        "population_share": 1.0,
+        "teacher": "simulated (not Qwen)",
+        "threshold": 1.0,
+        "noise_p": 0.0
+      },
+      {
+        "id": "C",
+        "name": "C \u00b7 Low confidence, teacher offline \u2192 soft downgrade",
+        "population": 479,
+        "population_share": 1.0,
+        "teacher": "offline",
+        "threshold": 1.0,
+        "noise_p": 0.0
+      },
+      {
+        "id": "D",
+        "name": "D \u00b7 General intent (no product category)",
+        "population": 24,
+        "population_share": 0.0501,
+        "teacher": "offline",
+        "threshold": 0.7,
+        "noise_p": 0.0
+      },
+      {
+        "id": "E",
+        "name": "E \u00b7 Noisy / typo queries",
+        "population": 479,
+        "population_share": 1.0,
+        "teacher": "offline",
+        "threshold": 0.7,
+        "noise_p": 0.5
+      }
+    ]
+  },
+  "flows": [
+    {
+      "id": "A",
+      "name": "A \u00b7 High-confidence student path",
+      "description": "Confident, short query: the student's tags are trusted and every filter stays HARD.",
+      "threshold": 0.7,
+      "teacher": "offline",
+      "noise_p": 0.0,
+      "diagram": {
+        "mermaid": "flowchart LR\n  Q[\"Raw query\"]\n  N[\"1 Normalize<br/>case, spell, offsets\"]\n  S[\"2 Student<br/>DeBERTa-v3 + CRF\"]\n  D[\"3 conf \u2265 0.70<br/>and \u2264 18 tokens\"]\n  G[\"4 Ground + parse price/negation<br/>residual query + route\"]\n  C[\"5 Catalog<br/>hard filters\"]\n  Q --> N\n  N --> S\n  S --> D\n  D -->|\"yes\"| G\n  G --> C",
+        "dot": "digraph G {\nrankdir=LR;\nnode [shape=box, style=\"rounded,filled\", fillcolor=\"#eef3fb\", color=\"#3b6fb6\", fontname=\"Helvetica\"];\nQ [label=\"Raw query\"];\nN [label=\"1 Normalize\\ncase, spell, offsets\"];\nS [label=\"2 Student\\nDeBERTa-v3 + CRF\"];\nD [label=\"3 conf \u2265 0.70\\nand \u2264 18 tokens\"];\nG [label=\"4 Ground + parse price/negation\\nresidual query + route\"];\nC [label=\"5 Catalog\\nhard filters\"];\nQ -> N;\nN -> S;\nS -> D;\nD -> G [label=\"yes\", fontsize=10];\nG -> C;\n}"
+      },
+      "population": 477,
+      "population_share": 0.9958,
+      "stages": [
+        {
+          "stage": "1 Normalize",
+          "metrics": {
+            "mean_ms_per_query": 0.027,
+            "tokens_corrected_rate": 0.2306,
+            "offset_integrity": 1.0
+          }
+        },
+        {
+          "stage": "2 Student inference",
+          "metrics": {
+            "backend": "onnx_gpu",
+            "mean_ms_per_query_batched": 0.525,
+            "intent_accuracy": 1.0,
+            "entity_span_f1": 0.9572,
+            "mean_confidence": 0.9991,
+            "share_below_0.70": 0.0
+          }
+        },
+        {
+          "stage": "3 Fallback decision",
+          "metrics": {
+            "trigger_rate": 0.0,
+            "by_confidence": 0.0,
+            "by_length_gt_18": 0.0,
+            "teacher_used_rate": 0.0,
+            "soft_downgrade_rate": 0.0,
+            "teacher": "offline"
+          }
+        },
+        {
+          "stage": "4 Ground \u00b7 filters \u00b7 residual \u00b7 route",
+          "metrics": {
+            "entity_ground_coverage": 0.9938,
+            "price_parse_rate": 0.9919,
+            "fuzzy_or_cosine_share": 0.0,
+            "hard_filter_exact_match": 0.9539,
+            "constraint_recall_hard_or_soft": 0.9812,
+            "exclude_exact_match": 0.9245,
+            "residual_exact_match": 0.9539,
+            "ranker_accuracy": 1.0,
+            "routed_to_general_rate": 0.0503,
+            "mean_ms_per_query_end_to_end": 14.349
+          }
+        },
+        {
+          "stage": "5 Catalog retrieval",
+          "metrics": {
+            "zero_result_rate_routed": 0.5514,
+            "zero_result_rate_naive_keyword": 1.0,
+            "zero_result_rate_oracle": 0.5639,
+            "mean_matches": 5.4,
+            "precision_at_8_vs_oracle_constraints": 0.9276
+          }
+        }
+      ],
+      "examples": [
+        {
+          "query": "under $50 red dress for summer wedding",
+          "threshold": 0.7,
+          "teacher_mode": "offline",
+          "teacher_simulated": false,
+          "total_ms": 12.449,
+          "stages": [
+            {
+              "stage": "1 Normalize",
+              "ms": 0.035,
+              "output": {
+                "original": "under $50 red dress for summer wedding",
+                "normalized": "under $50 red dress for summer wedding",
+                "changed": false,
+                "tokens": 7
+              }
+            },
+            {
+              "stage": "2 Student inference",
+              "ms": 11.046,
+              "output": {
+                "backend": "onnx_gpu",
+                "vertical": "apparel_dresses",
+                "confidence": 1.0,
+                "top3": {
+                  "apparel_dresses": 1.0,
+                  "footwear_running": 0.0,
+                  "home_furniture": 0.0
+                },
+                "bio_tags": "under/B-PRICE_EXPR $50/I-PRICE_EXPR red/B-COLOR dress/B-CATEGORY summer/B-OCCASION wedding/I-OCCASION"
+              }
+            },
+            {
+              "stage": "3 Fallback decision",
+              "ms": 0.0,
+              "output": {
+                "threshold": 0.7,
+                "triggered": false,
+                "reasons": [],
+                "teacher": "offline",
+                "execution_path": "student_onnx_gpu",
+                "teacher_simulated": false
+              }
+            },
+            {
+              "stage": "4 Ground \u00b7 filters \u00b7 residual \u00b7 route",
+              "ms": 1.369,
+              "output": {
+                "entities": [
+                  {
+                    "label": "PRICE_EXPR",
+                    "text": "under $50",
+                    "canonical": {
+                      "price_max": 50.0
+                    }
+                  },
+                  {
+                    "label": "COLOR",
+                    "text": "red",
+                    "canonical": "Red"
+                  },
+                  {
+                    "label": "CATEGORY",
+                    "text": "dress",
+                    "canonical": "Dresses"
+                  },
+                  {
+                    "label": "OCCASION",
+                    "text": "summer wedding",
+                    "canonical": "Summer"
+                  }
+                ],
+                "hard_filters": {
+                  "price_max": 50.0,
+                  "color": "Red",
+                  "category": "Dresses"
+                },
+                "exclude_filters": {},
+                "soft_boosts": {
+                  "occasion": "Summer"
+                },
+                "filter_mode": "hard",
+                "residual_semantic_query": "summer wedding dress",
+                "intent_vertical": "apparel_dresses",
+                "routing_target": "ltr_apparel_v2"
+              }
+            },
+            {
+              "stage": "5 Catalog retrieval",
+              "ms": 0.139,
+              "output": {
+                "matched_routed": 3,
+                "matched_naive": 0,
+                "top_results": [
+                  "Reformation Midi Red Silk Dress ($44.99)",
+                  "Lulus Wrap Red Polyester Dress ($48.99)",
+                  "Zara Maxi Red Cotton Dress ($39.99)"
+                ]
+              }
+            }
+          ],
+          "result": {
+            "intent_vertical": "apparel_dresses",
+            "confidence": 1.0,
+            "routing_target": "ltr_apparel_v2",
+            "hard_filters": {
+              "price_max": 50.0,
+              "color": "Red",
+              "category": "Dresses"
+            },
+            "exclude_filters": {},
+            "soft_boosts": {
+              "occasion": "Summer"
+            },
+            "filter_mode": "hard",
+            "residual_semantic_query": "summer wedding dress",
+            "execution_path": "student_onnx_gpu",
+            "matched_count": 3
+          },
+          "token_spans": [
+            {
+              "word": "under",
+              "tag": "B-PRICE_EXPR",
+              "start": 0,
+              "end": 5
+            },
+            {
+              "word": "$50",
+              "tag": "I-PRICE_EXPR",
+              "start": 6,
+              "end": 9
+            },
+            {
+              "word": "red",
+              "tag": "B-COLOR",
+              "start": 10,
+              "end": 13
+            },
+            {
+              "word": "dress",
+              "tag": "B-CATEGORY",
+              "start": 14,
+              "end": 19
+            },
+            {
+              "word": "for",
+              "tag": "O",
+              "start": 20,
+              "end": 23
+            },
+            {
+              "word": "summer",
+              "tag": "B-OCCASION",
+              "start": 24,
+              "end": 30
+            },
+            {
+              "word": "wedding",
+              "tag": "I-OCCASION",
+              "start": 31,
+              "end": 38
+            }
+          ]
+        },
+        {
+          "query": "wireless noise canceling headphones under 150 not sony",
+          "threshold": 0.7,
+          "teacher_mode": "offline",
+          "teacher_simulated": false,
+          "total_ms": 12.032,
+          "stages": [
+            {
+              "stage": "1 Normalize",
+              "ms": 0.042,
+              "output": {
+                "original": "wireless noise canceling headphones under 150 not sony",
+                "normalized": "wireless noise canceling headphones under 150 not sony",
+                "changed": false,
+                "tokens": 8
+              }
+            },
+            {
+              "stage": "2 Student inference",
+              "ms": 8.232,
+              "output": {
+                "backend": "onnx_gpu",
+                "vertical": "electronics_audio",
+                "confidence": 1.0,
+                "top3": {
+                  "electronics_audio": 1.0,
+                  "footwear_running": 0.0,
+                  "beauty_skincare": 0.0
+                },
+                "bio_tags": "headphones/B-CATEGORY under/B-PRICE_EXPR 150/I-PRICE_EXPR not/B-NEGATION sony/I-NEGATION"
+              }
+            },
+            {
+              "stage": "3 Fallback decision",
+              "ms": 0.0,
+              "output": {
+                "threshold": 0.7,
+                "triggered": false,
+                "reasons": [],
+                "teacher": "offline",
+                "execution_path": "student_onnx_gpu",
+                "teacher_simulated": false
+              }
+            },
+            {
+              "stage": "4 Ground \u00b7 filters \u00b7 residual \u00b7 route",
+              "ms": 3.758,
+              "output": {
+                "entities": [
+                  {
+                    "label": "CATEGORY",
+                    "text": "headphones",
+                    "canonical": "Headphones"
+                  },
+                  {
+                    "label": "PRICE_EXPR",
+                    "text": "under 150",
+                    "canonical": {
+                      "price_max": 150.0
+                    }
+                  },
+                  {
+                    "label": "NEGATION",
+                    "text": "not sony",
+                    "canonical": {
+                      "brand": "Sony"
+                    }
+                  }
+                ],
+                "hard_filters": {
+                  "category": "Headphones",
+                  "price_max": 150.0
+                },
+                "exclude_filters": {
+                  "brand": [
+                    "Sony"
+                  ]
+                },
+                "soft_boosts": {
+                  "attribute": [
+                    "wireless",
+                    "noise canceling"
+                  ]
+                },
+                "filter_mode": "hard",
+                "residual_semantic_query": "wireless noise canceling headphones",
+                "intent_vertical": "electronics_audio",
+                "routing_target": "ltr_electronics_v3"
+              }
+            },
+            {
+              "stage": "5 Catalog retrieval",
+              "ms": 0.229,
+              "output": {
+                "matched_routed": 8,
+                "matched_naive": 0,
+                "top_results": [
+                  "JBL Air Blue Plastic Headphones ($79.99)",
+                  "Sennheiser Studio Gray Metal Headphones ($119.99)",
+                  "Bose Pro Black Plastic Headphones ($129.99)"
+                ]
+              }
+            }
+          ],
+          "result": {
+            "intent_vertical": "electronics_audio",
+            "confidence": 1.0,
+            "routing_target": "ltr_electronics_v3",
+            "hard_filters": {
+              "category": "Headphones",
+              "price_max": 150.0
+            },
+            "exclude_filters": {
+              "brand": [
+                "Sony"
+              ]
+            },
+            "soft_boosts": {
+              "attribute": [
+                "wireless",
+                "noise canceling"
+              ]
+            },
+            "filter_mode": "hard",
+            "residual_semantic_query": "wireless noise canceling headphones",
+            "execution_path": "student_onnx_gpu",
+            "matched_count": 8
+          },
+          "token_spans": [
+            {
+              "word": "wireless",
+              "tag": "O",
+              "start": 0,
+              "end": 8
+            },
+            {
+              "word": "noise",
+              "tag": "O",
+              "start": 9,
+              "end": 14
+            },
+            {
+              "word": "canceling",
+              "tag": "O",
+              "start": 15,
+              "end": 24
+            },
+            {
+              "word": "headphones",
+              "tag": "B-CATEGORY",
+              "start": 25,
+              "end": 35
+            },
+            {
+              "word": "under",
+              "tag": "B-PRICE_EXPR",
+              "start": 36,
+              "end": 41
+            },
+            {
+              "word": "150",
+              "tag": "I-PRICE_EXPR",
+              "start": 42,
+              "end": 45
+            },
+            {
+              "word": "not",
+              "tag": "B-NEGATION",
+              "start": 46,
+              "end": 49
+            },
+            {
+              "word": "sony",
+              "tag": "I-NEGATION",
+              "start": 50,
+              "end": 54
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "B \u00b7 Low confidence / long query \u2192 teacher fallback",
+      "description": "Confidence below threshold or > 18 tokens: the query goes to the teacher (JSON-schema Qwen). Here the teacher is SIMULATED.",
+      "threshold": 1.0,
+      "teacher": "simulated (not Qwen)",
+      "noise_p": 0.0,
+      "diagram": {
+        "mermaid": "flowchart LR\n  Q[\"Raw query\"]\n  N[\"1 Normalize<br/>case, spell, offsets\"]\n  S[\"2 Student<br/>DeBERTa-v3 + CRF\"]\n  D[\"3 conf < thr<br/>or > 18 tokens\"]\n  T[\"Teacher qwen3-vl-30b-a3b<br/>JSON-schema tags (simulated here)\"]\n  G[\"4 Ground + filters<br/>residual + route\"]\n  C[\"5 Catalog<br/>hard filters\"]\n  Q --> N\n  N --> S\n  S --> D\n  D -->|\"yes, LLM on + reachable\"| T\n  T --> G\n  G --> C",
+        "dot": "digraph G {\nrankdir=LR;\nnode [shape=box, style=\"rounded,filled\", fillcolor=\"#eef3fb\", color=\"#3b6fb6\", fontname=\"Helvetica\"];\nQ [label=\"Raw query\"];\nN [label=\"1 Normalize\\ncase, spell, offsets\"];\nS [label=\"2 Student\\nDeBERTa-v3 + CRF\"];\nD [label=\"3 conf < thr\\nor > 18 tokens\"];\nT [label=\"Teacher qwen3-vl-30b-a3b\\nJSON-schema tags (simulated here)\"];\nG [label=\"4 Ground + filters\\nresidual + route\"];\nC [label=\"5 Catalog\\nhard filters\"];\nQ -> N;\nN -> S;\nS -> D;\nD -> T [label=\"yes, LLM on + reachable\", fontsize=10];\nT -> G;\nG -> C;\n}"
+      },
+      "population": 479,
+      "population_share": 1.0,
+      "stages": [
+        {
+          "stage": "1 Normalize",
+          "metrics": {
+            "mean_ms_per_query": 0.033,
+            "tokens_corrected_rate": 0.2296,
+            "offset_integrity": 1.0
+          }
+        },
+        {
+          "stage": "2 Student inference",
+          "metrics": {
+            "backend": "onnx_gpu",
+            "mean_ms_per_query_batched": 0.764,
+            "intent_accuracy": 1.0,
+            "entity_span_f1": 0.9574,
+            "mean_confidence": 0.9991,
+            "share_below_1.00": 1.0
+          }
+        },
+        {
+          "stage": "3 Fallback decision",
+          "metrics": {
+            "trigger_rate": 1.0,
+            "by_confidence": 1.0,
+            "by_length_gt_18": 0.0042,
+            "teacher_used_rate": 1.0,
+            "soft_downgrade_rate": 0.0,
+            "teacher": "simulated (not Qwen)"
+          }
+        },
+        {
+          "stage": "4 Ground \u00b7 filters \u00b7 residual \u00b7 route",
+          "metrics": {
+            "entity_ground_coverage": 1.0,
+            "price_parse_rate": 1.0,
+            "fuzzy_or_cosine_share": 0.0,
+            "hard_filter_exact_match": 1.0,
+            "constraint_recall_hard_or_soft": 1.0,
+            "exclude_exact_match": 1.0,
+            "residual_exact_match": 0.9791,
+            "ranker_accuracy": 1.0,
+            "routed_to_general_rate": 0.0501,
+            "mean_ms_per_query_end_to_end": 4.714
+          }
+        },
+        {
+          "stage": "5 Catalog retrieval",
+          "metrics": {
+            "zero_result_rate_routed": 0.5637,
+            "zero_result_rate_naive_keyword": 1.0,
+            "zero_result_rate_oracle": 0.5637,
+            "mean_matches": 5.2,
+            "precision_at_8_vs_oracle_constraints": 1.0
+          }
+        }
+      ],
+      "examples": [
+        {
+          "query": "waterproof trail running shoes size 10",
+          "threshold": 1.0,
+          "teacher_mode": "simulated",
+          "teacher_simulated": true,
+          "total_ms": 8.883,
+          "stages": [
+            {
+              "stage": "1 Normalize",
+              "ms": 0.053,
+              "output": {
+                "original": "waterproof trail running shoes size 10",
+                "normalized": "waterproof trail running shoes size 10",
+                "changed": false,
+                "tokens": 6
+              }
+            },
+            {
+              "stage": "2 Student inference",
+              "ms": 6.646,
+              "output": {
+                "backend": "onnx_gpu",
+                "vertical": "footwear_running",
+                "confidence": 1.0,
+                "top3": {
+                  "footwear_running": 1.0,
+                  "apparel_dresses": 0.0,
+                  "electronics_audio": 0.0
+                },
+                "bio_tags": "trail/B-CATEGORY running/I-CATEGORY shoes/I-CATEGORY"
+              }
+            },
+            {
+              "stage": "3 Fallback decision",
+              "ms": 0.131,
+              "output": {
+                "threshold": 1.0,
+                "triggered": true,
+                "reasons": [
+                  "confidence 1.0000 < 1.0000"
+                ],
+                "teacher": "simulated",
+                "execution_path": "teacher_qwen3_fallback",
+                "teacher_simulated": true
+              }
+            },
+            {
+              "stage": "4 Ground \u00b7 filters \u00b7 residual \u00b7 route",
+              "ms": 2.053,
+              "output": {
+                "entities": [
+                  {
+                    "label": "CATEGORY",
+                    "text": "trail running shoes",
+                    "canonical": "Running Shoes"
+                  }
+                ],
+                "hard_filters": {
+                  "category": "Running Shoes"
+                },
+                "exclude_filters": {},
+                "soft_boosts": {
+                  "attribute": [
+                    "waterproof"
+                  ]
+                },
+                "filter_mode": "hard",
+                "residual_semantic_query": "waterproof trail running shoes size 10",
+                "intent_vertical": "footwear_running",
+                "routing_target": "ltr_footwear_v1"
+              }
+            },
+            {
+              "stage": "5 Catalog retrieval",
+              "ms": 0.106,
+              "output": {
+                "matched_routed": 29,
+                "matched_naive": 0,
+                "top_results": [
+                  "Brooks Trail Blue Mesh Running Shoes ($119.99)",
+                  "Hoka Trail Black Mesh Running Shoes ($139.99)",
+                  "Nike Trail Gray Polyester Running Shoes ($99.99)"
+                ]
+              }
+            }
+          ],
+          "result": {
+            "intent_vertical": "footwear_running",
+            "confidence": 1.0,
+            "routing_target": "ltr_footwear_v1",
+            "hard_filters": {
+              "category": "Running Shoes"
+            },
+            "exclude_filters": {},
+            "soft_boosts": {
+              "attribute": [
+                "waterproof"
+              ]
+            },
+            "filter_mode": "hard",
+            "residual_semantic_query": "waterproof trail running shoes size 10",
+            "execution_path": "teacher_qwen3_fallback",
+            "matched_count": 29
+          },
+          "token_spans": [
+            {
+              "word": "waterproof",
+              "tag": "O",
+              "start": 0,
+              "end": 10
+            },
+            {
+              "word": "trail",
+              "tag": "B-CATEGORY",
+              "start": 11,
+              "end": 16
+            },
+            {
+              "word": "running",
+              "tag": "I-CATEGORY",
+              "start": 17,
+              "end": 24
+            },
+            {
+              "word": "shoes",
+              "tag": "I-CATEGORY",
+              "start": 25,
+              "end": 30
+            },
+            {
+              "word": "size",
+              "tag": "O",
+              "start": 31,
+              "end": 35
+            },
+            {
+              "word": "10",
+              "tag": "O",
+              "start": 36,
+              "end": 38
+            }
+          ]
+        },
+        {
+          "query": "i am looking for a really nice burgundy midi dress for my friend's summer wedding next month under $60 not sleeveless please thanks a lot",
+          "threshold": 0.7,
+          "teacher_mode": "simulated",
+          "teacher_simulated": true,
+          "total_ms": 23.447,
+          "stages": [
+            {
+              "stage": "1 Normalize",
+              "ms": 0.138,
+              "output": {
+                "original": "i am looking for a really nice burgundy midi dress for my friend's summer wedding next month under $60 not sleeveless please thanks a lot",
+                "normalized": "i am looking for a really nice burgundy midi dress for my friend's summer wedding next month under $60 not sleeveless please thanks a lot",
+                "changed": false,
+                "tokens": 25
+              }
+            },
+            {
+              "stage": "2 Student inference",
+              "ms": 7.332,
+              "output": {
+                "backend": "onnx_gpu",
+                "vertical": "apparel_dresses",
+                "confidence": 1.0,
+                "top3": {
+                  "apparel_dresses": 1.0,
+                  "home_furniture": 0.0,
+                  "footwear_running": 0.0
+                },
+                "bio_tags": "burgundy/B-COLOR midi/B-CATEGORY dress/I-CATEGORY summer/B-OCCASION wedding/I-OCCASION under/B-PRICE_EXPR $60/I-PRICE_EXPR not/B-NEGATION sleeveless/I-NEGATION"
+              }
+            },
+            {
+              "stage": "3 Fallback decision",
+              "ms": 3.107,
+              "output": {
+                "threshold": 0.7,
+                "triggered": true,
+                "reasons": [
+                  "25 tokens > 18"
+                ],
+                "teacher": "simulated",
+                "execution_path": "teacher_qwen3_fallback",
+                "teacher_simulated": true
+              }
+            },
+            {
+              "stage": "4 Ground \u00b7 filters \u00b7 residual \u00b7 route",
+              "ms": 12.87,
+              "output": {
+                "entities": [
+                  {
+                    "label": "COLOR",
+                    "text": "burgundy",
+                    "canonical": "Red"
+                  },
+                  {
+                    "label": "CATEGORY",
+                    "text": "midi dress",
+                    "canonical": "Dresses"
+                  },
+                  {
+                    "label": "OCCASION",
+                    "text": "summer wedding",
+                    "canonical": "Summer"
+                  },
+                  {
+                    "label": "PRICE_EXPR",
+                    "text": "under $60",
+                    "canonical": {
+                      "price_max": 60.0
+                    }
+                  },
+                  {
+                    "label": "NEGATION",
+                    "text": "not sleeveless please",
+                    "canonical": {
+                      "attribute": "sleeveless"
+                    }
+                  }
+                ],
+                "hard_filters": {
+                  "color": "Red",
+                  "category": "Dresses",
+                  "price_max": 60.0
+                },
+                "exclude_filters": {
+                  "attribute": [
+                    "sleeveless"
+                  ]
+                },
+                "soft_boosts": {
+                  "occasion": "Summer"
+                },
+                "filter_mode": "hard",
+                "residual_semantic_query": "friend's summer wedding next month midi dress",
+                "intent_vertical": "apparel_dresses",
+                "routing_target": "ltr_apparel_v2"
+              }
+            },
+            {
+              "stage": "5 Catalog retrieval",
+              "ms": 0.194,
+              "output": {
+                "matched_routed": 2,
+                "matched_naive": 0,
+                "top_results": [
+                  "Reformation Midi Red Silk Dress ($44.99)",
+                  "Lulus Wrap Red Polyester Dress ($48.99)"
+                ]
+              }
+            }
+          ],
+          "result": {
+            "intent_vertical": "apparel_dresses",
+            "confidence": 1.0,
+            "routing_target": "ltr_apparel_v2",
+            "hard_filters": {
+              "color": "Red",
+              "category": "Dresses",
+              "price_max": 60.0
+            },
+            "exclude_filters": {
+              "attribute": [
+                "sleeveless"
+              ]
+            },
+            "soft_boosts": {
+              "occasion": "Summer"
+            },
+            "filter_mode": "hard",
+            "residual_semantic_query": "friend's summer wedding next month midi dress",
+            "execution_path": "teacher_qwen3_fallback",
+            "matched_count": 2
+          },
+          "token_spans": [
+            {
+              "word": "i",
+              "tag": "O",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "word": "am",
+              "tag": "O",
+              "start": 2,
+              "end": 4
+            },
+            {
+              "word": "looking",
+              "tag": "O",
+              "start": 5,
+              "end": 12
+            },
+            {
+              "word": "for",
+              "tag": "O",
+              "start": 13,
+              "end": 16
+            },
+            {
+              "word": "a",
+              "tag": "O",
+              "start": 17,
+              "end": 18
+            },
+            {
+              "word": "really",
+              "tag": "O",
+              "start": 19,
+              "end": 25
+            },
+            {
+              "word": "nice",
+              "tag": "O",
+              "start": 26,
+              "end": 30
+            },
+            {
+              "word": "burgundy",
+              "tag": "B-COLOR",
+              "start": 31,
+              "end": 39
+            },
+            {
+              "word": "midi",
+              "tag": "B-CATEGORY",
+              "start": 40,
+              "end": 44
+            },
+            {
+              "word": "dress",
+              "tag": "I-CATEGORY",
+              "start": 45,
+              "end": 50
+            },
+            {
+              "word": "for",
+              "tag": "O",
+              "start": 51,
+              "end": 54
+            },
+            {
+              "word": "my",
+              "tag": "O",
+              "start": 55,
+              "end": 57
+            },
+            {
+              "word": "friend's",
+              "tag": "O",
+              "start": 58,
+              "end": 66
+            },
+            {
+              "word": "summer",
+              "tag": "B-OCCASION",
+              "start": 67,
+              "end": 73
+            },
+            {
+              "word": "wedding",
+              "tag": "I-OCCASION",
+              "start": 74,
+              "end": 81
+            },
+            {
+              "word": "next",
+              "tag": "O",
+              "start": 82,
+              "end": 86
+            },
+            {
+              "word": "month",
+              "tag": "O",
+              "start": 87,
+              "end": 92
+            },
+            {
+              "word": "under",
+              "tag": "B-PRICE_EXPR",
+              "start": 93,
+              "end": 98
+            },
+            {
+              "word": "$60",
+              "tag": "I-PRICE_EXPR",
+              "start": 99,
+              "end": 102
+            },
+            {
+              "word": "not",
+              "tag": "B-NEGATION",
+              "start": 103,
+              "end": 106
+            },
+            {
+              "word": "sleeveless",
+              "tag": "I-NEGATION",
+              "start": 107,
+              "end": 117
+            },
+            {
+              "word": "please",
+              "tag": "I-NEGATION",
+              "start": 118,
+              "end": 124
+            },
+            {
+              "word": "thanks",
+              "tag": "O",
+              "start": 125,
+              "end": 131
+            },
+            {
+              "word": "a",
+              "tag": "O",
+              "start": 132,
+              "end": 133
+            },
+            {
+              "word": "lot",
+              "tag": "O",
+              "start": 134,
+              "end": 137
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "C \u00b7 Low confidence, teacher offline \u2192 soft downgrade",
+      "description": "Same trigger, but the teacher is unreachable: hard filters become soft LTR boosts and routing goes to the general ranker, so the page can't be empty.",
+      "threshold": 1.0,
+      "teacher": "offline",
+      "noise_p": 0.0,
+      "diagram": {
+        "mermaid": "flowchart LR\n  Q[\"Raw query\"]\n  N[\"1 Normalize<br/>case, spell, offsets\"]\n  S[\"2 Student<br/>DeBERTa-v3 + CRF\"]\n  D[\"3 conf < thr<br/>or > 18 tokens\"]\n  X[\"Teacher offline\"]\n  W[\"Soft downgrade<br/>filters \u2192 boosts<br/>route ltr_general_v1\"]\n  C[\"5 Catalog<br/>soft-boost ranking\"]\n  Q --> N\n  N --> S\n  S --> D\n  D -->|\"yes\"| X\n  X -->|\"unreachable\"| W\n  W --> C",
+        "dot": "digraph G {\nrankdir=LR;\nnode [shape=box, style=\"rounded,filled\", fillcolor=\"#eef3fb\", color=\"#3b6fb6\", fontname=\"Helvetica\"];\nQ [label=\"Raw query\"];\nN [label=\"1 Normalize\\ncase, spell, offsets\"];\nS [label=\"2 Student\\nDeBERTa-v3 + CRF\"];\nD [label=\"3 conf < thr\\nor > 18 tokens\"];\nX [label=\"Teacher offline\"];\nW [label=\"Soft downgrade\\nfilters \u2192 boosts\\nroute ltr_general_v1\"];\nC [label=\"5 Catalog\\nsoft-boost ranking\"];\nQ -> N;\nN -> S;\nS -> D;\nD -> X [label=\"yes\", fontsize=10];\nX -> W [label=\"unreachable\", fontsize=10];\nW -> C;\n}"
+      },
+      "population": 479,
+      "population_share": 1.0,
+      "stages": [
+        {
+          "stage": "1 Normalize",
+          "metrics": {
+            "mean_ms_per_query": 0.033,
+            "tokens_corrected_rate": 0.2296,
+            "offset_integrity": 1.0
+          }
+        },
+        {
+          "stage": "2 Student inference",
+          "metrics": {
+            "backend": "onnx_gpu",
+            "mean_ms_per_query_batched": 0.66,
+            "intent_accuracy": 1.0,
+            "entity_span_f1": 0.9574,
+            "mean_confidence": 0.9991,
+            "share_below_1.00": 1.0
+          }
+        },
+        {
+          "stage": "3 Fallback decision",
+          "metrics": {
+            "trigger_rate": 1.0,
+            "by_confidence": 1.0,
+            "by_length_gt_18": 0.0042,
+            "teacher_used_rate": 0.0,
+            "soft_downgrade_rate": 0.9833,
+            "teacher": "offline"
+          }
+        },
+        {
+          "stage": "4 Ground \u00b7 filters \u00b7 residual \u00b7 route",
+          "metrics": {
+            "entity_ground_coverage": 0.9939,
+            "price_parse_rate": 0.992,
+            "fuzzy_or_cosine_share": 0.0,
+            "hard_filter_exact_match": 0.0167,
+            "constraint_recall_hard_or_soft": 0.9812,
+            "exclude_exact_match": 0.9248,
+            "residual_exact_match": 0.9541,
+            "ranker_accuracy": 0.0501,
+            "routed_to_general_rate": 1.0,
+            "mean_ms_per_query_end_to_end": 4.429
+          }
+        },
+        {
+          "stage": "5 Catalog retrieval",
+          "metrics": {
+            "zero_result_rate_routed": 0.0,
+            "zero_result_rate_naive_keyword": 1.0,
+            "zero_result_rate_oracle": 0.5637,
+            "mean_matches": 146.6,
+            "precision_at_8_vs_oracle_constraints": 0.1882
+          }
+        }
+      ],
+      "examples": [
+        {
+          "query": "crimson maxi dress below 80 bucks without sleeveless",
+          "threshold": 1.0,
+          "teacher_mode": "offline",
+          "teacher_simulated": false,
+          "total_ms": 11.715,
+          "stages": [
+            {
+              "stage": "1 Normalize",
+              "ms": 0.039,
+              "output": {
+                "original": "crimson maxi dress below 80 bucks without sleeveless",
+                "normalized": "crimson maxi dress below 80 bucks without sleeveless",
+                "changed": false,
+                "tokens": 8
+              }
+            },
+            {
+              "stage": "2 Student inference",
+              "ms": 7.056,
+              "output": {
+                "backend": "onnx_gpu",
+                "vertical": "apparel_dresses",
+                "confidence": 1.0,
+                "top3": {
+                  "apparel_dresses": 1.0,
+                  "home_furniture": 0.0,
+                  "footwear_running": 0.0
+                },
+                "bio_tags": "crimson/B-COLOR maxi/B-CATEGORY dress/I-CATEGORY below/B-PRICE_EXPR 80/I-PRICE_EXPR bucks/I-PRICE_EXPR without/B-NEGATION sleeveless/I-NEGATION"
+              }
+            },
+            {
+              "stage": "3 Fallback decision",
+              "ms": 0.003,
+              "output": {
+                "threshold": 1.0,
+                "triggered": true,
+                "reasons": [
+                  "confidence 1.0000 < 1.0000",
+                  "hard filters downgraded to soft LTR boosts"
+                ],
+                "teacher": "offline",
+                "execution_path": "student_onnx_gpu",
+                "teacher_simulated": false
+              }
+            },
+            {
+              "stage": "4 Ground \u00b7 filters \u00b7 residual \u00b7 route",
+              "ms": 4.617,
+              "output": {
+                "entities": [
+                  {
+                    "label": "COLOR",
+                    "text": "crimson",
+                    "canonical": "Red"
+                  },
+                  {
+                    "label": "CATEGORY",
+                    "text": "maxi dress",
+                    "canonical": "Dresses"
+                  },
+                  {
+                    "label": "PRICE_EXPR",
+                    "text": "below 80 bucks",
+                    "canonical": {
+                      "price_max": 80.0
+                    }
+                  },
+                  {
+                    "label": "NEGATION",
+                    "text": "without sleeveless",
+                    "canonical": {
+                      "attribute": "sleeveless"
+                    }
+                  }
+                ],
+                "hard_filters": {},
+                "exclude_filters": {
+                  "attribute": [
+                    "sleeveless"
+                  ]
+                },
+                "soft_boosts": {
+                  "color": "Red",
+                  "category": "Dresses",
+                  "price_max": 80.0
+                },
+                "filter_mode": "soft_boost",
+                "residual_semantic_query": "maxi dress",
+                "intent_vertical": "apparel_dresses",
+                "routing_target": "ltr_general_v1"
+              }
+            },
+            {
+              "stage": "5 Catalog retrieval",
+              "ms": 0.346,
+              "output": {
+                "matched_routed": 139,
+                "matched_naive": 0,
+                "top_results": [
+                  "Reformation Midi Red Silk Dress ($44.99)",
+                  "Lulus Wrap Red Polyester Dress ($48.99)",
+                  "Anthropologie Slip Blue Linen Dress ($64.99)"
+                ]
+              }
+            }
+          ],
+          "result": {
+            "intent_vertical": "apparel_dresses",
+            "confidence": 1.0,
+            "routing_target": "ltr_general_v1",
+            "hard_filters": {},
+            "exclude_filters": {
+              "attribute": [
+                "sleeveless"
+              ]
+            },
+            "soft_boosts": {
+              "color": "Red",
+              "category": "Dresses",
+              "price_max": 80.0
+            },
+            "filter_mode": "soft_boost",
+            "residual_semantic_query": "maxi dress",
+            "execution_path": "student_onnx_gpu",
+            "matched_count": 139
+          },
+          "token_spans": [
+            {
+              "word": "crimson",
+              "tag": "B-COLOR",
+              "start": 0,
+              "end": 7
+            },
+            {
+              "word": "maxi",
+              "tag": "B-CATEGORY",
+              "start": 8,
+              "end": 12
+            },
+            {
+              "word": "dress",
+              "tag": "I-CATEGORY",
+              "start": 13,
+              "end": 18
+            },
+            {
+              "word": "below",
+              "tag": "B-PRICE_EXPR",
+              "start": 19,
+              "end": 24
+            },
+            {
+              "word": "80",
+              "tag": "I-PRICE_EXPR",
+              "start": 25,
+              "end": 27
+            },
+            {
+              "word": "bucks",
+              "tag": "I-PRICE_EXPR",
+              "start": 28,
+              "end": 33
+            },
+            {
+              "word": "without",
+              "tag": "B-NEGATION",
+              "start": 34,
+              "end": 41
+            },
+            {
+              "word": "sleeveless",
+              "tag": "I-NEGATION",
+              "start": 42,
+              "end": 52
+            }
+          ]
+        },
+        {
+          "query": "cerave fragrance free moisturizer between $10 and $25",
+          "threshold": 1.0,
+          "teacher_mode": "offline",
+          "teacher_simulated": false,
+          "total_ms": 6.959,
+          "stages": [
+            {
+              "stage": "1 Normalize",
+              "ms": 0.044,
+              "output": {
+                "original": "cerave fragrance free moisturizer between $10 and $25",
+                "normalized": "cerave fragrance free moisturizer between $10 and $25",
+                "changed": false,
+                "tokens": 8
+              }
+            },
+            {
+              "stage": "2 Student inference",
+              "ms": 6.331,
+              "output": {
+                "backend": "onnx_gpu",
+                "vertical": "beauty_skincare",
+                "confidence": 1.0,
+                "top3": {
+                  "beauty_skincare": 1.0,
+                  "electronics_audio": 0.0,
+                  "apparel_dresses": 0.0
+                },
+                "bio_tags": "cerave/B-BRAND moisturizer/B-CATEGORY between/B-PRICE_EXPR $10/I-PRICE_EXPR and/I-PRICE_EXPR $25/I-PRICE_EXPR"
+              }
+            },
+            {
+              "stage": "3 Fallback decision",
+              "ms": 0.002,
+              "output": {
+                "threshold": 1.0,
+                "triggered": true,
+                "reasons": [
+                  "confidence 1.0000 < 1.0000",
+                  "hard filters downgraded to soft LTR boosts"
+                ],
+                "teacher": "offline",
+                "execution_path": "student_onnx_gpu",
+                "teacher_simulated": false
+              }
+            },
+            {
+              "stage": "4 Ground \u00b7 filters \u00b7 residual \u00b7 route",
+              "ms": 0.582,
+              "output": {
+                "entities": [
+                  {
+                    "label": "BRAND",
+                    "text": "cerave",
+                    "canonical": "CeraVe"
+                  },
+                  {
+                    "label": "CATEGORY",
+                    "text": "moisturizer",
+                    "canonical": "Moisturizers"
+                  },
+                  {
+                    "label": "PRICE_EXPR",
+                    "text": "between $10 and $25",
+                    "canonical": {
+                      "price_min": 10.0,
+                      "price_max": 25.0
+                    }
+                  }
+                ],
+                "hard_filters": {},
+                "exclude_filters": {},
+                "soft_boosts": {
+                  "attribute": [
+                    "fragrance free"
+                  ],
+                  "brand": "CeraVe",
+                  "category": "Moisturizers",
+                  "price_min": 10.0,
+                  "price_max": 25.0
+                },
+                "filter_mode": "soft_boost",
+                "residual_semantic_query": "fragrance moisturizer",
+                "intent_vertical": "beauty_skincare",
+                "routing_target": "ltr_general_v1"
+              }
+            },
+            {
+              "stage": "5 Catalog retrieval",
+              "ms": 0.312,
+              "output": {
+                "matched_routed": 150,
+                "matched_naive": 0,
+                "top_results": [
+                  "CeraVe Brightening Yellow Plastic Sunscreen SPF 50 ($24.99)",
+                  "The Ordinary Hydrating Yellow Plastic Moisturizer ($49.99)",
+                  "Clinique Daily Yellow Plastic Moisturizer ($9.99)"
+                ]
+              }
+            }
+          ],
+          "result": {
+            "intent_vertical": "beauty_skincare",
+            "confidence": 1.0,
+            "routing_target": "ltr_general_v1",
+            "hard_filters": {},
+            "exclude_filters": {},
+            "soft_boosts": {
+              "attribute": [
+                "fragrance free"
+              ],
+              "brand": "CeraVe",
+              "category": "Moisturizers",
+              "price_min": 10.0,
+              "price_max": 25.0
+            },
+            "filter_mode": "soft_boost",
+            "residual_semantic_query": "fragrance moisturizer",
+            "execution_path": "student_onnx_gpu",
+            "matched_count": 150
+          },
+          "token_spans": [
+            {
+              "word": "cerave",
+              "tag": "B-BRAND",
+              "start": 0,
+              "end": 6
+            },
+            {
+              "word": "fragrance",
+              "tag": "O",
+              "start": 7,
+              "end": 16
+            },
+            {
+              "word": "free",
+              "tag": "O",
+              "start": 17,
+              "end": 21
+            },
+            {
+              "word": "moisturizer",
+              "tag": "B-CATEGORY",
+              "start": 22,
+              "end": 33
+            },
+            {
+              "word": "between",
+              "tag": "B-PRICE_EXPR",
+              "start": 34,
+              "end": 41
+            },
+            {
+              "word": "$10",
+              "tag": "I-PRICE_EXPR",
+              "start": 42,
+              "end": 45
+            },
+            {
+              "word": "and",
+              "tag": "I-PRICE_EXPR",
+              "start": 46,
+              "end": 49
+            },
+            {
+              "word": "$25",
+              "tag": "I-PRICE_EXPR",
+              "start": 50,
+              "end": 53
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "D \u00b7 General intent (no product category)",
+      "description": "Gifts, browsing and price/color-only queries have no category: routed to the general ranker, with any price/color kept as constraints.",
+      "threshold": 0.7,
+      "teacher": "offline",
+      "noise_p": 0.0,
+      "diagram": {
+        "mermaid": "flowchart LR\n  Q[\"Raw query\"]\n  N[\"1 Normalize<br/>case, spell, offsets\"]\n  S[\"2 Student<br/>DeBERTa-v3 + CRF\"]\n  V[\"vertical = general_fallback\"]\n  G[\"4 Ground price/color<br/>no category\"]\n  R[\"route ltr_general_v1\"]\n  C[\"5 Catalog\"]\n  Q --> N\n  N --> S\n  S --> V\n  V --> G\n  G --> R\n  R --> C",
+        "dot": "digraph G {\nrankdir=LR;\nnode [shape=box, style=\"rounded,filled\", fillcolor=\"#eef3fb\", color=\"#3b6fb6\", fontname=\"Helvetica\"];\nQ [label=\"Raw query\"];\nN [label=\"1 Normalize\\ncase, spell, offsets\"];\nS [label=\"2 Student\\nDeBERTa-v3 + CRF\"];\nV [label=\"vertical = general_fallback\"];\nG [label=\"4 Ground price/color\\nno category\"];\nR [label=\"route ltr_general_v1\"];\nC [label=\"5 Catalog\"];\nQ -> N;\nN -> S;\nS -> V;\nV -> G;\nG -> R;\nR -> C;\n}"
+      },
+      "population": 24,
+      "population_share": 0.0501,
+      "stages": [
+        {
+          "stage": "1 Normalize",
+          "metrics": {
+            "mean_ms_per_query": 0.033,
+            "tokens_corrected_rate": 0.0,
+            "offset_integrity": 1.0
+          }
+        },
+        {
+          "stage": "2 Student inference",
+          "metrics": {
+            "backend": "onnx_gpu",
+            "mean_ms_per_query_batched": 0.704,
+            "intent_accuracy": 1.0,
+            "entity_span_f1": 0.9333,
+            "mean_confidence": 0.983,
+            "share_below_0.70": 0.0
+          }
+        },
+        {
+          "stage": "3 Fallback decision",
+          "metrics": {
+            "trigger_rate": 0.0,
+            "by_confidence": 0.0,
+            "by_length_gt_18": 0.0,
+            "teacher_used_rate": 0.0,
+            "soft_downgrade_rate": 0.0,
+            "teacher": "offline"
+          }
+        },
+        {
+          "stage": "4 Ground \u00b7 filters \u00b7 residual \u00b7 route",
+          "metrics": {
+            "entity_ground_coverage": 0.875,
+            "price_parse_rate": 1.0,
+            "fuzzy_or_cosine_share": 0.0,
+            "hard_filter_exact_match": 1.0,
+            "constraint_recall_hard_or_soft": 1.0,
+            "exclude_exact_match": 1.0,
+            "residual_exact_match": 1.0,
+            "ranker_accuracy": 1.0,
+            "routed_to_general_rate": 1.0,
+            "mean_ms_per_query_end_to_end": 3.998
+          }
+        },
+        {
+          "stage": "5 Catalog retrieval",
+          "metrics": {
+            "zero_result_rate_routed": 0.0833,
+            "zero_result_rate_naive_keyword": 1.0,
+            "zero_result_rate_oracle": 0.0833,
+            "mean_matches": 60.8,
+            "precision_at_8_vs_oracle_constraints": 1.0
+          }
+        }
+      ],
+      "examples": [
+        {
+          "query": "gift for my mom",
+          "threshold": 0.7,
+          "teacher_mode": "offline",
+          "teacher_simulated": false,
+          "total_ms": 14.464,
+          "stages": [
+            {
+              "stage": "1 Normalize",
+              "ms": 0.039,
+              "output": {
+                "original": "gift for my mom",
+                "normalized": "gift for my mom",
+                "changed": false,
+                "tokens": 4
+              }
+            },
+            {
+              "stage": "2 Student inference",
+              "ms": 9.104,
+              "output": {
+                "backend": "onnx_gpu",
+                "vertical": "general_fallback",
+                "confidence": 0.9944,
+                "top3": {
+                  "general_fallback": 0.9944,
+                  "apparel_dresses": 0.0047,
+                  "home_furniture": 0.0007
+                },
+                "bio_tags": ""
+              }
+            },
+            {
+              "stage": "3 Fallback decision",
+              "ms": 0.0,
+              "output": {
+                "threshold": 0.7,
+                "triggered": false,
+                "reasons": [],
+                "teacher": "offline",
+                "execution_path": "student_onnx_gpu",
+                "teacher_simulated": false
+              }
+            },
+            {
+              "stage": "4 Ground \u00b7 filters \u00b7 residual \u00b7 route",
+              "ms": 5.321,
+              "output": {
+                "entities": [],
+                "hard_filters": {},
+                "exclude_filters": {},
+                "soft_boosts": {},
+                "filter_mode": "hard",
+                "residual_semantic_query": "gift mom",
+                "intent_vertical": "general_fallback",
+                "routing_target": "ltr_general_v1"
+              }
+            },
+            {
+              "stage": "5 Catalog retrieval",
+              "ms": 0.078,
+              "output": {
+                "matched_routed": 150,
+                "matched_naive": 0,
+                "top_results": [
+                  "Anthropologie Slip Blue Linen Dress ($64.99)",
+                  "Saucony Trail Red Leather Running Shoes ($119.99)",
+                  "Herman Miller Modern White Wood Table ($124.99)"
+                ]
+              }
+            }
+          ],
+          "result": {
+            "intent_vertical": "general_fallback",
+            "confidence": 0.9944,
+            "routing_target": "ltr_general_v1",
+            "hard_filters": {},
+            "exclude_filters": {},
+            "soft_boosts": {},
+            "filter_mode": "hard",
+            "residual_semantic_query": "gift mom",
+            "execution_path": "student_onnx_gpu",
+            "matched_count": 150
+          },
+          "token_spans": [
+            {
+              "word": "gift",
+              "tag": "O",
+              "start": 0,
+              "end": 4
+            },
+            {
+              "word": "for",
+              "tag": "O",
+              "start": 5,
+              "end": 8
+            },
+            {
+              "word": "my",
+              "tag": "O",
+              "start": 9,
+              "end": 11
+            },
+            {
+              "word": "mom",
+              "tag": "O",
+              "start": 12,
+              "end": 15
+            }
+          ]
+        },
+        {
+          "query": "gray things between $40 and $120",
+          "threshold": 0.7,
+          "teacher_mode": "offline",
+          "teacher_simulated": false,
+          "total_ms": 8.892,
+          "stages": [
+            {
+              "stage": "1 Normalize",
+              "ms": 0.074,
+              "output": {
+                "original": "gray things between $40 and $120",
+                "normalized": "gray things between $40 and $120",
+                "changed": false,
+                "tokens": 6
+              }
+            },
+            {
+              "stage": "2 Student inference",
+              "ms": 7.672,
+              "output": {
+                "backend": "onnx_gpu",
+                "vertical": "general_fallback",
+                "confidence": 1.0,
+                "top3": {
+                  "general_fallback": 1.0,
+                  "home_furniture": 0.0,
+                  "electronics_audio": 0.0
+                },
+                "bio_tags": "gray/B-COLOR between/B-PRICE_EXPR $40/I-PRICE_EXPR and/I-PRICE_EXPR $120/I-PRICE_EXPR"
+              }
+            },
+            {
+              "stage": "3 Fallback decision",
+              "ms": 0.0,
+              "output": {
+                "threshold": 0.7,
+                "triggered": false,
+                "reasons": [],
+                "teacher": "offline",
+                "execution_path": "student_onnx_gpu",
+                "teacher_simulated": false
+              }
+            },
+            {
+              "stage": "4 Ground \u00b7 filters \u00b7 residual \u00b7 route",
+              "ms": 1.146,
+              "output": {
+                "entities": [
+                  {
+                    "label": "COLOR",
+                    "text": "gray",
+                    "canonical": "Gray"
+                  },
+                  {
+                    "label": "PRICE_EXPR",
+                    "text": "between $40 and $120",
+                    "canonical": {
+                      "price_min": 40.0,
+                      "price_max": 120.0
+                    }
+                  }
+                ],
+                "hard_filters": {
+                  "color": "Gray",
+                  "price_min": 40.0,
+                  "price_max": 120.0
+                },
+                "exclude_filters": {},
+                "soft_boosts": {},
+                "filter_mode": "hard",
+                "residual_semantic_query": "",
+                "intent_vertical": "general_fallback",
+                "routing_target": "ltr_general_v1"
+              }
+            },
+            {
+              "stage": "5 Catalog retrieval",
+              "ms": 0.097,
+              "output": {
+                "matched_routed": 7,
+                "matched_naive": 0,
+                "top_results": [
+                  "Nike Trail Gray Polyester Running Shoes ($99.99)",
+                  "Lulus Maxi Gray Polyester Dress ($59.99)",
+                  "Nike Road Gray Mesh Running Shoes ($104.99)"
+                ]
+              }
+            }
+          ],
+          "result": {
+            "intent_vertical": "general_fallback",
+            "confidence": 1.0,
+            "routing_target": "ltr_general_v1",
+            "hard_filters": {
+              "color": "Gray",
+              "price_min": 40.0,
+              "price_max": 120.0
+            },
+            "exclude_filters": {},
+            "soft_boosts": {},
+            "filter_mode": "hard",
+            "residual_semantic_query": "",
+            "execution_path": "student_onnx_gpu",
+            "matched_count": 7
+          },
+          "token_spans": [
+            {
+              "word": "gray",
+              "tag": "B-COLOR",
+              "start": 0,
+              "end": 4
+            },
+            {
+              "word": "things",
+              "tag": "O",
+              "start": 5,
+              "end": 11
+            },
+            {
+              "word": "between",
+              "tag": "B-PRICE_EXPR",
+              "start": 12,
+              "end": 19
+            },
+            {
+              "word": "$40",
+              "tag": "I-PRICE_EXPR",
+              "start": 20,
+              "end": 23
+            },
+            {
+              "word": "and",
+              "tag": "I-PRICE_EXPR",
+              "start": 24,
+              "end": 27
+            },
+            {
+              "word": "$120",
+              "tag": "I-PRICE_EXPR",
+              "start": 28,
+              "end": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "E \u00b7 Noisy / typo queries",
+      "description": "Misspelled queries: the normalizer repairs long vocabulary words, the DeBERTa tokenizer + CRF absorb the rest, grounding uses fuzzy/cosine matching.",
+      "threshold": 0.7,
+      "teacher": "offline",
+      "noise_p": 0.5,
+      "diagram": {
+        "mermaid": "flowchart LR\n  Q[\"Typo query\"]\n  N[\"1 Normalize<br/>case, spell, offsets\"]\n  S[\"2 Student<br/>DeBERTa-v3 + CRF\"]\n  F[\"Fuzzy grounding<br/>rapidfuzz + TF-IDF cosine\"]\n  G[\"4 Filters + residual<br/>route\"]\n  C[\"5 Catalog\"]\n  Q --> N\n  N -->|\"repaired tokens\"| S\n  S --> F\n  F --> G\n  G --> C",
+        "dot": "digraph G {\nrankdir=LR;\nnode [shape=box, style=\"rounded,filled\", fillcolor=\"#eef3fb\", color=\"#3b6fb6\", fontname=\"Helvetica\"];\nQ [label=\"Typo query\"];\nN [label=\"1 Normalize\\ncase, spell, offsets\"];\nS [label=\"2 Student\\nDeBERTa-v3 + CRF\"];\nF [label=\"Fuzzy grounding\\nrapidfuzz + TF-IDF cosine\"];\nG [label=\"4 Filters + residual\\nroute\"];\nC [label=\"5 Catalog\"];\nQ -> N;\nN -> S [label=\"repaired tokens\", fontsize=10];\nS -> F;\nF -> G;\nG -> C;\n}"
+      },
+      "population": 479,
+      "population_share": 1.0,
+      "stages": [
+        {
+          "stage": "1 Normalize",
+          "metrics": {
+            "mean_ms_per_query": 0.067,
+            "tokens_corrected_rate": 0.7724,
+            "offset_integrity": 1.0
+          }
+        },
+        {
+          "stage": "2 Student inference",
+          "metrics": {
+            "backend": "onnx_gpu",
+            "mean_ms_per_query_batched": 0.764,
+            "intent_accuracy": 0.9958,
+            "entity_span_f1": 0.9523,
+            "mean_confidence": 0.9969,
+            "share_below_0.70": 0.0021
+          }
+        },
+        {
+          "stage": "3 Fallback decision",
+          "metrics": {
+            "trigger_rate": 0.0063,
+            "by_confidence": 0.0021,
+            "by_length_gt_18": 0.0042,
+            "teacher_used_rate": 0.0,
+            "soft_downgrade_rate": 0.0063,
+            "teacher": "offline"
+          }
+        },
+        {
+          "stage": "4 Ground \u00b7 filters \u00b7 residual \u00b7 route",
+          "metrics": {
+            "entity_ground_coverage": 0.9837,
+            "price_parse_rate": 0.992,
+            "fuzzy_or_cosine_share": 0.0094,
+            "hard_filter_exact_match": 0.9353,
+            "constraint_recall_hard_or_soft": 0.9764,
+            "exclude_exact_match": 0.9207,
+            "residual_exact_match": 0.7871,
+            "ranker_accuracy": 0.9958,
+            "routed_to_general_rate": 0.0522,
+            "mean_ms_per_query_end_to_end": 4.511
+          }
+        },
+        {
+          "stage": "5 Catalog retrieval",
+          "metrics": {
+            "zero_result_rate_routed": 0.547,
+            "zero_result_rate_naive_keyword": 1.0,
+            "zero_result_rate_oracle": 0.5637,
+            "mean_matches": 6.3,
+            "precision_at_8_vs_oracle_constraints": 0.9103
+          }
+        }
+      ],
+      "examples": [
+        {
+          "query": "burgandy sleevless dres between $30 and $60",
+          "threshold": 0.7,
+          "teacher_mode": "offline",
+          "teacher_simulated": false,
+          "total_ms": 7.573,
+          "stages": [
+            {
+              "stage": "1 Normalize",
+              "ms": 0.094,
+              "output": {
+                "original": "burgandy sleevless dres between $30 and $60",
+                "normalized": "burgundy sleeveless dres between $30 and $60",
+                "changed": true,
+                "tokens": 7
+              }
+            },
+            {
+              "stage": "2 Student inference",
+              "ms": 7.006,
+              "output": {
+                "backend": "onnx_gpu",
+                "vertical": "apparel_dresses",
+                "confidence": 0.9969,
+                "top3": {
+                  "apparel_dresses": 0.9969,
+                  "home_furniture": 0.002,
+                  "beauty_skincare": 0.0005
+                },
+                "bio_tags": "burgundy/B-COLOR dres/B-CATEGORY between/B-PRICE_EXPR $30/I-PRICE_EXPR and/I-PRICE_EXPR $60/I-PRICE_EXPR"
+              }
+            },
+            {
+              "stage": "3 Fallback decision",
+              "ms": 0.0,
+              "output": {
+                "threshold": 0.7,
+                "triggered": false,
+                "reasons": [],
+                "teacher": "offline",
+                "execution_path": "student_onnx_gpu",
+                "teacher_simulated": false
+              }
+            },
+            {
+              "stage": "4 Ground \u00b7 filters \u00b7 residual \u00b7 route",
+              "ms": 0.473,
+              "output": {
+                "entities": [
+                  {
+                    "label": "COLOR",
+                    "text": "burgundy",
+                    "canonical": "Red"
+                  },
+                  {
+                    "label": "CATEGORY",
+                    "text": "dres",
+                    "canonical": "Dresses"
+                  },
+                  {
+                    "label": "PRICE_EXPR",
+                    "text": "between $30 and $60",
+                    "canonical": {
+                      "price_min": 30.0,
+                      "price_max": 60.0
+                    }
+                  }
+                ],
+                "hard_filters": {
+                  "color": "Red",
+                  "category": "Dresses",
+                  "price_min": 30.0,
+                  "price_max": 60.0
+                },
+                "exclude_filters": {},
+                "soft_boosts": {
+                  "attribute": [
+                    "sleeveless"
+                  ]
+                },
+                "filter_mode": "hard",
+                "residual_semantic_query": "sleeveless dres",
+                "intent_vertical": "apparel_dresses",
+                "routing_target": "ltr_apparel_v2"
+              }
+            },
+            {
+              "stage": "5 Catalog retrieval",
+              "ms": 0.122,
+              "output": {
+                "matched_routed": 3,
+                "matched_naive": 0,
+                "top_results": [
+                  "Zara Maxi Red Cotton Dress ($39.99)",
+                  "Reformation Midi Red Silk Dress ($44.99)",
+                  "Lulus Wrap Red Polyester Dress ($48.99)"
+                ]
+              }
+            }
+          ],
+          "result": {
+            "intent_vertical": "apparel_dresses",
+            "confidence": 0.9969,
+            "routing_target": "ltr_apparel_v2",
+            "hard_filters": {
+              "color": "Red",
+              "category": "Dresses",
+              "price_min": 30.0,
+              "price_max": 60.0
+            },
+            "exclude_filters": {},
+            "soft_boosts": {
+              "attribute": [
+                "sleeveless"
+              ]
+            },
+            "filter_mode": "hard",
+            "residual_semantic_query": "sleeveless dres",
+            "execution_path": "student_onnx_gpu",
+            "matched_count": 3
+          },
+          "token_spans": [
+            {
+              "word": "burgundy",
+              "tag": "B-COLOR",
+              "start": 0,
+              "end": 8
+            },
+            {
+              "word": "sleeveless",
+              "tag": "O",
+              "start": 9,
+              "end": 19
+            },
+            {
+              "word": "dres",
+              "tag": "B-CATEGORY",
+              "start": 20,
+              "end": 24
+            },
+            {
+              "word": "between",
+              "tag": "B-PRICE_EXPR",
+              "start": 25,
+              "end": 32
+            },
+            {
+              "word": "$30",
+              "tag": "I-PRICE_EXPR",
+              "start": 33,
+              "end": 36
+            },
+            {
+              "word": "and",
+              "tag": "I-PRICE_EXPR",
+              "start": 37,
+              "end": 40
+            },
+            {
+              "word": "$60",
+              "tag": "I-PRICE_EXPR",
+              "start": 41,
+              "end": 44
+            }
+          ]
+        },
+        {
+          "query": "wireles noise cancelling headfones not sonny",
+          "threshold": 0.7,
+          "teacher_mode": "offline",
+          "teacher_simulated": false,
+          "total_ms": 9.043,
+          "stages": [
+            {
+              "stage": "1 Normalize",
+              "ms": 0.115,
+              "output": {
+                "original": "wireles noise cancelling headfones not sonny",
+                "normalized": "wireless noise canceling headphones not sonny",
+                "changed": true,
+                "tokens": 6
+              }
+            },
+            {
+              "stage": "2 Student inference",
+              "ms": 6.266,
+              "output": {
+                "backend": "onnx_gpu",
+                "vertical": "electronics_audio",
+                "confidence": 1.0,
+                "top3": {
+                  "electronics_audio": 1.0,
+                  "footwear_running": 0.0,
+                  "beauty_skincare": 0.0
+                },
+                "bio_tags": "headphones/B-CATEGORY not/B-NEGATION sonny/I-NEGATION"
+              }
+            },
+            {
+              "stage": "3 Fallback decision",
+              "ms": 0.0,
+              "output": {
+                "threshold": 0.7,
+                "triggered": false,
+                "reasons": [],
+                "teacher": "offline",
+                "execution_path": "student_onnx_gpu",
+                "teacher_simulated": false
+              }
+            },
+            {
+              "stage": "4 Ground \u00b7 filters \u00b7 residual \u00b7 route",
+              "ms": 2.662,
+              "output": {
+                "entities": [
+                  {
+                    "label": "CATEGORY",
+                    "text": "headphones",
+                    "canonical": "Headphones"
+                  },
+                  {
+                    "label": "NEGATION",
+                    "text": "not sonny",
+                    "canonical": {
+                      "brand": "Sony"
+                    }
+                  }
+                ],
+                "hard_filters": {
+                  "category": "Headphones"
+                },
+                "exclude_filters": {
+                  "brand": [
+                    "Sony"
+                  ]
+                },
+                "soft_boosts": {
+                  "attribute": [
+                    "wireless",
+                    "noise canceling"
+                  ]
+                },
+                "filter_mode": "hard",
+                "residual_semantic_query": "wireless noise canceling headphones",
+                "intent_vertical": "electronics_audio",
+                "routing_target": "ltr_electronics_v3"
+              }
+            },
+            {
+              "stage": "5 Catalog retrieval",
+              "ms": 0.14,
+              "output": {
+                "matched_routed": 16,
+                "matched_naive": 0,
+                "top_results": [
+                  "JBL Air Blue Plastic Headphones ($79.99)",
+                  "Sennheiser Studio Gray Metal Headphones ($119.99)",
+                  "Bose Pro Black Plastic Headphones ($129.99)"
+                ]
+              }
+            }
+          ],
+          "result": {
+            "intent_vertical": "electronics_audio",
+            "confidence": 1.0,
+            "routing_target": "ltr_electronics_v3",
+            "hard_filters": {
+              "category": "Headphones"
+            },
+            "exclude_filters": {
+              "brand": [
+                "Sony"
+              ]
+            },
+            "soft_boosts": {
+              "attribute": [
+                "wireless",
+                "noise canceling"
+              ]
+            },
+            "filter_mode": "hard",
+            "residual_semantic_query": "wireless noise canceling headphones",
+            "execution_path": "student_onnx_gpu",
+            "matched_count": 16
+          },
+          "token_spans": [
+            {
+              "word": "wireless",
+              "tag": "O",
+              "start": 0,
+              "end": 8
+            },
+            {
+              "word": "noise",
+              "tag": "O",
+              "start": 9,
+              "end": 14
+            },
+            {
+              "word": "canceling",
+              "tag": "O",
+              "start": 15,
+              "end": 24
+            },
+            {
+              "word": "headphones",
+              "tag": "B-CATEGORY",
+              "start": 25,
+              "end": 35
+            },
+            {
+              "word": "not",
+              "tag": "B-NEGATION",
+              "start": 36,
+              "end": 39
+            },
+            {
+              "word": "sonny",
+              "tag": "I-NEGATION",
+              "start": 40,
+              "end": 45
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
