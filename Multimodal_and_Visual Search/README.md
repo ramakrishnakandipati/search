@@ -6,6 +6,50 @@ End-to-end multimodal product retrieval for e-commerce: **image→image**, **tex
 
 ## Architecture
 
+The system has an **offline build path** (create data, embeddings, indices, a trained combiner, metrics) and an **online request path** (one query in, ranked SKUs and per-stage timings out). Both share the same encoder, index and re-ranker code in `src/`.
+
+### System architecture (components and who talks to whom)
+```mermaid
+flowchart TB
+  subgraph Clients
+    UI[Streamlit workbench<br/>6 tabs]
+    CURL[curl / any HTTP client]
+  end
+  subgraph Service[Serving layer]
+    API[Flask API + Flasgger<br/>/apidocs]
+    ENG[SearchEngine<br/>image / text / composed / upsert]
+  end
+  subgraph Models[GPU models]
+    SIG[SigLIP so400m-384<br/>1152-d, bf16]
+    OCL[OpenCLIP ViT-L-14<br/>768-d, benchmark only]
+    CMB[CombinerNet<br/>14.6M params]
+  end
+  subgraph Ext[Local VLM]
+    VLM[Qwen3-VL-30B-A3B<br/>LM Studio :1234]
+    FB[SigLIP probe + regex<br/>offline fallback]
+  end
+  subgraph Store[Index and ranking]
+    FAISS[FAISS HNSW<br/>top-50 candidates]
+    FLT[Hard filters]
+    RR[Re-ranker]
+  end
+  subgraph Art[outputs/]
+    DATA[(data, indices, models,<br/>metrics, plots, screenshots)]
+  end
+  UI -->|direct import or REST| ENG
+  UI --> API
+  CURL --> API --> ENG
+  ENG --> SIG
+  ENG --> CMB
+  ENG -->|vlm_guided| VLM
+  VLM -.unreachable.-> FB
+  ENG --> FAISS --> FLT --> RR --> ENG
+  OCL -.benchmark.-> FAISS
+  FAISS <--> DATA
+  CMB <--> DATA
+```
+
+### Query-time architecture (what happens to one request)
 ```mermaid
 flowchart LR
   subgraph Q[Query]
@@ -28,6 +72,93 @@ flowchart LR
   RR --> OUT[Top-K SKUs + latency breakdown]
   OC[OpenCLIP ViT-L-14<br/>benchmark only] -.-> ANN
 ```
+
+### Offline build pipeline (`python run_pipeline.py`)
+```mermaid
+flowchart LR
+  A[1 Generate<br/>540 SKUs + 120 queries] --> B[2 Encode<br/>SigLIP + OpenCLIP<br/>disk cache]
+  B --> C[3 Index<br/>FAISS HNSW x2]
+  B --> D[4 Train CombinerNet<br/>held-out groups excluded]
+  C --> E[5 Evaluate<br/>all modes, 120 queries]
+  D --> E
+  E --> F[6 Plots + metrics<br/>outputs/]
+```
+| Step | What happens | Output |
+|---|---|---|
+| 1 Generate | Pillow renders 384x384 images for 540 SKUs (6 categories x 2 silhouettes x 3 materials x colours/patterns); builds 40 image, 40 text, 40 composed queries with ground truth | `outputs/data/{catalog.parquet, images/, queries.json}` |
+| 2 Encode | SigLIP (1152-d) and OpenCLIP (768-d) image embeddings, bf16 autocast, batch 32, L2-normalised, cached by file hash | `outputs/cache/*.npy` |
+| 3 Index | `IndexHNSWFlat` (M=32, efConstruction=200, efSearch=128, inner product) per encoder; metadata parquet; `id_map.json` | `outputs/indices/*.faiss` |
+| 4 Train | CombinerNet with InfoNCE over the train-pool catalog; 36 (category, silhouette, material) groups split 27 train / 9 held-out | `outputs/models/cir_combiner_best.pt`, `model_metadata.json` |
+| 5 Evaluate | Recall@1/5/10, MRR@10, NDCG@10, attribute accuracy, p50/p95 latency per config | `outputs/metrics/evaluation_summary.json`, `model_comparison.csv` |
+| 6 Plot | Recall, latency breakdown, training loss, UMAP latent space | `outputs/plots/*.png` |
+
+### Online request flow, step by step
+Every search is **encode -> (reason / fuse, composed only) -> ANN -> hard filters -> re-rank**. The modes differ only in the middle.
+
+| # | Stage | Image -> Image | Text -> Image | Composed (image + modifier) |
+|---|---|---|---|---|
+| 1 | Encode | SigLIP image tower -> 1152-d unit vector | SigLIP text tower -> 1152-d | SigLIP image tower on the reference photo |
+| 2 | Reason / fuse | - | - | one of three engines (below) builds the search vector and, for the VLM, the filters |
+| 3 | ANN retrieval | top-50 by inner product (HNSW) | same | same, with the fused vector |
+| 4 | Hard filters | in-stock (+ category / colour / price if given) | same | price from the modifier; VLM adds category + colour (guarded) |
+| 5 | Re-rank | cosine + margin/stock tie-breakers | (1-0.35)*cos + 0.35*sigmoid(text,image) + tie-breakers | cosine + tie-breakers (cross-modal weight 0) |
+| 6 | Output | top-K cards, scores, ms per stage | same | + VLM analysis, caption, applied filters |
+
+Why the stages are separate: business rules are exact and cheap (a mask over metadata after ANN, over-fetching until K results survive); semantics are approximate and costly. Keeping them apart lets the flow report say *which stage* lost a target.
+
+#### Stage diagrams
+**Stage 1 - Encode**
+```mermaid
+flowchart LR
+  I[PIL image or text] --> P[Processor<br/>resize 384 / tokenise]
+  P --> M[SigLIP tower<br/>bf16 autocast]
+  M --> N[L2 normalise]
+  N --> C{cached?}
+  C -->|image file hash| D[(outputs/cache)]
+  C --> V[unit vector 1152-d]
+```
+**Stage 2 - Reason / fuse (composed only)**
+```mermaid
+flowchart TD
+  X[reference image + modifier text] --> M{fusion_mode}
+  M -->|vlm_guided| V[Qwen3-VL JSON:<br/>category, colour, material, caption, filters]
+  V -->|valid| G[Guard rails:<br/>probe vs VLM category,<br/>material only if user named it]
+  V -.down / invalid x2.-> FB[SigLIP probe + regex]
+  G --> Q1[q = norm alpha*z_img + beta*z_caption]
+  FB --> Q1
+  M -->|combiner_mlp| Q2[q = CombinerNet z_img, z_text]
+  M -->|vector_arithmetic| Q3[q = norm alpha*z_img + beta*z_target - gamma*z_source]
+  Q1 --> OUT[search vector + filters]
+  Q2 --> OUT
+  Q3 --> OUT
+```
+**Stage 3-4 - ANN, then hard filters**
+```mermaid
+flowchart LR
+  Q[search vector] --> H[HNSW search<br/>top-50]
+  H --> F{filters<br/>stock, category, colour,<br/>material, max_price}
+  F -->|pool >= K| P[pool]
+  F -->|pool < K| O[over-fetch, widen k] --> H
+```
+**Stage 5 - Re-rank**
+```mermaid
+flowchart LR
+  P[pool + cosine scores] --> S["score = (1-w)*cos + w*sigmoid(scale*cos+bias)<br/>+ 0.01*margin - 0.02*out_of_stock"]
+  S --> T[sort, take top-K]
+  T --> R[results + per-stage ms]
+```
+
+### The three composed engines
+| Engine | How it builds the query | Needs | Strength | Weakness |
+|---|---|---|---|---|
+| `vlm_guided` | Qwen3-VL reads photo + modifier, returns JSON (attributes, target caption, hard filters); query = norm(alpha*z_img + beta*z_caption) | local VLM server | interpretable; filters guard intent | slowest (~1.3 s); filters can drop the target |
+| `combiner_mlp` | residual MLP: out = norm(img + gate*delta(img, txt) + W*txt), trained with InfoNCE | training triplets (5,249) | most accurate, ms-level | only learns the task family it was trained on |
+| `vector_arithmetic` | norm(alpha*z_img + beta*z_target - gamma*z_source), SLERP helper | nothing | training-free baseline | reference colour still dominates the image vector |
+
+### Guard rails and fallbacks
+* The VLM once labelled a compact loveseat an "armchair" (hard category filter removed the target) and added a "fabric" material filter nobody asked for. Fix: the SigLIP zero-shot probe overrides a disagreeing VLM category, and material is a hard filter only if the modifier names a material (vlm_guided Recall@10 0.50 -> 0.90). In flow C the guard fired on 0.725 of queries.
+* Failure ladder: valid JSON -> one stricter retry -> SigLIP probe + regex (response carries `source=fallback` and the reason). Flow D exercises this real path.
+* faiss-gpu has no Windows wheel, so `IndexHNSWFlat` on CPU is the real path here; the GPU flat index is guarded.
 
 ## Layout
 ```
@@ -111,7 +242,7 @@ curl localhost:5055/api/v1/flows         # saved end-to-end flows report (404 un
 Add `?include_vectors=1` to a search to also receive the query/text/fused embeddings (used by the UI's latent-space tab).
 
 ## Results (120 benchmark queries, 540 SKUs, RTX 3090)
-Relevance = hit-rate style Recall@K (any relevant SKU in top-K); MRR/NDCG@10 binary relevance; attribute accuracy = fraction of expected attributes matched by the top-1.
+Relevance = hit-rate style Recall@K (any relevant SKU in top-K); MRR/NDCG@10 binary relevance; attribute accuracy = fraction of expected attributes matched by the top-1. Metrics come at three levels: **overall** (this table), **flow** (scorecard under *End-to-end flows*) and **stage** (inside each flow, plus the stage table under *Model comparison in detail*). This table runs all 120 queries without the in-stock rule; the flows use the in-stock rule for A/B, so their numbers differ slightly.
 
 | Group | Config | R@1 | R@5 | R@10 | MRR@10 | NDCG@10 | Attr.acc | p50 ms | p95 ms |
 |---|---|---|---|---|---|---|---|---|---|
@@ -132,6 +263,77 @@ Honest reading:
 * **Re-ranker tuning (a real bug found while building the flows).** With the first-draft weights the re-ranker *lowered* composed Recall@1 by 0.17-0.375 versus the raw ANN order: a generic target caption ("a navy blue sofa") scored by the SigLIP sigmoid outvoted the fused image similarity, and the margin/stock terms were larger than the similarity gaps between near-twin SKUs. `scripts/sweep_rerank.py` swept margin ∈ {0, .01, .05}, stock penalty ∈ {0, .02, .5}, text cross-weight ∈ {0, .2, .35}, composed cross-weight ∈ {0, .1, .35}. Chosen defaults: margin 0.01, stock penalty 0.02, cross-modal weight 0.35 for **text** queries and **0** for composed (vector_arithmetic R@1 with 0 / 0.1 / 0.35 = 0.55 / 0.375 / 0.175). Caveat: the benchmark doubles as the tuning set (small grid, 40 queries per task), so treat the absolute numbers as optimistic.
 
 Plots: `outputs/plots/{recall_at_k,latency_breakdown,training_loss,latent_space_umap,flows_overview}.png`. Screenshots: `outputs/screenshots/` (see [Streamlit](#streamlit-workbench)).
+
+## Model comparison in detail
+### Model inventory
+| Model / engine | Role | Params | Dim | Precision / device | Trained here | Flows |
+|---|---|---|---|---|---|---|
+| SigLIP so400m-patch14-384 | primary encoder (sigmoid loss) | 878 M | 1152 | bf16, GPU (~1.66 GB) | no | A-G |
+| OpenCLIP ViT-L-14 laion2b | benchmark encoder (softmax loss) | 428 M | 768 | autocast, GPU (~1.59 GB) | no | A, B (benchmark) |
+| CombinerNet | residual composed-retrieval net | 14.61 M | 1152 | bf16, GPU | yes (InfoNCE, ~15 s) | E |
+| Qwen3-VL-30B-A3B-Instruct | local VLM (reads image + modifier, writes JSON) | 30 B (MoE, ~3 B active) | - | LM Studio :1234 | no | C |
+| SigLIP probe + regex | offline fallback / guard | reuses SigLIP | - | GPU + CPU | no | D, F, guard in C |
+| vector arithmetic (+SLERP) | training-free composed baseline | 0 | - | NumPy | no | F |
+| FAISS HNSW | ANN candidates | - | - | faiss-cpu 1.16 | built | A-G |
+| Re-ranker | cosine / sigmoid + margin / stock | 4 weights | - | NumPy | tuned by sweep | A-G |
+
+### Encoders on the same flows (A: in-stock image->image n=32, B: in-stock text->image n=36)
+| Flow | Encoder | ANN R@50 | R@1 | R@5 | R@10 | MRR@10 | NDCG@10 | Attr.acc | p50 ms | encode ms |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A | SigLIP | 1.00 | 0.781 | 0.969 | 1.000 | 0.864 | 0.898 | 0.938 | 27 | 24.4 |
+| A | OpenCLIP | 1.00 | 0.875 | 1.000 | 1.000 | 0.938 | 0.954 | 0.969 | 18 | 16.4 |
+| B | SigLIP | 1.00 | 0.389 | 0.833 | 0.972 | 0.561 | 0.660 | 0.771 | 14 | 12.5 |
+| B | OpenCLIP | 0.97 | 0.611 | 0.944 | 0.944 | 0.746 | 0.796 | 0.861 | 9 | 7.6 |
+
+| Property | SigLIP | OpenCLIP |
+|---|---|---|
+| Training loss | pairwise sigmoid (each pair is an independent yes/no) | softmax InfoNCE over the batch |
+| Image throughput (GPU, batch 32) | 48.5 img/s | 107.9 img/s |
+| Text throughput | 620 texts/s | 3153 texts/s |
+| Input resolution | 384 px | 224 px |
+| Calibrated match score | yes (sigmoid(scale*cos+bias), used by re-ranker) | no |
+
+**Reading.** OpenCLIP wins Recall@1 on both tasks (+0.09 image, +0.22 text), is about 2x faster and half the size, so SigLIP's claimed attribute-binding advantage did not appear on flat procedural renders. SigLIP is better at text->image Recall@10 (0.972 vs 0.944) and candidate recall@50 (1.00 vs 0.97). It stays the primary model because the sigmoid score, the zero-shot probe and the fusion engines all live in its space. Encoding dominates latency for both; ANN + filters + re-rank together cost under 2 ms.
+
+### Composed engines (same 40 queries, encoder and index; only the fusion differs)
+| Engine | R@1 | R@5 | R@10 | MRR@10 | NDCG@10 | Attr.acc | p50 ms | p95 ms |
+|---|---|---|---|---|---|---|---|---|
+| image only (modifier ignored, floor) | 0.000 | 0.075 | 0.225 | 0.043 | 0.084 | 0.731 | 25 | 27 |
+| vlm_guided (live Qwen3-VL) | 0.450 | 0.900 | 0.900 | 0.646 | 0.711 | 0.825 | 1311 | 1551 |
+| vlm_guided (VLM offline fallback) | 0.550 | 0.875 | 0.900 | 0.694 | 0.746 | 0.856 | 37 | 72 |
+| combiner_mlp | 0.725 | 1.000 | 1.000 | 0.863 | 0.898 | 0.931 | 36 | 55 |
+| vector_arithmetic | 0.550 | 0.875 | 0.950 | 0.682 | 0.748 | 0.875 | 34 | 41 |
+
+**Reading.** Ignoring the modifier scores Recall@1 = 0.000 (the nearest neighbour is the reference itself), so every engine adds real value. CombinerNet is best on every column and runs in ~36 ms but needs labelled triplets. The offline fallback (0.550 R@1) beats the live VLM (0.450): on these renders the SigLIP probe names category and colour almost perfectly, while the VLM's richer reading adds filter errors (target kept after filters: 0.900 vs 0.900). On real photographs this ordering may reverse.
+
+### Model x flow matrix (Recall@1 / Recall@10, p50 ms)
+| Model / engine | A img->img | B text->img | C live VLM | D VLM off | E combiner | F arithmetic | G cold start |
+|---|---|---|---|---|---|---|---|
+| SigLIP + FAISS + re-rank | 0.781 / 1.000, 27 ms | 0.389 / 0.972, 14 ms | - | - | - | - | 0.700 / 1.000, 71 ms |
+| OpenCLIP (benchmark) | 0.875 / 1.000, 18 ms | 0.611 / 0.944, 9 ms | - | - | - | - | - |
+| vlm_guided, live Qwen3-VL | - | - | 0.450 / 0.900, 1311 ms | - | - | - | - |
+| vlm_guided, fallback | - | - | - | 0.550 / 0.900, 37 ms | - | - | - |
+| combiner_mlp | - | - | - | - | 0.725 / 1.000, 36 ms | - | - |
+| vector_arithmetic | - | - | - | - | - | 0.550 / 0.950, 34 ms | - |
+
+### Stage-level metrics across flows
+| Stage metric | A | B | C | D | E | F | G |
+|---|---|---|---|---|---|---|---|
+| Encode p50 (ms) | 20.400 | 12.300 | 26.400 | 20.700 | 20.400 | 20.200 | 20.700 |
+| Reason / fuse p50 (ms) | - | - | 1283.700 | 14.400 | 14.700 | 12.900 | - |
+| ANN candidate recall@50 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | - |
+| Filters: target kept rate | 1.000 | 1.000 | 0.900 | 0.900 | 1.000 | 1.000 | - |
+| Filters: mean pool size | 50.000 | 50.000 | 9.500 | 9.500 | 50.000 | 50.000 | - |
+| Re-rank: R@1 before | 0.781 | 0.333 | 0.500 | 0.525 | 0.650 | 0.525 | - |
+| Re-rank: R@1 after | 0.781 | 0.389 | 0.450 | 0.550 | 0.725 | 0.550 | 0.700 |
+| Re-rank: uplift in R@1 | 0.000 | 0.056 | -0.050 | 0.025 | 0.075 | 0.025 | - |
+
+Reasoning-stage quality for the composed flows: category identified correctly C 0.825 / D 0.900; target-colour filter correct C 1.000 / D 1.000; guard-rail override rate in C 0.725; fused query prefers the target over the reference C 0.475 / D 0.500 / E 1.000 / F 0.850.
+
+**How to read the stage table.** Candidate recall@50 is the ceiling for everything after it: it is 1.0 in every retrieval flow, so no target is lost by the encoder or ANN on a 540-item catalog. A target-kept rate below 1.0 (0.90 in C and D) points at the hard filters, not the encoder. Re-rank uplift is R@1(final) minus R@1(raw ANN order): after the weight sweep it is small (-0.05 to +0.075), meaning the business terms no longer override relevance. Latency is dominated by encoding except in flow C, where the VLM call is ~97 % of the 1311 ms.
+
+See also the 67-slide deck in [`presentation/`](presentation/README.md), which presents the same tables with charts.
+
 
 ## Streamlit workbench
 Six tabs; the sidebar switches between the in-process engine and the Flask REST API, and sets fusion mode, top-K and filters.
@@ -162,6 +364,19 @@ flowchart TD
   M -- "vector_arithmetic" --> F["Flow F"]
   N["20 held-out SKUs re-added live"] --> G["Flow G: cold-start"]
 ```
+### The seven flows at a glance (step by step)
+| Flow | Query | Steps (stage 1 -> 5) | What it proves |
+|---|---|---|---|
+| A | noisy crop of a catalog image | encode image -> ANN top-50 -> in-stock filter -> re-rank | exact-item recovery under noise |
+| B | templated description | encode text -> ANN -> in-stock filter -> re-rank with sigmoid text/image match | cross-modal retrieval |
+| C | image + "in <colour> [under $N]" | encode ref -> **live Qwen3-VL** caption + filters (guarded) -> ANN -> filters -> re-rank | VLM-guided composed search |
+| D | same as C | encode ref -> **VLM unreachable: SigLIP probe + regex** -> ANN -> filters -> re-rank | real fallback keeps answering |
+| E | same as C | encode ref -> **CombinerNet** -> ANN -> price filter -> re-rank | learned fusion (best, fastest) |
+| F | same as C | encode ref -> **vector arithmetic** -> ANN -> price filter -> re-rank | training-free fusion |
+| G | noisy crop of a just-onboarded SKU | encode -> append to FAISS + metadata -> persist -> retrieve | cold-start SKU is searchable immediately |
+
+The scorecard and per-stage tables below are regenerated by `python -m src.flows --readme`; the model comparison above by `python scripts/compare_models.py` followed by `python scripts/_readme_sections.py`.
+
 Flows A/B use the in-stock hard rule, so they are scored against the in-stock subset of ground truth (n = 32 / 36). Flows C-F run the same 40 composed queries; G removes 20 SKUs from a copy of the index, upserts them as new in-stock items and queries each with a noisy crop.
 
 <!-- FLOWS:START -->
