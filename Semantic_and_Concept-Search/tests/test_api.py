@@ -66,3 +66,11 @@ def test_logs_and_index_build_validation(client):
 def test_swagger(client):
     assert client.get("/apispec_1.json").status_code == 200
     assert client.get("/apidocs/").status_code == 200
+
+
+def test_flow_report(client):
+    j = client.get("/api/v1/flow").get_json()
+    assert len(j["stages"]) == 7
+    for k in ("1_data", "2_enrichment", "4_parse", "5_retrieval"):
+        assert len(j["stages"][k]["examples"]) >= 2, k
+    assert "BGE-large Dense" in j["stages"]["7_evaluation"]["metrics"]["current"]

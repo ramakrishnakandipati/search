@@ -225,6 +225,18 @@ def create_app() -> Flask:
         h = pipe().train(**req.model_dump())
         return jsonify({k: h.get(k) for k in ("baseline_val_mrr", "final_val_mrr", "accepted", "saved_to", "seconds", "config")})
 
+    @app.get("/api/v1/flow")
+    def flow():
+        """(Extra) End-to-end flow report: per-stage metrics and worked examples (cached unless refresh=1).
+        ---
+        tags: [Evaluation]
+        parameters:
+          - {in: query, name: refresh, type: integer, enum: [0, 1], default: 0}
+        responses:
+          200: {description: Stage metrics and examples}
+        """
+        return jsonify(pipe().flow_report(refresh=request.args.get("refresh") in ("1", "true")))
+
     @app.get("/api/v1/logs")
     def logs():
         """(Extra) Tail a log file from outputs/logs.

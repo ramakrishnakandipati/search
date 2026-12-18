@@ -1,0 +1,662 @@
+{
+  "generated_at": "2026-12-18T09:35:15",
+  "stages": {
+    "1_data": {
+      "metrics": {
+        "products": 500,
+        "categories": {
+          "Camping Gear": 83,
+          "Recovery Footwear": 83,
+          "Trail Running": 83,
+          "Hiking Boots": 84,
+          "Road Running": 83,
+          "Waterproof Outerwear": 84
+        },
+        "eval_queries": 60,
+        "val_queries": 25,
+        "max_title_overlap_tokens": 0,
+        "in_stock_pct": 88.8,
+        "waterproof_pct": 40.6,
+        "price_min": 22.0,
+        "price_max": 611.27
+      },
+      "examples": [
+        {
+          "query": "footwear for muddy trails",
+          "target_title": "Salomon Speedcross 6 Trail Running Shoes",
+          "target_sku": "SKU-0025",
+          "overlap_tokens": 0,
+          "raw_description": "Aggressive multi-directional 5 mm Contagrip lugs and a Quicklace system for a locked-in fit on soft, loose surfaces. 10 mm drop, 300 g."
+        },
+        {
+          "query": "jacket that keeps me dry in a downpour",
+          "target_title": "Arc'teryx Beta AR GORE-TEX Shell",
+          "target_sku": "SKU-0491",
+          "overlap_tokens": 0,
+          "raw_description": "Three-layer GORE-TEX PRO membrane with helmet-compatible StormHood for all-round alpine protection."
+        }
+      ]
+    },
+    "2_enrichment": {
+      "metrics": {
+        "records": 500,
+        "source_counts": {
+          "fallback": 500
+        },
+        "avg_use_cases": 4.38,
+        "avg_terrain_contexts": 2.98,
+        "avg_buyer_synonyms": 9.34,
+        "mean_cosine_before": 0.3595,
+        "mean_cosine_after": 0.4262,
+        "queries_improved_pct": 81.7
+      },
+      "examples": [
+        {
+          "title": "Salomon Speedcross 6 Trail Running Shoes",
+          "source": "fallback",
+          "before": "Salomon Speedcross 6 Trail Running Shoes. Aggressive multi-directional 5 mm Contagrip lugs and a Quicklace system for a locked-in fit on soft, loose surfaces. 10 mm drop, 300 g. Category: Trail Running. Terrain: soft ground. Weight: 192 g | Drop: 12 mm | Stack: 26 mm | Upper: knit",
+          "after": "Salomon Speedcross 6 Trail Running Shoes. Aggressive multi-directional 5 mm Contagrip lugs and a Quicklace system for a locked-in fit on soft, loose surfaces. 10 mm drop, 300 g. Best for: grip on slippery ground; keeps you from sliding on wet surfaces; comfort over long distances; reduces impact on joints; keeps feet or body cool. Terrain and conditions: soft wet earth; boggy terrain; slippery turf; loose ground. Shoppers also call it: trail sneakers, off-road runners, dirt-path footwear, mountain running kicks, grippy, traction, sure-footed, cushy, plush, soft landing.",
+          "buyer_synonyms": [
+            "trail sneakers",
+            "off-road runners",
+            "dirt-path footwear",
+            "mountain running kicks",
+            "grippy",
+            "traction",
+            "sure-footed",
+            "cushy",
+            "plush",
+            "soft landing"
+          ],
+          "query": "footwear for muddy trails",
+          "cosine_before": 0.3589,
+          "cosine_after": 0.4078
+        },
+        {
+          "title": "Arc'teryx Beta AR GORE-TEX Shell",
+          "source": "fallback",
+          "before": "Arc'teryx Beta AR GORE-TEX Shell. Three-layer GORE-TEX PRO membrane with helmet-compatible StormHood for all-round alpine protection. Category: Waterproof Outerwear. Terrain: alpine. Weight: 220 g | Membrane: GORE-TEX | Hydrostatic head: 28k mm",
+          "after": "Arc'teryx Beta AR GORE-TEX Shell. Three-layer GORE-TEX PRO membrane with helmet-compatible StormHood for all-round alpine protection. Best for: stay dry when it rains; keeps water out; stay dry in wet weather. Terrain and conditions: high mountains; snow and ice; summit days. Shoppers also call it: rain coat, storm layer, wet-weather jacket, foul-weather outer layer, rainproof, weatherproof, water-resistant, stormproof, waterproof, rain-ready.",
+          "buyer_synonyms": [
+            "rain coat",
+            "storm layer",
+            "wet-weather jacket",
+            "foul-weather outer layer",
+            "rainproof",
+            "weatherproof",
+            "water-resistant",
+            "stormproof",
+            "waterproof",
+            "rain-ready"
+          ],
+          "query": "jacket that keeps me dry in a downpour",
+          "cosine_before": 0.2892,
+          "cosine_after": 0.3453
+        }
+      ]
+    },
+    "3_index": {
+      "metrics": {
+        "M": 32,
+        "efConstruction": 200,
+        "efSearch": 64,
+        "ntotal": 500,
+        "dim": 1024,
+        "metric": "inner_product",
+        "build_seconds": 0.062,
+        "encode_seconds": 0.95,
+        "dtype": "bfloat16",
+        "gpu_index": false,
+        "encoder": "D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Semantic_and_Concept-Search\\outputs\\models\\bge-large-finetuned",
+        "device": "cuda",
+        "self_recall@1": 1.0,
+        "index_file_mb": 2.08,
+        "vram_mb": 639.6
+      },
+      "examples": [
+        {
+          "title": "Salomon Speedcross 6 Trail Running Shoes",
+          "embedding_head": [
+            0.0444,
+            0.0388,
+            0.0113,
+            0.0134,
+            -0.0221,
+            -0.0018
+          ],
+          "l2_norm": 1.0016
+        },
+        {
+          "title": "Arc'teryx Beta AR GORE-TEX Shell",
+          "embedding_head": [
+            0.0216,
+            0.0233,
+            0.0625,
+            0.0042,
+            -0.0029,
+            -0.0109
+          ],
+          "l2_norm": 1.0001
+        }
+      ]
+    },
+    "4_parse": {
+      "metrics": {
+        "llm_online": false,
+        "sources": [
+          "fallback"
+        ],
+        "mean_parse_ms": 2.27
+      },
+      "examples": [
+        {
+          "query": "waterproof jacket under $200 in stock",
+          "expanded_query": "waterproof jacket",
+          "filters": {
+            "waterproof": true,
+            "max_price": 200.0,
+            "in_stock_only": true
+          },
+          "source": "fallback",
+          "parse_ms": 4.21
+        },
+        {
+          "query": "breathable shoes for hot pavement",
+          "expanded_query": "breathable shoes for hot pavement breathable ventilated lightweight",
+          "filters": {
+            "waterproof": null,
+            "max_price": null,
+            "in_stock_only": false
+          },
+          "source": "fallback",
+          "parse_ms": 0.32
+        }
+      ]
+    },
+    "5_retrieval": {
+      "metrics": {
+        "latency_ms": {
+          "parse_ms": 0.0325,
+          "encode_ms": 12.0675,
+          "ann_ms": 0.1355,
+          "total_ms": 12.427
+        },
+        "p95_total_ms": 14.470299999999998,
+        "ef_sweep": [
+          {
+            "efSearch": 16,
+            "recall@10": 0.7166666666666667,
+            "mean_ann_ms": 0.03720499516930431,
+            "p95_ann_ms": 0.044519989751279354
+          },
+          {
+            "efSearch": 32,
+            "recall@10": 0.7166666666666667,
+            "mean_ann_ms": 0.048951669790161155,
+            "p95_ann_ms": 0.05420500528998673
+          },
+          {
+            "efSearch": 64,
+            "recall@10": 0.7333333333333333,
+            "mean_ann_ms": 0.07406666991300881,
+            "p95_ann_ms": 0.09163499635178594
+          },
+          {
+            "efSearch": 128,
+            "recall@10": 0.7333333333333333,
+            "mean_ann_ms": 0.12113333408099909,
+            "p95_ann_ms": 0.12527002254500985
+          },
+          {
+            "efSearch": 256,
+            "recall@10": 0.7333333333333333,
+            "mean_ann_ms": 0.20494999868484834,
+            "p95_ann_ms": 0.24787002184893936
+          }
+        ],
+        "rrf_k": 60
+      },
+      "examples": [
+        {
+          "query": "footwear for muddy trails",
+          "target_title": "Salomon Speedcross 6 Trail Running Shoes",
+          "modes": {
+            "lexical": {
+              "target_rank": null,
+              "top3": [
+                [
+                  "Crocs Echo Clog Clogs",
+                  1.74237
+                ],
+                [
+                  "Teva Ora Sandals",
+                  1.74237
+                ],
+                [
+                  "Birkenstock Plush Sandals",
+                  1.71463
+                ]
+              ],
+              "latency": {
+                "parse_ms": 0.0,
+                "encode_ms": 0.0,
+                "ann_search_ms": 0.405,
+                "total_ms": 0.57
+              }
+            },
+            "dense": {
+              "target_rank": 3,
+              "top3": [
+                [
+                  "Salomon Sense Ride 5 Trail Running Shoes",
+                  0.43459
+                ],
+                [
+                  "Brooks Cascadia 17 GTX Trail Running Shoes",
+                  0.42448
+                ],
+                [
+                  "Salomon Speedcross 6 Trail Running Shoes",
+                  0.40759
+                ]
+              ],
+              "latency": {
+                "parse_ms": 0.0,
+                "encode_ms": 12.47,
+                "ann_search_ms": 0.136,
+                "total_ms": 12.828
+              }
+            },
+            "hybrid": {
+              "target_rank": 5,
+              "top3": [
+                [
+                  "Salomon Sense Ride 5 Trail Running Shoes",
+                  0.01639
+                ],
+                [
+                  "Crocs Echo Clog Clogs",
+                  0.01639
+                ],
+                [
+                  "Brooks Cascadia 17 GTX Trail Running Shoes",
+                  0.01613
+                ]
+              ],
+              "latency": {
+                "parse_ms": 0.0,
+                "encode_ms": 12.391,
+                "ann_search_ms": 0.16,
+                "total_ms": 13.223
+              }
+            }
+          }
+        },
+        {
+          "query": "jacket that keeps me dry in a downpour",
+          "target_title": "Arc'teryx Beta AR GORE-TEX Shell",
+          "modes": {
+            "lexical": {
+              "target_rank": null,
+              "top3": [
+                [
+                  "Mountain Hardwear Stretch Ozonic Rain Jacket",
+                  4.99884
+                ],
+                [
+                  "Black Diamond StormLine Stretch Rain Jacket",
+                  4.99884
+                ],
+                [
+                  "Adidas Relax Clogs",
+                  2.91489
+                ]
+              ],
+              "latency": {
+                "parse_ms": 0.0,
+                "encode_ms": 0.0,
+                "ann_search_ms": 0.36,
+                "total_ms": 0.514
+              }
+            },
+            "dense": {
+              "target_rank": null,
+              "top3": [
+                [
+                  "Black Diamond StormLine Stretch Rain Jacket",
+                  0.47162
+                ],
+                [
+                  "Mountain Hardwear Stretch Ozonic Rain Jacket",
+                  0.46251
+                ],
+                [
+                  "Helly Hansen Seven J Rain Jacket",
+                  0.45729
+                ]
+              ],
+              "latency": {
+                "parse_ms": 0.0,
+                "encode_ms": 12.523,
+                "ann_search_ms": 0.154,
+                "total_ms": 12.878
+              }
+            },
+            "hybrid": {
+              "target_rank": null,
+              "top3": [
+                [
+                  "Black Diamond StormLine Stretch Rain Jacket",
+                  0.03252
+                ],
+                [
+                  "Mountain Hardwear Stretch Ozonic Rain Jacket",
+                  0.03252
+                ],
+                [
+                  "The North Face Venture 2 Rain Jacket",
+                  0.02496
+                ]
+              ],
+              "latency": {
+                "parse_ms": 0.0,
+                "encode_ms": 12.694,
+                "ann_search_ms": 0.148,
+                "total_ms": 13.491
+              }
+            }
+          }
+        }
+      ]
+    },
+    "6_training": {
+      "metrics": {
+        "trained": true,
+        "pairs": 2490,
+        "pair_sources": {
+          "fallback": 2490
+        },
+        "baseline_val_mrr": 0.4296666666666667,
+        "final_val_mrr": 0.4841587301587302,
+        "accepted": true,
+        "seconds": 65.4,
+        "optimizer_steps": 117,
+        "epochs": 3,
+        "final_loss": 0.5609223544597626,
+        "heldout_benchmark_skus": true
+      },
+      "examples": [
+        {
+          "query": "outdoor camp equipment wooded campsites",
+          "sku": "SKU-0001",
+          "title": "Kelty Nomad Sleeping Bag",
+          "source": "fallback"
+        },
+        {
+          "query": "comfy slip-ons with lightweight construction and contoured arch support",
+          "sku": "SKU-0002",
+          "title": "Oofos Unwind Pro Clogs",
+          "source": "fallback"
+        }
+      ]
+    },
+    "7_evaluation": {
+      "metrics": {
+        "current": {
+          "BM25 Lexical": {
+            "Recall@1": 0.25,
+            "Recall@5": 0.36666666666666664,
+            "Recall@10": 0.4,
+            "MRR@10": 0.29916666666666664,
+            "NDCG@10": 0.3237122166706392,
+            "Zero-Hit Rate": 0.6,
+            "n_queries": 60
+          },
+          "BGE-large Dense": {
+            "Recall@1": 0.45,
+            "Recall@5": 0.6,
+            "Recall@10": 0.7333333333333333,
+            "MRR@10": 0.5238822751322751,
+            "NDCG@10": 0.5726265945496908,
+            "Zero-Hit Rate": 0.26666666666666666,
+            "n_queries": 60
+          },
+          "Hybrid RRF": {
+            "Recall@1": 0.3333333333333333,
+            "Recall@5": 0.48333333333333334,
+            "Recall@10": 0.5333333333333333,
+            "MRR@10": 0.3955291005291005,
+            "NDCG@10": 0.4284553043721409,
+            "Zero-Hit Rate": 0.4666666666666667,
+            "n_queries": 60
+          }
+        },
+        "current_encoder": "D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Semantic_and_Concept-Search\\outputs\\models\\bge-large-finetuned",
+        "per_category": {
+          "BM25 Lexical": {
+            "Trail Running": {
+              "Recall@1": 0.08333333333333333,
+              "Recall@5": 0.08333333333333333,
+              "Recall@10": 0.08333333333333333,
+              "MRR@10": 0.08333333333333333,
+              "NDCG@10": 0.08333333333333333,
+              "Zero-Hit Rate": 0.9166666666666666,
+              "n_queries": 12
+            },
+            "Road Running": {
+              "Recall@1": 0.3333333333333333,
+              "Recall@5": 0.5833333333333334,
+              "Recall@10": 0.6666666666666666,
+              "MRR@10": 0.4375,
+              "NDCG@10": 0.4931511248960727,
+              "Zero-Hit Rate": 0.3333333333333333,
+              "n_queries": 12
+            },
+            "Hiking Boots": {
+              "Recall@1": 0.3,
+              "Recall@5": 0.4,
+              "Recall@10": 0.5,
+              "MRR@10": 0.33666666666666667,
+              "NDCG@10": 0.3743059994342564,
+              "Zero-Hit Rate": 0.5,
+              "n_queries": 10
+            },
+            "Waterproof Outerwear": {
+              "Recall@1": 0.2,
+              "Recall@5": 0.4,
+              "Recall@10": 0.4,
+              "MRR@10": 0.3,
+              "NDCG@10": 0.3261859507142915,
+              "Zero-Hit Rate": 0.6,
+              "n_queries": 10
+            },
+            "Camping Gear": {
+              "Recall@1": 0.36363636363636365,
+              "Recall@5": 0.45454545454545453,
+              "Recall@10": 0.45454545454545453,
+              "MRR@10": 0.3939393939393939,
+              "NDCG@10": 0.4090909090909091,
+              "Zero-Hit Rate": 0.5454545454545454,
+              "n_queries": 11
+            },
+            "Recovery Footwear": {
+              "Recall@1": 0.2,
+              "Recall@5": 0.2,
+              "Recall@10": 0.2,
+              "MRR@10": 0.2,
+              "NDCG@10": 0.2,
+              "Zero-Hit Rate": 0.8,
+              "n_queries": 5
+            }
+          },
+          "BGE-large Dense": {
+            "Trail Running": {
+              "Recall@1": 0.3333333333333333,
+              "Recall@5": 0.5833333333333334,
+              "Recall@10": 0.6666666666666666,
+              "MRR@10": 0.43402777777777773,
+              "NDCG@10": 0.48975593236921494,
+              "Zero-Hit Rate": 0.3333333333333333,
+              "n_queries": 12
+            },
+            "Road Running": {
+              "Recall@1": 0.5,
+              "Recall@5": 0.5,
+              "Recall@10": 0.75,
+              "MRR@10": 0.5350529100529101,
+              "NDCG@10": 0.5825475430087781,
+              "Zero-Hit Rate": 0.25,
+              "n_queries": 12
+            },
+            "Hiking Boots": {
+              "Recall@1": 0.5,
+              "Recall@5": 0.7,
+              "Recall@10": 0.7,
+              "MRR@10": 0.575,
+              "NDCG@10": 0.606160631164485,
+              "Zero-Hit Rate": 0.3,
+              "n_queries": 10
+            },
+            "Waterproof Outerwear": {
+              "Recall@1": 0.4,
+              "Recall@5": 0.6,
+              "Recall@10": 0.7,
+              "MRR@10": 0.4811111111111111,
+              "NDCG@10": 0.5318812556469981,
+              "Zero-Hit Rate": 0.3,
+              "n_queries": 10
+            },
+            "Camping Gear": {
+              "Recall@1": 0.5454545454545454,
+              "Recall@5": 0.7272727272727273,
+              "Recall@10": 0.8181818181818182,
+              "MRR@10": 0.6341991341991342,
+              "NDCG@10": 0.6785693715367992,
+              "Zero-Hit Rate": 0.18181818181818182,
+              "n_queries": 11
+            },
+            "Recovery Footwear": {
+              "Recall@1": 0.4,
+              "Recall@5": 0.4,
+              "Recall@10": 0.8,
+              "MRR@10": 0.4533333333333333,
+              "NDCG@10": 0.529054402685182,
+              "Zero-Hit Rate": 0.2,
+              "n_queries": 5
+            }
+          },
+          "Hybrid RRF": {
+            "Trail Running": {
+              "Recall@1": 0.08333333333333333,
+              "Recall@5": 0.25,
+              "Recall@10": 0.25,
+              "MRR@10": 0.14166666666666666,
+              "NDCG@10": 0.16814854673383328,
+              "Zero-Hit Rate": 0.75,
+              "n_queries": 12
+            },
+            "Road Running": {
+              "Recall@1": 0.5833333333333334,
+              "Recall@5": 0.6666666666666666,
+              "Recall@10": 0.6666666666666666,
+              "MRR@10": 0.625,
+              "NDCG@10": 0.6359108127976215,
+              "Zero-Hit Rate": 0.3333333333333333,
+              "n_queries": 12
+            },
+            "Hiking Boots": {
+              "Recall@1": 0.4,
+              "Recall@5": 0.4,
+              "Recall@10": 0.5,
+              "MRR@10": 0.4111111111111111,
+              "NDCG@10": 0.43010299956639814,
+              "Zero-Hit Rate": 0.5,
+              "n_queries": 10
+            },
+            "Waterproof Outerwear": {
+              "Recall@1": 0.3,
+              "Recall@5": 0.5,
+              "Recall@10": 0.5,
+              "MRR@10": 0.35833333333333334,
+              "NDCG@10": 0.39306765580733927,
+              "Zero-Hit Rate": 0.5,
+              "n_queries": 10
+            },
+            "Camping Gear": {
+              "Recall@1": 0.36363636363636365,
+              "Recall@5": 0.7272727272727273,
+              "Recall@10": 0.8181818181818182,
+              "MRR@10": 0.5205627705627706,
+              "NDCG@10": 0.5932608544136038,
+              "Zero-Hit Rate": 0.18181818181818182,
+              "n_queries": 11
+            },
+            "Recovery Footwear": {
+              "Recall@1": 0.2,
+              "Recall@5": 0.2,
+              "Recall@10": 0.4,
+              "MRR@10": 0.22222222222222224,
+              "NDCG@10": 0.26020599913279624,
+              "Zero-Hit Rate": 0.6,
+              "n_queries": 5
+            }
+          }
+        },
+        "baseline": {
+          "BM25 Lexical": {
+            "Recall@1": 0.25,
+            "Recall@5": 0.36666666666666664,
+            "Recall@10": 0.4,
+            "MRR@10": 0.29916666666666664,
+            "NDCG@10": 0.3237122166706392,
+            "Zero-Hit Rate": 0.6,
+            "n_queries": 60
+          },
+          "BGE-large Dense": {
+            "Recall@1": 0.25,
+            "Recall@5": 0.48333333333333334,
+            "Recall@10": 0.5666666666666667,
+            "MRR@10": 0.35538359788359786,
+            "NDCG@10": 0.4063926282133064,
+            "Zero-Hit Rate": 0.43333333333333335,
+            "n_queries": 60
+          },
+          "Hybrid RRF": {
+            "Recall@1": 0.26666666666666666,
+            "Recall@5": 0.45,
+            "Recall@10": 0.4666666666666667,
+            "MRR@10": 0.3461111111111111,
+            "NDCG@10": 0.3761154369577479,
+            "Zero-Hit Rate": 0.5333333333333333,
+            "n_queries": 60
+          }
+        },
+        "baseline_encoder": "BAAI/bge-large-en-v1.5",
+        "delta_vs_baseline": {
+          "BM25 Lexical": {
+            "Recall@1": 0.0,
+            "Recall@5": 0.0,
+            "Recall@10": 0.0,
+            "MRR@10": 0.0,
+            "NDCG@10": 0.0
+          },
+          "BGE-large Dense": {
+            "Recall@1": 0.2,
+            "Recall@5": 0.1167,
+            "Recall@10": 0.1667,
+            "MRR@10": 0.1685,
+            "NDCG@10": 0.1662
+          },
+          "Hybrid RRF": {
+            "Recall@1": 0.0667,
+            "Recall@5": 0.0333,
+            "Recall@10": 0.0667,
+            "MRR@10": 0.0494,
+            "NDCG@10": 0.0523
+          }
+        }
+      },
+      "examples": []
+    }
+  }
+}

@@ -87,8 +87,181 @@ g = health["gpu"]
 st.sidebar.write(f"GPU: **{g['device']}**")
 st.sidebar.write("Qwen3 server: " + ("🟢 online" if health["llm"]["online"] else "🔴 offline (rule-based fallback)"))
 
-tabs = st.tabs(["1 · Search Explorer", "2 · Model Comparison", "3 · Enrichment & Fine-Tuning",
+tabs = st.tabs(["0 · End-to-End Flow", "1 · Search Explorer", "2 · Model Comparison", "3 · Enrichment & Fine-Tuning",
                 "4 · Evaluation & Visuals", "5 · Telemetry & API"])
+flow_tab, tabs = tabs[0], tabs[1:]
+
+
+# ================================================================== TAB 0 (flow)
+def _pct(x):
+    return "n/a" if x is None else f"{100 * x:.1f}%"
+
+
+def _dot_overview(st_: dict) -> str:
+    m = {k: v["metrics"] for k, v in st_.items()}
+    ev = m["7_evaluation"]["current"]
+    tr = m["6_training"]
+    nodes = [
+        ("1", "1 Data generation", f"{m['1_data']['products']} SKUs · {m['1_data']['eval_queries']} gap queries\\nmax title overlap = {m['1_data']['max_title_overlap_tokens']}"),
+        ("2", "2 Catalog enrichment", f"{m['2_enrichment']['records']} SKUs · src {m['2_enrichment']['source_counts']}\\ncosine {m['2_enrichment']['mean_cosine_before']:.3f} -> {m['2_enrichment']['mean_cosine_after']:.3f}"),
+        ("3", "3 Encode + HNSW index", f"dim {m['3_index']['dim']} · M={m['3_index']['M']} efC={m['3_index']['efConstruction']}\\nself-recall@1 {m['3_index']['self_recall@1']:.2f} · {m['3_index']['dtype']}"),
+        ("4", "4 Query understanding", f"LLM online: {m['4_parse']['llm_online']}\\nsource {','.join(m['4_parse']['sources'])}"),
+        ("5", "5 Retrieval (BM25 / Dense / RRF)", f"p50 total {m['5_retrieval']['latency_ms']['total_ms']:.1f} ms\\nencode {m['5_retrieval']['latency_ms']['encode_ms']:.1f} ms · ann {m['5_retrieval']['latency_ms']['ann_ms']:.2f} ms"),
+        ("6", "6 Contrastive fine-tuning", (f"val MRR {tr['baseline_val_mrr']:.3f} -> {tr['final_val_mrr']:.3f}\\n{tr['pairs']} pairs · {tr['optimizer_steps']} steps" if tr["trained"] else "not trained yet")),
+        ("7", "7 Evaluation", f"Recall@10  BM25 {ev['BM25 Lexical']['Recall@10']:.2f} | Dense {ev['BGE-large Dense']['Recall@10']:.2f} | RRF {ev['Hybrid RRF']['Recall@10']:.2f}\\nMRR@10 dense {ev['BGE-large Dense']['MRR@10']:.2f}"),
+    ]
+    colors = ["#dbeafe", "#dcfce7", "#fef3c7", "#fce7f3", "#e0e7ff", "#fee2e2", "#d1fae5"]
+    d = ["digraph G {", "rankdir=TB; nodesep=0.3; ranksep=0.35; node [shape=box, style=\"rounded,filled\", fontname=Helvetica, fontsize=11, width=5]; edge [color=\"#64748b\"];"]
+    for (i, t, sub), c in zip(nodes, colors):
+        d.append(f'n{i} [label="{t}\\n{sub}", fillcolor="{c}"];')
+    d += [f"n{i} -> n{i + 1};" for i in range(1, 7)] + ["n6 -> n3 [style=dashed, label=\"rebuild index\"];", "}"]
+    return "\n".join(d)
+
+
+def _dot_example(row: dict, parse: dict | None) -> str:
+    dn, lx, hy = row["modes"]["dense"], row["modes"]["lexical"], row["modes"]["hybrid"]
+    lat = dn["latency"]
+    rk = lambda m: "miss (>10)" if m["target_rank"] is None else f"rank {m['target_rank']}"  # noqa: E731
+    top = dn["top3"][0]
+    q = row["query"].replace('"', "'")
+    ptxt = (f"parse ({parse['source']}) {parse['parse_ms']:.1f} ms\\nfilters {parse['filters']}" if parse else "rule parse")
+    return f"""digraph G {{ rankdir=LR; node [shape=box, style="rounded,filled", fontname=Helvetica, fontsize=10]; edge [color="#64748b"];
+q [label="Query\\n{q}", fillcolor="#dbeafe"];
+p [label="{ptxt}", fillcolor="#fef3c7"];
+e [label="GPU BGE encode\\n{lat['encode_ms']:.1f} ms\\nunit vector, 1024-d", fillcolor="#dcfce7"];
+a [label="FAISS HNSW\\n{lat['ann_search_ms']:.2f} ms\\ntop1 cos {top[1]:.3f}", fillcolor="#e0e7ff"];
+b [label="BM25\\n{rk(lx)}", fillcolor="#e5e7eb"];
+r [label="Dense: {rk(dn)}\\nHybrid RRF: {rk(hy)}\\nTarget: {row['target_title'][:34]}", fillcolor="#d1fae5"];
+q -> p -> e -> a -> r; p -> b -> r; }}"""
+
+
+with flow_tab:
+    st.subheader("End-to-end flow: data → enrichment → index → query → retrieval → fine-tuning → evaluation")
+    st.caption("Every stage shows its own metrics and two worked examples. Numbers come from `outputs/` (see `/api/v1/flow`).")
+    if st.button("Refresh flow report (recomputes stage metrics)"):
+        with st.spinner("Computing ..."):
+            api("GET", "/api/v1/flow?refresh=1")
+    rep, _, code = api("GET", "/api/v1/flow")
+    if code != 200 or "stages" not in rep:
+        st.error(rep)
+        st.stop()
+    stg = rep["stages"]
+    st.graphviz_chart(_dot_overview(stg), use_container_width=False)
+
+    # ---- stage 1
+    m = stg["1_data"]["metrics"]
+    with st.expander("① Data generation - synthetic catalog and zero-overlap benchmark", expanded=True):
+        c = st.columns(5)
+        c[0].metric("Products", m["products"]); c[1].metric("Gap queries", m["eval_queries"])
+        c[2].metric("Validation queries", m["val_queries"]); c[3].metric("Max title overlap", m["max_title_overlap_tokens"])
+        c[4].metric("In stock / waterproof", f"{m['in_stock_pct']}% / {m['waterproof_pct']}%")
+        st.plotly_chart(px.bar(x=list(m["categories"].values()), y=list(m["categories"]), orientation="h", height=230,
+                               labels={"x": "SKUs", "y": ""}), use_container_width=True)
+        for col, ex in zip(st.columns(2), stg["1_data"]["examples"]):
+            with col, st.container(border=True):
+                st.markdown(f"**Query:** _{ex['query']}_  \n**Target:** {ex['target_title']} (`{ex['target_sku']}`)")
+                st.caption(f"Shared tokens with title: **{ex['overlap_tokens']}** · description: {ex['raw_description']}")
+
+    # ---- stage 2
+    m = stg["2_enrichment"]["metrics"]
+    with st.expander("② Catalog enrichment - shopper language added to each SKU", expanded=True):
+        c = st.columns(5)
+        c[0].metric("Records", m["records"]); c[1].metric("Source", ", ".join(f"{k}:{v}" for k, v in m["source_counts"].items()))
+        c[2].metric("Avg synonyms / SKU", m["avg_buyer_synonyms"])
+        c[3].metric("Mean cosine", f"{m['mean_cosine_after']:.3f}", f"{m['mean_cosine_after'] - m['mean_cosine_before']:+.3f} vs before")
+        c[4].metric("Queries improved", f"{m['queries_improved_pct']}%")
+        for col, ex in zip(st.columns(2), stg["2_enrichment"]["examples"]):
+            with col, st.container(border=True):
+                st.markdown(f"**{ex['title']}** · source `{ex['source']}`  \nQuery: _{ex['query']}_")
+                st.caption(f"cosine to query: {ex['cosine_before']:.3f} → **{ex['cosine_after']:.3f}**")
+                st.markdown("**Before**"); st.markdown("> " + ex["before"].replace("\n", " "))
+                st.markdown("**After**"); st.markdown("> " + ex["after"].replace("\n", " "))
+
+    # ---- stage 3
+    m = stg["3_index"]["metrics"]
+    with st.expander("③ Embedding & HNSW indexing", expanded=False):
+        c = st.columns(5)
+        c[0].metric("Vectors × dim", f"{m['ntotal']} × {m['dim']}"); c[1].metric("Encode time", f"{m['encode_seconds']} s")
+        c[2].metric("HNSW build", f"{m['build_seconds']} s"); c[3].metric("Self-recall@1", f"{m['self_recall@1']:.2f}")
+        c[4].metric("Index size", f"{m['index_file_mb']} MB")
+        st.caption(f"Encoder `{Path(m['encoder']).name}` on {m['device']} ({m['dtype']}) · M={m['M']} efC={m['efConstruction']} "
+                   f"efSearch={m['efSearch']} · metric {m['metric']} · GPU FAISS: {m['gpu_index']}")
+        for col, ex in zip(st.columns(2), stg["3_index"]["examples"]):
+            with col, st.container(border=True):
+                st.markdown(f"**{ex['title']}**"); st.caption(f"L2 norm {ex['l2_norm']} · first dims {ex['embedding_head']}")
+
+    # ---- stage 4
+    m = stg["4_parse"]["metrics"]
+    with st.expander("④ Query understanding (Qwen3 or rule-based fallback)", expanded=False):
+        st.caption(f"Qwen3 online: **{m['llm_online']}** · source(s): {m['sources']} · mean parse {m['mean_parse_ms']} ms")
+        for col, ex in zip(st.columns(2), stg["4_parse"]["examples"]):
+            with col, st.container(border=True):
+                st.markdown(f"**Raw:** _{ex['query']}_"); st.markdown(f"**Expanded:** {ex['expanded_query']}")
+                st.json(ex["filters"]); st.caption(f"source {ex['source']} · {ex['parse_ms']} ms")
+
+    # ---- stage 5
+    m = stg["5_retrieval"]["metrics"]
+    parse_by_q = {e["query"]: e for e in stg["4_parse"]["examples"]}
+    with st.expander("⑤ Retrieval - BM25 vs BGE dense vs Hybrid RRF", expanded=True):
+        lat = m["latency_ms"]
+        c = st.columns(4)
+        c[0].metric("P50 total", f"{lat['total_ms']:.1f} ms"); c[1].metric("P95 total", f"{m['p95_total_ms']:.1f} ms")
+        c[2].metric("GPU encode P50", f"{lat['encode_ms']:.1f} ms"); c[3].metric("HNSW search P50", f"{lat['ann_ms']:.2f} ms")
+        st.plotly_chart(px.line(pd.DataFrame(m["ef_sweep"]), x="efSearch", y="recall@10", markers=True, height=240,
+                                title="Recall@10 vs HNSW efSearch"), use_container_width=True)
+        for ex in stg["5_retrieval"]["examples"]:
+            st.markdown(f"##### Example: _{ex['query']}_  → target **{ex['target_title']}**")
+            st.graphviz_chart(_dot_example(ex, None), use_container_width=True)
+            cols = st.columns(3)
+            for col, (mode, label) in zip(cols, [("lexical", "BM25"), ("dense", "BGE dense"), ("hybrid", "Hybrid RRF")]):
+                r = ex["modes"][mode]
+                with col, st.container(border=True):
+                    rk = r["target_rank"]
+                    st.markdown(f"**{label}** - " + (f"✅ target at rank {rk}" if rk else "❌ target not in top 10"))
+                    for t, sc in r["top3"]:
+                        st.caption(f"{sc:.3f} · {t}")
+
+    # ---- stage 6
+    m = stg["6_training"]["metrics"]
+    with st.expander("⑥ Contrastive fine-tuning (MultipleNegativesRankingLoss)", expanded=False):
+        if not m["trained"]:
+            st.info("No training run yet - use tab 3 or `python -m src.trainer`.")
+        else:
+            c = st.columns(5)
+            c[0].metric("Training pairs", m["pairs"]); c[1].metric("Optimizer steps", m["optimizer_steps"])
+            c[2].metric("Final loss", f"{m['final_loss']:.3f}")
+            c[3].metric("Val MRR@10", f"{m['final_val_mrr']:.3f}", f"{m['final_val_mrr'] - m['baseline_val_mrr']:+.3f} vs base")
+            c[4].metric("Accepted", str(m["accepted"]))
+            st.caption(f"Pair sources: {m['pair_sources']} · benchmark SKUs held out: {m['heldout_benchmark_skus']} · {m['seconds']} s")
+            for col, ex in zip(st.columns(2), stg["6_training"]["examples"]):
+                with col, st.container(border=True):
+                    st.markdown(f"**Query:** _{ex['query']}_  \n**Positive:** {ex['title']}")
+            show_img(S.plots_dir / "contrastive_training_loss.png", "Training loss and validation MRR")
+
+    # ---- stage 7
+    ov = stg["7_evaluation"]["metrics"]
+    st.markdown("### ⑦ Overall metrics")
+    keys = ["Recall@1", "Recall@5", "Recall@10", "MRR@10", "NDCG@10", "Zero-Hit Rate"]
+    rows = []
+    for model, vals in ov["current"].items():
+        rows.append({"model": model, "encoder": "fine-tuned" if "finetuned" in ov["current_encoder"] else "base",
+                     **{k: round(vals[k], 3) for k in keys}})
+    if "baseline" in ov:
+        for model, vals in ov["baseline"].items():
+            rows.append({"model": model, "encoder": "base (before training)", **{k: round(vals[k], 3) for k in keys}})
+    df = pd.DataFrame(rows)
+    st.dataframe(df.sort_values(["model", "encoder"]), use_container_width=True, hide_index=True)
+    if "delta_vs_baseline" in ov:
+        dd = pd.DataFrame(ov["delta_vs_baseline"]).T
+        st.markdown("**Change vs base encoder (metric deltas)**")
+        st.dataframe(dd.style.format("{:+.3f}"), use_container_width=True)
+    plot_df = df.melt(id_vars=["model", "encoder"], value_vars=["Recall@1", "Recall@5", "Recall@10", "MRR@10", "NDCG@10"])
+    plot_df["series"] = plot_df["model"] + " · " + plot_df["encoder"]
+    st.plotly_chart(px.bar(plot_df, x="variable", y="value", color="series", barmode="group", height=420,
+                           title="All models x all metrics"), use_container_width=True)
+    pc = pd.DataFrame({m_: {c_: v["Recall@10"] for c_, v in d.items()} for m_, d in ov["per_category"].items()})
+    st.markdown("**Recall@10 by category**")
+    st.dataframe(pc.style.format("{:.2f}"), use_container_width=True)
 
 # ================================================================== TAB 1
 with tabs[0]:
@@ -201,7 +374,7 @@ with tabs[3]:
         rows = [{"model": m, "metric": k, "value": v} for m, d in ev["models"].items()
                 for k, v in d.items() if k not in ("n_queries", "Zero-Hit Rate")]
         fig = px.bar(pd.DataFrame(rows), x="metric", y="value", color="model", barmode="group",
-                     color_discrete_sequence=["#9aa5b1", "#2563eb", "#f59e0b"])
+                     color_discrete_map={"BM25 Lexical": "#9aa5b1", "BGE-large Dense": "#2563eb", "Hybrid RRF": "#f59e0b"})
         st.plotly_chart(fig, use_container_width=True)
         sw = pd.DataFrame(ev["ef_sweep"])
         st.plotly_chart(px.line(sw, x="mean_ann_ms", y="recall@10", text="efSearch", markers=True,

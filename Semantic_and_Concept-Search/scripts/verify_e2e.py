@@ -77,6 +77,9 @@ def main() -> int:
     r = c.get("/api/v1/evaluate"); check("GET /api/v1/evaluate", r.status_code == 200 and "models" in r.get_json())
     r = c.get("/api/v1/artifacts"); j = r.get_json()
     check("GET /api/v1/artifacts", r.status_code == 200 and all(j.get(k) for k in ("models", "plots", "metrics", "logs")))
+    r = c.get("/api/v1/flow"); j = r.get_json()
+    check("GET /api/v1/flow", r.status_code == 200 and len(j["stages"]) == 7 and
+          all(len(j["stages"][k]["examples"]) >= 2 for k in ("1_data", "2_enrichment", "4_parse", "5_retrieval")))
     check("GET /api/v1/logs", c.get("/api/v1/logs?name=pipeline_execution.log&n=3").status_code == 200)
     if a.rebuild:
         r = c.post("/api/v1/index/build", json={"use_llm": True}); check("POST /api/v1/index/build", r.status_code == 200)
