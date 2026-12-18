@@ -11,27 +11,223 @@ Turns long, ambiguous e-commerce queries into **structured catalog filters**, a 
 
 A small **DeBERTa-v3 + CRF student** serves traffic; a local **`qwen3-vl-30b-a3b-instruct`** teacher (OpenAI-compatible, text-only use) distils silver labels offline and handles low-confidence / long-tail queries online. If the teacher is unreachable the system degrades deterministically (hard filters become soft LTR boosts), so it never returns a zero-result page because of a bad parse.
 
+## Contents
+
+[Architecture](#architecture) · [Stage-by-stage walkthrough](#stage-by-stage-walkthrough) · [Quick start](#quick-start) · [API](#api-port-5000) · [Streamlit](#streamlit-workbench-port-8501) · [Training results](#measured-results-rtx-3090-bf16-amp-deberta-v3-small-10-epochs--62-s) · [Model comparison](#model-comparison) · [End-to-end flows](#end-to-end-flows) · [Limitations](#honest-limitations) · [Layout](#layout) · [Presentation](#presentation)
+
 ## Architecture
+
+### 1. System view
+
+Three planes share one codebase: an **offline plane** that prepares and validates models, an **online plane** that answers a query, and a **control plane** (API + Streamlit) that exposes and inspects both.
+
+```mermaid
+flowchart TB
+  subgraph OFF["Offline plane (scripts/run_e2e.sh)"]
+    direction LR
+    TX["taxonomy + 150-item catalog<br/>build_taxonomy_catalog.py"] --> GEN["synthetic queries + BIO labels<br/>synthetic_queries.py"]
+    GEN --> DIS["optional teacher relabel<br/>llm_distiller.py"]
+    DIS --> TR["train DeBERTa + CRF<br/>bf16 AMP, early stop"]
+    GEN --> TR
+    TR --> CAL["temperature calibration"]
+    CAL --> EXP["ONNX export + parity + benchmark"]
+    EXP --> FLW["flows report<br/>src/flows.py"]
+  end
+  subgraph ON["Online plane (src/pipeline)"]
+    direction LR
+    NRM["Normalizer"] --> STU["Student backend<br/>ONNX GPU / PyTorch / heuristic"]
+    STU --> DEC{"Fallback decision"}
+    DEC --> GRD["Grounder + parsers"]
+    GRD --> RTE["Router + catalog filter"]
+  end
+  subgraph CTL["Control plane"]
+    direction LR
+    API["Flask API + Swagger<br/>api/app.py"]
+    UI["Streamlit workbench, 6 tabs<br/>ui/streamlit_app.py"]
+  end
+  EXP -. "model.onnx / checkpoint" .-> STU
+  FLW -. "flows_report.json" .-> API
+  API --> NRM
+  UI --> API
+  DEC -. "tail query" .-> LLM["Qwen3-VL teacher<br/>OpenAI-compatible"]
+  LLM -.-> GRD
+```
+
+| Component | Responsibility | Code |
+|---|---|---|
+| Normalizer | case/punctuation cleanup, spell repair, offset-safe word tokens | `src/pipeline/normalizer.py` |
+| Student | joint vertical classification + BIO tagging with calibrated confidence | `src/models/multitask_deberta.py`, `src/pipeline/backends.py` |
+| Fallback decision | trust the student, call the teacher, or degrade to soft boosts | `src/pipeline/qu_router.py` |
+| Grounder | map raw spans to canonical taxonomy values | `src/pipeline/taxonomy_grounder.py` |
+| Router | build filters, residual query, ranker id; query the catalog | `src/pipeline/qu_router.py` |
+| Teacher | silver labels offline; structured parse for tail queries online | `src/data_gen/llm_distiller.py` |
+| Flows engine | per-stage metrics vs an oracle, traces, scorecard | `src/flows.py` |
+| API / UI | REST + Swagger; 6-tab workbench | `api/`, `ui/` |
+
+### 2. Online request: sequence
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant A as Flask API
+  participant R as QURouter
+  participant S as Student (ONNX GPU)
+  participant T as Teacher (Qwen)
+  participant K as Catalog
+  C->>A: POST /api/v1/parse {query}
+  A->>R: parse(query)
+  R->>R: normalize, word tokens + offsets
+  R->>S: infer(words)
+  S-->>R: vertical probs, BIO tags, confidence
+  alt conf >= 0.70 and tokens <= 18
+    R->>R: keep student output
+  else tail query and teacher reachable
+    R->>T: JSON-schema parse request
+    T-->>R: vertical + entities
+  else tail query and teacher offline
+    R->>R: mark soft downgrade
+  end
+  R->>R: ground spans, price + negation, residual, ranker
+  R->>K: hard filters (or soft boosts)
+  K-->>R: matches
+  R-->>A: ParseResult
+  A-->>C: JSON (filters, residual, routing_target, latency, execution_path)
+```
+
+### 3. The student model
 
 ```mermaid
 flowchart LR
-  Q[raw query] --> N[Normalizer<br/>case, spell, offsets]
-  N --> S[Student: DeBERTa-v3 + CRF<br/>ONNX Runtime GPU / PyTorch CUDA]
-  S -->|vertical probs + BIO tags| D{conf < 0.70<br/>or > 18 tokens?}
-  D -- no --> G
-  D -- yes, LLM on & reachable --> T[qwen3-vl-30b-a3b-instruct<br/>JSON-schema output]
-  D -- yes, offline --> SD[soft downgrade:<br/>hard filters -> LTR boosts]
-  T --> G[Taxonomy grounder<br/>exact / alias / fuzzy / TF-IDF cosine]
-  SD --> G
-  G --> P[price + negation parser<br/>residual query builder]
-  P --> R[Router -> ltr_* ranker + catalog filters]
+  W["words"] --> TOK["subword tokenizer<br/>word_ids alignment"]
+  TOK --> ENC["DeBERTa-v3 encoder<br/>small 141 M / base 184 M"]
+  ENC --> POOL["attention pooling<br/>+ dropout"]
+  POOL --> VH["linear: 6 verticals"]
+  VH --> TEMP["logits / temperature"]
+  TEMP --> CONF["vertical + confidence"]
+  ENC --> GAT["gather first subword<br/>of each word"]
+  GAT --> EM["linear emissions<br/>15 BIO tags"]
+  EM --> CRF["BIO-constrained CRF<br/>Viterbi on host"]
+  CRF --> TAGS["BIO tag per word"]
 ```
 
-**Model** (`src/models/multitask_deberta.py`): `deberta-v3-small` -> (a) attention pooling -> dropout -> linear vertical head; (b) first-subword gather -> linear emissions -> **word-level, BIO-constrained, vectorized CRF**. Loss `CE(intent) + 0.5 * NLL_CRF`. A single temperature scalar (fitted on validation, clamped to >= 1 so calibration can only soften) gives the confidence used for fallback.
+* **One encoder, two heads.** The vertical head reads an attention-pooled sentence vector; the entity head reads one vector per *word* (the first sub-token), so BIO transitions are decided per word and subword splits cannot create illegal tags.
+* **CRF.** A self-written, vectorized CRF (no extra dependency) with transitions masked to legal BIO moves (`I-X` only after `B-X`/`I-X`). It is verified against brute-force enumeration in the tests.
+* **Loss.** `CE(vertical) + 0.5 · NLL_CRF`. Training uses bf16 autocast, AdamW (encoder 3e-5, heads 1e-3), cosine schedule and early stopping on `(intent macro-F1 + span-F1) / 2`.
+* **Calibration.** One temperature scalar fitted on validation logits, clamped to ≥ 1 so it can only soften confidence. Without the clamp, a perfectly separable validation set drives T to ~0.08 and every confidence to 1.0, which would disable the fallback.
+* **ONNX.** Encoder + both heads export at opset 17 with dynamic `batch_size / seq_len / n_words`; the CRF Viterbi runs on the host so the graph has no control flow. Providers: CUDA → CPU (TensorRT only with `QU_ENABLE_TRT=1`).
 
-**ONNX** exports encoder + heads (`opset 17`, dynamic `batch_size / seq_len / n_words`); the CRF Viterbi runs on the host so the graph has no control flow. Providers: CUDA -> CPU (TensorRT is opt-in via `QU_ENABLE_TRT=1`).
+### 4. Fallback decision
 
-`execution_path` is one of `student_onnx_gpu | student_pytorch_cuda | student_onnx_cpu | student_pytorch_cpu | student_heuristic | teacher_qwen3_fallback`; `filter_mode` is `hard` or `soft_boost`.
+```mermaid
+flowchart TD
+  A["student output<br/>confidence c, n tokens"] --> B{"c < 0.70<br/>or n > 18?"}
+  B -- no --> OK["student_onnx_gpu<br/>filter_mode = hard"]
+  B -- yes --> C{"use_llm_fallback<br/>and teacher listed in /models?"}
+  C -- yes --> D["teacher_qwen3_fallback<br/>filter_mode = hard"]
+  C -- no --> E["soft downgrade<br/>filter_mode = soft_boost"]
+  E --> F["hard filters become LTR boosts<br/>route = ltr_general_v1"]
+```
+
+`execution_path` is one of `student_onnx_gpu | student_pytorch_cuda | student_onnx_cpu | student_pytorch_cpu | student_heuristic | teacher_qwen3_fallback`; `filter_mode` is `hard` or `soft_boost`. A server only counts as a reachable teacher if the configured model id appears in its `/models` list (port 11434 answering with an empty list is treated as offline).
+
+## Stage-by-stage walkthrough
+
+The five online stages, each with its own flow, inputs/outputs and the metric that guards it. Worked example throughout: **`under $50 red dress for summer wedding`**.
+
+```mermaid
+flowchart LR
+  S0["raw query"] --> S1["1 Normalize"] --> S2["2 Student"] --> S3["3 Fallback decision"] --> S4["4 Ground, filter, route"] --> S5["5 Catalog"]
+```
+
+### Stage 1 · Normalize
+
+```mermaid
+flowchart LR
+  A["raw string"] --> B["lowercase, strip punctuation"] --> C["split words, keep char offsets"] --> D{"word ≥ 5 letters and not in vocab?"}
+  D -- yes --> E["rapidfuzz repair, ratio ≥ 82, same first letter"]
+  D -- no --> F["keep"]
+  E --> G["normalized words"]
+  F --> G
+```
+
+1. Lowercase and strip punctuation, but keep `$`, digits and `-` so prices survive.
+2. Split on whitespace and record each word's character offsets in the original string (used later to show spans and build the residual).
+3. For words of ≥ 5 letters that are not in the taxonomy vocabulary, repair typos by fuzzy match (`burgandy` → `burgundy`, `headfones` → `headphones`). A repair is accepted only at similarity ≥ 82, with the same first letter and a length within ±1; words under 5 letters are never touched, which protects short brands and units.
+
+*Output:* `["under", "$50", "red", "dress", "for", "summer", "wedding"]`. *Guard metrics:* tokens-corrected rate, offset integrity (1.000).
+
+### Stage 2 · Student inference
+
+```mermaid
+flowchart LR
+  A["words"] --> B["tokenize + word_ids"] --> C["DeBERTa encoder"] --> D["vertical head"] --> E["calibrated confidence"]
+  C --> F["first-subword gather"] --> G["emissions"] --> H["CRF Viterbi"] --> I["BIO tags"]
+```
+
+1. Tokenize with the fast tokenizer; map sub-tokens back to words.
+2. Run the encoder once; the vertical head gives 6 probabilities, the entity head gives 15-way emissions per word.
+3. Divide logits by the fitted temperature; confidence = max probability.
+4. Decode the best legal BIO path with the CRF.
+
+*Output for the example:* `apparel_dresses` (conf 1.000) and `B-PRICE_EXPR I-PRICE_EXPR B-COLOR B-CATEGORY O B-OCCASION I-OCCASION`. *Guard metrics:* intent accuracy, span-F1, mean confidence, ms/query. The backend is chosen by `QU_BACKEND` (`auto` prefers ONNX GPU, then PyTorch, then the heuristic).
+
+### Stage 3 · Fallback decision
+
+```mermaid
+flowchart LR
+  A["confidence + token count"] --> B{"c < threshold<br/>or n > 18?"}
+  B -- no --> C["pass through"]
+  B -- yes --> D{"teacher reachable?"}
+  D -- yes --> E["Qwen JSON-schema parse"]
+  D -- no --> F["soft downgrade"]
+```
+
+For the example (conf 1.000, 7 tokens) nothing triggers. A 25-token ramble, or any query below the threshold (default 0.70, adjustable 0.50-0.95 from the API or the Telemetry tab), takes the teacher when available, otherwise the **soft downgrade**: hard filters are rewritten as ranking boosts and the route becomes `ltr_general_v1`, so a wrong parse cannot empty the page. *Guard metrics:* trigger rate, teacher-used rate, soft-downgrade rate.
+
+### Stage 4 · Ground, parse, build filters, route
+
+```mermaid
+flowchart LR
+  A["tagged spans"] --> B["grounder: exact, alias, contains, fuzzy, TF-IDF cosine"]
+  A --> C["price parser: under / over / between / bucks / 2k"]
+  A --> D["negation spans to exclude filters"]
+  B --> E["hard filters + soft boosts"]
+  C --> E
+  D --> E
+  E --> F["residual query = words not consumed"]
+  E --> G["ranker lookup by vertical"]
+```
+
+1. **Ground** each span to a canonical value: exact → alias (crimson → Red) → contains → fuzzy → TF-IDF character n-gram cosine.
+2. **Price** spans become `price_min` / `price_max`; **negation** spans become exclude filters; unmatched attribute spans become soft boosts.
+3. **Residual query** = words not consumed by any filter, minus a small stop-list.
+4. **Route** = ranker id of the predicted vertical.
+
+*Output:* hard `{category: Dresses, color: Red, price_max: 50}`, soft `{occasion: Summer}`, residual `summer wedding dress`, route `ltr_apparel_v2`. *Guard metrics:* grounding coverage, hard-filter / exclude / residual exact match, ranker accuracy.
+
+| Vertical | Ranker |
+|---|---|
+| apparel_dresses | `ltr_apparel_v2` |
+| footwear_running | `ltr_footwear_v1` |
+| electronics_audio | `ltr_electronics_v3` |
+| home_furniture | `ltr_home_v1` |
+| beauty_skincare | `ltr_beauty_v1` |
+| general_fallback | `ltr_general_v1` |
+
+### Stage 5 · Catalog retrieval
+
+```mermaid
+flowchart LR
+  A{"filter_mode"} -- hard --> B["keep items matching all hard + exclude filters"]
+  A -- soft_boost --> C["rank all items by number of boost matches"]
+  B --> D["matched count + preview"]
+  C --> D
+```
+
+Hard mode filters; soft mode ranks without removing. The response reports routed matches next to the naive keyword baseline (AND over the raw words), which is the demonstrable gain: on this 150-item catalog naive keyword search returns **zero** results for 100% of held-out queries versus 54.9% after routing (the oracle's own rate is ~56%, so the remainder reflects catalog sparsity). *Guard metrics:* zero-result rate (routed / oracle / naive), precision@8 vs oracle constraints.
+
+Every response also carries `latency_ms`, `execution_path`, `fallback` reasons and the token spans. See [Stage-level metrics across flows](#stage-level-metrics-across-flows-default-stack-small-onnx-gpu) for the numbers per stage.
 
 ## Quick start
 
@@ -95,6 +291,22 @@ Latency (batch 8, 200 iters after 50 warm-up; numbers from `outputs/metrics/late
 | **ONNX Runtime CUDA** | **5.91** | **6.91** | **7.84** | **1331** |
 
 ONNX parity vs PyTorch: max |dlogit| 0.004, 100% argmax agreement. AMP is slower than fp32 here because short sequences at batch 8 are kernel-launch bound.
+
+### How a query is assigned to a flow
+
+```mermaid
+flowchart TD
+  Q["held-out query (479)"] --> N["optional typo noise p=0.5 (flow E)"]
+  N --> S["student parse"]
+  S --> G{"gold vertical = general_fallback?<br/>(no product category)"}
+  G -- yes --> FD["Flow D: general intent"]
+  G -- no --> T{"conf < threshold or > 18 tokens?"}
+  T -- no --> FA["Flow A: confident path"]
+  T -- "yes, teacher simulated" --> FB["Flow B: teacher fallback"]
+  T -- "yes, teacher offline" --> FC["Flow C: soft downgrade"]
+```
+
+Flows are *evaluation scenarios*: A and D are populations of the natural traffic; B and C force the fallback by raising the threshold to 1.0 (the student is almost always above 0.70, so the natural trigger rate is only 0.4%); E re-runs the same queries with injected typos. Each flow reports metrics at all five stages, and the detail below shows two worked examples per flow with the per-stage output and milliseconds.
 
 <!-- FLOWS:START -->
 ## End-to-end flows
@@ -435,6 +647,124 @@ End-to-end: **9.043 ms** (normalize + student + post-processing)
 
 <!-- FLOWS:END -->
 
+## Model comparison
+
+Four models were run through the same five flows on the same 479 held-out queries (test + out-of-template), so every number below is comparable. The tables are generated by `python scripts/render_readme_models.py` from `outputs/metrics/model_comparison.json` (produced by `python scripts/compare_models.py`); the larger student is trained with `python -m src.train.trainer --backbone microsoft/deberta-v3-base --tag base`, which leaves the default checkpoint untouched.
+
+<!-- MODELS:START -->
+
+### Models at a glance
+
+| Model | Role | Params | Training | Serving status |
+|---|---|---|---|---|
+| **small · ONNX GPU** | default student, ONNX Runtime graph | 141.3 M | 10 epochs, 62 s | default online backend |
+| **small · PyTorch** | same weights, PyTorch eager | 141.3 M | 10 epochs, 62 s | fallback backend |
+| **base · PyTorch** | larger student (deberta-v3-base) | 183.8 M | 11 epochs, 120 s | comparison only; not exported to ONNX |
+| **dictionary heuristic** | dictionary tagger (no ML) | 0 | none | no-checkpoint fallback / test double |
+| **Qwen3-VL-30B-A3B-Instruct (teacher)** | silver labels + tail-query fallback | 30 B total (MoE, ~3 B active) | n/a | **integrated but not run** (no server reachable) |
+| **keyword search (baseline)** | AND-match on titles | - | - | reference for zero-result rate |
+
+### Quality: every model on the same 479 held-out queries
+
+Bold = best in column. End-to-end columns compare each model's full-pipeline output with the oracle (same pipeline fed gold tags).
+
+| Model | Intent acc | Span-F1 test | Span-F1 OOD | Hard-filter EM | Exclude EM | Residual EM | Ranker acc | Precision@8 |
+|---|---|---|---|---|---|---|---|---|
+| small · ONNX GPU | **1.000** | 0.990 | 0.905 | 0.950 | 0.925 | 0.954 | **1.000** | 0.921 |
+| small · PyTorch | **1.000** | 0.990 | 0.906 | 0.950 | 0.925 | 0.954 | **1.000** | 0.921 |
+| base · PyTorch | 0.996 | **0.994** | **0.970** | 0.990 | 0.996 | 0.965 | 0.998 | 0.983 |
+| dictionary heuristic | **1.000** | 0.948 | 0.927 | **0.996** | **1.000** | **0.979** | **1.000** | **0.992** |
+
+![Quality comparison](outputs/plots/model_comparison_quality.png)
+
+**Per-tag span-F1, in-template test**
+
+| Tag | small · ONNX GPU | small · PyTorch | base · PyTorch | dictionary heuristic |
+|---|---|---|---|---|
+| BRAND | 0.976 | 0.976 | **0.991** | 0.961 |
+| CATEGORY | 0.985 | 0.985 | **0.991** | 0.946 |
+| COLOR | **0.991** | **0.991** | **0.991** | 0.988 |
+| MATERIAL | 0.973 | 0.973 | **0.982** | 0.973 |
+| NEGATION | **1.000** | **1.000** | **1.000** | 0.677 |
+| OCCASION | **1.000** | **1.000** | **1.000** | 0.964 |
+| PRICE_EXPR | **1.000** | **1.000** | **1.000** | 0.988 |
+| ALL | 0.990 | 0.990 | **0.994** | 0.948 |
+
+**Per-tag span-F1, out-of-template (OOD)**
+
+| Tag | small · ONNX GPU | small · PyTorch | base · PyTorch | dictionary heuristic |
+|---|---|---|---|---|
+| BRAND | 0.765 | 0.765 | **0.954** | 0.947 |
+| CATEGORY | 0.996 | 0.996 | **0.998** | 0.943 |
+| COLOR | 0.791 | 0.797 | **0.994** | 0.981 |
+| MATERIAL | 0.931 | 0.931 | 0.953 | **0.962** |
+| NEGATION | 0.769 | 0.769 | **0.992** | 0.632 |
+| OCCASION | **0.984** | **0.984** | 0.884 | 0.914 |
+| PRICE_EXPR | 0.988 | 0.988 | **1.000** | 0.976 |
+| ALL | 0.905 | 0.906 | **0.970** | 0.927 |
+
+### Speed and cost
+
+| Model · backend | Encoder P50 ms (batch 8) | P95 | P99 | Pipeline P50 ms (1 query) | Pipeline P99 | Batched QPS |
+|---|---|---|---|---|---|---|
+| small · ONNX GPU | 5.91 | 6.91 | 7.84 | 8.0 | 15.6 | 242 |
+| small · eager fp32 | 7.62 | 9.01 | 11.17 | 13.9 | 22.7 | 274 |
+| small · AMP bf16 | 10.30 | 11.96 | 15.08 | 13.9 | 22.7 | 274 |
+| base · eager fp32 | 14.12 | 15.96 | 16.86 | 22.1 | 30.3 | 253 |
+| base · AMP bf16 | 17.09 | 19.96 | 22.63 | 22.1 | 30.3 | 253 |
+| heuristic (no encoder) | - | - | - | 1.8 | 8.2 | 283 |
+
+![Latency comparison](outputs/plots/model_comparison_latency.png)
+
+### Comparison across flows
+
+Hard-filter exact match / precision@8 vs oracle, per flow and model (same populations and thresholds for every model).
+
+| Flow | small · ONNX GPU (EM / P@8) | small · PyTorch (EM / P@8) | base · PyTorch (EM / P@8) | dictionary heuristic (EM / P@8) |
+|---|---|---|---|---|
+| **A** | 0.954 / 0.928 | 0.954 / 0.928 | 0.994 / 0.991 | 1.000 / 1.000 |
+| **B** | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
+| **C** | 0.017 / 0.188 | 0.017 / 0.188 | 0.017 / 0.197 | 0.017 / 0.194 |
+| **D** | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
+| **E** | 0.935 / 0.910 | 0.935 / 0.907 | 0.977 / 0.970 | 0.960 / 0.968 |
+
+### Stage-level metrics across flows (default stack: small, ONNX GPU)
+
+| Stage | Metric | Flow A | Flow B | Flow C | Flow D | Flow E |
+|---|---|---|---|---|---|---|
+| 1 Normalize | tokens corrected rate | 0.231 | 0.230 | 0.230 | 0.000 | 0.772 |
+| 1 Normalize | mean ms per query | 0.027 | 0.033 | 0.033 | 0.033 | 0.067 |
+| 2 Student | intent accuracy | 1.000 | 1.000 | 1.000 | 1.000 | 0.996 |
+| 2 Student | entity span f1 | 0.957 | 0.957 | 0.957 | 0.933 | 0.952 |
+| 2 Student | mean confidence | 0.999 | 0.999 | 0.999 | 0.983 | 0.997 |
+| 3 Fallback | trigger rate | 0.000 | 1.000 | 1.000 | 0.000 | 0.006 |
+| 3 Fallback | teacher used rate | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 |
+| 3 Fallback | soft downgrade rate | 0.000 | 0.000 | 0.983 | 0.000 | 0.006 |
+| 4 Ground/route | entity ground coverage | 0.994 | 1.000 | 0.994 | 0.875 | 0.984 |
+| 4 Ground/route | hard filter exact match | 0.954 | 1.000 | 0.017 | 1.000 | 0.935 |
+| 4 Ground/route | exclude exact match | 0.924 | 1.000 | 0.925 | 1.000 | 0.921 |
+| 4 Ground/route | residual exact match | 0.954 | 0.979 | 0.954 | 1.000 | 0.787 |
+| 4 Ground/route | ranker accuracy | 1.000 | 1.000 | 0.050 | 1.000 | 0.996 |
+| 5 Catalog | zero result rate routed | 0.551 | 0.564 | 0.000 | 0.083 | 0.547 |
+| 5 Catalog | precision at 8 vs oracle constraints | 0.928 | 1.000 | 0.188 | 1.000 | 0.910 |
+
+<!-- MODELS:END -->
+
+### How to read this
+
+* **Student size matters on unseen phrasing, not on templates.** On in-template test queries small and base are within half a point of span-F1; on the out-of-template set base leads by roughly 6-7 points and by ~4 points of end-to-end hard-filter match. The gap comes from BRAND, COLOR and NEGATION spans, where the small model loses boundaries when sentence structure changes; base also costs ~1.9x encoder latency (about 14 vs 7.6 ms at batch 8 on PyTorch).
+* **ONNX vs PyTorch is a pure speed trade.** The two small rows share weights, so quality is identical up to numeric noise (parity: max |Δlogit| 0.004, 100% argmax agreement); ONNX Runtime on CUDA is ~1.3x faster than eager fp32 at batch 8. bf16 autocast is *slower* than fp32 here: sequences are short, so kernel-launch overhead dominates.
+* **The dictionary heuristic is not "better".** It wins several end-to-end columns only because the synthetic data and the heuristic share one taxonomy dictionary, so the test is circular. Where language is not a lookup it fails: NEGATION F1 is 0.63-0.68 versus 0.99-1.00 for the base model on test, and its confidence is a constant (~0.92) so it cannot drive a meaningful fallback threshold. Keep it as a no-checkpoint safety net and a test double, not as the production model. Judging the ML students against it needs real, human-labelled query logs.
+* **The Qwen3-VL teacher is unmeasured.** No server was reachable on this machine. Its client, schema, BIO alignment and fallback logic are tested against a fake OpenAI-compatible server, and flow B swaps in a clearly-labelled simulated teacher (the heuristic) so the mechanics are demonstrable, but nothing here says how accurate or fast the real 30B model is.
+* **Flow C is low by design.** Hard-filter match of ~0.017 for every model is the cost of the soft downgrade (filters become boosts), traded for a 0% zero-result rate and 0.98 constraint recall.
+* **Flow D is small** (24 queries): one query moves a cell by ~4 points.
+
+**Choosing a model:** serve *small · ONNX GPU* when latency and footprint dominate (default); choose *base* when brand/negation correctness on varied phrasing matters more than ~7 ms per batch; keep the *heuristic* as the guaranteed fallback; add the *Qwen teacher* only for tail queries and offline relabelling, after measuring it.
+
+## Presentation
+
+A 50-slide deck (PPTX + PDF) in [`presentation/`](presentation/) covers the end-to-end flow, all models, overall / flow / stage metrics, a Streamlit screenshot story, appendix, glossary and abbreviations. Rebuild with `python presentation/build_deck.py`.
+
 ## Honest limitations
 
 - **Metrics are on synthetic data** with exact template labels. Near-perfect in-distribution scores say the pipeline works, not that it generalises to real traffic; the OOD row is the more realistic signal. Confidence is high on this data (<1% of test queries fall below 0.70), so the fallback path is exercised by tests and by raising the threshold, not by this test set.
@@ -454,20 +784,10 @@ src/models/           multitask_deberta.py, onnx_exporter.py
 src/pipeline/         normalizer.py, taxonomy_grounder.py, backends.py, qu_router.py
 src/flows.py          end-to-end flows: stage metrics vs oracle, traces, simulated teacher, scorecard
 api/                  app.py, schemas.py          ui/streamlit_app.py
-scripts/              run_e2e.sh|py, build_taxonomy_catalog.py, capture_screenshots.py, render_readme_flows.py
+scripts/              run_e2e.sh|py, build_taxonomy_catalog.py, capture_screenshots.py, render_readme_flows.py,
+                      compare_models.py, render_readme_models.py
+presentation/         50-slide deck (pptx + pdf), build_deck.py, data/, assets/
 tests/                test_pipeline.py, test_api.py, test_flows.py (53 tests)
 outputs/              checkpoints/ onnx/ plots/ metrics/ logs/ screenshots/
 ```
 
-## Model comparison and presentation
-
-`python -m src.train.trainer --backbone microsoft/deberta-v3-base --tag base` trains the larger student without touching the default checkpoint; `python scripts/compare_models.py` evaluates small (ONNX and PyTorch), base and the dictionary heuristic through the same five flows and writes `outputs/metrics/model_comparison.json` plus `outputs/plots/model_comparison_*.png`.
-
-| Model | Span-F1 test | Span-F1 OOD | Hard-filter EM | Precision@8 | Batch-8 P50 |
-|---|---|---|---|---|---|
-| small ONNX GPU | 0.990 | 0.905 | 0.950 | 0.921 | 5.9 ms |
-| small PyTorch | 0.990 | 0.906 | 0.950 | 0.921 | 7.6 ms |
-| base PyTorch | 0.994 | 0.970 | 0.990 | 0.983 | 14.1 ms |
-| dictionary heuristic | 0.948 | 0.927 | 0.996 | 0.992 | n/a (no encoder) |
-
-The heuristic scores high only because the synthetic data and the heuristic share the taxonomy dictionary; it is weak on negation (F1 0.63-0.68). The Qwen teacher was not run. A 50-slide deck covering the end-to-end flow, all models, overall / flow / stage metrics, the Streamlit story, appendix, glossary and abbreviations is in [`presentation/`](presentation/).

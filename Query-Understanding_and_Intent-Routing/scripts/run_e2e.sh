@@ -29,6 +29,7 @@ $PY -m src.models.onnx_exporter
 echo "==> [5/6] end-to-end flows report (stage metrics, examples, scorecard) + README section"
 $PY -m src.flows
 $PY scripts/render_readme_flows.py
+[ -f outputs/metrics/model_comparison.json ] && $PY scripts/render_readme_models.py || true
 
 echo "==> [6/6] pytest"
 $PY -m pytest -q
