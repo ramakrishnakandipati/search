@@ -1,0 +1,1842 @@
+[
+ {
+  "qid": "i2i-00",
+  "type": "image",
+  "image_path": "queries/i2i_00.png",
+  "relevant": [
+   "SKU-0004"
+  ],
+  "expected": {
+   "category": "sofas",
+   "color": "cream beige",
+   "silhouette": "three-seater sofa",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "i2i-01",
+  "type": "image",
+  "image_path": "queries/i2i_01.png",
+  "relevant": [
+   "SKU-0175"
+  ],
+  "expected": {
+   "category": "armchairs",
+   "color": "white",
+   "silhouette": "wingback armchair",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "i2i-02",
+  "type": "image",
+  "image_path": "queries/i2i_02.png",
+  "relevant": [
+   "SKU-0182"
+  ],
+  "expected": {
+   "category": "sneakers",
+   "color": "terracotta",
+   "silhouette": "high-top sneaker",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "i2i-03",
+  "type": "image",
+  "image_path": "queries/i2i_03.png",
+  "relevant": [
+   "SKU-0340"
+  ],
+  "expected": {
+   "category": "dresses",
+   "color": "cream beige",
+   "silhouette": "a-line midi dress",
+   "material": "linen"
+  }
+ },
+ {
+  "qid": "i2i-04",
+  "type": "image",
+  "image_path": "queries/i2i_04.png",
+  "relevant": [
+   "SKU-0373"
+  ],
+  "expected": {
+   "category": "backpacks",
+   "color": "cream beige",
+   "silhouette": "roll-top backpack",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "i2i-05",
+  "type": "image",
+  "image_path": "queries/i2i_05.png",
+  "relevant": [
+   "SKU-0513"
+  ],
+  "expected": {
+   "category": "table_lamps",
+   "color": "navy blue",
+   "silhouette": "cone shade table lamp",
+   "material": "metal"
+  }
+ },
+ {
+  "qid": "i2i-06",
+  "type": "image",
+  "image_path": "queries/i2i_06.png",
+  "relevant": [
+   "SKU-0008"
+  ],
+  "expected": {
+   "category": "sofas",
+   "color": "black",
+   "silhouette": "three-seater sofa",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "i2i-07",
+  "type": "image",
+  "image_path": "queries/i2i_07.png",
+  "relevant": [
+   "SKU-0111"
+  ],
+  "expected": {
+   "category": "armchairs",
+   "color": "charcoal",
+   "silhouette": "wingback armchair",
+   "material": "velvet"
+  }
+ },
+ {
+  "qid": "i2i-08",
+  "type": "image",
+  "image_path": "queries/i2i_08.png",
+  "relevant": [
+   "SKU-0254"
+  ],
+  "expected": {
+   "category": "sneakers",
+   "color": "charcoal",
+   "silhouette": "high-top sneaker",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "i2i-09",
+  "type": "image",
+  "image_path": "queries/i2i_09.png",
+  "relevant": [
+   "SKU-0352"
+  ],
+  "expected": {
+   "category": "dresses",
+   "color": "terracotta",
+   "silhouette": "sleeved shift dress",
+   "material": "silk"
+  }
+ },
+ {
+  "qid": "i2i-10",
+  "type": "image",
+  "image_path": "queries/i2i_10.png",
+  "relevant": [
+   "SKU-0416"
+  ],
+  "expected": {
+   "category": "backpacks",
+   "color": "mustard yellow",
+   "silhouette": "roll-top backpack",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "i2i-11",
+  "type": "image",
+  "image_path": "queries/i2i_11.png",
+  "relevant": [
+   "SKU-0525"
+  ],
+  "expected": {
+   "category": "table_lamps",
+   "color": "burgundy",
+   "silhouette": "cone shade table lamp",
+   "material": "ceramic"
+  }
+ },
+ {
+  "qid": "i2i-12",
+  "type": "image",
+  "image_path": "queries/i2i_12.png",
+  "relevant": [
+   "SKU-0070"
+  ],
+  "expected": {
+   "category": "sofas",
+   "color": "mustard yellow",
+   "silhouette": "compact loveseat",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "i2i-13",
+  "type": "image",
+  "image_path": "queries/i2i_13.png",
+  "relevant": [
+   "SKU-0136"
+  ],
+  "expected": {
+   "category": "armchairs",
+   "color": "emerald green",
+   "silhouette": "round club armchair",
+   "material": "velvet"
+  }
+ },
+ {
+  "qid": "i2i-14",
+  "type": "image",
+  "image_path": "queries/i2i_14.png",
+  "relevant": [
+   "SKU-0190"
+  ],
+  "expected": {
+   "category": "sneakers",
+   "color": "emerald green",
+   "silhouette": "high-top sneaker",
+   "material": "canvas"
+  }
+ },
+ {
+  "qid": "i2i-15",
+  "type": "image",
+  "image_path": "queries/i2i_15.png",
+  "relevant": [
+   "SKU-0289"
+  ],
+  "expected": {
+   "category": "dresses",
+   "color": "emerald green",
+   "silhouette": "a-line midi dress",
+   "material": "linen"
+  }
+ },
+ {
+  "qid": "i2i-16",
+  "type": "image",
+  "image_path": "queries/i2i_16.png",
+  "relevant": [
+   "SKU-0416"
+  ],
+  "expected": {
+   "category": "backpacks",
+   "color": "mustard yellow",
+   "silhouette": "roll-top backpack",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "i2i-17",
+  "type": "image",
+  "image_path": "queries/i2i_17.png",
+  "relevant": [
+   "SKU-0465"
+  ],
+  "expected": {
+   "category": "table_lamps",
+   "color": "mustard yellow",
+   "silhouette": "drum shade table lamp",
+   "material": "ceramic"
+  }
+ },
+ {
+  "qid": "i2i-18",
+  "type": "image",
+  "image_path": "queries/i2i_18.png",
+  "relevant": [
+   "SKU-0063"
+  ],
+  "expected": {
+   "category": "sofas",
+   "color": "black",
+   "silhouette": "three-seater sofa",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "i2i-19",
+  "type": "image",
+  "image_path": "queries/i2i_19.png",
+  "relevant": [
+   "SKU-0139"
+  ],
+  "expected": {
+   "category": "armchairs",
+   "color": "cream beige",
+   "silhouette": "round club armchair",
+   "material": "velvet"
+  }
+ },
+ {
+  "qid": "i2i-20",
+  "type": "image",
+  "image_path": "queries/i2i_20.png",
+  "relevant": [
+   "SKU-0266"
+  ],
+  "expected": {
+   "category": "sneakers",
+   "color": "burgundy",
+   "silhouette": "low-top sneaker",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "i2i-21",
+  "type": "image",
+  "image_path": "queries/i2i_21.png",
+  "relevant": [
+   "SKU-0345"
+  ],
+  "expected": {
+   "category": "dresses",
+   "color": "emerald green",
+   "silhouette": "a-line midi dress",
+   "material": "linen"
+  }
+ },
+ {
+  "qid": "i2i-22",
+  "type": "image",
+  "image_path": "queries/i2i_22.png",
+  "relevant": [
+   "SKU-0428"
+  ],
+  "expected": {
+   "category": "backpacks",
+   "color": "cream beige",
+   "silhouette": "rounded daypack",
+   "material": "nylon"
+  }
+ },
+ {
+  "qid": "i2i-23",
+  "type": "image",
+  "image_path": "queries/i2i_23.png",
+  "relevant": [
+   "SKU-0535"
+  ],
+  "expected": {
+   "category": "table_lamps",
+   "color": "terracotta",
+   "silhouette": "drum shade table lamp",
+   "material": "ceramic"
+  }
+ },
+ {
+  "qid": "i2i-24",
+  "type": "image",
+  "image_path": "queries/i2i_24.png",
+  "relevant": [
+   "SKU-0027"
+  ],
+  "expected": {
+   "category": "sofas",
+   "color": "navy blue",
+   "silhouette": "compact loveseat",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "i2i-25",
+  "type": "image",
+  "image_path": "queries/i2i_25.png",
+  "relevant": [
+   "SKU-0097"
+  ],
+  "expected": {
+   "category": "armchairs",
+   "color": "white",
+   "silhouette": "wingback armchair",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "i2i-26",
+  "type": "image",
+  "image_path": "queries/i2i_26.png",
+  "relevant": [
+   "SKU-0244"
+  ],
+  "expected": {
+   "category": "sneakers",
+   "color": "burgundy",
+   "silhouette": "high-top sneaker",
+   "material": "suede"
+  }
+ },
+ {
+  "qid": "i2i-27",
+  "type": "image",
+  "image_path": "queries/i2i_27.png",
+  "relevant": [
+   "SKU-0327"
+  ],
+  "expected": {
+   "category": "dresses",
+   "color": "white",
+   "silhouette": "sleeved shift dress",
+   "material": "silk"
+  }
+ },
+ {
+  "qid": "i2i-28",
+  "type": "image",
+  "image_path": "queries/i2i_28.png",
+  "relevant": [
+   "SKU-0388"
+  ],
+  "expected": {
+   "category": "backpacks",
+   "color": "emerald green",
+   "silhouette": "rounded daypack",
+   "material": "canvas"
+  }
+ },
+ {
+  "qid": "i2i-29",
+  "type": "image",
+  "image_path": "queries/i2i_29.png",
+  "relevant": [
+   "SKU-0451"
+  ],
+  "expected": {
+   "category": "table_lamps",
+   "color": "emerald green",
+   "silhouette": "drum shade table lamp",
+   "material": "metal"
+  }
+ },
+ {
+  "qid": "i2i-30",
+  "type": "image",
+  "image_path": "queries/i2i_30.png",
+  "relevant": [
+   "SKU-0017"
+  ],
+  "expected": {
+   "category": "sofas",
+   "color": "black",
+   "silhouette": "three-seater sofa",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "i2i-31",
+  "type": "image",
+  "image_path": "queries/i2i_31.png",
+  "relevant": [
+   "SKU-0101"
+  ],
+  "expected": {
+   "category": "armchairs",
+   "color": "terracotta",
+   "silhouette": "wingback armchair",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "i2i-32",
+  "type": "image",
+  "image_path": "queries/i2i_32.png",
+  "relevant": [
+   "SKU-0189"
+  ],
+  "expected": {
+   "category": "sneakers",
+   "color": "navy blue",
+   "silhouette": "high-top sneaker",
+   "material": "canvas"
+  }
+ },
+ {
+  "qid": "i2i-33",
+  "type": "image",
+  "image_path": "queries/i2i_33.png",
+  "relevant": [
+   "SKU-0296"
+  ],
+  "expected": {
+   "category": "dresses",
+   "color": "black",
+   "silhouette": "a-line midi dress",
+   "material": "linen"
+  }
+ },
+ {
+  "qid": "i2i-34",
+  "type": "image",
+  "image_path": "queries/i2i_34.png",
+  "relevant": [
+   "SKU-0416"
+  ],
+  "expected": {
+   "category": "backpacks",
+   "color": "mustard yellow",
+   "silhouette": "roll-top backpack",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "i2i-35",
+  "type": "image",
+  "image_path": "queries/i2i_35.png",
+  "relevant": [
+   "SKU-0520"
+  ],
+  "expected": {
+   "category": "table_lamps",
+   "color": "charcoal",
+   "silhouette": "cone shade table lamp",
+   "material": "metal"
+  }
+ },
+ {
+  "qid": "i2i-36",
+  "type": "image",
+  "image_path": "queries/i2i_36.png",
+  "relevant": [
+   "SKU-0066"
+  ],
+  "expected": {
+   "category": "sofas",
+   "color": "charcoal",
+   "silhouette": "three-seater sofa",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "i2i-37",
+  "type": "image",
+  "image_path": "queries/i2i_37.png",
+  "relevant": [
+   "SKU-0171"
+  ],
+  "expected": {
+   "category": "armchairs",
+   "color": "burgundy",
+   "silhouette": "wingback armchair",
+   "material": "velvet"
+  }
+ },
+ {
+  "qid": "i2i-38",
+  "type": "image",
+  "image_path": "queries/i2i_38.png",
+  "relevant": [
+   "SKU-0261"
+  ],
+  "expected": {
+   "category": "sneakers",
+   "color": "white",
+   "silhouette": "low-top sneaker",
+   "material": "canvas"
+  }
+ },
+ {
+  "qid": "i2i-39",
+  "type": "image",
+  "image_path": "queries/i2i_39.png",
+  "relevant": [
+   "SKU-0336"
+  ],
+  "expected": {
+   "category": "dresses",
+   "color": "cream beige",
+   "silhouette": "a-line midi dress",
+   "material": "cotton"
+  }
+ },
+ {
+  "qid": "t2i-00",
+  "type": "text",
+  "text": "a terracotta leather compact loveseat",
+  "relevant": [
+   "SKU-0038"
+  ],
+  "expected": {
+   "category": "sofas",
+   "color": "terracotta",
+   "silhouette": "compact loveseat",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "t2i-01",
+  "type": "text",
+  "text": "a black fabric wingback armchair",
+  "relevant": [
+   "SKU-0098"
+  ],
+  "expected": {
+   "category": "armchairs",
+   "color": "black",
+   "silhouette": "wingback armchair",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "t2i-02",
+  "type": "text",
+  "text": "a white canvas low-top sneaker",
+  "relevant": [
+   "SKU-0223"
+  ],
+  "expected": {
+   "category": "sneakers",
+   "color": "white",
+   "silhouette": "low-top sneaker",
+   "material": "canvas"
+  }
+ },
+ {
+  "qid": "t2i-03",
+  "type": "text",
+  "text": "a terracotta silk a-line midi dress with navy blue color block pattern",
+  "relevant": [
+   "SKU-0328"
+  ],
+  "expected": {
+   "category": "dresses",
+   "color": "terracotta",
+   "silhouette": "a-line midi dress",
+   "material": "silk"
+  }
+ },
+ {
+  "qid": "t2i-04",
+  "type": "text",
+  "text": "a mustard yellow leather roll-top backpack with black striped pattern",
+  "relevant": [
+   "SKU-0416"
+  ],
+  "expected": {
+   "category": "backpacks",
+   "color": "mustard yellow",
+   "silhouette": "roll-top backpack",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "t2i-05",
+  "type": "text",
+  "text": "a navy blue ceramic cone shade table lamp with mustard yellow color block pattern",
+  "relevant": [
+   "SKU-0538"
+  ],
+  "expected": {
+   "category": "table_lamps",
+   "color": "navy blue",
+   "silhouette": "cone shade table lamp",
+   "material": "ceramic"
+  }
+ },
+ {
+  "qid": "t2i-06",
+  "type": "text",
+  "text": "a white fabric compact loveseat",
+  "relevant": [
+   "SKU-0034"
+  ],
+  "expected": {
+   "category": "sofas",
+   "color": "white",
+   "silhouette": "compact loveseat",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "t2i-07",
+  "type": "text",
+  "text": "a mustard yellow leather round club armchair with charcoal color block pattern",
+  "relevant": [
+   "SKU-0153"
+  ],
+  "expected": {
+   "category": "armchairs",
+   "color": "mustard yellow",
+   "silhouette": "round club armchair",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "t2i-08",
+  "type": "text",
+  "text": "a black canvas high-top sneaker",
+  "relevant": [
+   "SKU-0197"
+  ],
+  "expected": {
+   "category": "sneakers",
+   "color": "black",
+   "silhouette": "high-top sneaker",
+   "material": "canvas"
+  }
+ },
+ {
+  "qid": "t2i-09",
+  "type": "text",
+  "text": "a burgundy silk a-line midi dress",
+  "relevant": [
+   "SKU-0284"
+  ],
+  "expected": {
+   "category": "dresses",
+   "color": "burgundy",
+   "silhouette": "a-line midi dress",
+   "material": "silk"
+  }
+ },
+ {
+  "qid": "t2i-10",
+  "type": "text",
+  "text": "a burgundy leather rounded daypack",
+  "relevant": [
+   "SKU-0401"
+  ],
+  "expected": {
+   "category": "backpacks",
+   "color": "burgundy",
+   "silhouette": "rounded daypack",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "t2i-11",
+  "type": "text",
+  "text": "a navy blue fabric cone shade table lamp",
+  "relevant": [
+   "SKU-0495"
+  ],
+  "expected": {
+   "category": "table_lamps",
+   "color": "navy blue",
+   "silhouette": "cone shade table lamp",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "t2i-12",
+  "type": "text",
+  "text": "a mustard yellow leather compact loveseat",
+  "relevant": [
+   "SKU-0042"
+  ],
+  "expected": {
+   "category": "sofas",
+   "color": "mustard yellow",
+   "silhouette": "compact loveseat",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "t2i-13",
+  "type": "text",
+  "text": "a emerald green velvet round club armchair",
+  "relevant": [
+   "SKU-0136"
+  ],
+  "expected": {
+   "category": "armchairs",
+   "color": "emerald green",
+   "silhouette": "round club armchair",
+   "material": "velvet"
+  }
+ },
+ {
+  "qid": "t2i-14",
+  "type": "text",
+  "text": "a charcoal canvas high-top sneaker",
+  "relevant": [
+   "SKU-0192"
+  ],
+  "expected": {
+   "category": "sneakers",
+   "color": "charcoal",
+   "silhouette": "high-top sneaker",
+   "material": "canvas"
+  }
+ },
+ {
+  "qid": "t2i-15",
+  "type": "text",
+  "text": "a cream beige linen sleeved shift dress",
+  "relevant": [
+   "SKU-0319"
+  ],
+  "expected": {
+   "category": "dresses",
+   "color": "cream beige",
+   "silhouette": "sleeved shift dress",
+   "material": "linen"
+  }
+ },
+ {
+  "qid": "t2i-16",
+  "type": "text",
+  "text": "a black canvas roll-top backpack with emerald green striped pattern",
+  "relevant": [
+   "SKU-0449"
+  ],
+  "expected": {
+   "category": "backpacks",
+   "color": "black",
+   "silhouette": "roll-top backpack",
+   "material": "canvas"
+  }
+ },
+ {
+  "qid": "t2i-17",
+  "type": "text",
+  "text": "a white metal cone shade table lamp with terracotta color block pattern",
+  "relevant": [
+   "SKU-0507"
+  ],
+  "expected": {
+   "category": "table_lamps",
+   "color": "white",
+   "silhouette": "cone shade table lamp",
+   "material": "metal"
+  }
+ },
+ {
+  "qid": "t2i-18",
+  "type": "text",
+  "text": "a burgundy leather compact loveseat",
+  "relevant": [
+   "SKU-0041"
+  ],
+  "expected": {
+   "category": "sofas",
+   "color": "burgundy",
+   "silhouette": "compact loveseat",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "t2i-19",
+  "type": "text",
+  "text": "a charcoal leather round club armchair",
+  "relevant": [
+   "SKU-0129"
+  ],
+  "expected": {
+   "category": "armchairs",
+   "color": "charcoal",
+   "silhouette": "round club armchair",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "t2i-20",
+  "type": "text",
+  "text": "a black suede high-top sneaker",
+  "relevant": [
+   "SKU-0206"
+  ],
+  "expected": {
+   "category": "sneakers",
+   "color": "black",
+   "silhouette": "high-top sneaker",
+   "material": "suede"
+  }
+ },
+ {
+  "qid": "t2i-21",
+  "type": "text",
+  "text": "a charcoal cotton sleeved shift dress",
+  "relevant": [
+   "SKU-0300"
+  ],
+  "expected": {
+   "category": "dresses",
+   "color": "charcoal",
+   "silhouette": "sleeved shift dress",
+   "material": "cotton"
+  }
+ },
+ {
+  "qid": "t2i-22",
+  "type": "text",
+  "text": "a emerald green nylon roll-top backpack with burgundy striped pattern",
+  "relevant": [
+   "SKU-0419"
+  ],
+  "expected": {
+   "category": "backpacks",
+   "color": "emerald green",
+   "silhouette": "roll-top backpack",
+   "material": "nylon"
+  }
+ },
+ {
+  "qid": "t2i-23",
+  "type": "text",
+  "text": "a burgundy fabric drum shade table lamp",
+  "relevant": [
+   "SKU-0473"
+  ],
+  "expected": {
+   "category": "table_lamps",
+   "color": "burgundy",
+   "silhouette": "drum shade table lamp",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "t2i-24",
+  "type": "text",
+  "text": "a terracotta velvet compact loveseat",
+  "relevant": [
+   "SKU-0047"
+  ],
+  "expected": {
+   "category": "sofas",
+   "color": "terracotta",
+   "silhouette": "compact loveseat",
+   "material": "velvet"
+  }
+ },
+ {
+  "qid": "t2i-25",
+  "type": "text",
+  "text": "a terracotta leather round club armchair",
+  "relevant": [
+   "SKU-0128"
+  ],
+  "expected": {
+   "category": "armchairs",
+   "color": "terracotta",
+   "silhouette": "round club armchair",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "t2i-26",
+  "type": "text",
+  "text": "a navy blue canvas high-top sneaker with charcoal color block pattern",
+  "relevant": [
+   "SKU-0235"
+  ],
+  "expected": {
+   "category": "sneakers",
+   "color": "navy blue",
+   "silhouette": "high-top sneaker",
+   "material": "canvas"
+  }
+ },
+ {
+  "qid": "t2i-27",
+  "type": "text",
+  "text": "a charcoal cotton sleeved shift dress",
+  "relevant": [
+   "SKU-0300"
+  ],
+  "expected": {
+   "category": "dresses",
+   "color": "charcoal",
+   "silhouette": "sleeved shift dress",
+   "material": "cotton"
+  }
+ },
+ {
+  "qid": "t2i-28",
+  "type": "text",
+  "text": "a charcoal nylon rounded daypack with cream beige color block pattern",
+  "relevant": [
+   "SKU-0435"
+  ],
+  "expected": {
+   "category": "backpacks",
+   "color": "charcoal",
+   "silhouette": "rounded daypack",
+   "material": "nylon"
+  }
+ },
+ {
+  "qid": "t2i-29",
+  "type": "text",
+  "text": "a emerald green ceramic cone shade table lamp",
+  "relevant": [
+   "SKU-0487"
+  ],
+  "expected": {
+   "category": "table_lamps",
+   "color": "emerald green",
+   "silhouette": "cone shade table lamp",
+   "material": "ceramic"
+  }
+ },
+ {
+  "qid": "t2i-30",
+  "type": "text",
+  "text": "a burgundy leather three-seater sofa with mustard yellow color block pattern",
+  "relevant": [
+   "SKU-0067"
+  ],
+  "expected": {
+   "category": "sofas",
+   "color": "burgundy",
+   "silhouette": "three-seater sofa",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "t2i-31",
+  "type": "text",
+  "text": "a burgundy velvet wingback armchair with white striped pattern",
+  "relevant": [
+   "SKU-0171"
+  ],
+  "expected": {
+   "category": "armchairs",
+   "color": "burgundy",
+   "silhouette": "wingback armchair",
+   "material": "velvet"
+  }
+ },
+ {
+  "qid": "t2i-32",
+  "type": "text",
+  "text": "a mustard yellow leather high-top sneaker",
+  "relevant": [
+   "SKU-0186"
+  ],
+  "expected": {
+   "category": "sneakers",
+   "color": "mustard yellow",
+   "silhouette": "high-top sneaker",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "t2i-33",
+  "type": "text",
+  "text": "a burgundy linen a-line midi dress",
+  "relevant": [
+   "SKU-0293"
+  ],
+  "expected": {
+   "category": "dresses",
+   "color": "burgundy",
+   "silhouette": "a-line midi dress",
+   "material": "linen"
+  }
+ },
+ {
+  "qid": "t2i-34",
+  "type": "text",
+  "text": "a terracotta leather rounded daypack",
+  "relevant": [
+   "SKU-0398"
+  ],
+  "expected": {
+   "category": "backpacks",
+   "color": "terracotta",
+   "silhouette": "rounded daypack",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "t2i-35",
+  "type": "text",
+  "text": "a white ceramic drum shade table lamp",
+  "relevant": [
+   "SKU-0466"
+  ],
+  "expected": {
+   "category": "table_lamps",
+   "color": "white",
+   "silhouette": "drum shade table lamp",
+   "material": "ceramic"
+  }
+ },
+ {
+  "qid": "t2i-36",
+  "type": "text",
+  "text": "a emerald green velvet three-seater sofa",
+  "relevant": [
+   "SKU-0019"
+  ],
+  "expected": {
+   "category": "sofas",
+   "color": "emerald green",
+   "silhouette": "three-seater sofa",
+   "material": "velvet"
+  }
+ },
+ {
+  "qid": "t2i-37",
+  "type": "text",
+  "text": "a navy blue fabric round club armchair",
+  "relevant": [
+   "SKU-0117"
+  ],
+  "expected": {
+   "category": "armchairs",
+   "color": "navy blue",
+   "silhouette": "round club armchair",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "t2i-38",
+  "type": "text",
+  "text": "a black canvas high-top sneaker",
+  "relevant": [
+   "SKU-0197"
+  ],
+  "expected": {
+   "category": "sneakers",
+   "color": "black",
+   "silhouette": "high-top sneaker",
+   "material": "canvas"
+  }
+ },
+ {
+  "qid": "t2i-39",
+  "type": "text",
+  "text": "a cream beige linen a-line midi dress",
+  "relevant": [
+   "SKU-0292"
+  ],
+  "expected": {
+   "category": "dresses",
+   "color": "cream beige",
+   "silhouette": "a-line midi dress",
+   "material": "linen"
+  }
+ },
+ {
+  "qid": "cmp-00",
+  "type": "composed",
+  "ref_sku": "SKU-0489",
+  "image_path": "images/SKU-0489.png",
+  "modifier": "same style but in cream beige",
+  "target_color": "cream beige",
+  "relevant": [
+   "SKU-0490"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "table_lamps",
+   "color": "cream beige",
+   "silhouette": "cone shade table lamp",
+   "material": "ceramic"
+  }
+ },
+ {
+  "qid": "cmp-01",
+  "type": "composed",
+  "ref_sku": "SKU-0477",
+  "image_path": "images/SKU-0477.png",
+  "modifier": "this one in white",
+  "target_color": "white",
+  "relevant": [
+   "SKU-0484"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "table_lamps",
+   "color": "white",
+   "silhouette": "cone shade table lamp",
+   "material": "metal"
+  }
+ },
+ {
+  "qid": "cmp-02",
+  "type": "composed",
+  "ref_sku": "SKU-0185",
+  "image_path": "images/SKU-0185.png",
+  "modifier": "same style but in emerald green",
+  "target_color": "emerald green",
+  "relevant": [
+   "SKU-0181"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sneakers",
+   "color": "emerald green",
+   "silhouette": "high-top sneaker",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "cmp-03",
+  "type": "composed",
+  "ref_sku": "SKU-0044",
+  "image_path": "images/SKU-0044.png",
+  "modifier": "emerald green version of this under $1020",
+  "target_color": "emerald green",
+  "relevant": [
+   "SKU-0037"
+  ],
+  "max_price": 1020.0,
+  "expected": {
+   "category": "sofas",
+   "color": "emerald green",
+   "silhouette": "compact loveseat",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "cmp-04",
+  "type": "composed",
+  "ref_sku": "SKU-0210",
+  "image_path": "images/SKU-0210.png",
+  "modifier": "in burgundy",
+  "target_color": "burgundy",
+  "relevant": [
+   "SKU-0212"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sneakers",
+   "color": "burgundy",
+   "silhouette": "low-top sneaker",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "cmp-05",
+  "type": "composed",
+  "ref_sku": "SKU-0109",
+  "image_path": "images/SKU-0109.png",
+  "modifier": "in white",
+  "target_color": "white",
+  "relevant": [
+   "SKU-0115"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "armchairs",
+   "color": "white",
+   "silhouette": "wingback armchair",
+   "material": "velvet"
+  }
+ },
+ {
+  "qid": "cmp-06",
+  "type": "composed",
+  "ref_sku": "SKU-0273",
+  "image_path": "images/SKU-0273.png",
+  "modifier": "black version of this",
+  "target_color": "black",
+  "relevant": [
+   "SKU-0278"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "dresses",
+   "color": "black",
+   "silhouette": "a-line midi dress",
+   "material": "cotton"
+  }
+ },
+ {
+  "qid": "cmp-07",
+  "type": "composed",
+  "ref_sku": "SKU-0485",
+  "image_path": "images/SKU-0485.png",
+  "modifier": "in white under $140",
+  "target_color": "white",
+  "relevant": [
+   "SKU-0484"
+  ],
+  "max_price": 140.0,
+  "expected": {
+   "category": "table_lamps",
+   "color": "white",
+   "silhouette": "cone shade table lamp",
+   "material": "metal"
+  }
+ },
+ {
+  "qid": "cmp-08",
+  "type": "composed",
+  "ref_sku": "SKU-0001",
+  "image_path": "images/SKU-0001.png",
+  "modifier": "black version of this",
+  "target_color": "black",
+  "relevant": [
+   "SKU-0008"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sofas",
+   "color": "black",
+   "silhouette": "three-seater sofa",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "cmp-09",
+  "type": "composed",
+  "ref_sku": "SKU-0036",
+  "image_path": "images/SKU-0036.png",
+  "modifier": "in burgundy",
+  "target_color": "burgundy",
+  "relevant": [
+   "SKU-0041"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sofas",
+   "color": "burgundy",
+   "silhouette": "compact loveseat",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "cmp-10",
+  "type": "composed",
+  "ref_sku": "SKU-0116",
+  "image_path": "images/SKU-0116.png",
+  "modifier": "in white",
+  "target_color": "white",
+  "relevant": [
+   "SKU-0115"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "armchairs",
+   "color": "white",
+   "silhouette": "wingback armchair",
+   "material": "velvet"
+  }
+ },
+ {
+  "qid": "cmp-11",
+  "type": "composed",
+  "ref_sku": "SKU-0483",
+  "image_path": "images/SKU-0483.png",
+  "modifier": "white version of this under $140",
+  "target_color": "white",
+  "relevant": [
+   "SKU-0484"
+  ],
+  "max_price": 140.0,
+  "expected": {
+   "category": "table_lamps",
+   "color": "white",
+   "silhouette": "cone shade table lamp",
+   "material": "metal"
+  }
+ },
+ {
+  "qid": "cmp-12",
+  "type": "composed",
+  "ref_sku": "SKU-0108",
+  "image_path": "images/SKU-0108.png",
+  "modifier": "same style but in charcoal",
+  "target_color": "charcoal",
+  "relevant": [
+   "SKU-0111"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "armchairs",
+   "color": "charcoal",
+   "silhouette": "wingback armchair",
+   "material": "velvet"
+  }
+ },
+ {
+  "qid": "cmp-13",
+  "type": "composed",
+  "ref_sku": "SKU-0000",
+  "image_path": "images/SKU-0000.png",
+  "modifier": "same style but in terracotta",
+  "target_color": "terracotta",
+  "relevant": [
+   "SKU-0002"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sofas",
+   "color": "terracotta",
+   "silhouette": "three-seater sofa",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "cmp-14",
+  "type": "composed",
+  "ref_sku": "SKU-0213",
+  "image_path": "images/SKU-0213.png",
+  "modifier": "in navy blue",
+  "target_color": "navy blue",
+  "relevant": [
+   "SKU-0207"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sneakers",
+   "color": "navy blue",
+   "silhouette": "low-top sneaker",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "cmp-15",
+  "type": "composed",
+  "ref_sku": "SKU-0485",
+  "image_path": "images/SKU-0485.png",
+  "modifier": "this one in burgundy under $130",
+  "target_color": "burgundy",
+  "relevant": [
+   "SKU-0482"
+  ],
+  "max_price": 130.0,
+  "expected": {
+   "category": "table_lamps",
+   "color": "burgundy",
+   "silhouette": "cone shade table lamp",
+   "material": "metal"
+  }
+ },
+ {
+  "qid": "cmp-16",
+  "type": "composed",
+  "ref_sku": "SKU-0002",
+  "image_path": "images/SKU-0002.png",
+  "modifier": "this one in mustard yellow",
+  "target_color": "mustard yellow",
+  "relevant": [
+   "SKU-0006"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sofas",
+   "color": "mustard yellow",
+   "silhouette": "three-seater sofa",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "cmp-17",
+  "type": "composed",
+  "ref_sku": "SKU-0212",
+  "image_path": "images/SKU-0212.png",
+  "modifier": "emerald green version of this",
+  "target_color": "emerald green",
+  "relevant": [
+   "SKU-0208"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sneakers",
+   "color": "emerald green",
+   "silhouette": "low-top sneaker",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "cmp-18",
+  "type": "composed",
+  "ref_sku": "SKU-0392",
+  "image_path": "images/SKU-0392.png",
+  "modifier": "in navy blue",
+  "target_color": "navy blue",
+  "relevant": [
+   "SKU-0387"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "backpacks",
+   "color": "navy blue",
+   "silhouette": "rounded daypack",
+   "material": "canvas"
+  }
+ },
+ {
+  "qid": "cmp-19",
+  "type": "composed",
+  "ref_sku": "SKU-0037",
+  "image_path": "images/SKU-0037.png",
+  "modifier": "in cream beige under $710",
+  "target_color": "cream beige",
+  "relevant": [
+   "SKU-0040"
+  ],
+  "max_price": 710.0,
+  "expected": {
+   "category": "sofas",
+   "color": "cream beige",
+   "silhouette": "compact loveseat",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "cmp-20",
+  "type": "composed",
+  "ref_sku": "SKU-0115",
+  "image_path": "images/SKU-0115.png",
+  "modifier": "this one in charcoal",
+  "target_color": "charcoal",
+  "relevant": [
+   "SKU-0111"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "armchairs",
+   "color": "charcoal",
+   "silhouette": "wingback armchair",
+   "material": "velvet"
+  }
+ },
+ {
+  "qid": "cmp-21",
+  "type": "composed",
+  "ref_sku": "SKU-0005",
+  "image_path": "images/SKU-0005.png",
+  "modifier": "in white",
+  "target_color": "white",
+  "relevant": [
+   "SKU-0007"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sofas",
+   "color": "white",
+   "silhouette": "three-seater sofa",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "cmp-22",
+  "type": "composed",
+  "ref_sku": "SKU-0041",
+  "image_path": "images/SKU-0041.png",
+  "modifier": "same style but in emerald green",
+  "target_color": "emerald green",
+  "relevant": [
+   "SKU-0037"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sofas",
+   "color": "emerald green",
+   "silhouette": "compact loveseat",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "cmp-23",
+  "type": "composed",
+  "ref_sku": "SKU-0003",
+  "image_path": "images/SKU-0003.png",
+  "modifier": "this one in emerald green under $1190",
+  "target_color": "emerald green",
+  "relevant": [
+   "SKU-0001"
+  ],
+  "max_price": 1190.0,
+  "expected": {
+   "category": "sofas",
+   "color": "emerald green",
+   "silhouette": "three-seater sofa",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "cmp-24",
+  "type": "composed",
+  "ref_sku": "SKU-0186",
+  "image_path": "images/SKU-0186.png",
+  "modifier": "cream beige version of this",
+  "target_color": "cream beige",
+  "relevant": [
+   "SKU-0184"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sneakers",
+   "color": "cream beige",
+   "silhouette": "high-top sneaker",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "cmp-25",
+  "type": "composed",
+  "ref_sku": "SKU-0491",
+  "image_path": "images/SKU-0491.png",
+  "modifier": "this one in terracotta",
+  "target_color": "terracotta",
+  "relevant": [
+   "SKU-0488"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "table_lamps",
+   "color": "terracotta",
+   "silhouette": "cone shade table lamp",
+   "material": "ceramic"
+  }
+ },
+ {
+  "qid": "cmp-26",
+  "type": "composed",
+  "ref_sku": "SKU-0494",
+  "image_path": "images/SKU-0494.png",
+  "modifier": "burgundy version of this",
+  "target_color": "burgundy",
+  "relevant": [
+   "SKU-0491"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "table_lamps",
+   "color": "burgundy",
+   "silhouette": "cone shade table lamp",
+   "material": "ceramic"
+  }
+ },
+ {
+  "qid": "cmp-27",
+  "type": "composed",
+  "ref_sku": "SKU-0487",
+  "image_path": "images/SKU-0487.png",
+  "modifier": "white version of this under $90",
+  "target_color": "white",
+  "relevant": [
+   "SKU-0493"
+  ],
+  "max_price": 90.0,
+  "expected": {
+   "category": "table_lamps",
+   "color": "white",
+   "silhouette": "cone shade table lamp",
+   "material": "ceramic"
+  }
+ },
+ {
+  "qid": "cmp-28",
+  "type": "composed",
+  "ref_sku": "SKU-0213",
+  "image_path": "images/SKU-0213.png",
+  "modifier": "same style but in black",
+  "target_color": "black",
+  "relevant": [
+   "SKU-0215"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sneakers",
+   "color": "black",
+   "silhouette": "low-top sneaker",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "cmp-29",
+  "type": "composed",
+  "ref_sku": "SKU-0489",
+  "image_path": "images/SKU-0489.png",
+  "modifier": "cream beige version of this",
+  "target_color": "cream beige",
+  "relevant": [
+   "SKU-0490"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "table_lamps",
+   "color": "cream beige",
+   "silhouette": "cone shade table lamp",
+   "material": "ceramic"
+  }
+ },
+ {
+  "qid": "cmp-30",
+  "type": "composed",
+  "ref_sku": "SKU-0388",
+  "image_path": "images/SKU-0388.png",
+  "modifier": "in black",
+  "target_color": "black",
+  "relevant": [
+   "SKU-0395"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "backpacks",
+   "color": "black",
+   "silhouette": "rounded daypack",
+   "material": "canvas"
+  }
+ },
+ {
+  "qid": "cmp-31",
+  "type": "composed",
+  "ref_sku": "SKU-0480",
+  "image_path": "images/SKU-0480.png",
+  "modifier": "terracotta version of this under $140",
+  "target_color": "terracotta",
+  "relevant": [
+   "SKU-0479"
+  ],
+  "max_price": 140.0,
+  "expected": {
+   "category": "table_lamps",
+   "color": "terracotta",
+   "silhouette": "cone shade table lamp",
+   "material": "metal"
+  }
+ },
+ {
+  "qid": "cmp-32",
+  "type": "composed",
+  "ref_sku": "SKU-0004",
+  "image_path": "images/SKU-0004.png",
+  "modifier": "in terracotta",
+  "target_color": "terracotta",
+  "relevant": [
+   "SKU-0002"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sofas",
+   "color": "terracotta",
+   "silhouette": "three-seater sofa",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "cmp-33",
+  "type": "composed",
+  "ref_sku": "SKU-0036",
+  "image_path": "images/SKU-0036.png",
+  "modifier": "in black",
+  "target_color": "black",
+  "relevant": [
+   "SKU-0044"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sofas",
+   "color": "black",
+   "silhouette": "compact loveseat",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "cmp-34",
+  "type": "composed",
+  "ref_sku": "SKU-0392",
+  "image_path": "images/SKU-0392.png",
+  "modifier": "in emerald green",
+  "target_color": "emerald green",
+  "relevant": [
+   "SKU-0388"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "backpacks",
+   "color": "emerald green",
+   "silhouette": "rounded daypack",
+   "material": "canvas"
+  }
+ },
+ {
+  "qid": "cmp-35",
+  "type": "composed",
+  "ref_sku": "SKU-0002",
+  "image_path": "images/SKU-0002.png",
+  "modifier": "burgundy version of this under $1350",
+  "target_color": "burgundy",
+  "relevant": [
+   "SKU-0005"
+  ],
+  "max_price": 1350.0,
+  "expected": {
+   "category": "sofas",
+   "color": "burgundy",
+   "silhouette": "three-seater sofa",
+   "material": "fabric"
+  }
+ },
+ {
+  "qid": "cmp-36",
+  "type": "composed",
+  "ref_sku": "SKU-0182",
+  "image_path": "images/SKU-0182.png",
+  "modifier": "in black",
+  "target_color": "black",
+  "relevant": [
+   "SKU-0188"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sneakers",
+   "color": "black",
+   "silhouette": "high-top sneaker",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "cmp-37",
+  "type": "composed",
+  "ref_sku": "SKU-0183",
+  "image_path": "images/SKU-0183.png",
+  "modifier": "same style but in mustard yellow",
+  "target_color": "mustard yellow",
+  "relevant": [
+   "SKU-0186"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sneakers",
+   "color": "mustard yellow",
+   "silhouette": "high-top sneaker",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "cmp-38",
+  "type": "composed",
+  "ref_sku": "SKU-0040",
+  "image_path": "images/SKU-0040.png",
+  "modifier": "in white",
+  "target_color": "white",
+  "relevant": [
+   "SKU-0043"
+  ],
+  "max_price": null,
+  "expected": {
+   "category": "sofas",
+   "color": "white",
+   "silhouette": "compact loveseat",
+   "material": "leather"
+  }
+ },
+ {
+  "qid": "cmp-39",
+  "type": "composed",
+  "ref_sku": "SKU-0043",
+  "image_path": "images/SKU-0043.png",
+  "modifier": "in navy blue under $1290",
+  "target_color": "navy blue",
+  "relevant": [
+   "SKU-0036"
+  ],
+  "max_price": 1290.0,
+  "expected": {
+   "category": "sofas",
+   "color": "navy blue",
+   "silhouette": "compact loveseat",
+   "material": "leather"
+  }
+ }
+]

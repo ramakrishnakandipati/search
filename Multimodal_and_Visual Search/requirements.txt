@@ -1,0 +1,24 @@
+torch>=2.3
+transformers>=4.45
+open_clip_torch>=2.26
+faiss-cpu>=1.8        # or faiss-gpu on Linux/CUDA
+numpy
+pandas
+pyarrow
+pillow
+scikit-learn
+umap-learn
+matplotlib
+plotly
+pydantic>=2
+pydantic-settings
+flask
+flasgger
+flask-cors
+streamlit
+requests
+python-multipart
+playwright
+pytest
+sentencepiece
+protobuf

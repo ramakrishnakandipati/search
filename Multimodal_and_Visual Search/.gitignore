@@ -1,0 +1,9 @@
+__pycache__/
+.idea/
+.env
+outputs/data/images/
+outputs/indices/
+outputs/models/*.pt
+outputs/cache/
+outputs/logs/
+.pytest_cache/
