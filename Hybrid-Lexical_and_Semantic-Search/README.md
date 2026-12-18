@@ -3,33 +3,161 @@
 Dual-index fusion for product search: a **sparse lexical branch** (BM25 with SKU-aware tokens, and/or GPU SPLADE) and a
 **dense branch** (BGE-large bi-encoder on CUDA FP16 + FAISS) are retrieved in parallel and merged with **Reciprocal Rank
 Fusion**. A regex query router shifts the fusion weights for part numbers, and an optional cross-encoder reranker
-(`bge-reranker-large`) re-scores the top candidates. Served by a Flask REST API (Swagger at `/apidocs`) and a 5-tab Streamlit UI.
+(`bge-reranker-large`) re-scores the top candidates. Served by a Flask REST API (Swagger at `/apidocs`) and a 6-tab Streamlit UI.
 
 Why: dense vectors match intent (*"footwear for muddy trails"* → trail running shoes) but blur near-identical codes
 (`PRT-4092-A/B/C`) and rare brands; lexical search is exact on codes but blind to paraphrase. Fusing both fixes each other's misses.
 
+## Contents
+
+[Architecture](#architecture) · [Repository layout](#repository-layout) · [Setup](#setup) · [Run](#run) · [API](#api-curl) · [Streamlit tabs](#streamlit-tabs) · [End-to-end flows](#end-to-end-flows) · [Measured results](#measured-results) · [Model comparison](#model-comparison) · [Edge cases](#edge-cases-handled) · [Limitations](#notes--limitations) · [Presentation](#presentation)
+
 ## Architecture
+
+### 1 · System context
+
+Who talks to what. The Streamlit app runs the pipeline in-process; the REST API serves any other client. Both use the same
+`HybridSearchPipeline`, which owns the models and the persisted indexes.
+
+```mermaid
+flowchart TB
+    subgraph Clients
+      UI["Streamlit dashboard<br/>6 tabs"]
+      CU["curl / services / Swagger UI"]
+    end
+    subgraph Service["Flask API  (api/app.py)"]
+      V["Pydantic validation<br/>JSON errors, request ids, logs"]
+    end
+    subgraph Core["Core  (src/)"]
+      P["HybridSearchPipeline<br/>build, save, load, search,<br/>compare, upsert"]
+      FL["flows.py<br/>flows A-E"]
+      EV["evaluator.py<br/>IR metrics"]
+    end
+    subgraph Models["Models and indexes"]
+      BM["BM25"]
+      SP["SPLADE (GPU)"]
+      BG["BGE-large (GPU)"]
+      FX[("FAISS")]
+      RR["bge-reranker-large (GPU)"]
+    end
+    ST[("outputs/indexes<br/>catalog, tokens, CSR, vectors")]
+    UI --> P
+    CU --> V --> P
+    P --> BM & SP & BG
+    BG --> FX
+    P --> RR
+    P <--> ST
+    FL --> P
+    EV --> P
+```
+
+### 2 · Query path (what happens on every search)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant A as API / UI
+    participant R as Router
+    participant S as Sparse (BM25 or SPLADE)
+    participant D as Dense (BGE + FAISS)
+    participant F as RRF fusion
+    participant X as Cross-encoder
+    C->>A: query, top_k, mode, use_reranker
+    A->>R: is the query SKU-like?
+    R-->>A: weights (SKU 2.0 / 0.5, natural 1.0 / 1.2)
+    par parallel retrieval, 100 candidates each
+        A->>S: lexical search
+        S-->>A: ranked docs, score greater than 0 only
+    and
+        A->>D: encode query, nearest neighbours
+        D-->>A: ranked docs
+    end
+    A->>F: both rankings and weights
+    F-->>A: fused ranking (zero-hit guard applied)
+    opt use_reranker
+        A->>X: query and top 30 fused docs
+        X-->>A: relevance scores, new order
+    end
+    A-->>C: hits with ranks, scores, matched tokens, badge and stage timings
+```
+
+| Step | Component | What it does | Typical cost |
+|---|---|---|---|
+| 1 | Validation | Rejects blank / oversized / unknown-field requests (HTTP 400) | under 0.1 ms |
+| 2 | Query router | SKU / part-number regex sets the fusion weights; explicit weights always win | under 0.1 ms |
+| 3 | Sparse retrieval | BM25 over SKU-aware tokens, or SPLADE sparse dot product on GPU | ~1.5 ms (BM25) |
+| 4 | Dense retrieval | Encode query with the BGE instruction prefix, FAISS inner-product search | ~13 ms |
+| 5 | Zero-hit guard + RRF | Drops sparse score 0, then `w_s/(60+rank_s) + w_d/(60+rank_d)` | ~0.1 ms |
+| 6 | Rerank (optional) | Cross-encoder re-scores the top 30 fused candidates | ~37 ms |
+| 7 | Response | Per-hit ranks, scores, matched tokens, badge, routing and stage timings | – |
+
+Steps 3 and 4 run in parallel threads, so their latency overlaps. Exact per-stage numbers for this machine are in the
+[overall metrics](#overall-metrics) table.
+
+### 3 · Index build and persistence
 
 ```mermaid
 flowchart LR
-    Q[Query] --> R{Query router<br/>SKU regex}
-    R -->|weights| F
-    Q --> BM[BM25<br/>SKU-aware tokens]
-    Q --> SP[SPLADE<br/>CUDA FP16, CSR index]
-    Q --> BG[BGE-large<br/>CUDA FP16] --> FA[(FAISS<br/>FlatIP / HNSW)]
-    BM --> ZG[Zero-hit guard]
-    SP --> ZG
-    ZG --> F[Weighted RRF]
-    FA --> F
-    F --> RR[Cross-encoder rerank<br/>optional]
-    RR --> OUT[Hits + explainability<br/>+ stage latencies]
-    F --> OUT
-    CAT[(Catalog JSONL)] -.build/upsert.-> BM & SP & BG
+    C[("catalog.jsonl")] --> TK["SKU-aware tokenizer<br/>prt-4092-b, prt4092b, prt, 4092"]
+    TK --> BM["BM25 corpus<br/>bm25_tokens.json"]
+    C --> E1["SPLADE encode<br/>GPU FP16, batch 32"]
+    E1 --> CSR["CSR matrix<br/>about 137 terms per doc"]
+    C --> E2["BGE encode<br/>GPU FP16, batch 64, L2 norm"]
+    E2 --> VEC["embeddings.npy"]
+    VEC --> FX[("FAISS Flat or HNSW")]
+    BM & CSR & FX --> DISK[("outputs/indexes")]
+    DISK -. reload about 0.1 s .-> RUN["running pipeline"]
 ```
 
-RRF: `score(d) = w_sparse/(k + rank_sparse(d)) + w_dense/(k + rank_dense(d))`, k = 60. **Zero-hit guard:** documents with a
-sparse score ≤ 0 never receive a sparse contribution. **Router:** SKU/part-number-like query → sparse 2.0 / dense 0.5;
-natural language → sparse 1.0 / dense 1.2; explicit weights always override.
+Encoding batches halve automatically on CUDA out-of-memory. Live `upsert` appends to all three indexes under a lock; replaced
+documents are **tombstoned** (filtered at query time) and physically removed by the next rebuild.
+
+### 4 · Fusion logic in detail
+
+```mermaid
+flowchart TD
+    Q["Query text"] --> K{"Matches SKU regex?"}
+    K -->|yes| W1["sparse 2.0 / dense 0.5"]
+    K -->|no| W2["sparse 1.0 / dense 1.2"]
+    O{"Weights passed<br/>in the request?"} -->|yes| W3["use them"]
+    W1 --> O
+    W2 --> O
+    SP["Sparse ranking"] --> G{"score greater than 0?"}
+    G -->|no| X["no sparse contribution"]
+    G -->|yes| RS["w_sparse / (60 + rank_sparse)"]
+    DN["Dense ranking"] --> RD["w_dense / (60 + rank_dense)"]
+    W3 --> WT["final weights"]
+    O -->|no| WT
+    RS & X & RD --> SUM["sum per document"]
+    WT --> SUM
+    SUM --> TOP["sort, top_k or top 30 to reranker"]
+```
+
+Worked example for `PRT-4092-B`: sparse rank 1, dense rank 17, SKU weights → `2.0/61 + 0.5/77 = 0.03928`. With natural-language weights
+(1.0 / 1.2) the dense branch would pull other parts above it. For `footwear for muddy trails` BM25 finds nothing, so the result
+is carried by the dense branch alone.
+
+### 5 · Layers and responsibilities
+
+| Layer | Modules | Responsibility |
+|---|---|---|
+| Presentation | `ui/streamlit_app.py`, Swagger `/apidocs` | Search, comparator, token inspector, benchmark, catalog + GPU, end-to-end flows |
+| API | `api/app.py`, `api/schemas.py` | Routes, Pydantic validation, JSON errors, CORS, request ids, rotating JSON logs |
+| Orchestration | `src/pipeline.py`, `src/flows.py`, `src/evaluator.py` | Build / persist / search / upsert, flows A–E, IR metrics |
+| Retrieval | `src/tokenizer.py`, `sparse_retriever.py`, `dense_retriever.py`, `fusion.py`, `reranker.py` | The models and the fusion rule |
+| Infrastructure | `src/config.py`, `src/gpu_utils.py`, `config/settings.yaml` | YAML + env config, CUDA / FP16 helpers, VRAM telemetry, OOM retry |
+
+### 6 · Fallbacks
+
+| Situation | Behaviour |
+|---|---|
+| No CUDA | CPU and FP32 |
+| `faiss-gpu` missing | CPU FAISS index (reported by `/health/gpu`) |
+| CUDA out of memory | Cache cleared, batch size halved, retried |
+| Reranker cannot load | RRF order returned with a warning |
+| No lexical match | Zero-hit guard: dense branch alone |
+| Search before build | HTTP 503 |
 
 ## Repository layout
 
@@ -181,6 +309,22 @@ Checks: ✅ indexes reload in < 2 s · ✅ exact-SKU examples rank the part #1 a
 
 ### A · Synthetic data & benchmark generation
 
+```mermaid
+flowchart LR
+  S["Seeded RNG<br/>data/generate_catalog.py"] --> P["1 Catalog synthesis<br/>industrial + consumer products"]
+  P --> H["2 SKU hard negatives<br/>sibling revisions -A/-B/-C + OEM codes"]
+  H --> Q["3 Benchmark labelling<br/>exact SKU, rare brand, semantic"]
+  P --> C[("catalog.jsonl")]
+  H --> C
+  Q --> QF[("queries.jsonl")]
+```
+
+**Steps**
+
+1. A seeded generator builds the catalog (industrial parts plus consumer products) so every run is reproducible.
+2. Each part gets sibling revisions (`-A/-B/-C`) and shared OEM cross-reference codes: these are the **hard negatives** that blur in a dense model.
+3. Queries are labelled in three slices: exact SKU (six spelling variants), rare brand, and semantic intent (little or no word overlap).
+
 ![Flow A](outputs/screenshots/06a_flow_data_generation.png)
 
 | Stage | Metrics |
@@ -202,6 +346,26 @@ Checks: ✅ indexes reload in < 2 s · ✅ exact-SKU examples rank the part #1 a
 
 ### B · Dual-index build & persistence
 
+```mermaid
+flowchart LR
+  C[("catalog.jsonl")] --> T["1 SKU-aware tokenizer"]
+  T --> BM["2 BM25 index (CPU)"]
+  C --> SP["3 SPLADE encode (GPU FP16)<br/>CSR sparse matrix"]
+  C --> BG["4 BGE-large encode (GPU FP16)<br/>L2-normalised vectors"]
+  BG --> FX[("FAISS Flat / HNSW")]
+  BM --> D["5 Persist to outputs/indexes<br/>reload in about 0.1 s"]
+  SP --> D
+  FX --> D
+```
+
+**Steps**
+
+1. The SKU-aware tokenizer emits the hyphenated form, the stripped form and the parts, so `PRT-4092-B` and `PRT4092B` meet on a shared token.
+2. BM25 is built on those tokens (CPU, a fraction of a second).
+3. SPLADE encodes every product on the GPU in FP16 and stores a sparse CSR matrix (about 137 non-zero terms per product).
+4. BGE-large encodes every product into a 1024-d vector, L2-normalised, and FAISS indexes it (Flat by default, HNSW optional).
+5. All artifacts are persisted; a restart loads them in about 0.1 s without re-encoding.
+
 ![Flow B](outputs/screenshots/06b_flow_index_build.png)
 
 | Stage | Metrics |
@@ -220,6 +384,27 @@ Checks: ✅ indexes reload in < 2 s · ✅ exact-SKU examples rank the part #1 a
 - *SPLADE expansion* “stops oil leaking from a hydraulic cylinder”: oil (2.4085), hydraulic (2.1182), stop (1.8591), cylinder (1.7362), leaking (1.6832), leak (1.6715).
 
 ### C · Hybrid search & ablation
+
+```mermaid
+flowchart LR
+  Q["Query"] --> R{"Route<br/>SKU regex"}
+  Q --> SB["Sparse branch<br/>BM25 / SPLADE"]
+  Q --> DB["Dense branch<br/>BGE + FAISS"]
+  SB --> ZG["Zero-hit guard"]
+  ZG --> F["RRF fusion<br/>weights from router"]
+  DB --> F
+  R -->|"weights"| F
+  F --> RR["Cross-encoder rerank<br/>top 30"]
+  RR --> OUT["Hits with ranks, scores,<br/>badges, timings"]
+```
+
+**Steps**
+
+1. The router checks the query against a SKU / part-number regex and picks fusion weights (SKU: sparse 2.0 / dense 0.5; natural: 1.0 / 1.2; explicit weights win).
+2. Sparse and dense retrieval run in parallel threads, each returning a candidate pool of 100.
+3. The zero-hit guard removes documents with sparse score 0, so a query with no lexical match is carried by the dense branch alone.
+4. Weighted RRF merges the two rankings: `w_sparse/(60+rank_s) + w_dense/(60+rank_d)`.
+5. Optionally the cross-encoder rescores the top 30 fused candidates; the response carries per-hit ranks, scores, matched tokens, a badge and stage timings.
 
 ![Flow C](outputs/screenshots/06c_flow_hybrid_search.png)
 
@@ -245,6 +430,25 @@ The first example is the case fusion exists for: dense search puts the exact par
 
 ### D · Offline IR evaluation
 
+```mermaid
+flowchart LR
+  QF[("400 labelled queries")] --> M1["BM25"]
+  QF --> M2["SPLADE"]
+  QF --> M3["BGE dense"]
+  QF --> M4["Hybrid RRF (BM25)"]
+  QF --> M5["Hybrid RRF (SPLADE)"]
+  QF --> M6["Hybrid + Reranker"]
+  M1 & M2 & M3 & M4 & M5 & M6 --> SC["Recall@5/20, MRR@10, NDCG@10<br/>per slice"]
+  SC --> OUT[("eval_report.json + plots")]
+  SC --> MINE["Per-query mining:<br/>hybrid vs each branch"]
+```
+
+**Steps**
+
+1. The 400 labelled queries run through six methods: three single indexes, two hybrids and the hybrid with reranker.
+2. Recall@5, Recall@20, MRR@10 and NDCG@10 are computed per slice and overall, then written to `eval_report.json` and 200-DPI charts.
+3. A per-query pass on a sample compares the hybrid rank with each branch to show where fusion rescues and where it regresses.
+
 ![Flow D](outputs/screenshots/06d_flow_evaluation.png)
 
 | Stage | Metrics |
@@ -266,6 +470,22 @@ The first example is the case fusion exists for: dense search puts the exact par
 The “worse” cases are honest regressions: for paraphrase queries BM25 has no useful match, so its noisy ranking drags the fused rank down from #1 (dense). This per-query mining runs without the reranker, so it does not show whether stage 2 recovers them. The full per-slice tables are in [Measured results](#measured-results).
 
 ### E · Live ingestion & query
+
+```mermaid
+flowchart LR
+  N["New or revised product"] --> V["1 Validate and normalise"]
+  V --> U["2 Upsert in place<br/>BM25 refit, SPLADE row, FAISS add"]
+  U --> T["Tombstone old doc_id"]
+  U --> Q["3 Query immediately<br/>found at rank 1"]
+  Q --> RB["4 Roll back to snapshot<br/>catalog unchanged"]
+```
+
+**Steps**
+
+1. A new or revised document is validated and normalised (SKU, brand, OEM codes).
+2. BM25, SPLADE and FAISS are updated in place under a lock; a replaced `doc_id` is tombstoned so the old revision can never be returned.
+3. Queries run immediately, including the exact SKU and a stripped spelling, and must return the new product at rank 1.
+4. The flow ran on a snapshot and rolls back, so the benchmark catalog is unchanged afterwards.
 
 ![Flow E](outputs/screenshots/06e_flow_live_ingestion.png)
 
@@ -347,6 +567,90 @@ with the auto router. Persisted indexes reload in ~0.1–0.3 s; a warm hybrid qu
   semantic queries (`sparse_mode: both|splade`); the reranker closes most of the gap.
 - The catalog and queries are **template-generated**, so absolute numbers are optimistic (e.g. rare-brand queries are
   saturated). Treat them as a regression benchmark, not a prediction of real-world quality.
+
+<!-- MODELS:START -->
+## Model comparison
+
+Six retrieval methods are compared on the same 400 labelled queries (194 exact SKU, 110 rare brand, 96 semantic intent) over 2,670 products. Hybrid rows use the automatic SKU router; the reranker scores the top-30 fused candidates.
+
+### 1 · What each model is
+
+| Component | Type | How it matches | Parameters | FP16 weights | Runs on | Strength | Weakness |
+|---|---|---|---:|---:|---|---|---|
+| BM25 | Lexical | Exact tokens weighted by rarity and length (SKU-aware tokens) | none | none | CPU | Part numbers, brands, speed | No paraphrase |
+| SPLADE | Learned sparse | BERT MLM head scores every vocabulary term; expands to related words | 109.5 M | 209 MB | GPU | Lexical plus some meaning | Codes become word-pieces |
+| BGE-large-en-v1.5 | Dense bi-encoder | 1024-d vector, cosine / inner product in FAISS | 335.1 M | 639 MB | GPU | Paraphrase and intent | Near-identical part numbers |
+| RRF + router | Rank fusion | Merges ranks; SKU queries weight sparse, prose weights dense | none | none | CPU | No score calibration | Weak branch can add noise |
+| bge-reranker-large | Cross-encoder | Reads query and product together, outputs a relevance score | 559.9 M | 1068 MB | GPU | Best ordering of the top 30 | Added latency, one more model |
+
+### 2 · Quality by query slice (NDCG@10)
+
+| Method | Exact SKU | Rare brand | Semantic intent | Overall |
+|---|---:|---:|---:|---:|
+| BM25 | **0.996** | 0.995 | 0.507 | 0.878 |
+| SPLADE | 0.856 | **1.000** | 0.852 | 0.894 |
+| BGE dense | 0.484 | 0.997 | **0.947** | 0.737 |
+| Hybrid RRF (BM25) | 0.971 | **1.000** | 0.785 | 0.934 |
+| Hybrid RRF (SPLADE) | 0.774 | **1.000** | 0.901 | 0.867 |
+| Hybrid + Reranker | 0.980 | **1.000** | 0.924 | **0.972** |
+
+Bold = best in column. **Reading the table:** no single index wins every slice. BM25 is near-perfect on SKUs and weakest on paraphrases; BGE is the opposite; SPLADE sits in between. Rare-brand queries are saturated (about 1.0 for every method) and do not discriminate.
+
+### 3 · Success rates (share of queries)
+
+Top-1 / top-10 = the relevant product ranks first / within the top 10. Miss@20 = no relevant product in the first 20 (lower is better).
+
+| Method | SKU top-1 | SKU top-10 | SKU miss@20 | Semantic top-1 | Semantic top-10 | Semantic miss@20 |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25 | 99.0% | 100.0% | 0.0% | 47.9% | 54.2% | 35.4% |
+| SPLADE | 76.3% | 93.3% | 3.6% | 84.4% | 87.5% | 8.3% |
+| BGE dense | 36.6% | 60.8% | 31.4% | 95.8% | 100.0% | 0.0% |
+| Hybrid RRF (BM25) | 93.8% | 100.0% | 0.0% | 77.1% | 83.3% | 6.2% |
+| Hybrid RRF (SPLADE) | 58.8% | 94.8% | 2.6% | 90.6% | 92.7% | 3.1% |
+| Hybrid + Reranker | 95.9% | 100.0% | 0.0% | 94.8% | 96.9% | 2.1% |
+
+### 4 · What fusion rescues and what it costs
+
+| Slice | Queries | Rescued from a dense miss | Rescued from a BM25 miss | Lost vs BM25 | Lost vs dense |
+|---|---:|---:|---:|---:|---:|
+| Exact SKU | 194 | 76 | 0 | 0 | 0 |
+| Rare brand | 110 | 0 | 0 | 0 | 0 |
+| Semantic intent | 96 | 0 | 28 | 0 | 16 |
+
+Fusion repairs 76 exact-SKU queries that dense search misses and 28 semantic queries that BM25 misses, at the price of 16 semantic queries where BM25 noise pushes a correct dense hit down. That is why plain RRF trails BM25 on exact SKUs and dense on semantic queries, and why the reranker (which re-reads the top 30) lifts both slices.
+
+### 5 · Cost: latency, build and storage
+
+| Method | Mean query ms | p95 ms | Build / encode throughput | Index on disk | Needs GPU |
+|---|---:|---:|---|---:|---|
+| BM25 | 1.08 | 1.97 | 29,455 docs/s | 1.23 MB | no |
+| SPLADE | 7.89 | 10.94 | 1,553 docs/s | 1.18 MB | yes |
+| BGE dense + FAISS | 12.3 | 16.31 | 1,273 docs/s | 10.43 MB | yes |
+| Hybrid RRF (BM25) | 18.08 | 21.4 | BM25 + BGE | sum of both | yes |
+| Hybrid RRF (SPLADE) | 21.83 | 25.34 | SPLADE + BGE | sum of both | yes |
+| Hybrid + Reranker | 56.12 | 69.14 | no extra build | none | yes |
+
+Peak VRAM over the whole run was 3.41 GB of 24 GB. The reranker alone takes 30.36 ms for 30 documents; the dense branch dominates an un-reranked hybrid query (GPU query encoding).
+
+### 6 · FAISS index type
+
+| Index | Build ms | Search ms (mean / p95) | Top-10 overlap with exact |
+|---|---:|---|---:|
+| IndexFlatIP (default) | 2.6 | 0.25 / 0.32 | 1.000 (exact) |
+| IndexHNSWFlat (M=32, efSearch=128) | 480.3 | 0.17 / 0.2 | 0.997 |
+
+At this catalog size both searches finish in well under a millisecond, so Flat (exact) is the default; HNSW only pays off at much larger scale.
+
+### 7 · Which configuration to choose
+
+| Need | Choose | Why |
+|---|---|---|
+| Lowest cost, CPU only, part-number catalog | BM25 | 1.08 ms, exact-SKU NDCG@10 0.996; weak on paraphrase (0.507) |
+| Balanced default | Hybrid RRF (BM25) | 18.08 ms, overall 0.934; one GPU encoder, no reranker |
+| Maximise recall | Hybrid RRF (SPLADE) | best un-reranked Recall@20 (0.968) but lower NDCG@10 (0.867) |
+| Best ranking quality | Hybrid + Reranker | overall 0.972, best on every overall metric; 56.12 ms |
+
+<!-- MODELS:END -->
 
 ## Edge cases handled
 
