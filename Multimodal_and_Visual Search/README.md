@@ -555,3 +555,7 @@ flowchart LR
 * Live upsert only updates the SigLIP index (OpenCLIP is benchmark-only). The new SKU is persisted to `outputs/indices/` and `outputs/data/catalog_live.parquet`; re-running `run_pipeline.py --force` rebuilds the catalog from scratch.
 * In Streamlit "Flask REST API" mode, product images, the latent-space vectors and metrics are read from the shared `outputs/` folder, so UI and API must run on the same machine.
 * Related repos: Hybrid search (RRF), Learning-to-Rank and Query Understanding live in sibling folders; wiring this service in as a retrieval source is not done here.
+
+## Presentation
+
+A 67-slide deck (end-to-end flow, documentation overview, all models compared across flows, overall / flow / stage metrics, Streamlit story, appendix, glossary) lives in [`presentation/`](presentation/README.md) as PPTX and PDF.

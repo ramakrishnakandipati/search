@@ -173,7 +173,7 @@ with t1:
     up = c1.file_uploader("…or upload a reference image", type=["png", "jpg", "jpeg"], key="up1")
     mod = c2.text_input("Modifier text", key="q_mod", help='e.g. "in navy blue", "same sneakers in white leather under $130"')
     ref_img = Image.open(up).convert("RGB") if up else (load_img(st.session_state.q_ref) if st.session_state.q_ref else None)
-    go_btn = c2.button("Search", type="primary", disabled=ref_img is None) or (st.session_state.pop("auto_run", False) and ref_img is not None)
+    go_btn = c2.button("Search", type="primary", disabled=ref_img is None, key="t1_search") or (st.session_state.pop("auto_run", False) and ref_img is not None)
     if ref_img is None:
         st.info("Pick a preset or upload an image.")
     if go_btn and ref_img is not None:
@@ -218,11 +218,11 @@ with t2:
         qi = Image.open(u2).convert("RGB") if u2 else (load_img(meta_i.loc[sample, "image_path"]) if sample != "-" else None)
         if qi is not None:
             st.image(qi, width=180)
-            if st.button("Find similar", type="primary"):
+            if st.button("Find similar", type="primary", key="t2_similar"):
                 st.session_state["t2"] = be.search_image(qi, flt, top_k)
     else:
         q = st.text_input("Describe the product", "a mustard yellow cotton a-line midi dress")
-        if st.button("Search", type="primary"):
+        if st.button("Search", type="primary", key="t2_text_search"):
             st.session_state["t2"] = be.search_text(q, flt, top_k)
     if st.session_state.get("t2"):
         cards(st.session_state["t2"]["results"], 5); latency_line(st.session_state["t2"])

@@ -1,0 +1,108 @@
+{
+ "facts": {
+  "siglip": {
+   "params_m": 878.0,
+   "dim": 1152,
+   "vram_gb": 1.66,
+   "images_per_s": 48.5,
+   "texts_per_s": 620.1
+  },
+  "openclip": {
+   "params_m": 427.6,
+   "dim": 768,
+   "vram_gb": 1.59,
+   "images_per_s": 107.9,
+   "texts_per_s": 3153.2
+  },
+  "combiner": {
+   "params_m": 14.61,
+   "dim": 1152,
+   "vram_gb": 0.055
+  }
+ },
+ "encoders": {
+  "siglip": {
+   "A": {
+    "n_queries": 32,
+    "recall@1": 0.78125,
+    "recall@5": 0.96875,
+    "recall@10": 1.0,
+    "mrr@10": 0.8638392857142857,
+    "ndcg@10": 0.8976913310639908,
+    "attribute_accuracy": 0.9375,
+    "latency_p50_ms": 26.60915002343245,
+    "latency_p95_ms": 30.215960016357712,
+    "candidate_recall_at_50": 1.0,
+    "stage_p50_ms": {
+     "encode": 24.44,
+     "ann_filter": 0.505,
+     "rerank": 0.345
+    }
+   },
+   "B": {
+    "n_queries": 36,
+    "recall@1": 0.3888888888888889,
+    "recall@5": 0.8333333333333334,
+    "recall@10": 0.9722222222222222,
+    "mrr@10": 0.5611441798941799,
+    "ndcg@10": 0.6598703664804894,
+    "attribute_accuracy": 0.7708333333333334,
+    "latency_p50_ms": 13.781100016785786,
+    "latency_p95_ms": 22.22094997705426,
+    "candidate_recall_at_50": 1.0,
+    "stage_p50_ms": {
+     "encode": 12.47,
+     "ann_filter": 0.39,
+     "rerank": 0.28
+    }
+   }
+  },
+  "openclip": {
+   "A": {
+    "n_queries": 32,
+    "recall@1": 0.875,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr@10": 0.9375,
+    "ndcg@10": 0.9538662191964322,
+    "attribute_accuracy": 0.96875,
+    "latency_p50_ms": 18.097849970217794,
+    "latency_p95_ms": 19.184279983164743,
+    "candidate_recall_at_50": 1.0,
+    "stage_p50_ms": {
+     "encode": 16.365000000000002,
+     "ann_filter": 0.425,
+     "rerank": 0.315
+    }
+   },
+   "B": {
+    "n_queries": 36,
+    "recall@1": 0.6111111111111112,
+    "recall@5": 0.9444444444444444,
+    "recall@10": 0.9444444444444444,
+    "mrr@10": 0.7462962962962963,
+    "ndcg@10": 0.7962420610661537,
+    "attribute_accuracy": 0.8611111111111112,
+    "latency_p50_ms": 8.982049999758601,
+    "latency_p95_ms": 11.536475009052083,
+    "candidate_recall_at_50": 0.9722222222222222,
+    "stage_p50_ms": {
+     "encode": 7.640000000000001,
+     "ann_filter": 0.335,
+     "rerank": 0.23
+    }
+   }
+  }
+ },
+ "baseline_image_only_composed": {
+  "n_queries": 40,
+  "recall@1": 0.0,
+  "recall@5": 0.075,
+  "recall@10": 0.225,
+  "mrr@10": 0.042946428571428566,
+  "ndcg@10": 0.0839138625774605,
+  "attribute_accuracy": 0.73125,
+  "latency_p50_ms": 24.858899996615946,
+  "latency_p95_ms": 27.359050035011016
+ }
+}

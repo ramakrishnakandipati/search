@@ -1,0 +1,118 @@
+{
+ "encoders": {
+  "siglip": {
+   "image_to_image": {
+    "n_queries": 40,
+    "recall@1": 0.675,
+    "recall@5": 0.925,
+    "recall@10": 0.975,
+    "mrr@10": 0.7746825396825396,
+    "ndcg@10": 0.8232946989438057,
+    "attribute_accuracy": 0.90625,
+    "latency_p50_ms": 27.03094997559674,
+    "latency_p95_ms": 53.55349500314332
+   },
+   "text_to_image": {
+    "n_queries": 40,
+    "recall@1": 0.35,
+    "recall@5": 0.8,
+    "recall@10": 0.95,
+    "mrr@10": 0.5204166666666666,
+    "ndcg@10": 0.6228345592575609,
+    "attribute_accuracy": 0.74375,
+    "latency_p50_ms": 13.290550006786361,
+    "latency_p95_ms": 21.877575028338462
+   }
+  },
+  "openclip": {
+   "image_to_image": {
+    "n_queries": 40,
+    "recall@1": 0.775,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr@10": 0.86875,
+    "ndcg@10": 0.902133133148267,
+    "attribute_accuracy": 0.95,
+    "latency_p50_ms": 19.2490000044927,
+    "latency_p95_ms": 34.60819002939388
+   },
+   "text_to_image": {
+    "n_queries": 40,
+    "recall@1": 0.55,
+    "recall@5": 0.9,
+    "recall@10": 0.925,
+    "mrr@10": 0.6925,
+    "ndcg@10": 0.7505230346372389,
+    "attribute_accuracy": 0.83125,
+    "latency_p50_ms": 9.228499984601513,
+    "latency_p95_ms": 13.369994980166664
+   }
+  }
+ },
+ "fusion": {
+  "vlm_guided": {
+   "n_queries": 40,
+   "recall@1": 0.45,
+   "recall@5": 0.9,
+   "recall@10": 0.9,
+   "mrr@10": 0.6458333333333333,
+   "ndcg@10": 0.7110056822321509,
+   "attribute_accuracy": 0.825,
+   "latency_p50_ms": 1366.6628499922808,
+   "latency_p95_ms": 1603.8457800430479,
+   "reasoner_sources": {
+    "qwen-vl": 40
+   }
+  },
+  "combiner_mlp": {
+   "n_queries": 40,
+   "recall@1": 0.725,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr@10": 0.8625,
+   "ndcg@10": 0.8985056822321509,
+   "attribute_accuracy": 0.93125,
+   "latency_p50_ms": 44.769750005798414,
+   "latency_p95_ms": 72.80590500449759
+  },
+  "vector_arithmetic": {
+   "n_queries": 40,
+   "recall@1": 0.55,
+   "recall@5": 0.875,
+   "recall@10": 0.95,
+   "mrr@10": 0.6825297619047619,
+   "ndcg@10": 0.7476965022116425,
+   "attribute_accuracy": 0.875,
+   "latency_p50_ms": 40.101699996739626,
+   "latency_p95_ms": 60.71469498274381,
+   "reasoner_sources": {
+    "siglip-probe": 40
+   }
+  },
+  "vlm_guided_no_hard_filters": {
+   "n_queries": 40,
+   "recall@1": 0.325,
+   "recall@5": 0.675,
+   "recall@10": 0.9,
+   "mrr@10": 0.48989087301587303,
+   "ndcg@10": 0.5861766392420569,
+   "attribute_accuracy": 0.80625,
+   "latency_p50_ms": 1332.8315000107978,
+   "latency_p95_ms": 1646.9035750429612,
+   "reasoner_sources": {
+    "qwen-vl": 40
+   }
+  }
+ },
+ "vlm_status": {
+  "reachable": true,
+  "base_url": "http://127.0.0.1:1234/v1",
+  "model": "qwen3-vl-30b-a3b-instruct",
+  "model_available": true
+ },
+ "catalog_size": 540,
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "faiss_backend": "faiss-cpu IndexHNSWFlat",
+ "note": "Synthetic catalog - numbers describe synthetic data only."
+}

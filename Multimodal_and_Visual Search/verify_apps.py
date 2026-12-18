@@ -102,6 +102,7 @@ def api_tests(base):
 
 
 def screenshots(api_base, st_url):
+    exc_total = []
     from playwright.sync_api import sync_playwright
     S.screenshots_dir.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
@@ -111,37 +112,76 @@ def screenshots(api_base, st_url):
             subprocess.run([PY, "-m", "playwright", "install", "chromium"], check=True)
             b = pw.chromium.launch()
         pg = b.new_page(viewport={"width": 1500, "height": 2300})
+
+        def shot(name):
+            pg.screenshot(path=str(S.screenshots_dir / name), full_page=True)
+            exc_total.append((name, len(pg.query_selector_all("[data-testid='stException']"))))
         pg.goto(f"{api_base}/apidocs/"); pg.wait_for_selector(".swagger-ui .opblock", timeout=30000)
         for sel in pg.query_selector_all(".opblock-summary-control")[:0]: pass
-        pg.screenshot(path=str(S.screenshots_dir / "swagger_ui.png"), full_page=True)
+        shot("swagger_ui.png")
         check("screenshot swagger_ui.png", True)
 
         pg.goto(st_url); pg.wait_for_selector("text=Image + text modifier", timeout=180000)
         pg.get_by_role("button", name="Beige sofa → navy blue").click()
         pg.wait_for_selector("text=Applied hard filters", timeout=240000)
         pg.wait_for_selector("text=Top-", timeout=60000); time.sleep(3)
-        pg.screenshot(path=str(S.screenshots_dir / "streamlit_composed_search.png"), full_page=True)
+        shot("streamlit_composed_search.png")
         check("screenshot streamlit_composed_search.png", True)
 
+        import re
         tabs = pg.get_by_role("tab")
         tabs.nth(2).click(); pg.wait_for_selector("text=projection of", timeout=120000); time.sleep(3)
-        pg.screenshot(path=str(S.screenshots_dir / "streamlit_latent_space.png"), full_page=True)
+        shot("streamlit_latent_space.png")
+
+        # --- story scenes: price rule, another fusion mode, text search
+        tabs.nth(0).click(); time.sleep(1)
+        pg.get_by_role("button", name="Burgundy sneaker → white leather < $130").click()
+        pg.wait_for_selector("text=/vlm_guided · “in white leather under \\$130”/", timeout=240000); time.sleep(2)
+        shot("streamlit_composed_sneaker.png")
+        check("screenshot streamlit_composed_sneaker.png", True)
+        pg.get_by_role("combobox", name=re.compile("Composed fusion mode")).click(); time.sleep(1)
+        pg.get_by_role("option", name="combiner_mlp").click(); time.sleep(1)
+        pg.get_by_role("button", name="Beige sofa → navy blue").click()
+        pg.wait_for_selector("text=/combiner_mlp · “in navy blue”/", timeout=120000); time.sleep(2)
+        shot("streamlit_composed_combiner.png")
+        check("screenshot streamlit_composed_combiner.png", True)
+
+        tabs.nth(1).click(); time.sleep(1)
+        pg.get_by_text("Text → Image", exact=True).click(); time.sleep(1)
+        try:
+            pg.get_by_role("button", name="Search", exact=True).last.click(timeout=8000)
+        except Exception:
+            pg.screenshot(path=str(S.logs_dir / "debug_tab2.png")); raise
+        pg.wait_for_selector("text=x-modal", timeout=120000); time.sleep(2)
+        shot("streamlit_visual_search.png")
+        check("screenshot streamlit_visual_search.png", True)
+
         tabs.nth(3).click(); pg.wait_for_selector("text=SigLIP vs OpenCLIP", timeout=60000); time.sleep(3)
-        pg.screenshot(path=str(S.screenshots_dir / "streamlit_benchmarks.png"), full_page=True)
+        shot("streamlit_benchmarks.png")
         check("screenshot streamlit_benchmarks.png", True)
+
+        # cold-start onboarding: render a procedural SKU, index it live, retrieve it
         tabs.nth(4).click(); pg.wait_for_selector("text=Cold-start SKU onboarding", timeout=60000); time.sleep(2)
-        pg.screenshot(path=str(S.screenshots_dir / "streamlit_onboarding.png"), full_page=True)
+        shot("streamlit_onboarding.png")
+        pg.get_by_role("button", name="Generate procedural preview").click(); time.sleep(3)
+        pg.get_by_role("button", name="Index to GPU vector store").click()
+        pg.wait_for_selector("text=/Indexed/", timeout=120000)
+        pg.get_by_role("button", name="Image search with the new image").click()
+        pg.wait_for_selector("text=/new SKU retrieved/", timeout=120000); time.sleep(2)
+        shot("streamlit_onboarding_indexed.png")
+        check("screenshot streamlit_onboarding_indexed.png (indexed + retrieved)", True)
+
         pg.set_viewport_size({"width": 1500, "height": 4600})   # Streamlit scrolls an inner container: use a tall viewport
         tabs.nth(5).click(); pg.wait_for_selector("text=Overall scorecard", timeout=120000); time.sleep(4)
-        pg.screenshot(path=str(S.screenshots_dir / "streamlit_flows_overall.png"), full_page=True)
+        shot("streamlit_flows_overall.png")
         check("screenshot streamlit_flows_overall.png", True)
         import re
         for fid in "ABCDEFG":
             pg.get_by_role("tab", name=re.compile(rf"^{fid} ·")).click(); time.sleep(2.5)
-            pg.screenshot(path=str(S.screenshots_dir / f"streamlit_flow_{fid}.png"), full_page=True)
+            shot(f"streamlit_flow_{fid}.png")
         check("screenshots streamlit_flow_A..G.png", all((S.screenshots_dir / f"streamlit_flow_{x}.png").exists() for x in "ABCDEFG"))
-        exc = pg.query_selector_all("[data-testid='stException']")
-        check("no Streamlit exceptions rendered", len(exc) == 0, f"{len(exc)} exception blocks")
+        bad = [(n, c) for n, c in exc_total if c and not n.startswith("swagger")]
+        check("no Streamlit exception blocks on any captured screen", not bad, f"{len(exc_total)} screens checked; offenders: {bad}")
         b.close()
 
 
