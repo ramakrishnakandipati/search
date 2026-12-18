@@ -1,0 +1,7 @@
+{
+  "ndcg_comparison.png": "D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Personalized_Learning-to-Rank\\outputs\\plots\\ndcg_comparison.png",
+  "popularity_bias_curve.png": "D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Personalized_Learning-to-Rank\\outputs\\plots\\popularity_bias_curve.png",
+  "dcn_training_curves.png": "D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Personalized_Learning-to-Rank\\outputs\\plots\\dcn_training_curves.png",
+  "feature_importance.png": "D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Personalized_Learning-to-Rank\\outputs\\plots\\feature_importance.png",
+  "price_alignment_distribution.png": "D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Personalized_Learning-to-Rank\\outputs\\plots\\price_alignment_distribution.png"
+}

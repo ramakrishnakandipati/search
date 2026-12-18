@@ -1,0 +1,65 @@
+seed: 42
+paths:
+  outputs: outputs
+  data: outputs/data
+  models: outputs/models
+  metrics: outputs/metrics
+  plots: outputs/plots
+  logs: outputs/logs
+gpu:
+  use_cuda: true
+  fp16_encoding: true
+  lightgbm_try_gpu: true
+data:
+  n_items: 15000
+  n_users: 5000
+  n_queries: 25000
+  impressions_min: 50
+  impressions_max: 100
+  split: {train: 0.70, val: 0.15, test: 0.15}
+  drift_prob: 0.30
+embedding:
+  model: BAAI/bge-small-en-v1.5
+  fallback_model: sentence-transformers/all-MiniLM-L6-v2
+  dim_fallback: 128          # TF-IDF+SVD dim if no transformer is available offline
+funnel:
+  retrieve_k: 500
+  rank_k: 50
+  final_k: 10
+  session_quota: 50
+  rrf_k: 60
+guardrails:
+  min_stock: 1
+  margin_floor: 0.08
+  category_cap: 4
+  diversity_lambda: 0.3
+models:
+  xgb:
+    n_estimators: 600
+    learning_rate: 0.06
+    max_depth: 7
+    subsample: 0.8
+    colsample_bytree: 0.8
+    objective: "rank:ndcg"
+    early_stopping_rounds: 40
+  lgbm:
+    n_estimators: 600
+    learning_rate: 0.06
+    num_leaves: 63
+    subsample: 0.8
+    colsample_bytree: 0.8
+    early_stopping_rounds: 40
+  dcn:
+    loss: lambdaloss          # lambdaloss | approxndcg | listnet | bce
+    cross_layers: 3
+    deep_dims: [256, 128, 64]
+    emb_dim: 32
+    dropout: 0.1
+    lr: 0.002
+    weight_decay: 1.0e-5
+    epochs: 18
+    batch_queries: 128
+    amp: true
+position_bias:
+  use_position_feature: true
+  inference_position: 1
