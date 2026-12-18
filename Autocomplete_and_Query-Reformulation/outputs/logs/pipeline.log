@@ -1,0 +1,127 @@
+{"ts": "2026-12-18T16:35:03", "level": "INFO", "logger": "datagen", "msg": "catalog=5200 queries=25000 pairs train/val/test=6415/808/777"}
+{"ts": "2026-12-18T16:36:05", "level": "INFO", "logger": "t5", "msg": "epoch 1/2 train_loss=0.6659 val_loss=0.1117 val_acc=0.9739 *saved"}
+{"ts": "2026-12-18T16:36:11", "level": "INFO", "logger": "t5", "msg": "epoch 2/2 train_loss=0.1040 val_loss=0.0609 val_acc=0.9834 *saved"}
+{"ts": "2026-12-18T16:36:47", "level": "INFO", "logger": "semantic", "msg": "FAISS index built: {'n_indexed': 2697, 'dim': 384, 'encode_ms': 4447.4, 'index_type': 'IndexFlatIP'}"}
+{"ts": "2026-12-18T16:38:00", "level": "INFO", "logger": "pipeline", "msg": "hardware: {'cuda_available': True, 'torch': '2.15.0+cu132', 'cuda_version': '13.2', 'device': 'NVIDIA GeForce RTX 3090', 'total_vram_gb': 25.77, 'allocated_vram_mb': 0.0, 'bf16_supported': True}"}
+{"ts": "2026-12-18T16:38:00", "level": "INFO", "logger": "pipeline", "msg": "=== 1/7 generate synthetic data ==="}
+{"ts": "2026-12-18T16:38:46", "level": "INFO", "logger": "datagen", "msg": "catalog=5200 queries=25000 pairs train/val/test=6431/802/767"}
+{"ts": "2026-12-18T16:38:46", "level": "INFO", "logger": "pipeline", "msg": "=== 2/7 validation gates ==="}
+{"ts": "2026-12-18T16:38:46", "level": "INFO", "logger": "pipeline", "msg": "validation passed: {'ok': True, 'overlaps': {'train-val': {'targets': 0, 'sources': 0}, 'train-test': {'targets': 0, 'sources': 0}, 'val-test': {'targets': 0, 'sources': 0}}, 'sizes': {'train': 6431, 'val': 802, 'test': 767}}"}
+{"ts": "2026-12-18T16:38:46", "level": "INFO", "logger": "pipeline", "msg": "=== 3/7 train T5-small (GPU) ==="}
+{"ts": "2026-12-18T16:38:55", "level": "INFO", "logger": "t5", "msg": "epoch 1/8 train_loss=0.8930 val_loss=0.1118 val_acc=0.9751 *saved"}
+{"ts": "2026-12-18T16:39:01", "level": "INFO", "logger": "t5", "msg": "epoch 2/8 train_loss=0.0974 val_loss=0.0364 val_acc=0.9911 *saved"}
+{"ts": "2026-12-18T16:39:08", "level": "INFO", "logger": "t5", "msg": "epoch 3/8 train_loss=0.0362 val_loss=0.0237 val_acc=0.9947 *saved"}
+{"ts": "2026-12-18T16:39:14", "level": "INFO", "logger": "t5", "msg": "epoch 4/8 train_loss=0.0194 val_loss=0.0239 val_acc=0.9945"}
+{"ts": "2026-12-18T16:39:21", "level": "INFO", "logger": "t5", "msg": "epoch 5/8 train_loss=0.0151 val_loss=0.0160 val_acc=0.9958 *saved"}
+{"ts": "2026-12-18T16:39:27", "level": "INFO", "logger": "t5", "msg": "epoch 6/8 train_loss=0.0100 val_loss=0.0182 val_acc=0.9954"}
+{"ts": "2026-12-18T16:39:34", "level": "INFO", "logger": "t5", "msg": "epoch 7/8 train_loss=0.0075 val_loss=0.0160 val_acc=0.9956"}
+{"ts": "2026-12-18T16:39:40", "level": "INFO", "logger": "t5", "msg": "epoch 8/8 train_loss=0.0057 val_loss=0.0143 val_acc=0.9964 *saved"}
+{"ts": "2026-12-18T16:39:41", "level": "INFO", "logger": "pipeline", "msg": "=== 4/7 build CTR trie ==="}
+{"ts": "2026-12-18T16:39:41", "level": "INFO", "logger": "pipeline", "msg": "trie: 25000 queries, 2689 suppressed by guardrail"}
+{"ts": "2026-12-18T16:39:41", "level": "INFO", "logger": "pipeline", "msg": "=== 5/7 build FAISS index (GPU encode) ==="}
+{"ts": "2026-12-18T16:39:43", "level": "INFO", "logger": "semantic", "msg": "FAISS index built: {'n_indexed': 2670, 'dim': 384, 'encode_ms': 1622.0, 'index_type': 'IndexFlatIP'}"}
+{"ts": "2026-12-18T16:39:43", "level": "INFO", "logger": "pipeline", "msg": "=== 6/7 offline evaluation ==="}
+{"ts": "2026-12-18T16:39:44", "level": "INFO", "logger": "eval", "msg": "evaluating autocomplete ..."}
+{"ts": "2026-12-18T16:39:44", "level": "INFO", "logger": "eval", "msg": "evaluating reformulation cascade ..."}
+{"ts": "2026-12-18T16:40:24", "level": "INFO", "logger": "pipeline", "msg": "=== 7/7 plots ==="}
+{"ts": "2026-12-18T16:40:25", "level": "INFO", "logger": "pipeline", "msg": "DONE in 144s | MRR@5=0.647 KSR=0.646 ZRR 100%->1.8% p95 autocomplete=0.040ms"}
+{"ts": "2026-12-18T16:40:25", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\t5_training_curves.png"}
+{"ts": "2026-12-18T16:40:25", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\zrr_reduction_waterfall.png"}
+{"ts": "2026-12-18T16:40:25", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\latency_percentiles.png"}
+{"ts": "2026-12-18T16:40:25", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\semantic_drift_histogram.png"}
+{"ts": "2026-12-18T16:45:35", "level": "INFO", "logger": "datagen", "msg": "catalog=1500 queries=3000 pairs train/val/test=392/56/52"}
+{"ts": "2026-12-18T16:45:53", "level": "INFO", "logger": "datagen", "msg": "catalog=1500 queries=3000 pairs train/val/test=392/56/52"}
+{"ts": "2026-12-18T16:46:32", "level": "INFO", "logger": "pipeline", "msg": "hardware: {'cuda_available': True, 'torch': '2.15.0+cu132', 'cuda_version': '13.2', 'device': 'NVIDIA GeForce RTX 3090', 'total_vram_gb': 25.77, 'allocated_vram_mb': 0.0, 'bf16_supported': True}"}
+{"ts": "2026-12-18T16:46:32", "level": "INFO", "logger": "pipeline", "msg": "=== 1/7 generate synthetic data ==="}
+{"ts": "2026-12-18T16:47:18", "level": "INFO", "logger": "datagen", "msg": "catalog=5200 queries=25000 pairs train/val/test=6431/802/767"}
+{"ts": "2026-12-18T16:47:18", "level": "INFO", "logger": "pipeline", "msg": "=== 2/7 validation gates ==="}
+{"ts": "2026-12-18T16:47:18", "level": "INFO", "logger": "pipeline", "msg": "validation passed: {'ok': True, 'overlaps': {'train-val': {'targets': 0, 'sources': 0}, 'train-test': {'targets': 0, 'sources': 0}, 'val-test': {'targets': 0, 'sources': 0}}, 'sizes': {'train': 6431, 'val': 802, 'test': 767}}"}
+{"ts": "2026-12-18T16:47:18", "level": "INFO", "logger": "pipeline", "msg": "=== 3/7 train T5-small (GPU) ==="}
+{"ts": "2026-12-18T16:47:18", "level": "INFO", "logger": "pipeline", "msg": "skipping training (reusing checkpoint)"}
+{"ts": "2026-12-18T16:47:18", "level": "INFO", "logger": "pipeline", "msg": "=== 4/7 build CTR trie ==="}
+{"ts": "2026-12-18T16:47:18", "level": "INFO", "logger": "pipeline", "msg": "trie: 25000 queries, 2689 suppressed by guardrail"}
+{"ts": "2026-12-18T16:47:18", "level": "INFO", "logger": "pipeline", "msg": "=== 5/7 build FAISS index (GPU encode) ==="}
+{"ts": "2026-12-18T16:47:20", "level": "INFO", "logger": "semantic", "msg": "FAISS index built: {'n_indexed': 2670, 'dim': 384, 'encode_ms': 2002.1, 'index_type': 'IndexFlatIP'}"}
+{"ts": "2026-12-18T16:47:20", "level": "INFO", "logger": "pipeline", "msg": "=== 6/7 offline evaluation ==="}
+{"ts": "2026-12-18T16:47:21", "level": "INFO", "logger": "eval", "msg": "evaluating autocomplete ..."}
+{"ts": "2026-12-18T16:47:22", "level": "INFO", "logger": "eval", "msg": "evaluating reformulation cascade ..."}
+{"ts": "2026-12-18T16:48:25", "level": "INFO", "logger": "pipeline", "msg": "=== 7/7 plots ==="}
+{"ts": "2026-12-18T16:48:25", "level": "INFO", "logger": "pipeline", "msg": "DONE in 114s | MRR@5=0.647 KSR=0.646 ZRR 100%->1.8% p95 autocomplete=0.041ms"}
+{"ts": "2026-12-18T16:48:25", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\t5_training_curves.png"}
+{"ts": "2026-12-18T16:48:25", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\zrr_reduction_waterfall.png"}
+{"ts": "2026-12-18T16:48:25", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\latency_percentiles.png"}
+{"ts": "2026-12-18T16:48:25", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\semantic_drift_histogram.png"}
+{"ts": "2026-12-18T16:58:11", "level": "INFO", "logger": "pipeline", "msg": "hardware: {'cuda_available': True, 'torch': '2.15.0+cu132', 'cuda_version': '13.2', 'device': 'NVIDIA GeForce RTX 3090', 'total_vram_gb': 25.77, 'allocated_vram_mb': 0.0, 'bf16_supported': True}"}
+{"ts": "2026-12-18T16:58:11", "level": "INFO", "logger": "pipeline", "msg": "=== 1/7 generate synthetic data ==="}
+{"ts": "2026-12-18T16:58:58", "level": "INFO", "logger": "datagen", "msg": "catalog=5200 queries=25000 pairs train/val/test=6431/802/767"}
+{"ts": "2026-12-18T16:58:58", "level": "INFO", "logger": "pipeline", "msg": "=== 2/7 validation gates ==="}
+{"ts": "2026-12-18T16:58:58", "level": "INFO", "logger": "pipeline", "msg": "validation passed: {'ok': True, 'overlaps': {'train-val': {'targets': 0, 'sources': 0}, 'train-test': {'targets': 0, 'sources': 0}, 'val-test': {'targets': 0, 'sources': 0}}, 'sizes': {'train': 6431, 'val': 802, 'test': 767}}"}
+{"ts": "2026-12-18T16:58:58", "level": "INFO", "logger": "pipeline", "msg": "=== 3/7 train T5-small (GPU) ==="}
+{"ts": "2026-12-18T16:59:06", "level": "INFO", "logger": "t5", "msg": "epoch 1/8 train_loss=0.8930 val_loss=0.1118 val_acc=0.9751 *saved"}
+{"ts": "2026-12-18T16:59:12", "level": "INFO", "logger": "t5", "msg": "epoch 2/8 train_loss=0.0974 val_loss=0.0364 val_acc=0.9911 *saved"}
+{"ts": "2026-12-18T16:59:19", "level": "INFO", "logger": "t5", "msg": "epoch 3/8 train_loss=0.0362 val_loss=0.0237 val_acc=0.9947 *saved"}
+{"ts": "2026-12-18T16:59:24", "level": "INFO", "logger": "t5", "msg": "epoch 4/8 train_loss=0.0194 val_loss=0.0239 val_acc=0.9945"}
+{"ts": "2026-12-18T16:59:31", "level": "INFO", "logger": "t5", "msg": "epoch 5/8 train_loss=0.0151 val_loss=0.0160 val_acc=0.9958 *saved"}
+{"ts": "2026-12-18T16:59:37", "level": "INFO", "logger": "t5", "msg": "epoch 6/8 train_loss=0.0100 val_loss=0.0182 val_acc=0.9954"}
+{"ts": "2026-12-18T16:59:43", "level": "INFO", "logger": "t5", "msg": "epoch 7/8 train_loss=0.0075 val_loss=0.0160 val_acc=0.9956"}
+{"ts": "2026-12-18T16:59:49", "level": "INFO", "logger": "t5", "msg": "epoch 8/8 train_loss=0.0057 val_loss=0.0143 val_acc=0.9964 *saved"}
+{"ts": "2026-12-18T16:59:49", "level": "INFO", "logger": "pipeline", "msg": "=== 4/7 build CTR trie ==="}
+{"ts": "2026-12-18T16:59:50", "level": "INFO", "logger": "pipeline", "msg": "trie: 25000 queries, 2689 suppressed by guardrail"}
+{"ts": "2026-12-18T16:59:50", "level": "INFO", "logger": "pipeline", "msg": "=== 5/7 build FAISS index (GPU encode) ==="}
+{"ts": "2026-12-18T16:59:51", "level": "INFO", "logger": "semantic", "msg": "FAISS index built: {'n_indexed': 2670, 'dim': 384, 'encode_ms': 1814.0, 'index_type': 'IndexFlatIP'}"}
+{"ts": "2026-12-18T16:59:51", "level": "INFO", "logger": "pipeline", "msg": "=== 6/7 offline evaluation ==="}
+{"ts": "2026-12-18T16:59:53", "level": "INFO", "logger": "eval", "msg": "evaluating autocomplete ..."}
+{"ts": "2026-12-18T16:59:54", "level": "INFO", "logger": "eval", "msg": "evaluating reformulation cascade ..."}
+{"ts": "2026-12-18T17:00:54", "level": "INFO", "logger": "pipeline", "msg": "=== 7/7 plots ==="}
+{"ts": "2026-12-18T17:00:55", "level": "INFO", "logger": "pipeline", "msg": "DONE in 164s | MRR@5=0.647 KSR=0.646 ZRR 100%->1.8% p95 autocomplete=0.041ms"}
+{"ts": "2026-12-18T17:00:55", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\t5_training_curves.png"}
+{"ts": "2026-12-18T17:00:55", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\zrr_reduction_waterfall.png"}
+{"ts": "2026-12-18T17:00:55", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\latency_percentiles.png"}
+{"ts": "2026-12-18T17:00:55", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\semantic_drift_histogram.png"}
+{"ts": "2026-12-18T17:04:05", "level": "INFO", "logger": "pipeline", "msg": "hardware: {'cuda_available': True, 'torch': '2.15.0+cu132', 'cuda_version': '13.2', 'device': 'NVIDIA GeForce RTX 3090', 'total_vram_gb': 25.77, 'allocated_vram_mb': 0.0, 'bf16_supported': True}"}
+{"ts": "2026-12-18T17:04:05", "level": "INFO", "logger": "pipeline", "msg": "=== 1/7 generate synthetic data ==="}
+{"ts": "2026-12-18T17:06:00", "level": "INFO", "logger": "datagen", "msg": "catalog=5200 queries=25000 pairs train/val/test=6431/802/767"}
+{"ts": "2026-12-18T17:06:00", "level": "INFO", "logger": "pipeline", "msg": "=== 2/7 validation gates ==="}
+{"ts": "2026-12-18T17:06:00", "level": "INFO", "logger": "pipeline", "msg": "validation passed: {'ok': True, 'overlaps': {'train-val': {'targets': 0, 'sources': 0}, 'train-test': {'targets': 0, 'sources': 0}, 'val-test': {'targets': 0, 'sources': 0}}, 'sizes': {'train': 6431, 'val': 802, 'test': 767}}"}
+{"ts": "2026-12-18T17:06:00", "level": "INFO", "logger": "pipeline", "msg": "=== 3/7 train T5-small (GPU) ==="}
+{"ts": "2026-12-18T17:06:00", "level": "INFO", "logger": "pipeline", "msg": "skipping training (reusing checkpoint)"}
+{"ts": "2026-12-18T17:06:00", "level": "INFO", "logger": "pipeline", "msg": "=== 4/7 build CTR trie ==="}
+{"ts": "2026-12-18T17:06:01", "level": "INFO", "logger": "pipeline", "msg": "trie: 25000 queries, 2689 suppressed by guardrail"}
+{"ts": "2026-12-18T17:06:01", "level": "INFO", "logger": "pipeline", "msg": "=== 5/7 build FAISS index (GPU encode) ==="}
+{"ts": "2026-12-18T17:06:04", "level": "INFO", "logger": "semantic", "msg": "FAISS index built: {'n_indexed': 2670, 'dim': 384, 'encode_ms': 3039.2, 'index_type': 'IndexFlatIP'}"}
+{"ts": "2026-12-18T17:06:04", "level": "INFO", "logger": "pipeline", "msg": "=== 6/7 offline evaluation ==="}
+{"ts": "2026-12-18T17:06:08", "level": "INFO", "logger": "eval", "msg": "evaluating autocomplete ..."}
+{"ts": "2026-12-18T17:06:09", "level": "INFO", "logger": "eval", "msg": "evaluating reformulation cascade ..."}
+{"ts": "2026-12-18T17:08:10", "level": "INFO", "logger": "pipeline", "msg": "=== 7/7 plots ==="}
+{"ts": "2026-12-18T17:08:11", "level": "INFO", "logger": "pipeline", "msg": "DONE in 246s | MRR@5=0.647 KSR=0.646 ZRR 100%->1.8% p95 autocomplete=0.073ms"}
+{"ts": "2026-12-18T17:08:11", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\t5_training_curves.png"}
+{"ts": "2026-12-18T17:08:11", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\zrr_reduction_waterfall.png"}
+{"ts": "2026-12-18T17:08:11", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\latency_percentiles.png"}
+{"ts": "2026-12-18T17:08:11", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\semantic_drift_histogram.png"}
+{"ts": "2026-12-18T17:10:57", "level": "INFO", "logger": "pipeline", "msg": "hardware: {'cuda_available': True, 'torch': '2.15.0+cu132', 'cuda_version': '13.2', 'device': 'NVIDIA GeForce RTX 3090', 'total_vram_gb': 25.77, 'allocated_vram_mb': 0.0, 'bf16_supported': True}"}
+{"ts": "2026-12-18T17:10:57", "level": "INFO", "logger": "pipeline", "msg": "=== 1/7 generate synthetic data ==="}
+{"ts": "2026-12-18T17:11:43", "level": "INFO", "logger": "datagen", "msg": "catalog=5200 queries=25000 pairs train/val/test=6431/802/767"}
+{"ts": "2026-12-18T17:11:43", "level": "INFO", "logger": "pipeline", "msg": "=== 2/7 validation gates ==="}
+{"ts": "2026-12-18T17:11:43", "level": "INFO", "logger": "pipeline", "msg": "validation passed: {'ok': True, 'overlaps': {'train-val': {'targets': 0, 'sources': 0}, 'train-test': {'targets': 0, 'sources': 0}, 'val-test': {'targets': 0, 'sources': 0}}, 'sizes': {'train': 6431, 'val': 802, 'test': 767}}"}
+{"ts": "2026-12-18T17:11:43", "level": "INFO", "logger": "pipeline", "msg": "=== 3/7 train T5-small (GPU) ==="}
+{"ts": "2026-12-18T17:11:51", "level": "INFO", "logger": "t5", "msg": "epoch 1/8 train_loss=0.8930 val_loss=0.1118 val_acc=0.9751 *saved"}
+{"ts": "2026-12-18T17:11:56", "level": "INFO", "logger": "t5", "msg": "epoch 2/8 train_loss=0.0974 val_loss=0.0364 val_acc=0.9911 *saved"}
+{"ts": "2026-12-18T17:12:02", "level": "INFO", "logger": "t5", "msg": "epoch 3/8 train_loss=0.0362 val_loss=0.0237 val_acc=0.9947 *saved"}
+{"ts": "2026-12-18T17:12:07", "level": "INFO", "logger": "t5", "msg": "epoch 4/8 train_loss=0.0194 val_loss=0.0239 val_acc=0.9945"}
+{"ts": "2026-12-18T17:12:12", "level": "INFO", "logger": "t5", "msg": "epoch 5/8 train_loss=0.0151 val_loss=0.0160 val_acc=0.9958 *saved"}
+{"ts": "2026-12-18T17:12:17", "level": "INFO", "logger": "t5", "msg": "epoch 6/8 train_loss=0.0100 val_loss=0.0182 val_acc=0.9954"}
+{"ts": "2026-12-18T17:12:22", "level": "INFO", "logger": "t5", "msg": "epoch 7/8 train_loss=0.0075 val_loss=0.0160 val_acc=0.9956"}
+{"ts": "2026-12-18T17:12:28", "level": "INFO", "logger": "t5", "msg": "epoch 8/8 train_loss=0.0057 val_loss=0.0143 val_acc=0.9964 *saved"}
+{"ts": "2026-12-18T17:12:29", "level": "INFO", "logger": "pipeline", "msg": "=== 4/7 build CTR trie ==="}
+{"ts": "2026-12-18T17:12:29", "level": "INFO", "logger": "pipeline", "msg": "trie: 25000 queries, 2689 suppressed by guardrail"}
+{"ts": "2026-12-18T17:12:29", "level": "INFO", "logger": "pipeline", "msg": "=== 5/7 build FAISS index (GPU encode) ==="}
+{"ts": "2026-12-18T17:12:31", "level": "INFO", "logger": "semantic", "msg": "FAISS index built: {'n_indexed': 2670, 'dim': 384, 'encode_ms': 1743.7, 'index_type': 'IndexFlatIP'}"}
+{"ts": "2026-12-18T17:12:31", "level": "INFO", "logger": "pipeline", "msg": "=== 6/7 offline evaluation ==="}
+{"ts": "2026-12-18T17:12:33", "level": "INFO", "logger": "eval", "msg": "evaluating autocomplete ..."}
+{"ts": "2026-12-18T17:12:34", "level": "INFO", "logger": "eval", "msg": "evaluating reformulation cascade ..."}
+{"ts": "2026-12-18T17:13:54", "level": "INFO", "logger": "pipeline", "msg": "=== 7/7 plots ==="}
+{"ts": "2026-12-18T17:13:55", "level": "INFO", "logger": "pipeline", "msg": "DONE in 178s | MRR@5=0.647 KSR=0.646 ZRR 100%->1.8% p95 autocomplete=0.041ms"}
+{"ts": "2026-12-18T17:13:55", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\t5_training_curves.png"}
+{"ts": "2026-12-18T17:13:55", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\zrr_reduction_waterfall.png"}
+{"ts": "2026-12-18T17:13:55", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\latency_percentiles.png"}
+{"ts": "2026-12-18T17:13:55", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\semantic_drift_histogram.png"}

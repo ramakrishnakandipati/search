@@ -1,0 +1,9 @@
+2026-12-18 17:14:17.892 Uvicorn server started on 127.0.0.1:8599
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8599
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3683.63it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/131 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 63/131 [00:00<00:00, 623.64it/s]Loading weights: 100%|██████████| 131/131 [00:00<00:00, 917.55it/s]

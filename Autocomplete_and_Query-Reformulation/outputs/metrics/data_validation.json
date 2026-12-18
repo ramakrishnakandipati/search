@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "overlaps": {
+    "train-val": {
+      "targets": 0,
+      "sources": 0
+    },
+    "train-test": {
+      "targets": 0,
+      "sources": 0
+    },
+    "val-test": {
+      "targets": 0,
+      "sources": 0
+    }
+  },
+  "sizes": {
+    "train": 6431,
+    "val": 802,
+    "test": 767
+  }
+}

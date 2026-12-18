@@ -1,0 +1,132 @@
+[
+  {
+    "check": "Flask up",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "Streamlit up",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "GET /health",
+    "pass": true,
+    "detail": "gpu=NVIDIA GeForce RTX 3090 llm_online=False"
+  },
+  {
+    "check": "X-Latency-Ms header",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "GET /autocomplete fuzzy",
+    "pass": true,
+    "detail": "wireless headphones"
+  },
+  {
+    "check": "autocomplete fuzzy=false returns none",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "autocomplete validation 400",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "POST /search rescue",
+    "pass": true,
+    "detail": "t5 -> waterproof goretex trail running shoes"
+  },
+  {
+    "check": "POST /search schema",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "POST /search validation 400",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "POST /reformulate mode=cascade",
+    "pass": true,
+    "detail": "noise cancelling headphones"
+  },
+  {
+    "check": "POST /reformulate mode=t5",
+    "pass": true,
+    "detail": "noise cancelling headphones"
+  },
+  {
+    "check": "POST /reformulate mode=faiss",
+    "pass": true,
+    "detail": "noise cancelling headphones"
+  },
+  {
+    "check": "POST /reformulate mode=llm",
+    "pass": true,
+    "detail": "noise cancelling headphones"
+  },
+  {
+    "check": "POST /reformulate mode=trie",
+    "pass": true,
+    "detail": "noise cancelling headphones"
+  },
+  {
+    "check": "GET /metrics",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "GET /apidocs",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "GET /apispec_1.json",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI tab1_typeahead renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI rescue banner",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI tab2_cascade_xray renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI X-Ray shows 3 tiers",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI tab3_trie_explorer renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI tab4_evaluation renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI tab5_batch_analyzer renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI batch rescue rate",
+    "pass": true,
+    "detail": ""
+  }
+]

@@ -1,0 +1,44 @@
+seed: 42
+data:
+  n_catalog: 5200
+  n_queries: 25000
+  n_pairs: 8000
+  split: [0.8, 0.1, 0.1]
+  zero_hit_junk_frac: 0.02
+trie:
+  weights: {w1: 1.0, w2: 6.0, w3: 10.0, w4: 1.5}   # log(impr+1), CTR, CVR, in-stock ratio
+  top_k: 10
+  min_in_stock: 0.1
+  suppress_mode: drop          # drop | downrank
+  downrank_factor: 0.01
+  max_edit_distance: 2
+t5:
+  model_name: t5-small
+  epochs: 8
+  batch_size: 64
+  lr: 0.001
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  max_len: 48
+  num_beams: 4
+  dtype: bfloat16
+semantic:
+  model_name: BAAI/bge-small-en-v1.5
+  min_hits_for_index: 5
+  drift_threshold: 0.70
+  top_k: 8
+llm:
+  base_url: http://localhost:8000/v1
+  model: qwen3-vl-30b-a3b-instruct
+  timeout_s: 60
+  health_timeout_s: 1
+  trigger_min_tokens: 5
+  cache_size: 5000
+cascade:
+  min_hits: 1
+sla:
+  autocomplete_p95_ms: 20
+  trie_lookup_p99_ms: 5
+eval:
+  n_autocomplete_queries: 2000
+  max_reform_queries: 1200

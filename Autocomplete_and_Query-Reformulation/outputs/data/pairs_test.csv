@@ -1,0 +1,768 @@
+source,target,corruption,source_hits,target_hits
+stridewearorange trail running shoes,stridewear orange trail running shoes,phonetic,0,5
+sixe 7 kids brown lime running shose under $20,kids brown running shoes,overconstrained+typo,0,5
+purple hiking back pack,purple hiking backpack,phonetic,0,6
+purple lime hiking backpack under $10,purple hiking backpack,overconstrained,0,6
+mens metallic gold purple shorts under $40,purple shorts,overconstrained,0,8
+seiftstep kids sandals,swiftstep kids sandals,typo,0,5
+womens size 8.5 hot pink wterproof sjorts,waterproof shorts,overconstrained+typo,0,25
+mens size 8.5 brown lime polo shirt,brown polo shirt,overconstrained,0,6
+size xl insulated eiectric blue camping tent,insulated camping tent,overconstrained+typo,0,23
+size 11.5 breathable neeon green winter jacket under $10,breathable winter jacket,overconstrained+typo,0,26
+mens altitude waterproof sandals under $10,altitude waterproof sandals,overconstrained,0,5
+size 11.5 kinetica tablet,kinetica tablet,overconstrained,0,10
+size 10 hzrbor womens sweater under $20,harbor womens sweater,overconstrained+typo,0,8
+womens sze 9.5 levant nelon green rain jacket,levant rain jacket,overconstrained+typo,0,17
+kids burnt orange waterproof hoodie,kids waterproof hoodie,overconstrained,0,6
+brightway energy effic ient bookshelf,brightway energy efficient bookshelf,phonetic,0,5
+striidewear mens loafers,stridewear mens loafers,typo,0,6
+auralux powre bank,auralux power bank,typo,0,10
+womens size 8.5 bpa free brown neon green adjustable dumbbells,bpa free brown adjustable dumbbells,overconstrained,0,6
+womens size 8.5 stridewear hking boost under $40,stridewear hiking boots,overconstrained+typo,0,19
+navy hoody,navy hoodie,phonetic,0,6
+redpolo shirt,red polo shirt,phonetic,0,9
+indulated trekking poles,insulated trekking poles,typo,0,16
+size 11.5 trailhawk bpa free sleeping bag under $25,trailhawk bpa free sleeping bag,overconstrained,0,6
+size 9.5 lime waterprlof shorts,waterproof shorts,overconstrained+typo,0,25
+insulated camping tennt,insulated camping tent,typo,0,23
+unisex slip resistant trail runningshoes,unisex slip resistant trail running shoes,phonetic,0,6
+size 11.5 alder mens neon green rain jacket uder $15,alder mens rain jacket,overconstrained+typo,0,6
+size xl red ndeon green desk lamp,red desk lamp,overconstrained+typo,0,10
+cotyonia jeeans,cottonia jeans,typo,0,11
+lime white headlamp under $30,white headlamp,overconstrained,0,6
+womens grern shorst,womens green shorts,typo,0,5
+green cooikware set,green cookware set,typo,0,14
+unisex burnt orange winter jacket,unisex winter jacket,overconstrained,0,23
+bpafree yoga mat,bpa free yoga mat,phonetic,0,24
+mens navy eectric blue running shoes under $10,navy running shoes,overconstrained+typo,0,22
+trailhawk kis walkinng shoes,trailhawk kids walking shoes,typo,0,7
+womens lightweight lime polo shirt under $20,lightweight polo shirt,overconstrained,0,18
+size 9.5 harbor winter jacket under $30,harbor winter jacket,overconstrained,0,21
+alder tshirt,alder t shirt,phonetic,0,18
+mens size 10 non stick memory foam pillow under $25,non stick memory foam pillow,overconstrained,0,20
+brown usb c chrger,brown usb c charger,typo,0,8
+womens size 12 stridewwear navy sadals under $15,stridewear navy sandals,overconstrained+typo,0,5
+campora kayakpaddle,campora kayak paddle,phonetic,0,15
+blaxk waater bottle,black water bottle,typo,0,5
+size xl nexora ultra slim wireless earbuds,nexora ultra slim wireless earbuds,overconstrained,0,5
+size 11.5 waterproof hot pink yoga mat under $15,waterproof yoga mat,overconstrained,0,19
+size xl campira lime kayak pzddle under $25,campora kayak paddle,overconstrained+typo,0,15
+cottoniajeans,cottonia jeans,phonetic,0,11
+womens breathable felece vest,womens breathable fleece vest,overconstrained+typo,0,5
+womens size 8.5 terarfoot goretex neon green running shoes under $10,terrafoot goretex running shoes,overconstrained+typo,0,7
+winter jackwt,winter jacket,typo,0,106
+mens bpa free brown electric blue adjustable dumbbells under $20,bpa free brown adjustable dumbbells,overconstrained,0,6
+womens greenshorts,womens green shorts,phonetic,0,5
+wlmens waterproof metallic gold rain jacket,womens waterproof rain jacket,overconstrained+typo,0,5
+womens nimbus electric blue grey sneakers under $30,nimbus grey sneakers,overconstrained,0,5
+bereathable swater,breathable sweater,typo,0,25
+lightweight lergings,lightweight leggings,typo,0,16
+size xl womens pink burnt orange running shoes under $30,womens pink running shoes,overconstrained,0,5
+stridewar hiking boogts,stridewear hiking boots,typo,0,19
+baskwetball shores,basketball shoes,typo,0,118
+electrci blue yellow blender,yellow blender,overconstrained+typo,0,11
+womens size 10 nestwell bookshelf,nestwell bookshelf,overconstrained,0,15
+kids brown lowfers,kids brown loafers,phonetic,0,6
+red wqlking soes,red walking shoes,typo,0,16
+white desklamp,white desk lamp,phonetic,0,6
+coottonia kisds jeans,cottonia kids jeans,typo,0,6
+size 8.5 wireless hot pink brown tablet under $20,wireless brown tablet,overconstrained,0,5
+mens levant quick dry lime t shirt under $20,levant quick dry t shirt,overconstrained,0,5
+pink flees vest,pink fleece vest,phonetic,0,7
+hoemcrest vacuum cleaner,homecrest vacuum cleaner,typo,0,30
+orangeair fryer,orange air fryer,phonetic,0,10
+womens waterproof neno green rain jacket under $20,womens waterproof rain jacket,overconstrained+typo,0,5
+strideweear mens loafers,stridewear mens loafers,typo,0,6
+size 11.5 stridewear mens burnt orange running shoes under $15,stridewear mens running shoes,overconstrained,0,9
+yellowair fryer,yellow air fryer,phonetic,0,10
+bow flex durable water bottle,bowflex durable water bottle,phonetic,0,6
+swifsttep sneakers,swiftstep sneakers,typo,0,19
+grye 4k monitor,grey 4k monitor,typo,0,6
+kids hot pink cushioned loafers under $15,kids cushioned loafers,overconstrained,0,6
+size 8.5 altitude insulated hot pink yoga mat under $30,altitude insulated yoga mat,overconstrained,0,5
+sise 9.5 neon green urbanfit leggings under $10,urbanfit leggings,overconstrained+typo,0,13
+brighway air fryer,brightway air fryer,typo,0,13
+blavck water bottle,black water bottle,typo,0,5
+size 8.5 homecrest metallic gold vacuum cleaner under $20,homecrest vacuum cleaner,overconstrained,0,30
+pixelon fast charging wrbcam,pixelon fast charging webcam,typo,0,5
+bowtflex sleepiing bag,bowflex sleeping bag,typo,0,15
+size 10 alder neon yellow mens sweater,alder mens sweater,overconstrained,0,5
+insulated neon yellow camping tent under $40,insulated camping tent,overconstrained,0,23
+northpdeak kids lggings,northpeak kids leggings,typo,0,6
+unisex neon green breathable shorts under $40,unisex breathable shorts,overconstrained,0,5
+altitude womensloafers,altitude womens loafers,phonetic,0,8
+size 8.5 unisex breathable trail hot pink running shoes,unisex breathable trail running shoes,overconstrained,0,10
+alder mens rain jaket,alder mens rain jacket,phonetic,0,6
+ultrali ght kayak paddle,ultralight kayak paddle,phonetic,0,14
+broqn usb c cahrger,brown usb c charger,typo,0,8
+unisex brea thable shorts,unisex breathable shorts,phonetic,0,5
+womens wireless bronw tablte,wireless brown tablet,overconstrained+typo,0,5
+womens slim fit fleece vedst,womens slim fit fleece vest,typo,0,8
+bleu usb c chharger,blue usb c charger,typo,0,5
+navytablet,navy tablet,phonetic,0,5
+mens size 11.5 hot pink lightweight leggings under $10,lightweight leggings,overconstrained,0,16
+mens brown lime winter jacket under $25,brown winter jacket,overconstrained,0,5
+kids lightw eight sandals,kids lightweight sandals,phonetic,0,6
+size 12 peakgear durable adjustable dumbbells,peakgear durable adjustable dumbbells,overconstrained,0,5
+peakgear durable adjustable dumbbelsl,peakgear durable adjustable dumbbells,typo,0,5
+mens luma navy memory neon yellwo foam pillow,luma navy memory foam pillow,overconstrained+typo,0,5
+womens size 10 portable neon green 4k monitor under $15,portable 4k monitor,overconstrained,0,16
+stridewear orange trail runningshoes,stridewear orange trail running shoes,phonetic,0,5
+size 10 white sleeping bag,white sleeping bag,overconstrained,0,6
+breathablesweater,breathable sweater,phonetic,0,25
+menswinter jacket,mens winter jacket,phonetic,0,18
+altitude water proof sandals,altitude waterproof sandals,phonetic,0,5
+kickoff slip rwsistant running shooes,kickoff slip resistant running shoes,typo,0,8
+stroidewear waterproof basketball shoes,stridewear waterproof basketball shoes,typo,0,5
+whitestorage bins,white storage bins,phonetic,0,8
+stridewear waterprloof basketball shoes,stridewear waterproof basketball shoes,typo,0,5
+red polo shitr,red polo shirt,typo,0,9
+swwiftstep kids sandals,swiftstep kids sandals,typo,0,5
+camoora brown adjusstable dumbbells,campora brown adjustable dumbbells,typo,0,5
+bron usb c charger,brown usb c charger,typo,0,8
+size 12 cottonia burnt orange kids jeans under $15,cottonia kids jeans,overconstrained,0,6
+size 7 stridewear slim fit metallic gold winter jacket,stridewear slim fit winter jacket,overconstrained,0,6
+purple wire less ear buds,purple wireless earbuds,phonetic,0,5
+womens size xl brown metallic gold polo shirt,brown polo shirt,overconstrained,0,6
+size 10 non stick memory metallic good foam pillow under $25,non stick memory foam pillow,overconstrained+typo,0,20
+size 11.5 waterproof walking shoes,waterproof walking shoes,overconstrained,0,27
+swiftstep neon green kids sandals unfder $30,swiftstep kids sandals,overconstrained+typo,0,5
+womens organic burnt orange cotton hoodie under $30,womens organic cotton hoodie,overconstrained,0,5
+yellowblender,yellow blender,phonetic,0,11
+water proof hiking boots,waterproof hiking boots,phonetic,0,26
+kinetica tablet under $15,kinetica tablet,overconstrained,0,10
+red waking shoes,red walking shoes,typo,0,16
+size 11.5 waterproof electric blue yoga mat,waterproof yoga mat,overconstrained,0,19
+size 10 unisex neon green grey loafers under $30,unisex grey loafers,overconstrained,0,5
+unisex lightweight winter jcket,unisex lightweight winter jacket,typo,0,5
+wil droam black sleeping bag,wildroam black sleeping bag,phonetic,0,5
+size 11.5 campora metallic gold kayak paddle under $20,campora kayak paddle,overconstrained,0,15
+womens size 12 cottonia organic cotton leggings,cottonia organic cotton leggings,overconstrained,0,6
+campora tfrekking poles,campora trekking poles,typo,0,18
+trailhak bpa free sleepiing bag,trailhawk bpa free sleeping bag,typo,0,6
+auralux smartwatch,auralux smart watch,phonetic,0,13
+size 8.5 non stkick memory neon green foam pillow,non stick memory foam pillow,overconstrained+typo,0,20
+levatn quick dry t sihrt,levant quick dry t shirt,typo,0,5
+size 10 womens hoodie,womens hoodie,overconstrained,0,25
+womens quoick dry rain jaacket,womens quick dry rain jacket,typo,0,6
+womens size 9.5 green lime camping tent under $40,green camping tent,overconstrained,0,8
+size 8.5 waterproof electric blue brown sneakers,waterproof brown sneakers,overconstrained,0,6
+mens ultralight neon green kayak paddle under $15,ultralight kayak paddle,overconstrained,0,14
+womens cushioned sneakkers,womens cushioned sneakers,typo,0,7
+green hiking back pack,green hiking backpack,phonetic,0,9
+mens size 11.5 orange electric blie air fryer,orange air fryer,overconstrained+typo,0,10
+mens size 12 pixelon usb metallic gold c charger under $40,pixelon usb c charger,overconstrained,0,8
+kids poloshirt,kids polo shirt,phonetic,0,24
+nexora bluwetooth spekaer,nexora bluetooth speaker,typo,0,12
+bow flex yoga mat,bowflex yoga mat,phonetic,0,13
+breathable winter jaket,breathable winter jacket,phonetic,0,26
+size 10 terraeoot neon green mens loafers under $15,terrafoot mens loafers,overconstrained+typo,0,6
+unisex slim fit burnt orrange winter jacket under $20,unisex slim fit winter jacket,overconstrained+typo,0,5
+unisex quicck dry leggings,unisex quick dry leggings,typo,0,6
+kids breat hable walking shoes,kids breathable walking shoes,phonetic,0,10
+swif tstep light weight sneekers,swiftstep lightweight sneakers,phonetic,0,5
+black waater botlte,black water bottle,typo,0,5
+kdis organic cotton rqain jacket,kids organic cotton rain jacket,typo,0,7
+size xl fast charging burnt orange brown laptop under $30,fast charging brown laptop,overconstrained,0,5
+womens organic cotton hodie,womens organic cotton hoodie,typo,0,5
+unisex bre athable flees vest,unisex breathable fleece vest,phonetic,0,8
+wirelesstablet,wireless tablet,phonetic,0,17
+woemns jeans,womens jeans,typo,0,18
+brwn usb c chargre,brown usb c charger,typo,0,8
+cott onia kids jeans,cottonia kids jeans,phonetic,0,6
+womens swiftstep neln green lightweight snneakers under $15,swiftstep lightweight sneakers,overconstrained+typo,0,5
+womens lime lightweight loafers under $20,womens lightweight loafers,overconstrained,0,9
+insulated campingtent,insulated camping tent,phonetic,0,23
+size xl womens lime green shorts under $25,womens green shorts,overconstrained,0,5
+sze 10 terrafoot kids basketball shoes,terrafoot kids basketball shoes,overconstrained+typo,0,5
+nvay shorys,navy shorts,typo,0,6
+size 9.5 mens green trail electric blue running shoes,mens green trail running shoes,overconstrained,0,5
+nwavy taablet,navy tablet,typo,0,5
+womens burnt orsnge puurple sandals,womens purple sandals,overconstrained+typo,0,5
+mens suze 9.5 kinetica 4k monitor,kinetica 4k monitor,overconstrained+typo,0,8
+size 9.5 grey neon green 4k monitor under $40,grey 4k monitor,overconstrained,0,6
+mens lightweight green sandals undr $20,lightweight green sandals,overconstrained+typo,0,6
+nestwellvacuum cleaner,nestwell vacuum cleaner,phonetic,0,14
+stridewear mens lofaers,stridewear mens loafers,typo,0,6
+womens size 9.5 harbor waterproof neon yellow rain jacket,harbor waterproof rain jacket,overconstrained,0,5
+nonstick blender,non stick blender,phonetic,0,23
+womens stridewear slim fit lime winter jacket under $10,stridewear slim fit winter jacket,overconstrained,0,6
+hom ecrest vacuum cleaner,homecrest vacuum cleaner,phonetic,0,30
+zennyte gajing mouse,zenbyte gaming mouse,typo,0,8
+womens size 8.5 cushionned green running shoes uner $30,cushioned green running shoes,overconstrained+typo,0,5
+harbor kiids winter jacket,harbor kids winter jacket,typo,0,8
+bpue lerggings,blue leggings,typo,0,9
+sgridewear orange trail running shoes,stridewear orange trail running shoes,typo,0,5
+mens size 12 cushioned nen green hiking boots under $15,cushioned hiking boots,overconstrained+typo,0,24
+burnt orange swiftstep sneakers,swiftstep sneakers,overconstrained,0,19
+mnes crodless brown neon yellow bed sheets,cordless brown bed sheets,overconstrained+typo,0,5
+urb anfit mens leg gings,urbanfit mens leggings,phonetic,0,6
+womens size 11.5 orange hot pink smart watch,orange smart watch,overconstrained,0,8
+size 12 cottoina kifds jeans under $10,cottonia kids jeans,overconstrained+typo,0,6
+light weight green sandals,lightweight green sandals,phonetic,0,6
+lightweight polo shhirt,lightweight polo shirt,typo,0,18
+womens stridewear hot pink hiking boots under $10,stridewear hiking boots,overconstrained,0,19
+insulated flees vest,insulated fleece vest,phonetic,0,14
+stridew ear mens loafers,stridewear mens loafers,phonetic,0,6
+energy effi cient blender,energy efficient blender,phonetic,0,20
+trailhawk kids walkingshoes,trailhawk kids walking shoes,phonetic,0,7
+womens organic cottion hoodie,womens organic cotton hoodie,typo,0,5
+green loaffers,green loafers,typo,0,7
+redwalking shoes,red walking shoes,phonetic,0,16
+peakggear waterproof yoga mat,peakgear waterproof yoga mat,typo,0,5
+mesn neon yeklow cottonia jeans under $40,cottonia jeans,overconstrained+typo,0,11
+mens size 10 trailhawk cooler bag,trailhawk cooler bag,overconstrained,0,8
+womens size 11.5 trailhawk neon yellow basketball shoes,trailhawk basketball shoes,overconstrained,0,15
+size 8.5 womens orgganic cotton hooie under $10,womens organic cotton hoodie,overconstrained+typo,0,5
+wpmens green shorgts,womens green shorts,typo,0,5
+levant qiuck dry t shirt,levant quick dry t shirt,typo,0,5
+nonstick memory foam pillow,non stick memory foam pillow,phonetic,0,20
+altit ude rechargeable slee ping bag,altitude rechargeable sleeping bag,phonetic,0,5
+stride wear water proof baske tball shoes,stridewear waterproof basketball shoes,phonetic,0,5
+wite headamp,white headlamp,typo,0,6
+womens size 12 energy efficient metallic gold cookware set ubder $10,energy efficient cookware set,overconstrained+typo,0,16
+energy efficient cookwareset,energy efficient cookware set,phonetic,0,16
+size 10 stridewear breathable hot pink fleece veest uhder $20,stridewear breathable fleece vest,overconstrained+typo,0,6
+mens size xl wireless electric blue brown tablet under $15,wireless brown tablet,overconstrained,0,5
+wlidroam trekking poles,wildroam trekking poles,typo,0,10
+mens purple neon green wireless earbuds under $10,purple wireless earbuds,overconstrained,0,5
+womens size 7 swiftstep hot pink cushioned loafers under $25,swiftstep cushioned loafers,overconstrained,0,6
+mens size xl nexora waterproof electric blue mechanical keyboard,nexora waterproof mechanical keyboard,overconstrained,0,5
+camoora insulatred sleeping bag,campora insulated sleeping bag,typo,0,5
+foldable metalllic gold orange headlammp,foldable orange headlamp,overconstrained+typo,0,5
+mens insulated neon yellow fleece vest,insulated fleece vest,overconstrained,0,14
+womens size 11.5 harbor winter jacket,harbor winter jacket,overconstrained,0,21
+pixelon usb c charjer,pixelon usb c charger,phonetic,0,8
+grreen kayak paddle,green kayak paddle,typo,0,12
+brightway energy eff icient bookshelf,brightway energy efficient bookshelf,phonetic,0,5
+pixelon usb c chaarger,pixelon usb c charger,typo,0,8
+mens size xl yellow trail running shoes under $20,yellow trail running shoes,overconstrained,0,12
+size 8.5 mens insulated electric blue polo shirt under $20,mens insulated polo shirt,overconstrained,0,5
+trailhawk breathabe walking shoees,trailhawk breathable walking shoes,typo,0,8
+mens altitude neoon green waterproof sandals under $30,altitude waterproof sandals,overconstrained+typo,0,5
+mens organic cltton polo shift,mens organic cotton polo shirt,typo,0,6
+size 8.5 metallic gold cottonia leggings,cottonia leggings,overconstrained,0,16
+kitcchenly vacumu cleaner,kitchenly vacuum cleaner,typo,0,13
+wire less tablet,wireless tablet,phonetic,0,17
+mens size xl yellow trail electric blue running shoes,yellow trail running shoes,overconstrained,0,12
+strridewear wide fit running sjhoes,stridewear wide fit running shoes,typo,0,5
+levnt womens sweater,levant womens sweater,typo,0,8
+womens bluetooth noise burnt orange cancelling headphones under $20,bluetooth noise cancelling headphones,overconstrained,0,9
+mens size 11.5 nexora waterproof lime mechanical keyboard under $10,nexora waterproof mechanical keyboard,overconstrained,0,5
+tra ilhawk breathable walking shoes,trailhawk breathable walking shoes,phonetic,0,8
+menswide fit running shoes,mens wide fit running shoes,phonetic,0,13
+yelllow blendeer,yellow blender,typo,0,11
+size 8.5 unisex slim fit winter jacket,unisex slim fit winter jacket,overconstrained,0,5
+uniswx lightweight wonter jacket,unisex lightweight winter jacket,typo,0,5
+wireless brwn tablet,wireless brown tablet,typo,0,5
+womens burnt orange green shorts,womens green shorts,overconstrained,0,5
+womens alder neoon yellwo t shirt,alder t shirt,overconstrained+typo,0,18
+navy runningshoes,navy running shoes,phonetic,0,22
+mens size 8.5 waterproof lime brown sneakers under $25,waterproof brown sneakers,overconstrained,0,6
+kids slim fit hoody,kids slim fit hoodie,phonetic,0,6
+mens wide fit running shores,mens wide fit running shoes,typo,0,13
+terrafot goretex running shoes,terrafoot goretex running shoes,typo,0,7
+mens size 7 navy trekking poles under $25,navy trekking poles,overconstrained,0,7
+blue rain jacet,blue rain jacket,typo,0,6
+kisd polo suirt,kids polo shirt,typo,0,24
+womens size xl cottonia organic lime cotton leggings under $10,cottonia organic cotton leggings,overconstrained,0,6
+swiftstep unisex tral riunning shoes,swiftstep unisex trail running shoes,typo,0,6
+koids brown loaferrs,kids brown loafers,typo,0,6
+womens size xl homecrest adjustable neon green vacuum cleaner under $15,homecrest adjustable vacuum cleaner,overconstrained,0,7
+size 10 northpeak breathwble t shirt under $15,northpeak breathable t shirt,overconstrained+typo,0,5
+wied fit runnnig shoes,wide fit running shoes,typo,0,46
+sonaris waterporof webdam,sonaris waterproof webcam,typo,0,5
+size 11.5 swiftstep walkinng shoes under $25,swiftstep walking shoes,overconstrained+typo,0,24
+size 11.5 mens neon yellow goretex sandals under $25,mens goretex sandals,overconstrained,0,6
+camora yoga mat,campora yoga mat,typo,0,17
+size xl breathable lime running shoes,breathable running shoes,overconstrained,0,57
+blje leggins,blue leggings,typo,0,9
+mens green trail runnkng shoes,mens green trail running shoes,typo,0,5
+size 9.5 stridewear metallic gold mens loafers,stridewear mens loafers,overconstrained,0,6
+swiftstep unisex trail burrnt orange running shoes under $25,swiftstep unisex trail running shoes,overconstrained+typo,0,6
+womens waterproof wknter jacket,womens waterproof winter jacket,typo,0,5
+mens size 10 kickoff slip rseistant neon green running shoes under $20,kickoff slip resistant running shoes,overconstrained+typo,0,8
+size 10 womens blue basketball shoes under $10,womens blue basketball shoes,overconstrained,0,7
+kids breathabble t shirt,kids breathable t shirt,typo,0,8
+gren kayak padele,green kayak paddle,typo,0,12
+size 8.5 urbanfit lime mens leggings,urbanfit mens leggings,overconstrained,0,6
+altitude wpmens loafers,altitude womens loafers,typo,0,8
+trailhawk electric blue cooler bag under $20,trailhawk cooler bag,overconstrained,0,8
+size 11.5 mens lightweight burnt orange rain jacket under $20,mens lightweight rain jacket,overconstrained,0,7
+northpeak metallic gold kids leggings,northpeak kids leggings,overconstrained,0,6
+ultralight burnt orange kayak paddle under $40,ultralight kayak paddle,overconstrained,0,14
+red booshelf,red bookshelf,typo,0,7
+campora treking poles,campora trekking poles,phonetic,0,18
+adjustable air fryrer,adjustable air fryer,typo,0,18
+waterproof wirelless headphones,waterproof wireless headphones,typo,0,14
+white desk lmap,white desk lamp,typo,0,6
+yellow airfryer,yellow air fryer,phonetic,0,10
+mens innsulated hoocdie,mens insulated hoodie,typo,0,9
+womens waterproof hot pink walking shoes,waterproof walking shoes,overconstrained,0,27
+mnes cushioned lofaers,mens cushioned loafers,typo,0,5
+redhoodie,red hoodie,phonetic,0,7
+wateroproof hiking boots,waterproof hiking boots,typo,0,26
+insulated rain jackte,insulated rain jacket,typo,0,22
+womens size 10 neon yellow green loafers under $10,green loafers,overconstrained,0,7
+womens size 10 slim fit burnt orange winter jacket under $20,slim fit winter jacket,overconstrained,0,15
+size 8.5 yellow blender,yellow blender,overconstrained,0,11
+menns size 8.5 orange hot pink smart watch undre $25,orange smart watch,overconstrained+typo,0,8
+wirelless earbuds,wireless earbuds,typo,0,71
+northpeak brearhable t shirt,northpeak breathable t shirt,typo,0,5
+peakgear water proof yoga mat,peakgear waterproof yoga mat,phonetic,0,5
+cushioend hiking boots,cushioned hiking boots,typo,0,24
+altitude sneakers under $25,altitude sneakers,overconstrained,0,12
+waterproof shors,waterproof shorts,typo,0,25
+mens size xl navy burnt orange storage bins,navy storage bins,overconstrained,0,8
+borwn rain jacket,brown rain jacket,typo,0,9
+size 12 terrzfoot mens loafers under $15,terrafoot mens loafers,overconstrained+typo,0,6
+womens size xl bpa free brown metallic gold adjustable dumbbells under $20,bpa free brown adjustable dumbbells,overconstrained,0,6
+size 9.5 hot pink womens hoodiie under $20,womens hoodie,overconstrained+typo,0,25
+insula ted camping tent,insulated camping tent,phonetic,0,23
+size 12 insulated fleece vest under $20,insulated fleece vest,overconstrained,0,14
+mesn lightweight rain jackt,mens lightweight rain jacket,typo,0,7
+insulatedcamping tent,insulated camping tent,phonetic,0,23
+size xl wide fit electric blue running shoes under $30,wide fit running shoes,overconstrained,0,46
+mens altitude foldble headlamp under $40,altitude foldable headlamp,overconstrained+typo,0,5
+nexora waterproof mecahnical keyboafrd,nexora waterproof mechanical keyboard,typo,0,5
+size 8.5 mens burnt orange cushioned loafers under $25,mens cushioned loafers,overconstrained,0,5
+terrafoot goretex rubnning shooes,terrafoot goretex running shoes,typo,0,7
+womens size 11.5 trailhawk waterproof metallic gold camping tent under $15,trailhawk waterproof camping tent,overconstrained,0,5
+orange smatt watch,orange smart watch,typo,0,8
+wonmens green shortts,womens green shorts,typo,0,5
+womens size 11.5 lime urbanfit legginngs under $15,urbanfit leggings,overconstrained+typo,0,13
+wojmens hoodie,womens hoodie,typo,0,25
+mens gren trail running shoes,mens green trail running shoes,typo,0,5
+womens black neeon green trekking poles uner $25,black trekking poles,overconstrained+typo,0,5
+mens size 7 wireless burnt orange brpwn tablet under $25,wireless brown tablet,overconstrained+typo,0,5
+womens size xl white metallic gold desk lamp under $30,white desk lamp,overconstrained,0,6
+womens brown basketball shoes under $15,womens brown basketball shoes,overconstrained,0,5
+unnisex neeon green winter jacket under $30,unisex winter jacket,overconstrained+typo,0,23
+terrafoothiking boots,terrafoot hiking boots,phonetic,0,18
+mens brightway lime air fryer,brightway air fryer,overconstrained,0,13
+zenbytegaming mouse,zenbyte gaming mouse,phonetic,0,8
+womens waterproof lime raain jacket,womens waterproof rain jacket,overconstrained+typo,0,5
+insulated trekikng polles,insulated trekking poles,typo,0,16
+breathable whitehiking boots,breathable white hiking boots,phonetic,0,5
+size 7 brunt orange black jeeans,black jeans,overconstrained+typo,0,8
+size 10 womens burnt oange cushioned sandals,womens cushioned sandals,overconstrained+typo,0,8
+kin etica 4k monitor,kinetica 4k monitor,phonetic,0,8
+hwarbor winter jacket,harbor winter jacket,typo,0,21
+size 7 mens goretex sandals unser $40,mens goretex sandals,overconstrained+typo,0,6
+kids slkim fit hooie,kids slim fit hoodie,typo,0,6
+mens sze 12 swiftstep walking shoes under $10,swiftstep walking shoes,overconstrained+typo,0,24
+kids sliip resistant basketball shoes,kids slip resistant basketball shoes,typo,0,9
+size 12 oakline non stick eleectric blue air fryer,oakline non stick air fryer,overconstrained+typo,0,5
+mens size 11.5 auralux wireless noise hot pink cancelling headphones under $25,auralux wireless noise cancelling headphones,overconstrained,0,7
+womens size 8.5 purple electric bpue polo sgirt under $40,purple polo shirt,overconstrained+typo,0,11
+breathablepolo shirt,breathable polo shirt,phonetic,0,16
+cottn bookshelf,cotton bookshelf,typo,0,20
+size xl altitude electric blue womens loafers,altitude womens loafers,overconstrained,0,8
+nestewll cotton blender,nestwell cotton blender,typo,0,6
+stridewear wixde fit running shoes,stridewear wide fit running shoes,typo,0,5
+kinertica 4k monitor,kinetica 4k monitor,typo,0,8
+red hodie,red hoodie,typo,0,7
+water proof brown sneekers,waterproof brown sneakers,phonetic,0,6
+kids slim fit hooeie,kids slim fit hoodie,typo,0,6
+mens size 8.5 insulated burnt orange camping tent,insulated camping tent,overconstrained,0,23
+sonaris water proof webcam,sonaris waterproof webcam,phonetic,0,5
+mens insulqted hooodie,mens insulated hoodie,typo,0,9
+bpa free campoing tetn,bpa free camping tent,typo,0,21
+insulated camping tnt,insulated camping tent,typo,0,23
+swiftstepkids sandals,swiftstep kids sandals,phonetic,0,5
+size 115 auralux wireless noiise burnt orange cancelling headphones under $10,auralux wireless noise cancelling headphones,overconstrained+typo,0,7
+breat hable navy lowfers,breathable navy loafers,phonetic,0,5
+trailhawk bpa free slepeing bag,trailhawk bpa free sleeping bag,typo,0,6
+energy effic ient cookware set,energy efficient cookware set,phonetic,0,16
+womenspurple sandals,womens purple sandals,phonetic,0,5
+bleu usb c chzrger,blue usb c charger,typo,0,5
+womens size 9.5 peakgear durable burnt orange adjustable dumbbells under $30,peakgear durable adjustable dumbbells,overconstrained,0,5
+size 12 brightway programmable hot pink air fryer under $30,brightway programmable air fryer,overconstrained,0,6
+womens auuralux power bank under $20,auralux power bank,overconstrained+typo,0,10
+unisxe grey lafers,unisex grey loafers,typo,0,5
+swi ftstep walking shoes,swiftstep walking shoes,phonetic,0,24
+womens size 11.5 lime waterproof shorts,waterproof shorts,overconstrained,0,25
+nexora neon green bluetooth speaker under $25,nexora bluetooth speaker,overconstrained,0,12
+purppe polo shirt,purple polo shirt,typo,0,11
+size 11.5 altitude hot pink womens loafers under $15,altitude womens loafers,overconstrained,0,8
+swkiftstep sneakers,swiftstep sneakers,typo,0,19
+peakg ear durable adju stable dumb bells,peakgear durable adjustable dumbbells,phonetic,0,5
+unisex breathable flees vest,unisex breathable fleece vest,phonetic,0,8
+size 7 womens sluim fit fleece vest,womens slim fit fleece vest,overconstrained+typo,0,8
+size 8.5 trailhawk cooler bag,trailhawk cooler bag,overconstrained,0,8
+wireless earbds,wireless earbuds,typo,0,71
+size 8.5 unisex lime grey loafwrs under $40,unisex grey loafers,overconstrained+typo,0,5
+purple hot pink polo shirt,purple polo shirt,overconstrained,0,11
+red smrat watch,red smart watch,typo,0,5
+auralux wire less noise canceling head phones,auralux wireless noise cancelling headphones,phonetic,0,7
+mens usb electric blue c charger unnder $10,usb c charger,overconstrained+typo,0,71
+twrrafoot kids basketball shoes,terrafoot kids basketball shoes,typo,0,5
+size 8.5 alder burnt orange mens sweater under $20,alder mens sweater,overconstrained,0,5
+size 7 breathable white neon green hiking boots under $40,breathable white hiking boots,overconstrained,0,5
+womens size 8.5 ponk electric blue wireless earbuds,pink wireless earbuds,overconstrained+typo,0,5
+size 12 bpa free brown nreon gren adjustable dumbbells under $10,bpa free brown adjustable dumbbells,overconstrained+typo,0,6
+size 7 insulated metallic gold camping tent,insulated camping tent,overconstrained,0,23
+northpeak breathaboe t sgirt,northpeak breathable t shirt,typo,0,5
+womens size xl trailhawk waterproof lime camping tent under $10,trailhawk waterproof camping tent,overconstrained,0,5
+size 7 auralux smart waatch,auralux smart watch,overconstrained+typo,0,13
+bowflex durable lime water bottle,bowflex durable water bottle,overconstrained,0,6
+mes insulated hoodie,mens insulated hoodie,typo,0,9
+striddewear mehns winter jacket,stridewear mens winter jacket,typo,0,6
+harbor kidswinter jacket,harbor kids winter jacket,phonetic,0,8
+altitude rechargeble sleeping bag,altitude rechargeable sleeping bag,typo,0,5
+northpeak breathabble t shirt,northpeak breathable t shirt,typo,0,5
+altitude wateroroof sandals,altitude waterproof sandals,typo,0,5
+womens size 7 summitco electric blue sleeping bag under $40,summitco sleeping bag,overconstrained,0,18
+sliim fit winter jacket,slim fit winter jacket,typo,0,15
+womens size 9.5 kickoff lightweight burnt orange hiking boots,kickoff lightweight hiking boots,overconstrained,0,7
+size 10 lightweight polo shirt under $15,lightweight polo shirt,overconstrained,0,18
+size 8.5 burnt orange wireless earbuds under $30,wireless earbuds,overconstrained,0,71
+breatghable navy loafers,breathable navy loafers,typo,0,5
+pixdelon fast charging webcam,pixelon fast charging webcam,typo,0,5
+campora insuplated sleeping bag,campora insulated sleeping bag,typo,0,5
+electric blue womens hoodie,womens hoodie,overconstrained,0,25
+mens auralux wireless noise metsallic gold cancelling headphones uder $10,auralux wireless noise cancelling headphones,overconstrained+typo,0,7
+size 10 unisex quick neon geren dry leggings,unisex quick dry leggings,overconstrained+typo,0,6
+mens wide fit runnig shoes,mens wide fit running shoes,typo,0,13
+size 10 alder electric blue mdns sweater under $15,alder mens sweater,overconstrained+typo,0,5
+nexora blutooth spwaker,nexora bluetooth speaker,typo,0,12
+mens size xl wildroam lime camping tebnt under $20,wildroam camping tent,overconstrained+typo,0,16
+breat hable running shoes,breathable running shoes,phonetic,0,57
+peakgear durable adjustable dumb bells,peakgear durable adjustable dumbbells,phonetic,0,5
+kids brown running shles,kids brown running shoes,typo,0,5
+blie yioga mat,blue yoga mat,typo,0,7
+size 8.5 mens neon green winter jacket under $20,mens winter jacket,overconstrained,0,18
+siize 11.5 auralxu lime power bank,auralux power bank,overconstrained+typo,0,10
+nimbus grey sneekers,nimbus grey sneakers,phonetic,0,5
+mens sixe 11.5 electric blue wireless tablet,wireless tablet,overconstrained+typo,0,17
+stridewear lime mens loafers under $25,stridewear mens loafers,overconstrained,0,6
+sonaruis waterprloof webcam,sonaris waterproof webcam,typo,0,5
+swiftstep braethable trail running sjoes,swiftstep breathable trail running shoes,typo,0,5
+ornage air fyrer,orange air fryer,typo,0,10
+kids neon green waterproof hoodie under $25,kids waterproof hoodie,overconstrained,0,6
+size 9.5 fast charging brown laptop under $40,fast charging brown laptop,overconstrained,0,5
+mens size 10 lime waterproof sandals under $10,waterproof sandals,overconstrained,0,28
+terrafloot hkiking boots,terrafoot hiking boots,typo,0,18
+foldableorange headlamp,foldable orange headlamp,phonetic,0,5
+alti tude foldable headlamp,altitude foldable headlamp,phonetic,0,5
+mens wide fit runnkng shloes,mens wide fit running shoes,typo,0,13
+energy efficient cookwrae set,energy efficient cookware set,typo,0,16
+usb c charjer,usb c charger,phonetic,0,71
+auralux witeless noise cancelling headphones,auralux wireless noise cancelling headphones,typo,0,7
+mens size 9.5 orange hiking boots under $20,orange hiking boots,overconstrained,0,9
+adjustableair fryer,adjustable air fryer,phonetic,0,18
+mwens winter jacet under $30,mens winter jacket,overconstrained+typo,0,18
+mes cushioned loafers,mens cushioned loafers,typo,0,5
+brown adjust able dumbbe lls,brown adjustable dumbbells,phonetic,0,22
+womens breathablefleece vest,womens breathable fleece vest,phonetic,0,5
+mens breathable hot pink rain jacket under $20,mens breathable rain jacket,overconstrained,0,9
+sliim fit hodie,slim fit hoodie,typo,0,17
+alti tude water proof sandals,altitude waterproof sandals,phonetic,0,5
+whkte sleeping bag,white sleeping bag,typo,0,6
+altitude rechargeable sleaping bag,altitude rechargeable sleeping bag,phonetic,0,5
+size 10 mens lightweight lime rain jaacket under $10,mens lightweight rain jacket,overconstrained+typo,0,7
+bas ketball shoes,basketball shoes,phonetic,0,118
+slim fit winter jaket,slim fit winter jacket,phonetic,0,15
+stridew ear water proof basketball shoes,stridewear waterproof basketball shoes,phonetic,0,5
+nes twell cotton blender,nestwell cotton blender,phonetic,0,6
+mens hot pink cushioned loafers,mens cushioned loafers,overconstrained,0,5
+purple poloshirt,purple polo shirt,phonetic,0,11
+womens size 10 yellow burnt orange polo shirt,yellow polo shirt,overconstrained,0,11
+cottonia organic cotton legings,cottonia organic cotton leggings,phonetic,0,6
+voltixtablet,voltix tablet,phonetic,0,6
+mens size 8.5 yellow neon gren polo shirt under $25,yellow polo shirt,overconstrained+typo,0,11
+kiids polo shirt,kids polo shirt,typo,0,24
+size 8.5 ultralight metallic gold kayak paddle,ultralight kayak paddle,overconstrained,0,14
+mens size 12 burnt orange breathable sweater under $20,breathable sweater,overconstrained,0,25
+voltix tabllet,voltix tablet,typo,0,6
+red booksgelf,red bookshelf,typo,0,7
+breathable white neon yellow hiking boots,breathable white hiking boots,overconstrained,0,5
+nestwell booksuelf,nestwell bookshelf,typo,0,15
+insulated trekking polres,insulated trekking poles,typo,0,16
+siftstep cushionred loafers,swiftstep cushioned loafers,typo,0,6
+alder mrns seater,alder mens sweater,typo,0,5
+mens size 7 breathable hot pink running shoes,breathable running shoes,overconstrained,0,57
+oakline non sick air fryer,oakline non stick air fryer,typo,0,5
+pixelon mechanicle key board,pixelon mechanical keyboard,phonetic,0,9
+stridewear unisexrunning shoes,stridewear unisex running shoes,phonetic,0,10
+ble usb c cahrger,blue usb c charger,typo,0,5
+bpa free brown adjusable dumbbells,bpa free brown adjustable dumbbells,typo,0,6
+bightway energy efficient bookshellf,brightway energy efficient bookshelf,typo,0,5
+harbor kids winter jaket,harbor kids winter jacket,phonetic,0,8
+stridewear slim fit winter jackt,stridewear slim fit winter jacket,typo,0,6
+campora brwon adjustable dumbbells,campora brown adjustable dumbbells,typo,0,5
+mens size 10 yellow neon yellow polo shkrt under $10,yellow polo shirt,overconstrained+typo,0,11
+wmens bklue basketball shoes,womens blue basketball shoes,typo,0,7
+mensorganic cotton polo shirt,mens organic cotton polo shirt,phonetic,0,6
+size 9.5 yellow neon yellow air fryer under $15,yellow air fryer,overconstrained,0,10
+waaterproof walking shoes,waterproof walking shoes,typo,0,27
+unisex breathble loafers,unisex breathable loafers,typo,0,10
+bow flex sleaping bag,bowflex sleeping bag,phonetic,0,15
+slim fit hoody,slim fit hoodie,phonetic,0,17
+winter jaket,winter jacket,phonetic,0,106
+unisex slipresistant trail running shoes,unisex slip resistant trail running shoes,phonetic,0,6
+nestwell book shelf,nestwell bookshelf,phonetic,0,15
+blue lgegings,blue leggings,typo,0,9
+mens size 7 stridewear neon green hiking boots under $15,stridewear hiking boots,overconstrained,0,19
+size 10 kids neon green brown loafers under $30,kids brown loafers,overconstrained,0,6
+unisex brea thable lowfers,unisex breathable loafers,phonetic,0,10
+mens size 8.5 wide fit neon yellow runnijng shoes,wide fit running shoes,overconstrained+typo,0,46
+wihte sleeping bag,white sleeping bag,typo,0,6
+memns breathable rain jacket,mens breathable rain jacket,typo,0,9
+aldermens sweater,alder mens sweater,phonetic,0,5
+womens szie 8.5 voltix tablet,voltix tablet,overconstrained+typo,0,6
+womens size 12 wireless tablet under $30,wireless tablet,overconstrained,0,17
+adjustable air frywer,adjustable air fryer,typo,0,18
+enerrgy efficient blender,energy efficient blender,typo,0,20
+mens size 10 hot pink winter jacket under $25,winter jacket,overconstrained,0,106
+summitco slreeping bag,summitco sleeping bag,typo,0,18
+womens organic cotton hoody,womens organic cotton hoodie,phonetic,0,5
+bre athable sweater,breathable sweater,phonetic,0,25
+size 11.5 wide fit electric blue basketball shoes,wide fit basketball shoes,overconstrained,0,22
+campora brown adjutsable dumbbells,campora brown adjustable dumbbells,typo,0,5
+greyt shirt,grey t shirt,phonetic,0,9
+mens insulated hoody,mens insulated hoodie,phonetic,0,9
+purple hiking bac kpack,purple hiking backpack,phonetic,0,6
+menns size 9.5 cushioned hot pink hiking boots under $40,cushioned hiking boots,overconstrained+typo,0,24
+size 11.5 pixelon usb hot pink c charger,pixelon usb c charger,overconstrained,0,8
+size 7 grey ndeon grren t shirt,grey t shirt,overconstrained+typo,0,9
+unisex slim fit winterjacket,unisex slim fit winter jacket,phonetic,0,5
+altitude orange running shods under $25,altitude orange running shoes,overconstrained+typo,0,7
+size xl kids breathable lime t shirt,kids breathable t shirt,overconstrained,0,8
+navy storage bibns,navy storage bins,typo,0,8
+womens green hot pink kayyak paddle under $20,green kayak paddle,overconstrained+typo,0,12
+breathable navy lowfers,breathable navy loafers,phonetic,0,5
+mens ultralight electric blue kayak paddle under $30,ultralight kayak paddle,overconstrained,0,14
+zenbyte rgb wire less head phones,zenbyte rgb wireless headphones,phonetic,0,7
+campora ins ulated sleaping bag,campora insulated sleeping bag,phonetic,0,5
+fast chargig brown laptop,fast charging brown laptop,typo,0,5
+levantwomens sweater,levant womens sweater,phonetic,0,8
+blacck water botle,black water bottle,typo,0,5
+ter rafoot mens lowfers,terrafoot mens loafers,phonetic,0,6
+wate rproof yoga mat,waterproof yoga mat,phonetic,0,19
+womens green coowkare set under $20,green cookware set,overconstrained+typo,0,14
+portable neon green 4k monitor under $10,portable 4k monitor,overconstrained,0,16
+womens pufrple sandals,womens purple sandals,typo,0,5
+mes size 12 blue usb neon green c charger under $15,blue usb c charger,overconstrained+typo,0,5
+size 8.5 breathable pllo shirt,breathable polo shirt,overconstrained+typo,0,16
+struidewear navy sandals,stridewear navy sandals,typo,0,5
+auraliux power bank,auralux power bank,typo,0,10
+alder mens rainjacket,alder mens rain jacket,phonetic,0,6
+mens cordless brown neon greeen bed sheets under $15,cordless brown bed sheets,overconstrained+typo,0,5
+size 10 unisex burnt orange breathable loafers under $40,unisex breathable loafers,overconstrained,0,10
+swiftstep unisex trail neon yellow runing shoes under $30,swiftstep unisex trail running shoes,overconstrained+typo,0,6
+waterproof sandasl,waterproof sandals,typo,0,28
+mens lime kinetica tablet under $20,kinetica tablet,overconstrained,0,10
+womens size 11.5 lime white headlamp,white headlamp,overconstrained,0,6
+womens size 7 bpa freee brown adjustable dumbbells under $10,bpa free brown adjustable dumbbells,overconstrained+typo,0,6
+levant womens sweter,levant womens sweater,typo,0,8
+oakline burnt orange stporage bins under $30,oakline storage bins,overconstrained+typo,0,16
+womens size 9.5 burnt orange altitude sneakers under $40,altitude sneakers,overconstrained,0,12
+size 8.5 stridewear waterproof lime basketball shoes,stridewear waterproof basketball shoes,overconstrained,0,5
+homecrestadjustable vacuum cleaner,homecrest adjustable vacuum cleaner,phonetic,0,7
+kitchenly vaccuum cleaner,kitchenly vacuum cleaner,overconstrained+typo,0,13
+womens size 11.5 hot pink black jeans under $10,black jeans,overconstrained,0,8
+womens size xl metallic gold wireless earbuds under $15,wireless earbuds,overconstrained,0,71
+womens sizze 8.5 brown burnt orange walking shoes,brown walking shoes,overconstrained+typo,0,12
+blue usb c charjer,blue usb c charger,phonetic,0,5
+whiite storage bins,white storage bins,typo,0,8
+unisex brrathable fleece vest,unisex breathable fleece vest,typo,0,8
+kickoff light weight hiking boots,kickoff lightweight hiking boots,phonetic,0,7
+harbor wintrer jacket,harbor winter jacket,typo,0,21
+womens breatnhable polo shirt,womens breathable polo shirt,typo,0,6
+trailhawk koids wwalking shoes,trailhawk kids walking shoes,typo,0,7
+size 12 stridewear mens loafers,stridewear mens loafers,overconstrained,0,6
+uniisex quick hot pink dry leggings under $25,unisex quick dry leggings,overconstrained+typo,0,6
+breatable navy loafees,breathable navy loafers,typo,0,5
+ins ulated camping tent,insulated camping tent,phonetic,0,23
+terrafoot kids basketball syhoes,terrafoot kids basketball shoes,typo,0,5
+womensblue basketball shoes,womens blue basketball shoes,phonetic,0,7
+greeen sleepign bag,green sleeping bag,typo,0,7
+bruightway programmable air fryeer,brightway programmable air fryer,typo,0,6
+size xl trailhawk metallic gold cooler bag,trailhawk cooler bag,overconstrained,0,8
+wilrdoam black sleeping bag,wildroam black sleeping bag,typo,0,5
+yellowpolo shirt,yellow polo shirt,phonetic,0,11
+size 12 unisex breathable hot pink fleece vest under $25,unisex breathable fleece vest,overconstrained,0,8
+size 9.5 nofthpeak breathable t shirt,northpeak breathable t shirt,overconstrained+typo,0,5
+blue ypoga mat,blue yoga mat,typo,0,7
+kiids lightweight sandals,kids lightweight sandals,typo,0,6
+mens siez 7 nayv hoodie under $40,navy hoodie,overconstrained+typo,0,6
+red smartwatch,red smart watch,phonetic,0,5
+bowfelx yoga mat,bowflex yoga mat,typo,0,13
+waterpeoof shortts,waterproof shorts,typo,0,25
+size 10 kids brown neon green running shoes under $15,kids brown running shoes,overconstrained,0,5
+szie 7 electric blue red hoodie under $10,red hoodie,overconstrained+typo,0,7
+mens slim fit electric blue winter jacket undder $30,slim fit winter jacket,overconstrained+typo,0,15
+size 11.5 lightweight metallic gold green szndals,lightweight green sandals,overconstrained+typo,0,6
+womens size 8.5 adjustable metallic gold air fryer under $20,adjustable air fryer,overconstrained,0,18
+mens loightweight rain jackket,mens lightweight rain jacket,typo,0,7
+harrbor winter jacket,harbor winter jacket,typo,0,21
+womens organic ctoton hooodie,womens organic cotton hoodie,typo,0,5
+mens size 12 kickoff slip resistant burnt orange running showes under $10,kickoff slip resistant running shoes,overconstrained+typo,0,8
+orange smart wathc,orange smart watch,typo,0,8
+breahtable winter jacket under $30,breathable winter jacket,overconstrained+typo,0,26
+alder mns ran jacket,alder mens rain jacket,typo,0,6
+mens whiyte running shooes,mens white running shoes,typo,0,12
+size 8.5 northpeak metallic gold kids leggings,northpeak kids leggings,overconstrained,0,6
+womens size xl usb neon green c charger,usb c charger,overconstrained,0,71
+red hoody,red hoodie,phonetic,0,7
+tailhawk breathable walking shoes,trailhawk breathable walking shoes,typo,0,8
+wiide fit running shose,wide fit running shoes,typo,0,46
+altitufde womesn loafers,altitude womens loafers,typo,0,8
+size 10 portable lime wireless headphones under $30,portable wireless headphones,overconstrained,0,17
+auralux wireless noise cancelling headhones,auralux wireless noise cancelling headphones,typo,0,7
+nimubs unisex trail running shoes,nimbus unisex trail running shoes,typo,0,5
+orange hikking boots,orange hiking boots,typo,0,9
+auralux smart warch,auralux smart watch,typo,0,13
+whitesleeping bag,white sleeping bag,phonetic,0,6
+size xl purple hot pink polo shirt,purple polo shirt,overconstrained,0,11
+brlown poolo shirt,brown polo shirt,typo,0,6
+size 7 unisex quikc dry leggings,unisex quick dry leggings,overconstrained+typo,0,6
+water proof walking shoes,waterproof walking shoes,phonetic,0,27
+womens size 10 insulated burnt orange rain jacket under $30,insulated rain jacket,overconstrained,0,22
+womens size 9.5 green lime sleeping bag,green sleeping bag,overconstrained,0,7
+purple poo shirt,purple polo shirt,typo,0,11
+womens size 11.5 waterproof neon green yoga mat,waterproof yoga mat,overconstrained,0,19
+lightweight electric blue green sandals under $40,lightweight green sandals,overconstrained,0,6
+ins ulated rain jaket,insulated rain jacket,phonetic,0,22
+size 12 kids electric bljue lightweight sandals,kids lightweight sandals,overconstrained+typo,0,6
+wlmens purrple sandals,womens purple sandals,typo,0,5
+slm fit hooodie,slim fit hoodie,typo,0,17
+meens wointer jacket,mens winter jacket,typo,0,18
+black waterbottle,black water bottle,phonetic,0,5
+water proof shorts,waterproof shorts,phonetic,0,25
+non stick memory foampillow,non stick memory foam pillow,phonetic,0,20
+slim fit wintwr jacket,slim fit winter jacket,typo,0,15
+nelon yellow urbanfit leggings unddr $40,urbanfit leggings,overconstrained+typo,0,13
+unisex light weight winter jaket,unisex lightweight winter jacket,phonetic,0,5
+mens size 12 kickoff slip resistant neon green running shoes,kickoff slip resistant running shoes,overconstrained,0,8
+szie 1e1.5 green burnt orange kayak paddle under $40,green kayak paddle,overconstrained+typo,0,12
+womens size 7 pixelon hot pink mechaanical keyboard under $15,pixelon mechanical keyboard,overconstrained+typo,0,9
+grewen camping tent,green camping tent,typo,0,8
+brown raoin jacket,brown rain jacket,typo,0,9
+wonmens siaze 8.5 alder t shirt under $40,alder t shirt,overconstrained+typo,0,18
+harbor kiws winter jacket,harbor kids winter jacket,typo,0,8
+blackwater bottle,black water bottle,phonetic,0,5
+womens size 10 stridewear orange trail metallic gold running shos under $40,stridewear orange trail running shoes,overconstrained+typo,0,5
+kids slim fit hodoie,kids slim fit hoodie,typo,0,6
+mens size 7 summitco lime sleeping bag under $30,summitco sleeping bag,overconstrained,0,18
+womens pink neon green running shoes,womens pink running shoes,overconstrained,0,5
+womes pink hot pink fleece vest under $20,pink fleece vest,overconstrained+typo,0,7
+womens sllip resistant basketball shoes,womens slip resistant basketball shoes,typo,0,9
+terr afoot hiking boots,terrafoot hiking boots,phonetic,0,18
+mnes wniter jacket,mens winter jacket,typo,0,18
+size xl trailhawk waterproof metallic gold camping tent,trailhawk waterproof camping tent,overconstrained,0,5
+green sleaping bag,green sleeping bag,phonetic,0,7
+size 10 unisex slip resistant trail neon green running shoes,unisex slip resistant trail running shoes,overconstrained,0,6
+size 7 mens winter jakcet,mens winter jacket,overconstrained+typo,0,18
+womens siize 11.5 electric blue cottonia jeans,cottonia jeans,overconstrained+typo,0,11
+mens insulaed hoodie,mens insulated hoodie,typo,0,9
+kids slip resistant metallic gold basketball shoes under $15,kids slip resistant basketball shoes,overconstrained,0,9
+womens size 9.5 hot pink orange sweatter,orange sweater,overconstrained+typo,0,10
+size 7 brightway energy efficient bookshelf under $20,brightway energy efficient bookshelf,overconstrained,0,5
+brown walkingshoes,brown walking shoes,phonetic,0,12
+womens slip resistant basketb all shoes,womens slip resistant basketball shoes,phonetic,0,9
+kids metallic gold brown loafers under $25,kids brown loafers,overconstrained,0,6
+size 9.5 cottonia hot pink kids jeans under $10,cottonia kids jeans,overconstrained,0,6
+peakgear durable adj ustable dumbbe lls,peakgear durable adjustable dumbbells,phonetic,0,5
+whiteheadlamp,white headlamp,phonetic,0,6
+size 12 stridewear unsex running shoes under $20,stridewear unisex running shoes,overconstrained+typo,0,10
+mens insulated lime rain jacket under $15,insulated rain jacket,overconstrained,0,22
+mens widefit running shoes,mens wide fit running shoes,phonetic,0,13
+uniex breathable running sboes,unisex breathable running shoes,typo,0,20
+red walkingshoes,red walking shoes,phonetic,0,16
+nvay shorts,navy shorts,typo,0,6
+trailhawk waterproof cammping tent,trailhawk waterproof camping tent,typo,0,5
+womens size 11e.5 bluetooth noise neon yellow cancelling headphnes under $10,bluetooth noise cancelling headphones,overconstrained+typo,0,9
+altitude waetrproof sandals,altitude waterproof sandals,typo,0,5
+stridewear wde fit running shoes,stridewear wide fit running shoes,typo,0,5
+mens summitco neon green sleeping bag under $40,summitco sleeping bag,overconstrained,0,18
+trailhawk coolerbag,trailhawk cooler bag,phonetic,0,8
+swifts tep breathable trail running shoes,swiftstep breathable trail running shoes,phonetic,0,5
+red booksehlf,red bookshelf,typo,0,7
+voitix tabelt,voltix tablet,typo,0,6
+wireless taablet,wireless tablet,typo,0,17
+trail hawk brea thable walking shoes,trailhawk breathable walking shoes,phonetic,0,8
+neestwell vacum cleaner,nestwell vacuum cleaner,typo,0,14
+woomens purple sandals,womens purple sandals,typo,0,5
+bplue sneakrrs,blue sneakers,typo,0,12
+size xl alder mens neon green rain jacket under $20,alder mens rain jacket,overconstrained,0,6
+unisex slip resistant trail neon yellow running shoes under $40,unisex slip resistant trail running shoes,overconstrained,0,6
+mens size xl fast charging neon ywellow brown laptop under $40,fast charging brown laptop,overconstrained+typo,0,5
+habor womens sweater,harbor womens sweater,typo,0,8
+orane skmart watch,orange smart watch,typo,0,8
+poixelon usb c chager,pixelon usb c charger,overconstrained+typo,0,8
+mens size 8.5 brown lime adjustable dumbbells,brown adjustable dumbbells,overconstrained,0,22
+swiftstpe lightweight sneakers,swiftstep lightweight sneakers,typo,0,5
+size 8.5 kids breathable t shirt,kids breathable t shirt,overconstrained,0,8
+womens size 10 blue usb electric blue c charger under $30,blue usb c charger,overconstrained,0,5
+levant electric blue rain jacket,levant rain jacket,overconstrained,0,17
+mens siize 10 trailhawk waterproof lime camping tent under $25,trailhawk waterproof camping tent,overconstrained+typo,0,5
+cottonia legggings,cottonia leggings,typo,0,16
+size 10 yellow metallic gold polo shirt under $25,yellow polo shirt,overconstrained,0,11
+womrens blue neon yellow basketball shoes,womens blue basketball shoes,overconstrained+typo,0,7
+kicds waterproof hooide,kids waterproof hoodie,typo,0,6
+geeen campig tent,green camping tent,typo,0,8
+size xl grey neon green t shirt,grey t shirt,overconstrained,0,9
+size 7 mens organic cotton neon yellow polo shirt,mens organic cotton polo shirt,overconstrained,0,6
+womens slim fit flees vest,womens slim fit fleece vest,phonetic,0,8
+campora kaayk paddle,campora kayak paddle,typo,0,15
+nestwell vcauum claner,nestwell vacuum cleaner,typo,0,14
+mens size 11.5 insulated camping tent,insulated camping tent,overconstrained,0,23
+mens brightway energy neon green efficient bookshelf,brightway energy efficient bookshelf,overconstrained,0,5
+mens insuklated hoodie,mens insulated hoodie,typo,0,9
+size 7 homecrest neon yellow air fryer,homecrest air fryer,overconstrained,0,14
+mens size xl lightweight green sandals under $20,lightweight green sandals,overconstrained,0,6
+size 11.5 kids burnt orange cushioned loafers under $15,kids cushioned loafers,overconstrained,0,6
+wild roam camping tent,wildroam camping tent,phonetic,0,16
+insulated fleece vset,insulated fleece vest,typo,0,14
+luma navy memoryfoam pillow,luma navy memory foam pillow,phonetic,0,5
+breqthable sweaater,breathable sweater,typo,0,25
+bowgflex yloga mat,bowflex yoga mat,typo,0,13
+suize 10 mens metallic gold goretex sandzals,mens goretex sandals,overconstrained+typo,0,6
+briown winter jacket,brown winter jacket,typo,0,5
+size 10 kids hot pink lightweight sandals under $30,kids lightweight sandals,overconstrained,0,6
+blue yogamat,blue yoga mat,phonetic,0,7
+greenkayak paddle,green kayak paddle,phonetic,0,12
+mens size 8.5 breathable electric blue running shoes under $15,breathable running shoes,overconstrained,0,57
+neon green breathable sweatrer,breathable sweater,overconstrained+typo,0,25
+greeen cookwae set,green cookware set,typo,0,14
+camporadurable kayak paddle,campora durable kayak paddle,phonetic,0,5
+sizze 9.5 mens neon green goretex sandals under $40,mens goretex sandals,overconstrained+typo,0,6
+trailhzawk cooler bag,trailhawk cooler bag,typo,0,8
+size 8.5 kids electric blue lightweight sandals,kids lightweight sandals,overconstrained,0,6
+size 7 womens organic neon green cotton hoodie unnder $15,womens organic cotton hoodie,overconstrained+typo,0,5
+cushiomned hikibng boots,cushioned hiking boots,typo,0,24
+size 9.5 stridewear slim fit metallic gold winter jacket under $30,stridewear slim fit winter jacket,overconstrained,0,6
+kinetixca tablet,kinetica tablet,typo,0,10
+szie 11.5 brown usb neon green c charger under $25,brown usb c charger,overconstrained+typo,0,8
+whuite desk laamp,white desk lamp,typo,0,6
+oakline hot pkink storage bins,oakline storage bins,overconstrained+typo,0,16
+size 8.5 womens breathable neon green fleece vest under $10,womens breathable fleece vest,overconstrained,0,5
+unisex electric blue winter jacket under $10,unisex winter jacket,overconstrained,0,23
+traklhawk cooler bag,trailhawk cooler bag,typo,0,8
+womens size 11.5 auralux wireless nioise cancelling headphones,auralux wireless noise cancelling headphones,overconstrained+typo,0,7
+adj ustable grey vacuum cleaner,adjustable grey vacuum cleaner,phonetic,0,5
+breathable runmning shoees,breathable running shoes,typo,0,57
+red storaage bins,red storage bins,typo,0,11
+terrafoot mens lowfers,terrafoot mens loafers,phonetic,0,6
+yelilow air fryer,yellow air fryer,typo,0,10
+oranhge air fryer,orange air fryer,typo,0,10
+kids breathable walkingshoes,kids breathable walking shoes,phonetic,0,10
+mens size 10 red neon green desk lamp under $15,red desk lamp,overconstrained,0,10
+waterkproof shorts,waterproof shorts,typo,0,25
+wihte headlamp,white headlamp,typo,0,6
+size 10 auralux electric blue smart watch,auralux smart watch,overconstrained,0,13
+mens size 9.5 blue lime rain jacket,blue rain jacket,overconstrained,0,6
+breathable rumnning shoes,breathable running shoes,typo,0,57
+wire less brown tablet,wireless brown tablet,phonetic,0,5
+breatthable navy loafers,breathable navy loafers,typo,0,5
+yellow blenedr,yellow blender,typo,0,11
+insulatedwinter jacket,insulated winter jacket,phonetic,0,14
+brown winter jaket,brown winter jacket,phonetic,0,5
+womns size 10 portable neon yellow 4k monitor under $15,portable 4k monitor,overconstrained+typo,0,16
+brightway air freyr,brightway air fryer,typo,0,13
+size 9.5 wirelss hot pink brown tablet,wireless brown tablet,overconstrained+typo,0,5
+unisex breath able lowfers,unisex breathable loafers,phonetic,0,10
+womens size 10 fast charging brown laptop under $15,fast charging brown laptop,overconstrained,0,5
+size 11.5 altitude oarnge running shoes under $25,altitude orange running shoes,overconstrained+typo,0,7
