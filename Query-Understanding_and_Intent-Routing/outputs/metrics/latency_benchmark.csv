@@ -1,0 +1,4 @@
+backend,p50_ms,p95_ms,p99_ms,mean_ms,qps
+pytorch_eager_fp32,17.046,20.643,21.837,16.943,472.175
+pytorch_amp_bfloat16,21.059,27.533,30.876,21.991,363.788
+onnxruntime_gpu,5.91,6.91,7.838,6.01,1331.126

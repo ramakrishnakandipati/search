@@ -1,0 +1,44 @@
+model:
+  backbone: microsoft/deberta-v3-small   # or microsoft/deberta-v3-base
+  max_length: 64
+  dropout: 0.1
+  crf_lambda: 0.5
+  verticals: [apparel_dresses, footwear_running, electronics_audio, home_furniture, beauty_skincare, general_fallback]
+  tags: [O, B-COLOR, I-COLOR, B-PRICE_EXPR, I-PRICE_EXPR, B-CATEGORY, I-CATEGORY, B-OCCASION, I-OCCASION, B-MATERIAL, I-MATERIAL, B-BRAND, I-BRAND, B-NEGATION, I-NEGATION]
+train:
+  seed: 13
+  epochs: 12
+  batch_size: 32
+  lr_encoder: 3.0e-5
+  lr_heads: 1.0e-3
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  patience: 3
+  num_workers: 0
+  n_queries: 2400
+  val_frac: 0.1
+  test_frac: 0.1
+router:
+  confidence_threshold: 0.70
+  max_tokens_before_llm: 18
+  ground_fuzzy_threshold: 88
+  rankers:
+    apparel_dresses: ltr_apparel_v2
+    footwear_running: ltr_footwear_v1
+    electronics_audio: ltr_electronics_v3
+    home_furniture: ltr_home_v1
+    beauty_skincare: ltr_beauty_v1
+    general_fallback: ltr_general_v1
+llm:
+  model: qwen3-vl-30b-a3b-instruct
+  probe_urls: [http://localhost:8000/v1, http://localhost:11434/v1]
+  timeout_s: 30
+  temperature: 0.0
+  enabled: true
+benchmark:
+  warmup: 50
+  iters: 200
+  batch_size: 8
+paths:
+  data_dir: data
+  outputs: outputs

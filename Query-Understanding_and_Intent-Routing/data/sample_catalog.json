@@ -1,0 +1,2750 @@
+[
+  {
+    "id": "SKU0001",
+    "title": "Reformation Slip Yellow Cotton Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Reformation",
+    "color": "Yellow",
+    "material": "Cotton",
+    "price": 139.99,
+    "occasions": [
+      "Casual"
+    ],
+    "attributes": [
+      "sustainable"
+    ],
+    "rating": 3.7
+  },
+  {
+    "id": "SKU0002",
+    "title": "Mango Midi Yellow Cotton Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Mango",
+    "color": "Yellow",
+    "material": "Cotton",
+    "price": 49.99,
+    "occasions": [
+      "Wedding",
+      "Beach"
+    ],
+    "attributes": [
+      "sleeveless"
+    ],
+    "rating": 4.3
+  },
+  {
+    "id": "SKU0003",
+    "title": "Aritzia Wrap Purple Velvet Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Aritzia",
+    "color": "Purple",
+    "material": "Velvet",
+    "price": 189.99,
+    "occasions": [
+      "Beach"
+    ],
+    "attributes": [
+      "backless"
+    ],
+    "rating": 4.0
+  },
+  {
+    "id": "SKU0004",
+    "title": "Aritzia Bodycon White Polyester Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Aritzia",
+    "color": "White",
+    "material": "Polyester",
+    "price": 44.99,
+    "occasions": [
+      "Casual"
+    ],
+    "attributes": [
+      "backless",
+      "sleeveless",
+      "lightweight"
+    ],
+    "rating": 3.5
+  },
+  {
+    "id": "SKU0005",
+    "title": "Aritzia Midi Black Velvet Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Aritzia",
+    "color": "Black",
+    "material": "Velvet",
+    "price": 94.99,
+    "occasions": [
+      "Beach",
+      "Work"
+    ],
+    "attributes": [
+      "lightweight",
+      "strapless",
+      "long sleeve"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": "SKU0006",
+    "title": "Zara A-Line Purple Silk Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Zara",
+    "color": "Purple",
+    "material": "Silk",
+    "price": 49.99,
+    "occasions": [
+      "Beach",
+      "Wedding"
+    ],
+    "attributes": [
+      "strapless",
+      "long sleeve",
+      "sustainable"
+    ],
+    "rating": 3.6
+  },
+  {
+    "id": "SKU0007",
+    "title": "Reformation Wrap Beige Velvet Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Reformation",
+    "color": "Beige",
+    "material": "Velvet",
+    "price": 134.99,
+    "occasions": [
+      "Beach"
+    ],
+    "attributes": [
+      "breathable"
+    ],
+    "rating": 3.9
+  },
+  {
+    "id": "SKU0008",
+    "title": "Aritzia Bodycon Beige Polyester Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Aritzia",
+    "color": "Beige",
+    "material": "Polyester",
+    "price": 34.99,
+    "occasions": [
+      "Work",
+      "Wedding"
+    ],
+    "attributes": [
+      "sleeveless",
+      "sustainable"
+    ],
+    "rating": 3.9
+  },
+  {
+    "id": "SKU0009",
+    "title": "Anthropologie Maxi Yellow Silk Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Anthropologie",
+    "color": "Yellow",
+    "material": "Silk",
+    "price": 49.99,
+    "occasions": [
+      "Party",
+      "Beach"
+    ],
+    "attributes": [
+      "strapless"
+    ],
+    "rating": 3.7
+  },
+  {
+    "id": "SKU0010",
+    "title": "Reformation Slip Black Velvet Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Reformation",
+    "color": "Black",
+    "material": "Velvet",
+    "price": 114.99,
+    "occasions": [
+      "Party"
+    ],
+    "attributes": [
+      "sustainable",
+      "strapless"
+    ],
+    "rating": 3.8
+  },
+  {
+    "id": "SKU0011",
+    "title": "Mango Midi Gray Silk Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Mango",
+    "color": "Gray",
+    "material": "Silk",
+    "price": 39.99,
+    "occasions": [
+      "Party"
+    ],
+    "attributes": [
+      "strapless",
+      "long sleeve",
+      "sustainable"
+    ],
+    "rating": 3.7
+  },
+  {
+    "id": "SKU0012",
+    "title": "Zara Wrap Beige Polyester Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Zara",
+    "color": "Beige",
+    "material": "Polyester",
+    "price": 104.99,
+    "occasions": [
+      "Wedding",
+      "Party"
+    ],
+    "attributes": [
+      "long sleeve"
+    ],
+    "rating": 4.3
+  },
+  {
+    "id": "SKU0013",
+    "title": "Reformation A-Line Gray Polyester Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Reformation",
+    "color": "Gray",
+    "material": "Polyester",
+    "price": 99.99,
+    "occasions": [
+      "Summer",
+      "Beach"
+    ],
+    "attributes": [
+      "breathable",
+      "sustainable",
+      "sleeveless"
+    ],
+    "rating": 4.0
+  },
+  {
+    "id": "SKU0014",
+    "title": "Lulus Wrap Yellow Cotton Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Lulus",
+    "color": "Yellow",
+    "material": "Cotton",
+    "price": 54.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "sleeveless"
+    ],
+    "rating": 4.3
+  },
+  {
+    "id": "SKU0015",
+    "title": "Zara Slip Purple Linen Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Zara",
+    "color": "Purple",
+    "material": "Linen",
+    "price": 194.99,
+    "occasions": [
+      "Wedding"
+    ],
+    "attributes": [
+      "sleeveless",
+      "long sleeve",
+      "lightweight"
+    ],
+    "rating": 4.0
+  },
+  {
+    "id": "SKU0016",
+    "title": "Anthropologie Maxi Purple Silk Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Anthropologie",
+    "color": "Purple",
+    "material": "Silk",
+    "price": 119.99,
+    "occasions": [
+      "Work",
+      "Summer"
+    ],
+    "attributes": [
+      "sleeveless",
+      "sustainable"
+    ],
+    "rating": 3.6
+  },
+  {
+    "id": "SKU0017",
+    "title": "Lulus Bodycon White Velvet Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Lulus",
+    "color": "White",
+    "material": "Velvet",
+    "price": 94.99,
+    "occasions": [
+      "Beach"
+    ],
+    "attributes": [
+      "backless",
+      "lightweight",
+      "sleeveless"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": "SKU0018",
+    "title": "Aritzia Slip White Cotton Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Aritzia",
+    "color": "White",
+    "material": "Cotton",
+    "price": 174.99,
+    "occasions": [
+      "Party",
+      "Casual"
+    ],
+    "attributes": [
+      "sustainable",
+      "long sleeve",
+      "lightweight"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": "SKU0019",
+    "title": "Lulus Midi Black Polyester Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Lulus",
+    "color": "Black",
+    "material": "Polyester",
+    "price": 169.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "sustainable"
+    ],
+    "rating": 3.7
+  },
+  {
+    "id": "SKU0020",
+    "title": "Anthropologie Wrap Red Cotton Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Anthropologie",
+    "color": "Red",
+    "material": "Cotton",
+    "price": 144.99,
+    "occasions": [
+      "Summer"
+    ],
+    "attributes": [
+      "strapless",
+      "long sleeve"
+    ],
+    "rating": 4.1
+  },
+  {
+    "id": "SKU0021",
+    "title": "Anthropologie Slip Blue Linen Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Anthropologie",
+    "color": "Blue",
+    "material": "Linen",
+    "price": 64.99,
+    "occasions": [
+      "Party",
+      "Casual"
+    ],
+    "attributes": [
+      "backless"
+    ],
+    "rating": 4.9
+  },
+  {
+    "id": "SKU0022",
+    "title": "Mango Wrap Pink Cotton Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Mango",
+    "color": "Pink",
+    "material": "Cotton",
+    "price": 179.99,
+    "occasions": [
+      "Party",
+      "Work"
+    ],
+    "attributes": [
+      "sleeveless",
+      "strapless",
+      "backless"
+    ],
+    "rating": 3.5
+  },
+  {
+    "id": "SKU0023",
+    "title": "Mango A-Line Yellow Cotton Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Mango",
+    "color": "Yellow",
+    "material": "Cotton",
+    "price": 139.99,
+    "occasions": [
+      "Party"
+    ],
+    "attributes": [
+      "backless",
+      "sustainable",
+      "breathable"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": "SKU0024",
+    "title": "Aritzia Bodycon Purple Velvet Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Aritzia",
+    "color": "Purple",
+    "material": "Velvet",
+    "price": 29.99,
+    "occasions": [
+      "Wedding"
+    ],
+    "attributes": [
+      "long sleeve",
+      "backless",
+      "lightweight"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": "SKU0025",
+    "title": "Mango Slip Black Linen Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Mango",
+    "color": "Black",
+    "material": "Linen",
+    "price": 124.99,
+    "occasions": [
+      "Casual"
+    ],
+    "attributes": [
+      "long sleeve"
+    ],
+    "rating": 3.9
+  },
+  {
+    "id": "SKU0026",
+    "title": "Reformation Slip Red Silk Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Reformation",
+    "color": "Red",
+    "material": "Silk",
+    "price": 129.99,
+    "occasions": [
+      "Beach",
+      "Party"
+    ],
+    "attributes": [
+      "breathable",
+      "lightweight"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": "SKU0027",
+    "title": "Reformation Maxi Purple Cotton Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Reformation",
+    "color": "Purple",
+    "material": "Cotton",
+    "price": 144.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "backless"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": "SKU0028",
+    "title": "Lulus Maxi Gray Polyester Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Lulus",
+    "color": "Gray",
+    "material": "Polyester",
+    "price": 59.99,
+    "occasions": [
+      "Party"
+    ],
+    "attributes": [
+      "strapless",
+      "sleeveless",
+      "lightweight"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": "SKU0029",
+    "title": "Asics Stability Black Mesh Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Asics",
+    "color": "Black",
+    "material": "Mesh",
+    "price": 139.99,
+    "occasions": [
+      "Gym"
+    ],
+    "attributes": [
+      "breathable",
+      "cushioned"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": "SKU0030",
+    "title": "Saucony Stability Red Leather Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Saucony",
+    "color": "Red",
+    "material": "Leather",
+    "price": 69.99,
+    "occasions": [
+      "Casual"
+    ],
+    "attributes": [
+      "cushioned"
+    ],
+    "rating": 3.9
+  },
+  {
+    "id": "SKU0031",
+    "title": "Hoka Stability White Mesh Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Hoka",
+    "color": "White",
+    "material": "Mesh",
+    "price": 234.99,
+    "occasions": [
+      "Marathon",
+      "Casual"
+    ],
+    "attributes": [
+      "breathable",
+      "waterproof",
+      "cushioned"
+    ],
+    "rating": 3.7
+  },
+  {
+    "id": "SKU0032",
+    "title": "Hoka Racer Yellow Mesh Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Hoka",
+    "color": "Yellow",
+    "material": "Mesh",
+    "price": 84.99,
+    "occasions": [
+      "Gym",
+      "Marathon"
+    ],
+    "attributes": [
+      "lightweight",
+      "waterproof",
+      "cushioned"
+    ],
+    "rating": 3.5
+  },
+  {
+    "id": "SKU0033",
+    "title": "Nike Racer Green Leather Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Nike",
+    "color": "Green",
+    "material": "Leather",
+    "price": 114.99,
+    "occasions": [
+      "Casual"
+    ],
+    "attributes": [
+      "cushioned",
+      "breathable"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": "SKU0034",
+    "title": "Nike Road Gray Mesh Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Nike",
+    "color": "Gray",
+    "material": "Mesh",
+    "price": 104.99,
+    "occasions": [
+      "Trail",
+      "Casual"
+    ],
+    "attributes": [
+      "breathable"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": "SKU0035",
+    "title": "Hoka Road Blue Leather Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Hoka",
+    "color": "Blue",
+    "material": "Leather",
+    "price": 54.99,
+    "occasions": [
+      "Gym"
+    ],
+    "attributes": [
+      "cushioned",
+      "breathable",
+      "lightweight"
+    ],
+    "rating": 4.0
+  },
+  {
+    "id": "SKU0036",
+    "title": "Brooks Trail Black Leather Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Brooks",
+    "color": "Black",
+    "material": "Leather",
+    "price": 59.99,
+    "occasions": [
+      "Marathon"
+    ],
+    "attributes": [
+      "breathable"
+    ],
+    "rating": 4.1
+  },
+  {
+    "id": "SKU0037",
+    "title": "Asics Road Orange Polyester Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Asics",
+    "color": "Orange",
+    "material": "Polyester",
+    "price": 99.99,
+    "occasions": [
+      "Marathon"
+    ],
+    "attributes": [
+      "lightweight",
+      "waterproof",
+      "breathable"
+    ],
+    "rating": 3.7
+  },
+  {
+    "id": "SKU0038",
+    "title": "Saucony Trail Red Leather Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Saucony",
+    "color": "Red",
+    "material": "Leather",
+    "price": 119.99,
+    "occasions": [
+      "Marathon",
+      "Casual"
+    ],
+    "attributes": [
+      "breathable"
+    ],
+    "rating": 4.9
+  },
+  {
+    "id": "SKU0039",
+    "title": "Nike Stability Black Leather Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Nike",
+    "color": "Black",
+    "material": "Leather",
+    "price": 69.99,
+    "occasions": [
+      "Casual"
+    ],
+    "attributes": [
+      "lightweight",
+      "breathable",
+      "cushioned"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": "SKU0040",
+    "title": "Asics Road Red Leather Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Asics",
+    "color": "Red",
+    "material": "Leather",
+    "price": 199.99,
+    "occasions": [
+      "Marathon",
+      "Gym"
+    ],
+    "attributes": [
+      "lightweight"
+    ],
+    "rating": 4.0
+  },
+  {
+    "id": "SKU0041",
+    "title": "Nike Stability Blue Mesh Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Nike",
+    "color": "Blue",
+    "material": "Mesh",
+    "price": 64.99,
+    "occasions": [
+      "Marathon",
+      "Trail"
+    ],
+    "attributes": [
+      "breathable"
+    ],
+    "rating": 4.7
+  },
+  {
+    "id": "SKU0042",
+    "title": "Asics Trail Gray Leather Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Asics",
+    "color": "Gray",
+    "material": "Leather",
+    "price": 104.99,
+    "occasions": [
+      "Marathon"
+    ],
+    "attributes": [
+      "waterproof",
+      "lightweight"
+    ],
+    "rating": 3.8
+  },
+  {
+    "id": "SKU0043",
+    "title": "Asics Racer Green Mesh Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Asics",
+    "color": "Green",
+    "material": "Mesh",
+    "price": 84.99,
+    "occasions": [
+      "Gym"
+    ],
+    "attributes": [
+      "breathable"
+    ],
+    "rating": 4.0
+  },
+  {
+    "id": "SKU0044",
+    "title": "Brooks Trail Gray Mesh Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Brooks",
+    "color": "Gray",
+    "material": "Mesh",
+    "price": 129.99,
+    "occasions": [
+      "Marathon"
+    ],
+    "attributes": [
+      "waterproof",
+      "cushioned",
+      "lightweight"
+    ],
+    "rating": 4.0
+  },
+  {
+    "id": "SKU0045",
+    "title": "Brooks Road Gray Mesh Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Brooks",
+    "color": "Gray",
+    "material": "Mesh",
+    "price": 104.99,
+    "occasions": [
+      "Casual",
+      "Trail"
+    ],
+    "attributes": [
+      "lightweight",
+      "breathable",
+      "cushioned"
+    ],
+    "rating": 3.5
+  },
+  {
+    "id": "SKU0046",
+    "title": "Saucony Racer Blue Leather Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Saucony",
+    "color": "Blue",
+    "material": "Leather",
+    "price": 54.99,
+    "occasions": [
+      "Trail"
+    ],
+    "attributes": [
+      "waterproof",
+      "breathable",
+      "cushioned"
+    ],
+    "rating": 4.8
+  },
+  {
+    "id": "SKU0047",
+    "title": "New Balance Stability Yellow Leather Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "New Balance",
+    "color": "Yellow",
+    "material": "Leather",
+    "price": 99.99,
+    "occasions": [
+      "Casual"
+    ],
+    "attributes": [
+      "waterproof"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": "SKU0048",
+    "title": "Saucony Road White Leather Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Saucony",
+    "color": "White",
+    "material": "Leather",
+    "price": 209.99,
+    "occasions": [
+      "Marathon",
+      "Gym"
+    ],
+    "attributes": [
+      "cushioned",
+      "lightweight",
+      "waterproof"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": "SKU0049",
+    "title": "Hoka Racer Orange Mesh Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Hoka",
+    "color": "Orange",
+    "material": "Mesh",
+    "price": 174.99,
+    "occasions": [
+      "Trail"
+    ],
+    "attributes": [
+      "breathable",
+      "waterproof"
+    ],
+    "rating": 3.8
+  },
+  {
+    "id": "SKU0050",
+    "title": "Asics Stability Blue Mesh Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Asics",
+    "color": "Blue",
+    "material": "Mesh",
+    "price": 89.99,
+    "occasions": [
+      "Trail",
+      "Gym"
+    ],
+    "attributes": [
+      "waterproof",
+      "lightweight"
+    ],
+    "rating": 3.8
+  },
+  {
+    "id": "SKU0051",
+    "title": "Hoka Stability Yellow Polyester Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Hoka",
+    "color": "Yellow",
+    "material": "Polyester",
+    "price": 49.99,
+    "occasions": [
+      "Trail",
+      "Marathon"
+    ],
+    "attributes": [
+      "lightweight"
+    ],
+    "rating": 3.5
+  },
+  {
+    "id": "SKU0052",
+    "title": "Brooks Racer Orange Mesh Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Brooks",
+    "color": "Orange",
+    "material": "Mesh",
+    "price": 204.99,
+    "occasions": [
+      "Marathon"
+    ],
+    "attributes": [
+      "waterproof"
+    ],
+    "rating": 4.8
+  },
+  {
+    "id": "SKU0053",
+    "title": "Asics Stability Red Mesh Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Asics",
+    "color": "Red",
+    "material": "Mesh",
+    "price": 79.99,
+    "occasions": [
+      "Casual",
+      "Trail"
+    ],
+    "attributes": [
+      "breathable",
+      "waterproof",
+      "lightweight"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": "SKU0054",
+    "title": "Brooks Racer Blue Polyester Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Brooks",
+    "color": "Blue",
+    "material": "Polyester",
+    "price": 45,
+    "occasions": [
+      "Gym"
+    ],
+    "attributes": [
+      "cushioned",
+      "lightweight"
+    ],
+    "rating": 4.7
+  },
+  {
+    "id": "SKU0055",
+    "title": "Bose Lite Pink Plastic Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "Bose",
+    "color": "Pink",
+    "material": "Plastic",
+    "price": 169.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "bluetooth",
+      "foldable",
+      "waterproof"
+    ],
+    "rating": 3.5
+  },
+  {
+    "id": "SKU0056",
+    "title": "Jabra Max Blue Plastic Earbuds",
+    "vertical": "electronics_audio",
+    "category": "Earbuds",
+    "brand": "Jabra",
+    "color": "Blue",
+    "material": "Plastic",
+    "price": 389.99,
+    "occasions": [
+      "Commute",
+      "Gym"
+    ],
+    "attributes": [
+      "wireless",
+      "foldable"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": "SKU0057",
+    "title": "Jabra Max Blue Metal Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "Jabra",
+    "color": "Blue",
+    "material": "Metal",
+    "price": 49.99,
+    "occasions": [
+      "Commute",
+      "Gaming"
+    ],
+    "attributes": [
+      "foldable"
+    ],
+    "rating": 4.1
+  },
+  {
+    "id": "SKU0058",
+    "title": "Anker Air Blue Metal Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "Anker",
+    "color": "Blue",
+    "material": "Metal",
+    "price": 199.99,
+    "occasions": [
+      "Commute"
+    ],
+    "attributes": [
+      "waterproof"
+    ],
+    "rating": 3.8
+  },
+  {
+    "id": "SKU0059",
+    "title": "Anker Pro Pink Leather Earbuds",
+    "vertical": "electronics_audio",
+    "category": "Earbuds",
+    "brand": "Anker",
+    "color": "Pink",
+    "material": "Leather",
+    "price": 274.99,
+    "occasions": [
+      "Work",
+      "Gaming"
+    ],
+    "attributes": [
+      "wired",
+      "noise canceling"
+    ],
+    "rating": 3.7
+  },
+  {
+    "id": "SKU0060",
+    "title": "Sony Lite White Leather Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "Sony",
+    "color": "White",
+    "material": "Leather",
+    "price": 179.99,
+    "occasions": [
+      "Gaming",
+      "Commute"
+    ],
+    "attributes": [
+      "waterproof",
+      "noise canceling"
+    ],
+    "rating": 3.7
+  },
+  {
+    "id": "SKU0061",
+    "title": "Bose Lite Blue Leather Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "Bose",
+    "color": "Blue",
+    "material": "Leather",
+    "price": 119.99,
+    "occasions": [
+      "Gaming"
+    ],
+    "attributes": [
+      "bluetooth"
+    ],
+    "rating": 3.7
+  },
+  {
+    "id": "SKU0062",
+    "title": "Anker Pro Gray Metal Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "Anker",
+    "color": "Gray",
+    "material": "Metal",
+    "price": 124.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "foldable",
+      "waterproof"
+    ],
+    "rating": 4.1
+  },
+  {
+    "id": "SKU0063",
+    "title": "Sennheiser Max White Leather Speaker",
+    "vertical": "electronics_audio",
+    "category": "Speakers",
+    "brand": "Sennheiser",
+    "color": "White",
+    "material": "Leather",
+    "price": 169.99,
+    "occasions": [
+      "Commute",
+      "Work"
+    ],
+    "attributes": [
+      "waterproof",
+      "noise canceling",
+      "wireless"
+    ],
+    "rating": 4.0
+  },
+  {
+    "id": "SKU0064",
+    "title": "Jabra Lite Black Plastic Earbuds",
+    "vertical": "electronics_audio",
+    "category": "Earbuds",
+    "brand": "Jabra",
+    "color": "Black",
+    "material": "Plastic",
+    "price": 49.99,
+    "occasions": [
+      "Work",
+      "Gym"
+    ],
+    "attributes": [
+      "wired"
+    ],
+    "rating": 4.7
+  },
+  {
+    "id": "SKU0065",
+    "title": "Bose Pro Black Plastic Earbuds",
+    "vertical": "electronics_audio",
+    "category": "Earbuds",
+    "brand": "Bose",
+    "color": "Black",
+    "material": "Plastic",
+    "price": 49.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "noise canceling"
+    ],
+    "rating": 3.4
+  },
+  {
+    "id": "SKU0066",
+    "title": "Bose Pro Red Plastic Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "Bose",
+    "color": "Red",
+    "material": "Plastic",
+    "price": 309.99,
+    "occasions": [
+      "Work",
+      "Gaming"
+    ],
+    "attributes": [
+      "foldable",
+      "bluetooth",
+      "noise canceling"
+    ],
+    "rating": 3.5
+  },
+  {
+    "id": "SKU0067",
+    "title": "Apple Max White Metal Speaker",
+    "vertical": "electronics_audio",
+    "category": "Speakers",
+    "brand": "Apple",
+    "color": "White",
+    "material": "Metal",
+    "price": 224.99,
+    "occasions": [
+      "Gym"
+    ],
+    "attributes": [
+      "noise canceling",
+      "waterproof"
+    ],
+    "rating": 3.8
+  },
+  {
+    "id": "SKU0068",
+    "title": "Anker Air White Metal Earbuds",
+    "vertical": "electronics_audio",
+    "category": "Earbuds",
+    "brand": "Anker",
+    "color": "White",
+    "material": "Metal",
+    "price": 289.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "noise canceling",
+      "waterproof",
+      "foldable"
+    ],
+    "rating": 3.5
+  },
+  {
+    "id": "SKU0069",
+    "title": "JBL Studio Pink Leather Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "JBL",
+    "color": "Pink",
+    "material": "Leather",
+    "price": 369.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "wireless",
+      "bluetooth"
+    ],
+    "rating": 4.1
+  },
+  {
+    "id": "SKU0070",
+    "title": "Sennheiser Lite Pink Metal Speaker",
+    "vertical": "electronics_audio",
+    "category": "Speakers",
+    "brand": "Sennheiser",
+    "color": "Pink",
+    "material": "Metal",
+    "price": 324.99,
+    "occasions": [
+      "Gym"
+    ],
+    "attributes": [
+      "foldable",
+      "wired"
+    ],
+    "rating": 3.5
+  },
+  {
+    "id": "SKU0071",
+    "title": "Bose Air Blue Plastic Earbuds",
+    "vertical": "electronics_audio",
+    "category": "Earbuds",
+    "brand": "Bose",
+    "color": "Blue",
+    "material": "Plastic",
+    "price": 309.99,
+    "occasions": [
+      "Gaming"
+    ],
+    "attributes": [
+      "wired"
+    ],
+    "rating": 3.6
+  },
+  {
+    "id": "SKU0072",
+    "title": "JBL Max Red Plastic Speaker",
+    "vertical": "electronics_audio",
+    "category": "Speakers",
+    "brand": "JBL",
+    "color": "Red",
+    "material": "Plastic",
+    "price": 74.99,
+    "occasions": [
+      "Gym",
+      "Gaming"
+    ],
+    "attributes": [
+      "wired"
+    ],
+    "rating": 3.5
+  },
+  {
+    "id": "SKU0073",
+    "title": "Apple Air White Metal Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "Apple",
+    "color": "White",
+    "material": "Metal",
+    "price": 169.99,
+    "occasions": [
+      "Commute"
+    ],
+    "attributes": [
+      "foldable"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": "SKU0074",
+    "title": "Bose Max Blue Plastic Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "Bose",
+    "color": "Blue",
+    "material": "Plastic",
+    "price": 269.99,
+    "occasions": [
+      "Gym",
+      "Commute"
+    ],
+    "attributes": [
+      "foldable"
+    ],
+    "rating": 4.7
+  },
+  {
+    "id": "SKU0075",
+    "title": "JBL Pro White Plastic Earbuds",
+    "vertical": "electronics_audio",
+    "category": "Earbuds",
+    "brand": "JBL",
+    "color": "White",
+    "material": "Plastic",
+    "price": 179.99,
+    "occasions": [
+      "Gym",
+      "Commute"
+    ],
+    "attributes": [
+      "wireless"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": "SKU0076",
+    "title": "JBL Max Blue Metal Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "JBL",
+    "color": "Blue",
+    "material": "Metal",
+    "price": 224.99,
+    "occasions": [
+      "Commute",
+      "Work"
+    ],
+    "attributes": [
+      "wireless",
+      "foldable"
+    ],
+    "rating": 3.7
+  },
+  {
+    "id": "SKU0077",
+    "title": "Anker Pro Gray Plastic Earbuds",
+    "vertical": "electronics_audio",
+    "category": "Earbuds",
+    "brand": "Anker",
+    "color": "Gray",
+    "material": "Plastic",
+    "price": 34.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "wired",
+      "noise canceling",
+      "foldable"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": "SKU0078",
+    "title": "Sennheiser Lite White Leather Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "Sennheiser",
+    "color": "White",
+    "material": "Leather",
+    "price": 144.99,
+    "occasions": [
+      "Gaming",
+      "Commute"
+    ],
+    "attributes": [
+      "waterproof"
+    ],
+    "rating": 3.5
+  },
+  {
+    "id": "SKU0079",
+    "title": "Anker Pro Pink Metal Speaker",
+    "vertical": "electronics_audio",
+    "category": "Speakers",
+    "brand": "Anker",
+    "color": "Pink",
+    "material": "Metal",
+    "price": 334.99,
+    "occasions": [
+      "Gym"
+    ],
+    "attributes": [
+      "bluetooth",
+      "wireless"
+    ],
+    "rating": 4.1
+  },
+  {
+    "id": "SKU0080",
+    "title": "Jabra Air Gray Metal Earbuds",
+    "vertical": "electronics_audio",
+    "category": "Earbuds",
+    "brand": "Jabra",
+    "color": "Gray",
+    "material": "Metal",
+    "price": 324.99,
+    "occasions": [
+      "Commute",
+      "Gym"
+    ],
+    "attributes": [
+      "wired",
+      "noise canceling"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": "SKU0081",
+    "title": "Apple Studio White Metal Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "Apple",
+    "color": "White",
+    "material": "Metal",
+    "price": 169.99,
+    "occasions": [
+      "Commute"
+    ],
+    "attributes": [
+      "wired",
+      "bluetooth"
+    ],
+    "rating": 3.8
+  },
+  {
+    "id": "SKU0082",
+    "title": "Anker Pro Black Metal Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "Anker",
+    "color": "Black",
+    "material": "Metal",
+    "price": 119.99,
+    "occasions": [
+      "Gym",
+      "Work"
+    ],
+    "attributes": [
+      "waterproof",
+      "bluetooth",
+      "noise canceling"
+    ],
+    "rating": 3.7
+  },
+  {
+    "id": "SKU0083",
+    "title": "JBL Studio Pink Metal Earbuds",
+    "vertical": "electronics_audio",
+    "category": "Earbuds",
+    "brand": "JBL",
+    "color": "Pink",
+    "material": "Metal",
+    "price": 194.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "noise canceling"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": "SKU0084",
+    "title": "Jabra Studio Black Metal Speaker",
+    "vertical": "electronics_audio",
+    "category": "Speakers",
+    "brand": "Jabra",
+    "color": "Black",
+    "material": "Metal",
+    "price": 299.99,
+    "occasions": [
+      "Gaming",
+      "Commute"
+    ],
+    "attributes": [
+      "bluetooth",
+      "waterproof"
+    ],
+    "rating": 4.1
+  },
+  {
+    "id": "SKU0085",
+    "title": "West Elm Classic Beige Metal Sofa",
+    "vertical": "home_furniture",
+    "category": "Sofas",
+    "brand": "West Elm",
+    "color": "Beige",
+    "material": "Metal",
+    "price": 514.99,
+    "occasions": [
+      "Living Room",
+      "Bedroom"
+    ],
+    "attributes": [
+      "sustainable",
+      "adjustable"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": "SKU0086",
+    "title": "Herman Miller Classic Blue Wood Sofa",
+    "vertical": "home_furniture",
+    "category": "Sofas",
+    "brand": "Herman Miller",
+    "color": "Blue",
+    "material": "Wood",
+    "price": 1599.99,
+    "occasions": [
+      "Bedroom"
+    ],
+    "attributes": [
+      "foldable",
+      "reclining",
+      "sustainable"
+    ],
+    "rating": 4.7
+  },
+  {
+    "id": "SKU0087",
+    "title": "IKEA Classic Brown Metal Table",
+    "vertical": "home_furniture",
+    "category": "Tables",
+    "brand": "IKEA",
+    "color": "Brown",
+    "material": "Metal",
+    "price": 1754.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "reclining"
+    ],
+    "rating": 4.8
+  },
+  {
+    "id": "SKU0088",
+    "title": "Article Nordic Blue Metal Table",
+    "vertical": "home_furniture",
+    "category": "Tables",
+    "brand": "Article",
+    "color": "Blue",
+    "material": "Metal",
+    "price": 1174.99,
+    "occasions": [
+      "Living Room"
+    ],
+    "attributes": [
+      "sustainable",
+      "ergonomic"
+    ],
+    "rating": 3.7
+  },
+  {
+    "id": "SKU0089",
+    "title": "Ashley Classic Beige Wood Table",
+    "vertical": "home_furniture",
+    "category": "Tables",
+    "brand": "Ashley",
+    "color": "Beige",
+    "material": "Wood",
+    "price": 1339.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "ergonomic"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": "SKU0090",
+    "title": "Wayfair Compact Green Velvet Table",
+    "vertical": "home_furniture",
+    "category": "Tables",
+    "brand": "Wayfair",
+    "color": "Green",
+    "material": "Velvet",
+    "price": 134.99,
+    "occasions": [
+      "Living Room",
+      "Work"
+    ],
+    "attributes": [
+      "sustainable"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": "SKU0091",
+    "title": "Wayfair Nordic Gray Leather Sofa",
+    "vertical": "home_furniture",
+    "category": "Sofas",
+    "brand": "Wayfair",
+    "color": "Gray",
+    "material": "Leather",
+    "price": 359.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "sustainable",
+      "adjustable",
+      "ergonomic"
+    ],
+    "rating": 4.0
+  },
+  {
+    "id": "SKU0092",
+    "title": "Herman Miller Nordic Brown Leather Table",
+    "vertical": "home_furniture",
+    "category": "Tables",
+    "brand": "Herman Miller",
+    "color": "Brown",
+    "material": "Leather",
+    "price": 109.99,
+    "occasions": [
+      "Bedroom",
+      "Work"
+    ],
+    "attributes": [
+      "ergonomic"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": "SKU0093",
+    "title": "Herman Miller Modern Black Metal Table",
+    "vertical": "home_furniture",
+    "category": "Tables",
+    "brand": "Herman Miller",
+    "color": "Black",
+    "material": "Metal",
+    "price": 274.99,
+    "occasions": [
+      "Bedroom"
+    ],
+    "attributes": [
+      "foldable"
+    ],
+    "rating": 4.0
+  },
+  {
+    "id": "SKU0094",
+    "title": "Wayfair Compact Blue Metal Table",
+    "vertical": "home_furniture",
+    "category": "Tables",
+    "brand": "Wayfair",
+    "color": "Blue",
+    "material": "Metal",
+    "price": 324.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "reclining"
+    ],
+    "rating": 3.5
+  },
+  {
+    "id": "SKU0095",
+    "title": "Ashley Modern Green Linen Chair",
+    "vertical": "home_furniture",
+    "category": "Chairs",
+    "brand": "Ashley",
+    "color": "Green",
+    "material": "Linen",
+    "price": 974.99,
+    "occasions": [
+      "Bedroom",
+      "Living Room"
+    ],
+    "attributes": [
+      "adjustable"
+    ],
+    "rating": 3.6
+  },
+  {
+    "id": "SKU0096",
+    "title": "West Elm Classic Brown Metal Table",
+    "vertical": "home_furniture",
+    "category": "Tables",
+    "brand": "West Elm",
+    "color": "Brown",
+    "material": "Metal",
+    "price": 229.99,
+    "occasions": [
+      "Living Room",
+      "Bedroom"
+    ],
+    "attributes": [
+      "foldable"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": "SKU0097",
+    "title": "Article Compact Black Linen Sofa",
+    "vertical": "home_furniture",
+    "category": "Sofas",
+    "brand": "Article",
+    "color": "Black",
+    "material": "Linen",
+    "price": 454.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "foldable"
+    ],
+    "rating": 4.8
+  },
+  {
+    "id": "SKU0098",
+    "title": "Wayfair Modern Brown Wood Sofa",
+    "vertical": "home_furniture",
+    "category": "Sofas",
+    "brand": "Wayfair",
+    "color": "Brown",
+    "material": "Wood",
+    "price": 1599.99,
+    "occasions": [
+      "Living Room"
+    ],
+    "attributes": [
+      "adjustable"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": "SKU0099",
+    "title": "IKEA Nordic Black Linen Table",
+    "vertical": "home_furniture",
+    "category": "Tables",
+    "brand": "IKEA",
+    "color": "Black",
+    "material": "Linen",
+    "price": 809.99,
+    "occasions": [
+      "Bedroom",
+      "Living Room"
+    ],
+    "attributes": [
+      "sustainable",
+      "ergonomic"
+    ],
+    "rating": 4.1
+  },
+  {
+    "id": "SKU0100",
+    "title": "West Elm Compact Gray Wood Table",
+    "vertical": "home_furniture",
+    "category": "Tables",
+    "brand": "West Elm",
+    "color": "Gray",
+    "material": "Wood",
+    "price": 1519.99,
+    "occasions": [
+      "Work",
+      "Bedroom"
+    ],
+    "attributes": [
+      "foldable",
+      "sustainable",
+      "reclining"
+    ],
+    "rating": 4.0
+  },
+  {
+    "id": "SKU0101",
+    "title": "West Elm Modern Brown Leather Sofa",
+    "vertical": "home_furniture",
+    "category": "Sofas",
+    "brand": "West Elm",
+    "color": "Brown",
+    "material": "Leather",
+    "price": 1174.99,
+    "occasions": [
+      "Living Room"
+    ],
+    "attributes": [
+      "reclining",
+      "foldable"
+    ],
+    "rating": 4.8
+  },
+  {
+    "id": "SKU0102",
+    "title": "Herman Miller Modern White Wood Table",
+    "vertical": "home_furniture",
+    "category": "Tables",
+    "brand": "Herman Miller",
+    "color": "White",
+    "material": "Wood",
+    "price": 124.99,
+    "occasions": [
+      "Work",
+      "Living Room"
+    ],
+    "attributes": [
+      "sustainable"
+    ],
+    "rating": 4.9
+  },
+  {
+    "id": "SKU0103",
+    "title": "Herman Miller Classic Blue Wood Chair",
+    "vertical": "home_furniture",
+    "category": "Chairs",
+    "brand": "Herman Miller",
+    "color": "Blue",
+    "material": "Wood",
+    "price": 1259.99,
+    "occasions": [
+      "Bedroom",
+      "Living Room"
+    ],
+    "attributes": [
+      "adjustable"
+    ],
+    "rating": 3.5
+  },
+  {
+    "id": "SKU0104",
+    "title": "Article Compact Blue Velvet Table",
+    "vertical": "home_furniture",
+    "category": "Tables",
+    "brand": "Article",
+    "color": "Blue",
+    "material": "Velvet",
+    "price": 514.99,
+    "occasions": [
+      "Bedroom",
+      "Living Room"
+    ],
+    "attributes": [
+      "ergonomic"
+    ],
+    "rating": 3.7
+  },
+  {
+    "id": "SKU0105",
+    "title": "Article Nordic White Metal Table",
+    "vertical": "home_furniture",
+    "category": "Tables",
+    "brand": "Article",
+    "color": "White",
+    "material": "Metal",
+    "price": 774.99,
+    "occasions": [
+      "Living Room"
+    ],
+    "attributes": [
+      "ergonomic",
+      "reclining"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": "SKU0106",
+    "title": "West Elm Compact Blue Velvet Table",
+    "vertical": "home_furniture",
+    "category": "Tables",
+    "brand": "West Elm",
+    "color": "Blue",
+    "material": "Velvet",
+    "price": 1554.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "sustainable"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": "SKU0107",
+    "title": "Herman Miller Modern Gray Velvet Chair",
+    "vertical": "home_furniture",
+    "category": "Chairs",
+    "brand": "Herman Miller",
+    "color": "Gray",
+    "material": "Velvet",
+    "price": 699.99,
+    "occasions": [
+      "Bedroom",
+      "Living Room"
+    ],
+    "attributes": [
+      "foldable",
+      "ergonomic",
+      "adjustable"
+    ],
+    "rating": 4.1
+  },
+  {
+    "id": "SKU0108",
+    "title": "Article Modern Green Wood Sofa",
+    "vertical": "home_furniture",
+    "category": "Sofas",
+    "brand": "Article",
+    "color": "Green",
+    "material": "Wood",
+    "price": 1339.99,
+    "occasions": [
+      "Work",
+      "Bedroom"
+    ],
+    "attributes": [
+      "sustainable",
+      "ergonomic"
+    ],
+    "rating": 3.7
+  },
+  {
+    "id": "SKU0109",
+    "title": "Article Modern Green Leather Table",
+    "vertical": "home_furniture",
+    "category": "Tables",
+    "brand": "Article",
+    "color": "Green",
+    "material": "Leather",
+    "price": 919.99,
+    "occasions": [
+      "Living Room"
+    ],
+    "attributes": [
+      "sustainable",
+      "ergonomic"
+    ],
+    "rating": 3.4
+  },
+  {
+    "id": "SKU0110",
+    "title": "Article Nordic Brown Velvet Sofa",
+    "vertical": "home_furniture",
+    "category": "Sofas",
+    "brand": "Article",
+    "color": "Brown",
+    "material": "Velvet",
+    "price": 789.99,
+    "occasions": [
+      "Work",
+      "Living Room"
+    ],
+    "attributes": [
+      "sustainable"
+    ],
+    "rating": 4.3
+  },
+  {
+    "id": "SKU0111",
+    "title": "La Roche-Posay Daily Yellow Plastic Moisturizer",
+    "vertical": "beauty_skincare",
+    "category": "Moisturizers",
+    "brand": "La Roche-Posay",
+    "color": "Yellow",
+    "material": "Plastic",
+    "price": 64.99,
+    "occasions": [
+      "Daily Skincare"
+    ],
+    "attributes": [
+      "oil free"
+    ],
+    "rating": 3.5
+  },
+  {
+    "id": "SKU0112",
+    "title": "Neutrogena Brightening Yellow Plastic Sunscreen SPF 50",
+    "vertical": "beauty_skincare",
+    "category": "Sunscreen",
+    "brand": "Neutrogena",
+    "color": "Yellow",
+    "material": "Plastic",
+    "price": 74.99,
+    "occasions": [
+      "Winter"
+    ],
+    "attributes": [
+      "vegan",
+      "fragrance free"
+    ],
+    "rating": 4.3
+  },
+  {
+    "id": "SKU0113",
+    "title": "The Ordinary Hydrating Yellow Plastic Sunscreen SPF 50",
+    "vertical": "beauty_skincare",
+    "category": "Sunscreen",
+    "brand": "The Ordinary",
+    "color": "Yellow",
+    "material": "Plastic",
+    "price": 14.99,
+    "occasions": [
+      "Daily Skincare"
+    ],
+    "attributes": [
+      "oil free"
+    ],
+    "rating": 4.0
+  },
+  {
+    "id": "SKU0114",
+    "title": "Neutrogena Daily White Glass Moisturizer",
+    "vertical": "beauty_skincare",
+    "category": "Moisturizers",
+    "brand": "Neutrogena",
+    "color": "White",
+    "material": "Glass",
+    "price": 24.99,
+    "occasions": [
+      "Summer"
+    ],
+    "attributes": [
+      "oil free"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": "SKU0115",
+    "title": "Olay Daily Pink Glass Moisturizer",
+    "vertical": "beauty_skincare",
+    "category": "Moisturizers",
+    "brand": "Olay",
+    "color": "Pink",
+    "material": "Glass",
+    "price": 39.99,
+    "occasions": [
+      "Winter",
+      "Daily Skincare"
+    ],
+    "attributes": [
+      "fragrance free",
+      "vegan"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": "SKU0116",
+    "title": "CeraVe Hydrating Yellow Plastic Serum",
+    "vertical": "beauty_skincare",
+    "category": "Serums",
+    "brand": "CeraVe",
+    "color": "Yellow",
+    "material": "Plastic",
+    "price": 24.99,
+    "occasions": [
+      "Summer"
+    ],
+    "attributes": [
+      "oil free"
+    ],
+    "rating": 3.6
+  },
+  {
+    "id": "SKU0117",
+    "title": "Clinique Hydrating Pink Glass Sunscreen SPF 50",
+    "vertical": "beauty_skincare",
+    "category": "Sunscreen",
+    "brand": "Clinique",
+    "color": "Pink",
+    "material": "Glass",
+    "price": 14.99,
+    "occasions": [
+      "Summer",
+      "Daily Skincare"
+    ],
+    "attributes": [
+      "sustainable",
+      "vegan"
+    ],
+    "rating": 3.7
+  },
+  {
+    "id": "SKU0118",
+    "title": "Clinique Daily White Glass Moisturizer",
+    "vertical": "beauty_skincare",
+    "category": "Moisturizers",
+    "brand": "Clinique",
+    "color": "White",
+    "material": "Glass",
+    "price": 39.99,
+    "occasions": [
+      "Winter",
+      "Daily Skincare"
+    ],
+    "attributes": [
+      "vegan",
+      "fragrance free",
+      "oil free"
+    ],
+    "rating": 4.1
+  },
+  {
+    "id": "SKU0119",
+    "title": "Clinique Hydrating White Glass Sunscreen SPF 50",
+    "vertical": "beauty_skincare",
+    "category": "Sunscreen",
+    "brand": "Clinique",
+    "color": "White",
+    "material": "Glass",
+    "price": 59.99,
+    "occasions": [
+      "Daily Skincare",
+      "Summer"
+    ],
+    "attributes": [
+      "oil free",
+      "vegan"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": "SKU0120",
+    "title": "Neutrogena Hydrating White Glass Moisturizer",
+    "vertical": "beauty_skincare",
+    "category": "Moisturizers",
+    "brand": "Neutrogena",
+    "color": "White",
+    "material": "Glass",
+    "price": 89.99,
+    "occasions": [
+      "Summer"
+    ],
+    "attributes": [
+      "fragrance free"
+    ],
+    "rating": 3.4
+  },
+  {
+    "id": "SKU0121",
+    "title": "Clinique Barrier Yellow Glass Moisturizer",
+    "vertical": "beauty_skincare",
+    "category": "Moisturizers",
+    "brand": "Clinique",
+    "color": "Yellow",
+    "material": "Glass",
+    "price": 69.99,
+    "occasions": [
+      "Winter"
+    ],
+    "attributes": [
+      "fragrance free",
+      "vegan",
+      "sustainable"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": "SKU0122",
+    "title": "Clinique Hydrating White Plastic Sunscreen SPF 50",
+    "vertical": "beauty_skincare",
+    "category": "Sunscreen",
+    "brand": "Clinique",
+    "color": "White",
+    "material": "Plastic",
+    "price": 14.99,
+    "occasions": [
+      "Daily Skincare"
+    ],
+    "attributes": [
+      "oil free"
+    ],
+    "rating": 4.8
+  },
+  {
+    "id": "SKU0123",
+    "title": "CeraVe Brightening Yellow Plastic Sunscreen SPF 50",
+    "vertical": "beauty_skincare",
+    "category": "Sunscreen",
+    "brand": "CeraVe",
+    "color": "Yellow",
+    "material": "Plastic",
+    "price": 24.99,
+    "occasions": [
+      "Winter"
+    ],
+    "attributes": [
+      "fragrance free",
+      "sustainable"
+    ],
+    "rating": 3.9
+  },
+  {
+    "id": "SKU0124",
+    "title": "CeraVe Hydrating Pink Plastic Serum",
+    "vertical": "beauty_skincare",
+    "category": "Serums",
+    "brand": "CeraVe",
+    "color": "Pink",
+    "material": "Plastic",
+    "price": 79.99,
+    "occasions": [
+      "Summer",
+      "Winter"
+    ],
+    "attributes": [
+      "fragrance free",
+      "vegan"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": "SKU0125",
+    "title": "The Ordinary Hydrating Yellow Glass Moisturizer",
+    "vertical": "beauty_skincare",
+    "category": "Moisturizers",
+    "brand": "The Ordinary",
+    "color": "Yellow",
+    "material": "Glass",
+    "price": 54.99,
+    "occasions": [
+      "Winter"
+    ],
+    "attributes": [
+      "sustainable",
+      "vegan"
+    ],
+    "rating": 4.3
+  },
+  {
+    "id": "SKU0126",
+    "title": "Neutrogena Daily Pink Glass Serum",
+    "vertical": "beauty_skincare",
+    "category": "Serums",
+    "brand": "Neutrogena",
+    "color": "Pink",
+    "material": "Glass",
+    "price": 49.99,
+    "occasions": [
+      "Summer"
+    ],
+    "attributes": [
+      "oil free",
+      "sustainable",
+      "fragrance free"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": "SKU0127",
+    "title": "The Ordinary Hydrating Yellow Plastic Moisturizer",
+    "vertical": "beauty_skincare",
+    "category": "Moisturizers",
+    "brand": "The Ordinary",
+    "color": "Yellow",
+    "material": "Plastic",
+    "price": 49.99,
+    "occasions": [
+      "Daily Skincare",
+      "Winter"
+    ],
+    "attributes": [
+      "vegan",
+      "sustainable",
+      "fragrance free"
+    ],
+    "rating": 4.8
+  },
+  {
+    "id": "SKU0128",
+    "title": "The Ordinary Hydrating Yellow Glass Moisturizer",
+    "vertical": "beauty_skincare",
+    "category": "Moisturizers",
+    "brand": "The Ordinary",
+    "color": "Yellow",
+    "material": "Glass",
+    "price": 44.99,
+    "occasions": [
+      "Summer",
+      "Daily Skincare"
+    ],
+    "attributes": [
+      "vegan",
+      "oil free",
+      "fragrance free"
+    ],
+    "rating": 4.0
+  },
+  {
+    "id": "SKU0129",
+    "title": "La Roche-Posay Hydrating Pink Glass Serum",
+    "vertical": "beauty_skincare",
+    "category": "Serums",
+    "brand": "La Roche-Posay",
+    "color": "Pink",
+    "material": "Glass",
+    "price": 54.99,
+    "occasions": [
+      "Winter"
+    ],
+    "attributes": [
+      "oil free",
+      "sustainable"
+    ],
+    "rating": 3.9
+  },
+  {
+    "id": "SKU0130",
+    "title": "Olay Barrier White Plastic Serum",
+    "vertical": "beauty_skincare",
+    "category": "Serums",
+    "brand": "Olay",
+    "color": "White",
+    "material": "Plastic",
+    "price": 54.99,
+    "occasions": [
+      "Winter",
+      "Summer"
+    ],
+    "attributes": [
+      "vegan",
+      "fragrance free",
+      "oil free"
+    ],
+    "rating": 3.9
+  },
+  {
+    "id": "SKU0131",
+    "title": "Clinique Barrier White Glass Sunscreen SPF 50",
+    "vertical": "beauty_skincare",
+    "category": "Sunscreen",
+    "brand": "Clinique",
+    "color": "White",
+    "material": "Glass",
+    "price": 19.99,
+    "occasions": [
+      "Winter"
+    ],
+    "attributes": [
+      "vegan",
+      "sustainable"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": "SKU0132",
+    "title": "Olay Hydrating Pink Glass Sunscreen SPF 50",
+    "vertical": "beauty_skincare",
+    "category": "Sunscreen",
+    "brand": "Olay",
+    "color": "Pink",
+    "material": "Glass",
+    "price": 89.99,
+    "occasions": [
+      "Summer"
+    ],
+    "attributes": [
+      "vegan"
+    ],
+    "rating": 3.6
+  },
+  {
+    "id": "SKU0133",
+    "title": "CeraVe Barrier White Plastic Sunscreen SPF 50",
+    "vertical": "beauty_skincare",
+    "category": "Sunscreen",
+    "brand": "CeraVe",
+    "color": "White",
+    "material": "Plastic",
+    "price": 44.99,
+    "occasions": [
+      "Winter",
+      "Summer"
+    ],
+    "attributes": [
+      "oil free"
+    ],
+    "rating": 3.6
+  },
+  {
+    "id": "SKU0134",
+    "title": "La Roche-Posay Brightening White Plastic Moisturizer",
+    "vertical": "beauty_skincare",
+    "category": "Moisturizers",
+    "brand": "La Roche-Posay",
+    "color": "White",
+    "material": "Plastic",
+    "price": 49.99,
+    "occasions": [
+      "Summer",
+      "Daily Skincare"
+    ],
+    "attributes": [
+      "fragrance free",
+      "sustainable"
+    ],
+    "rating": 4.1
+  },
+  {
+    "id": "SKU0135",
+    "title": "La Roche-Posay Barrier Yellow Plastic Moisturizer",
+    "vertical": "beauty_skincare",
+    "category": "Moisturizers",
+    "brand": "La Roche-Posay",
+    "color": "Yellow",
+    "material": "Plastic",
+    "price": 74.99,
+    "occasions": [
+      "Winter",
+      "Summer"
+    ],
+    "attributes": [
+      "oil free"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": "SKU0136",
+    "title": "CeraVe Daily Pink Plastic Sunscreen SPF 50",
+    "vertical": "beauty_skincare",
+    "category": "Sunscreen",
+    "brand": "CeraVe",
+    "color": "Pink",
+    "material": "Plastic",
+    "price": 29.99,
+    "occasions": [
+      "Summer"
+    ],
+    "attributes": [
+      "vegan",
+      "sustainable"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": "SKU0137",
+    "title": "Neutrogena Brightening Pink Plastic Sunscreen SPF 50",
+    "vertical": "beauty_skincare",
+    "category": "Sunscreen",
+    "brand": "Neutrogena",
+    "color": "Pink",
+    "material": "Plastic",
+    "price": 79.99,
+    "occasions": [
+      "Winter",
+      "Daily Skincare"
+    ],
+    "attributes": [
+      "sustainable",
+      "fragrance free"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": "SKU0138",
+    "title": "The Ordinary Daily White Glass Serum",
+    "vertical": "beauty_skincare",
+    "category": "Serums",
+    "brand": "The Ordinary",
+    "color": "White",
+    "material": "Glass",
+    "price": 34.99,
+    "occasions": [
+      "Winter"
+    ],
+    "attributes": [
+      "oil free",
+      "fragrance free"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": "SKU0139",
+    "title": "The Ordinary Barrier Yellow Glass Sunscreen SPF 50",
+    "vertical": "beauty_skincare",
+    "category": "Sunscreen",
+    "brand": "The Ordinary",
+    "color": "Yellow",
+    "material": "Glass",
+    "price": 24.99,
+    "occasions": [
+      "Winter",
+      "Summer"
+    ],
+    "attributes": [
+      "vegan",
+      "sustainable",
+      "oil free"
+    ],
+    "rating": 4.0
+  },
+  {
+    "id": "SKU0140",
+    "title": "Clinique Daily Yellow Plastic Moisturizer",
+    "vertical": "beauty_skincare",
+    "category": "Moisturizers",
+    "brand": "Clinique",
+    "color": "Yellow",
+    "material": "Plastic",
+    "price": 9.99,
+    "occasions": [
+      "Summer",
+      "Daily Skincare"
+    ],
+    "attributes": [
+      "fragrance free",
+      "oil free",
+      "vegan"
+    ],
+    "rating": 4.8
+  },
+  {
+    "id": "SKU0141",
+    "title": "Reformation Midi Red Silk Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Reformation",
+    "color": "Red",
+    "material": "Silk",
+    "price": 44.99,
+    "occasions": [
+      "Wedding",
+      "Summer"
+    ],
+    "attributes": [
+      "lightweight"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": "SKU0142",
+    "title": "Zara Maxi Red Cotton Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Zara",
+    "color": "Red",
+    "material": "Cotton",
+    "price": 39.99,
+    "occasions": [
+      "Wedding",
+      "Party"
+    ],
+    "attributes": [
+      "sleeveless"
+    ],
+    "rating": 4.7
+  },
+  {
+    "id": "SKU0143",
+    "title": "Lulus Wrap Red Polyester Dress",
+    "vertical": "apparel_dresses",
+    "category": "Dresses",
+    "brand": "Lulus",
+    "color": "Red",
+    "material": "Polyester",
+    "price": 48.99,
+    "occasions": [
+      "Summer",
+      "Party"
+    ],
+    "attributes": [
+      "backless"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": "SKU0144",
+    "title": "Bose Pro Black Plastic Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "Bose",
+    "color": "Black",
+    "material": "Plastic",
+    "price": 129.99,
+    "occasions": [
+      "Commute"
+    ],
+    "attributes": [
+      "wireless",
+      "noise canceling"
+    ],
+    "rating": 4.3
+  },
+  {
+    "id": "SKU0145",
+    "title": "Sennheiser Studio Gray Metal Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "Sennheiser",
+    "color": "Gray",
+    "material": "Metal",
+    "price": 119.99,
+    "occasions": [
+      "Work"
+    ],
+    "attributes": [
+      "wireless",
+      "noise canceling"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": "SKU0146",
+    "title": "Sony Lite Black Plastic Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "Sony",
+    "color": "Black",
+    "material": "Plastic",
+    "price": 99.99,
+    "occasions": [
+      "Commute"
+    ],
+    "attributes": [
+      "wireless",
+      "noise canceling"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": "SKU0147",
+    "title": "JBL Air Blue Plastic Headphones",
+    "vertical": "electronics_audio",
+    "category": "Headphones",
+    "brand": "JBL",
+    "color": "Blue",
+    "material": "Plastic",
+    "price": 79.99,
+    "occasions": [
+      "Gym"
+    ],
+    "attributes": [
+      "wireless",
+      "noise canceling"
+    ],
+    "rating": 4.9
+  },
+  {
+    "id": "SKU0148",
+    "title": "Brooks Trail Blue Mesh Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Brooks",
+    "color": "Blue",
+    "material": "Mesh",
+    "price": 119.99,
+    "occasions": [
+      "Trail"
+    ],
+    "attributes": [
+      "waterproof",
+      "cushioned"
+    ],
+    "rating": 4.9
+  },
+  {
+    "id": "SKU0149",
+    "title": "Hoka Trail Black Mesh Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Hoka",
+    "color": "Black",
+    "material": "Mesh",
+    "price": 139.99,
+    "occasions": [
+      "Trail"
+    ],
+    "attributes": [
+      "waterproof",
+      "lightweight"
+    ],
+    "rating": 4.9
+  },
+  {
+    "id": "SKU0150",
+    "title": "Nike Trail Gray Polyester Running Shoes",
+    "vertical": "footwear_running",
+    "category": "Running Shoes",
+    "brand": "Nike",
+    "color": "Gray",
+    "material": "Polyester",
+    "price": 99.99,
+    "occasions": [
+      "Trail",
+      "Gym"
+    ],
+    "attributes": [
+      "waterproof"
+    ],
+    "rating": 4.9
+  }
+]

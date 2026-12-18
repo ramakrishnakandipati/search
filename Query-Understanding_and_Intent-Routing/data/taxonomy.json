@@ -1,0 +1,441 @@
+{
+  "verticals": {
+    "apparel_dresses": {
+      "ranker": "ltr_apparel_v2",
+      "categories": {
+        "Dresses": [
+          "dress",
+          "dresses",
+          "gown",
+          "maxi dress",
+          "maxi",
+          "midi dress",
+          "sundress",
+          "frock",
+          "cocktail dress"
+        ]
+      },
+      "brands": {
+        "Zara": [
+          "zara"
+        ],
+        "Reformation": [
+          "reformation"
+        ],
+        "Anthropologie": [
+          "anthropologie"
+        ],
+        "Mango": [
+          "mango"
+        ],
+        "Aritzia": [
+          "aritzia"
+        ],
+        "Lulus": [
+          "lulus"
+        ]
+      }
+    },
+    "footwear_running": {
+      "ranker": "ltr_footwear_v1",
+      "categories": {
+        "Running Shoes": [
+          "running shoes",
+          "trail running shoes",
+          "sneakers",
+          "trainers",
+          "runners",
+          "running shoe"
+        ]
+      },
+      "brands": {
+        "Nike": [
+          "nike"
+        ],
+        "Adidas": [
+          "adidas"
+        ],
+        "Brooks": [
+          "brooks"
+        ],
+        "Hoka": [
+          "hoka"
+        ],
+        "Asics": [
+          "asics"
+        ],
+        "Saucony": [
+          "saucony"
+        ],
+        "New Balance": [
+          "new balance"
+        ]
+      }
+    },
+    "electronics_audio": {
+      "ranker": "ltr_electronics_v3",
+      "categories": {
+        "Headphones": [
+          "headphones",
+          "headset",
+          "over ear headphones"
+        ],
+        "Earbuds": [
+          "earbuds",
+          "earphones",
+          "airpods",
+          "in ear"
+        ],
+        "Speakers": [
+          "speaker",
+          "speakers",
+          "soundbar",
+          "bluetooth speaker"
+        ]
+      },
+      "brands": {
+        "Sony": [
+          "sony"
+        ],
+        "Bose": [
+          "bose"
+        ],
+        "Sennheiser": [
+          "sennheiser"
+        ],
+        "JBL": [
+          "jbl"
+        ],
+        "Apple": [
+          "apple"
+        ],
+        "Anker": [
+          "anker"
+        ],
+        "Jabra": [
+          "jabra"
+        ]
+      }
+    },
+    "home_furniture": {
+      "ranker": "ltr_home_v1",
+      "categories": {
+        "Sofas": [
+          "sofa",
+          "couch",
+          "sectional",
+          "loveseat"
+        ],
+        "Tables": [
+          "table",
+          "coffee table",
+          "desk",
+          "dining table"
+        ],
+        "Chairs": [
+          "chair",
+          "armchair",
+          "office chair",
+          "recliner"
+        ]
+      },
+      "brands": {
+        "IKEA": [
+          "ikea"
+        ],
+        "West Elm": [
+          "west elm"
+        ],
+        "Ashley": [
+          "ashley"
+        ],
+        "Wayfair": [
+          "wayfair"
+        ],
+        "Article": [
+          "article"
+        ],
+        "Herman Miller": [
+          "herman miller"
+        ]
+      }
+    },
+    "beauty_skincare": {
+      "ranker": "ltr_beauty_v1",
+      "categories": {
+        "Moisturizers": [
+          "moisturizer",
+          "face cream",
+          "moisturiser",
+          "lotion"
+        ],
+        "Serums": [
+          "serum",
+          "face serum",
+          "vitamin c serum"
+        ],
+        "Sunscreen": [
+          "sunscreen",
+          "spf",
+          "sun cream"
+        ]
+      },
+      "brands": {
+        "CeraVe": [
+          "cerave"
+        ],
+        "Neutrogena": [
+          "neutrogena"
+        ],
+        "La Roche-Posay": [
+          "la roche posay",
+          "la roche-posay"
+        ],
+        "The Ordinary": [
+          "the ordinary",
+          "ordinary"
+        ],
+        "Olay": [
+          "olay"
+        ],
+        "Clinique": [
+          "clinique"
+        ]
+      }
+    },
+    "general_fallback": {
+      "ranker": "ltr_general_v1",
+      "categories": {},
+      "brands": {}
+    }
+  },
+  "colors": {
+    "Red": [
+      "crimson",
+      "burgundy",
+      "scarlet",
+      "maroon",
+      "ruby",
+      "wine red",
+      "cherry"
+    ],
+    "Blue": [
+      "navy",
+      "cobalt",
+      "azure",
+      "sky blue",
+      "royal blue",
+      "teal"
+    ],
+    "Green": [
+      "emerald",
+      "olive",
+      "sage",
+      "forest green",
+      "mint"
+    ],
+    "Black": [
+      "jet black",
+      "onyx",
+      "ebony"
+    ],
+    "White": [
+      "ivory",
+      "off white",
+      "snow",
+      "pearl"
+    ],
+    "Pink": [
+      "blush",
+      "rose",
+      "fuchsia",
+      "magenta",
+      "salmon"
+    ],
+    "Yellow": [
+      "mustard",
+      "lemon",
+      "gold"
+    ],
+    "Beige": [
+      "tan",
+      "sand",
+      "khaki",
+      "taupe",
+      "nude"
+    ],
+    "Gray": [
+      "grey",
+      "charcoal",
+      "slate",
+      "silver"
+    ],
+    "Purple": [
+      "lavender",
+      "violet",
+      "plum",
+      "lilac"
+    ],
+    "Brown": [
+      "chocolate",
+      "camel",
+      "mocha",
+      "walnut"
+    ],
+    "Orange": [
+      "coral",
+      "tangerine",
+      "rust",
+      "peach"
+    ]
+  },
+  "materials": {
+    "Cotton": [
+      "cotton",
+      "organic cotton"
+    ],
+    "Linen": [
+      "linen"
+    ],
+    "Silk": [
+      "silk",
+      "satin"
+    ],
+    "Leather": [
+      "leather",
+      "suede",
+      "faux leather"
+    ],
+    "Velvet": [
+      "velvet",
+      "velour"
+    ],
+    "Mesh": [
+      "mesh",
+      "knit"
+    ],
+    "Wool": [
+      "wool",
+      "cashmere"
+    ],
+    "Polyester": [
+      "polyester",
+      "nylon"
+    ],
+    "Wood": [
+      "wood",
+      "oak",
+      "walnut wood"
+    ],
+    "Metal": [
+      "metal",
+      "steel",
+      "aluminum"
+    ],
+    "Glass": [
+      "glass"
+    ],
+    "Plastic": [
+      "plastic"
+    ]
+  },
+  "occasions": {
+    "Wedding": [
+      "wedding",
+      "bridal",
+      "bridesmaid"
+    ],
+    "Party": [
+      "party",
+      "cocktail",
+      "night out"
+    ],
+    "Casual": [
+      "casual",
+      "everyday",
+      "weekend"
+    ],
+    "Work": [
+      "work",
+      "office",
+      "business"
+    ],
+    "Beach": [
+      "beach",
+      "vacation",
+      "resort"
+    ],
+    "Summer": [
+      "summer",
+      "summer wedding",
+      "hot weather"
+    ],
+    "Winter": [
+      "winter",
+      "cold weather"
+    ],
+    "Gym": [
+      "gym",
+      "workout",
+      "training"
+    ],
+    "Trail": [
+      "trail",
+      "hiking",
+      "off road"
+    ],
+    "Marathon": [
+      "marathon",
+      "long distance",
+      "race day"
+    ],
+    "Commute": [
+      "commute",
+      "travel",
+      "flight"
+    ],
+    "Gaming": [
+      "gaming",
+      "esports"
+    ],
+    "Living Room": [
+      "living room",
+      "lounge"
+    ],
+    "Bedroom": [
+      "bedroom"
+    ],
+    "Daily Skincare": [
+      "daily use",
+      "morning routine",
+      "night routine"
+    ],
+    "Gift": [
+      "gift",
+      "birthday",
+      "anniversary"
+    ]
+  },
+  "attributes": [
+    "sleeveless",
+    "backless",
+    "long sleeve",
+    "strapless",
+    "waterproof",
+    "wireless",
+    "noise canceling",
+    "lightweight",
+    "breathable",
+    "cushioned",
+    "foldable",
+    "ergonomic",
+    "fragrance free",
+    "oil free",
+    "vegan",
+    "reclining",
+    "adjustable",
+    "bluetooth",
+    "wired",
+    "sustainable"
+  ]
+}

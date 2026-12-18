@@ -1,0 +1,153 @@
+{
+  "backbone": "microsoft/deberta-v3-small",
+  "device": "cuda",
+  "amp_dtype": "torch.bfloat16",
+  "train_seconds": 62.3,
+  "epochs_run": 10,
+  "temperature": 1.0,
+  "ece_before": 0.00367950812604656,
+  "ece_after": 0.00367950812604656,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 6.481981324589284,
+      "val_intent_macro_f1": 0.81168095394391,
+      "val_span_f1": 0.9554565701559019,
+      "val_joint": 0.883568762049906,
+      "lr": 0.0008333333333333334,
+      "elapsed_s": 7.4
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4842685748173736,
+      "val_intent_macro_f1": 0.9776547578513869,
+      "val_span_f1": 0.9911012235817576,
+      "val_joint": 0.9843779907165722,
+      "lr": 0.0009865224352899118,
+      "elapsed_s": 15.6
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.11001787458792056,
+      "val_intent_macro_f1": 0.9920438200309892,
+      "val_span_f1": 0.9927737632017788,
+      "val_joint": 0.992408791616384,
+      "lr": 0.0009330127018922195,
+      "elapsed_s": 21.7
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0563449206516419,
+      "val_intent_macro_f1": 0.9961235068740141,
+      "val_span_f1": 0.9933333333333334,
+      "val_joint": 0.9947284201036737,
+      "lr": 0.0008431208189343669,
+      "elapsed_s": 27.7
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.017679653179591068,
+      "val_intent_macro_f1": 0.996510163698507,
+      "val_span_f1": 0.9955506117908788,
+      "val_joint": 0.9960303877446929,
+      "lr": 0.0007243995901002312,
+      "elapsed_s": 33.7
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.006902156235509146,
+      "val_intent_macro_f1": 0.9924304768554822,
+      "val_span_f1": 0.9944382647385984,
+      "val_joint": 0.9934343707970403,
+      "lr": 0.0005868240888334653,
+      "elapsed_s": 39.9
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.004767839487048727,
+      "val_intent_macro_f1": 1.0,
+      "val_span_f1": 0.996662958843159,
+      "val_joint": 0.9983314794215795,
+      "lr": 0.0004419535429373848,
+      "elapsed_s": 43.9
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0035498205831945525,
+      "val_intent_macro_f1": 1.0,
+      "val_span_f1": 0.9933259176863182,
+      "val_joint": 0.996662958843159,
+      "lr": 0.0003019601169804216,
+      "elapsed_s": 50.0
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0015522745274391522,
+      "val_intent_macro_f1": 1.0,
+      "val_span_f1": 0.9944382647385984,
+      "val_joint": 0.9972191323692992,
+      "lr": 0.0001786061951567303,
+      "elapsed_s": 54.2
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0019552091797983987,
+      "val_intent_macro_f1": 1.0,
+      "val_span_f1": 0.9944382647385984,
+      "val_joint": 0.9972191323692992,
+      "lr": 8.225609429353187e-05,
+      "elapsed_s": 58.5
+    }
+  ],
+  "val": {
+    "intent_acc": 1.0,
+    "intent_macro_f1": 1.0,
+    "span_f1": 0.996662958843159,
+    "joint": 0.9983314794215795,
+    "per_tag_f1": {
+      "BRAND": 0.989,
+      "CATEGORY": 1.0,
+      "COLOR": 0.9966,
+      "MATERIAL": 0.9919,
+      "NEGATION": 1.0,
+      "OCCASION": 0.9913,
+      "PRICE_EXPR": 1.0
+    },
+    "mean_confidence": 0.9963204860687256,
+    "frac_below_0.70": 0.0041841003112494946
+  },
+  "test": {
+    "intent_acc": 0.99581589958159,
+    "intent_macro_f1": 0.9964343354727321,
+    "span_f1": 0.990174672489083,
+    "joint": 0.9933045039809075,
+    "per_tag_f1": {
+      "BRAND": 0.9763,
+      "CATEGORY": 0.9849,
+      "COLOR": 0.9909,
+      "MATERIAL": 0.973,
+      "NEGATION": 1.0,
+      "OCCASION": 1.0,
+      "PRICE_EXPR": 1.0
+    },
+    "mean_confidence": 0.9945722818374634,
+    "frac_below_0.70": 0.008368200622498989
+  },
+  "ood_test": {
+    "intent_acc": 0.9958333333333333,
+    "intent_macro_f1": 0.9964534993397471,
+    "span_f1": 0.9065479974570884,
+    "joint": 0.9515007483984177,
+    "per_tag_f1": {
+      "BRAND": 0.7647,
+      "CATEGORY": 0.9956,
+      "COLOR": 0.7975,
+      "MATERIAL": 0.9307,
+      "NEGATION": 0.7692,
+      "OCCASION": 0.9837,
+      "PRICE_EXPR": 0.9881
+    },
+    "mean_confidence": 0.9964790344238281,
+    "frac_below_0.70": 0.004166666883975267
+  }
+}

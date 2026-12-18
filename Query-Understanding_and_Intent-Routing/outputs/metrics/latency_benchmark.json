@@ -1,0 +1,36 @@
+{
+  "device": "NVIDIA GeForce RTX 3090",
+  "batch_size": 8,
+  "iters": 200,
+  "warmup": 50,
+  "onnx_provider": "CUDAExecutionProvider",
+  "results": {
+    "pytorch_eager_fp32": {
+      "p50_ms": 17.04610002343543,
+      "p95_ms": 20.642700017197058,
+      "p99_ms": 21.837419992662028,
+      "mean_ms": 16.942870999628212,
+      "qps": 472.1749932567833
+    },
+    "pytorch_amp_bfloat16": {
+      "p50_ms": 21.05895002023317,
+      "p95_ms": 27.533240022603415,
+      "p99_ms": 30.87642099882941,
+      "mean_ms": 21.990828500129282,
+      "qps": 363.78802189981013
+    },
+    "onnxruntime_gpu": {
+      "p50_ms": 5.910350009799004,
+      "p95_ms": 6.909934995928777,
+      "p99_ms": 7.838021006318739,
+      "mean_ms": 6.009950503357686,
+      "qps": 1331.1257714236576
+    }
+  },
+  "parity": {
+    "provider": "CUDAExecutionProvider",
+    "max_abs_diff_logits": 0.004080772399902344,
+    "max_abs_diff_emissions": 0.005733966827392578,
+    "argmax_agreement": 1.0
+  }
+}
