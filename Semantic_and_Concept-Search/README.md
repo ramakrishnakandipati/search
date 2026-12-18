@@ -12,41 +12,164 @@ GPU-accelerated retail search that closes the **vocabulary gap**: `"footwear for
 
 ## Architecture
 
+### System architecture
+
+```mermaid
+flowchart TB
+  subgraph UI["Presentation layer"]
+    ST["Streamlit UI (6 tabs)"]
+    SW["Swagger /apidocs"]
+  end
+  subgraph API["Service layer - api/app.py"]
+    FL["Flask REST /api/v1<br/>health, search, index/build, enrich,<br/>evaluate, artifacts, train, flow, logs"]
+    VAL["pydantic validation + request telemetry"]
+  end
+  subgraph CORE["Core pipeline - src/pipeline.py (SearchPipeline)"]
+    GEN["data_generator"]
+    ENR["llm_enricher"]
+    ENC["embeddings: BGEEncoder"]
+    IDX["vector_index: FAISS HNSW"]
+    RET["hybrid_retriever: BM25 / dense / RRF"]
+    TRN["trainer: MNRL"]
+    EVA["evaluator + visualizer"]
+  end
+  subgraph EXT["Models and runtimes"]
+    GPU["CUDA GPU: BGE-large (bf16/fp16)"]
+    LLM["Qwen3-Coder server (optional, OpenAI-compatible)"]
+  end
+  subgraph STORE["Artifact store"]
+    OUT[("outputs/: models, plots, metrics, logs, screenshots")]
+    DATA[("data/: raw, enriched, eval")]
+  end
+  ST --> FL
+  SW --> FL
+  FL --> VAL --> CORE
+  ENC --> GPU
+  TRN --> GPU
+  ENR -.->|"if online, else rules"| LLM
+  GEN --> DATA
+  ENR --> DATA
+  IDX --> OUT
+  TRN --> OUT
+  EVA --> OUT
+  FL --> OUT
+```
+
+How to read it:
+
+1. **Presentation layer** - the Streamlit app (and Swagger) never touch models directly; they call the REST API. If the API is down, the app falls back to an in-process `SearchPipeline`.
+2. **Service layer** - Flask validates every request (pydantic; HTTP 400 with details), logs it to `outputs/logs/api_requests.jsonl`, and delegates to a single lazily-built, lock-protected `SearchPipeline`.
+3. **Core pipeline** - one module per flow stage. `SearchPipeline` is the orchestrator and also produces the flow report.
+4. **Models and runtimes** - BGE-large runs on the GPU for both encoding and training. Qwen3 is optional: each LLM call checks a cached health probe and otherwise uses deterministic rules (results carry `source: llm|fallback`).
+5. **Artifact store** - every stage writes to `outputs/` (models, FAISS index, plots, metrics, logs); datasets live in `data/`.
+
+### Component responsibilities
+
+| Module | Stage | Responsibility |
+|---|---|---|
+| `src/data_generator.py` | 1 | Seeded catalog (500 SKUs, 6 categories), 60 zero-overlap benchmark queries + 25 validation queries |
+| `src/llm_enricher.py` | 2, 4, 6 | Qwen3 client, enrichment, query parsing, training pairs, plus rule fallbacks and a disk cache |
+| `src/embeddings.py` | 3, 5 | `BGEEncoder`: dtype/device autodetect, asymmetric query prefix, L2-normalised vectors |
+| `src/vector_index.py` | 3, 5 | FAISS `IndexHNSWFlat` (inner product), save/load, optional GPU flat index |
+| `src/hybrid_retriever.py` | 5 | BM25, dense and RRF retrieval, metadata filters, per-stage latency |
+| `src/trainer.py` | 6 | MNRL contrastive fine-tuning with validation gate |
+| `src/evaluator.py`, `src/visualizer.py` | 7 | Recall/MRR/NDCG, latency, efSearch sweep, plots |
+| `src/pipeline.py` | all | Orchestration and `flow_report()` |
+
+## End-to-end flows
+
+The system has four flows. **A** builds the searchable index (offline), **B** answers a query (online), **C** improves the encoder (training loop), **D** measures everything. Flow A runs once (and again after C promotes a new encoder); B runs per request.
+
+### Flow A - build time (offline)
+
 ```mermaid
 flowchart LR
-  subgraph Offline
-    G[data_generator<br/>500 SKUs + 60 gap queries] --> E[llm_enricher<br/>Qwen3 or rules]
-    E --> ENC[BGEEncoder<br/>GPU bf16/fp16]
-    ENC --> IDX[(FAISS HNSW<br/>outputs/models)]
-    E --> P[training pairs] --> T[trainer<br/>MNRL / InfoNCE] --> FT[(bge-large-finetuned)]
-    FT -.loaded by.-> ENC
-  end
-  subgraph Online
-    Q[query] --> PQ[parse_query<br/>Qwen3 or rules]
-    PQ --> D[dense: BGE + HNSW]
-    PQ --> L[lexical: BM25]
-    D --> R[RRF + filters]
-    L --> R
-  end
-  IDX --> D
-  R --> API[Flask API] --> UI[Streamlit UI]
-  API --> OUT[(outputs/ logs, metrics, plots)]
+  A1["data_generator<br/>catalog.jsonl"] --> A2["llm_enricher<br/>catalog_enriched.jsonl"]
+  A2 --> A3["BGEEncoder.encode_documents<br/>(no prefix, L2-normalised)"]
+  A3 --> A4["FAISS IndexHNSWFlat<br/>M=32, efC=200"]
+  A4 --> A5[("outputs/models/faiss_hnsw/<br/>catalog.index, embeddings.npy, meta")]
+  A2 --> A6["BM25 corpus<br/>(raw fields)"]
 ```
+
+1. Generate the catalog and the benchmark (`python scripts/run_end_to_end.py` or `POST /api/v1/index/build`).
+2. Enrich each SKU with use cases, terrain contexts and buyer synonyms (Qwen3 or rules; cached by SKU content hash).
+3. Encode the enriched text with BGE-large on the GPU; vectors are unit length so inner product equals cosine.
+4. Build the HNSW graph and persist it with metadata recording which encoder built it.
+5. The BM25 side is built in memory over the **raw** fields (it deliberately does not see enrichment).
+
+### Flow B - query time (online)
 
 ```mermaid
 sequenceDiagram
-  participant UI as Streamlit
+  participant UI as Streamlit / client
   participant API as Flask /api/v1/search
+  participant P as Query parser
   participant LLM as Qwen3 (optional)
   participant GPU as BGE-large
   participant F as FAISS HNSW
-  UI->>API: query, mode, filters, ef_search
-  API->>LLM: parse + expand (falls back to rules if offline)
-  API->>GPU: encode "Represent this sentence...: " + query
-  GPU->>F: normalised vector
-  F-->>API: top-k cosine scores
-  API-->>UI: hits, explanations, parse/encode/ann/total ms
+  participant B as BM25
+  UI->>API: query, mode, top_k, filters, ef_search
+  API->>P: parse + expand
+  P->>LLM: if health probe is online
+  LLM-->>P: expanded query + filters (else rules produce them)
+  alt mode = dense or hybrid
+    API->>GPU: encode with instruction prefix
+    GPU->>F: unit vector
+    F-->>API: top-N cosine scores
+  end
+  alt mode = lexical or hybrid
+    API->>B: score raw fields
+    B-->>API: top-N BM25 scores
+  end
+  API->>API: RRF fuse (k=60) if hybrid, apply hard filters
+  API-->>UI: hits, scores, explanations, parse/encode/ann/total ms
 ```
+
+1. The client sends the query, retrieval mode, `top_k`, optional filters and `ef_search`.
+2. The parser expands the query and extracts hard filters (waterproof, max price, in-stock). It uses Qwen3 when the health probe says it is online, otherwise rules.
+3. **Dense**: encode with the BGE query instruction, search HNSW. **Lexical**: BM25 on raw fields. **Hybrid**: both, over deep candidate lists.
+4. Hybrid scores are fused with Reciprocal Rank Fusion: `score = sum 1/(60 + rank)`.
+5. Filters are applied to candidates (over-fetch then filter, so `top_k` is still filled).
+6. The response carries ranked SKUs, scores, an explanation and stage latencies, which the UI draws as a latency bar.
+
+### Flow C - training loop
+
+```mermaid
+flowchart TD
+  C1["Enriched catalog"] --> C2["Hold out benchmark + validation target SKUs"]
+  C2 --> C3["Generate pairs per training SKU<br/>(Qwen3 or SKU-specific rules)"]
+  C3 --> C4["Batch of (query, SKU text) pairs<br/>no SKU twice per batch"]
+  C4 --> C5["MNRL / InfoNCE: each query must score its own<br/>SKU above the other in-batch SKUs"]
+  C5 --> C6["AdamW + autocast + grad accumulation"]
+  C6 --> C7{"End of epoch:<br/>validation MRR@10"}
+  C7 -->|next epoch| C4
+  C7 -->|"final MRR >= baseline"| C8[("outputs/models/bge-large-finetuned")]
+  C7 -->|"final MRR < baseline"| C9[("bge-large-finetuned-rejected (ignored)")]
+  C8 --> C10["Flow A again: re-encode catalog, rebuild index"]
+```
+
+1. The benchmark and validation target SKUs are excluded, so measured gains are generalisation, not memorisation.
+2. Pairs are generated per SKU. The first generic-template attempt lowered validation MRR (0.43 -> 0.18), which is why pairs are now SKU-specific and why the gate exists.
+3. MNRL treats every other SKU in the batch as a negative. Training uses mixed precision and gradient accumulation (micro-batch 32 x 2).
+4. The checkpoint is promoted only if validation MRR is at or above the baseline (observed: 0.430 -> 0.484). Weights are git-ignored; `resolve_model_path` falls back to the base model when the weights file is absent.
+
+### Flow D - evaluation
+
+```mermaid
+flowchart LR
+  D1["60 gap queries"] --> D2["Run each query through BM25, Dense, Hybrid"]
+  D2 --> D3["Recall@1/5/10, MRR@10, NDCG@10,<br/>zero-hit rate, per category"]
+  D2 --> D4["Per-stage latency P50/P95"]
+  D5["efSearch 16..256"] --> D6["Recall vs ANN time"]
+  D3 --> D7[("eval_metrics*.json, summary CSV")]
+  D4 --> D7
+  D6 --> D7
+  D7 --> D8["visualizer: plots + embedding views"]
+```
+
+1. Each query has exactly one correct SKU with zero shared title tokens.
+2. Every model is scored on identical queries; the pre-training numbers are preserved in `eval_metrics_baseline.json`.
+3. Latency is measured per query after a warm-up call; the efSearch sweep isolates the HNSW speed/recall trade-off.
 
 ## End-to-end flow with per-stage metrics
 
@@ -63,6 +186,103 @@ flowchart TD
   F["6 Contrastive fine-tuning (MNRL)<br/>2490 pairs, 117 steps, 65 s<br/>val MRR@10 0.430 -> 0.484 (accepted)"] -->|rebuild index| C
   F --> G["7 Evaluation (60 queries)<br/>Dense Recall@10 0.567 -> 0.733<br/>BM25 0.400, Hybrid 0.533"]
 ```
+
+### Stage diagrams
+
+Each stage below shows its inputs, processing and outputs, what the diagram means, and the metric to watch.
+
+#### Stage 1 - Data generation
+
+```mermaid
+flowchart LR
+  S1a["Brand / model / template banks<br/>(seeded)"] --> S1b["500 SKUs<br/>6 categories"]
+  S1b --> S1c["60 benchmark + 25 validation queries"]
+  S1c --> S1d{"Any query token in<br/>target title?"}
+  S1d -->|yes| S1e["Raise error: regenerate"]
+  S1d -->|no| S1f[("data/raw/catalog.jsonl<br/>data/eval/gap_queries.jsonl")]
+```
+
+A deterministic generator makes the catalog reproducible. The guard on the right is the key idea: a query is only allowed into the benchmark if it shares no token with its target title, so any success is semantic. **Watch:** max title overlap = 0.
+
+#### Stage 2 - Catalog enrichment
+
+```mermaid
+flowchart LR
+  S2a["Raw SKU text"] --> S2b{"Qwen3 online?"}
+  S2b -->|yes| S2c["LLM: use cases, terrain, synonyms (JSON)"]
+  S2b -->|no| S2d["Rule lexicon (category / terrain keywords)"]
+  S2c --> S2e["enriched_text + source tag"]
+  S2d --> S2e
+  S2e --> S2f[("catalog_enriched.jsonl + hash cache")]
+```
+
+Shoppers describe situations, so each SKU gets extra shopper-language text. Output is identical in shape for both paths; only the `source` field differs. **Watch:** mean query-to-target cosine 0.359 -> 0.426, and the share of queries that improve (81.7%).
+
+#### Stage 3 - Encoding and indexing
+
+```mermaid
+flowchart LR
+  S3a["enriched_text"] --> S3b["BGE-large on GPU (bf16)<br/>no query prefix"]
+  S3b --> S3c["1024-d unit vectors"]
+  S3c --> S3d["HNSW graph<br/>M=32, efConstruction=200"]
+  S3d --> S3e["Self-recall@1 check"]
+  S3d --> S3f[("catalog.index, embeddings.npy")]
+```
+
+Documents are encoded **without** the instruction prefix (BGE is asymmetric). Unit vectors make inner product equal cosine. The self-recall check queries the index with its own vectors; 1.00 proves the graph is built correctly. **Watch:** encode time, build time, index size.
+
+#### Stage 4 - Query understanding
+
+```mermaid
+flowchart LR
+  S4a["Raw query"] --> S4b{"Health probe<br/>(cached 30 s)"}
+  S4b -->|online| S4c["Qwen3 JSON: expanded query + filters"]
+  S4b -->|offline| S4d["Regex rules: under $X, waterproof, in stock"]
+  S4c --> S4e["Parsed query"]
+  S4d --> S4e
+```
+
+Hard constraints (price, stock, waterproof) become filters instead of being left to semantic matching. The cached probe means an offline LLM costs one slow probe, not one per request. **Watch:** parse time and `source`.
+
+#### Stage 5 - Retrieval
+
+```mermaid
+flowchart LR
+  S5a["Parsed query"] --> S5b["Dense: encode with prefix, HNSW search"]
+  S5a --> S5c["BM25 on raw fields"]
+  S5b --> S5d["RRF fusion k=60"]
+  S5c --> S5d
+  S5d --> S5e["Metadata filters"]
+  S5b --> S5e
+  S5c --> S5e
+  S5e --> S5f["Ranked SKUs + explanation + latency"]
+```
+
+The three modes are three paths through this diagram: dense (top), lexical (middle), hybrid (via RRF). **Watch:** P50/P95 latency (encoding dominates; HNSW is fractions of a millisecond) and target rank.
+
+#### Stage 6 - Fine-tuning
+
+See **Flow C** above. **Watch:** training loss, validation MRR@10 (0.430 -> 0.484) and the promotion decision.
+
+#### Stage 7 - Evaluation
+
+See **Flow D** above. **Watch:** Recall@10 per model (BM25 0.400, dense 0.567 -> 0.733, hybrid 0.467 -> 0.533) and the per-category table in tab 0.
+
+### Fallback paths (what happens when something is missing)
+
+```mermaid
+flowchart TD
+  X1{"Qwen3 reachable?"} -->|no| X2["Rules for enrichment, parsing, pairs<br/>source = fallback"]
+  X1 -->|yes| X3["LLM output, source = llm"]
+  X4{"Fine-tuned weights file present?"} -->|no| X5["Use base BGE-large"]
+  X4 -->|yes| X6["Use bge-large-finetuned"]
+  X7{"faiss-gpu installed?"} -->|no| X8["CPU HNSW"]
+  X7 -->|yes| X9["GPU flat index"]
+  X10{"API reachable from UI?"} -->|no| X11["In-process SearchPipeline"]
+  X10 -->|yes| X12["REST calls"]
+```
+
+Every optional dependency has a defined fallback, which is why the system (and the verify script) works on a bare machine.
 
 ### Worked examples (two per stage; see tab 0 for all of them)
 
