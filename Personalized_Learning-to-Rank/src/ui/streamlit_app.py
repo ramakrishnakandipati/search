@@ -86,7 +86,7 @@ g = eng.fb  # noqa: F841
 gpu_txt = f"CUDA · {eng.dcn.device} · XGB {eng.xgb.device} · LGBM {eng.lgbm.device}"
 st.caption(f"{len(eng.items):,} SKUs · {len(eng.users):,} users · embeddings {eng.encoder.name} · {gpu_txt}")
 tabs = st.tabs(["1 · Live Search Simulator", "2 · Funnel Inspector", "3 · Benchmarks & Debiasing",
-                "4 · Features & Position Bias", "5 · Pipeline & API Playground"])
+                "4 · Features & Position Bias", "5 · Pipeline & API Playground", "6 · End-to-End Flows"])
 
 # =================================================================================== TAB 1
 with tabs[0]:
@@ -280,3 +280,85 @@ with tabs[4]:
             st.json(r.json())
         except Exception as exc:
             st.error(f"Request failed: {exc}  (start the API with `python -m src.api.app`)")
+
+
+# =================================================================================== TAB 6
+@st.cache_data(show_spinner="Running flow scenarios through the funnel...")
+def load_flows(_v: float):
+    from src.flows import run_all_flows
+    return run_all_flows(eng)
+
+
+def stage_dot(e: dict) -> str:
+    s1, s2, s3, s4 = e["stage1"], e["stage2"], e["stage3"], e["stage4"]
+    n3 = s3["ndcg_by_model"]
+    lab = lambda t: t.replace('"', "'")  # noqa: E731
+    return f'''digraph G {{ rankdir=LR; node [shape=box, style="rounded,filled", fillcolor="#eef3ff", fontname="Helvetica", fontsize=11];
+ q [label="{lab(e["query"])}\\nuser {e["user"]["user_id"]} ({e["user"]["segment"]})\\nsession clicks: {len(e["session_clicks"])}", fillcolor="#fff4d6"];
+ a [label="Stage 1 Hybrid retrieval\\n{s1["catalog"]:,} -> {s1["retrieved"]}\\nintent-cat precision {s1["intent_category_precision"]:.0%}\\nprecision {s1["precision_relevant"]:.0%}  {s1["latency_ms"]:.0f}ms"];
+ b [label="Stage 2 Features\\n{s2["n_features"]} feats\\nprice/AOV mean {s2["mean_price_to_aov"]:.2f}\\nwithin-AOV band {s2["share_within_0.7_1.4_aov"]:.0%}  {s2["latency_ms"]:.0f}ms"];
+ c [label="Stage 3 {lab(s3["model"])}\\n{s1["retrieved"]} -> 50\\nNDCG@10 {n3["dcn_v2"]["ndcg@10_true"]:.2f} (pop {n3["popularity"]["ndcg@10_true"]:.2f})\\nprecision@50 {s3["precision@50"]:.0%} (pop {s3["baseline_precision@50"]:.0%})  {s3["latency_ms"]:.0f}ms"];
+ d [label="Stage 4 Guardrails+MMR\\n50 -> {s4["final"]}\\nprecision@10 {s4["precision@10"]:.0%} (pop {s4["baseline_precision@10"]:.0%})\\nprice err {s4["price_alignment_error"]:.2f} (pop {s4["baseline_price_alignment_error"]:.2f})  {s4["latency_ms"]:.0f}ms", fillcolor="#e3f6e8"];
+ q -> a -> b -> c -> d; }}'''
+
+
+with tabs[5]:
+    import os
+    fl = load_flows(os.path.getmtime(OUT / "models" / "dcn_v2.pt"))
+    st.subheader("End-to-end flows with metrics at every stage")
+    st.caption("Each flow replays real held-out test queries through the live funnel (DCN-v2, MMR 0.3, top-10). "
+               "Relevance is judged by the simulator's noise-free hidden relevance for ANY catalog item (relevant = P(rel) >= 0.30, i.e. true grade >= 2).")
+    fid = st.radio("Flow", [f["id"] for f in fl["flows"]], horizontal=True,
+                   format_func=lambda i: f"{i} · " + next(f["title"] for f in fl["flows"] if f["id"] == i))
+    flow = next(f for f in fl["flows"] if f["id"] == fid)
+    st.info(flow["story"])
+    for k, e in enumerate(flow["examples"], 1):
+        st.markdown(f"### Example {fid}{k}: “{e['query']}” — user {e['user']['user_id']} · {e['user']['segment'].replace('_', ' ')} · AOV ${e['user']['aov']:.0f}"
+                    + (" · ⚠️ intent drift" if e["drifted"] else ""))
+        sess = ", ".join(f"{c['title']} (${c['price']:.0f})" for c in e["session_clicks"]) or "none"
+        st.caption(f"Intent category: **{e['intent_category']}** · session clicks: {sess}")
+        st.graphviz_chart(stage_dot(e), width="stretch")
+        s1, s2, s3, s4 = e["stage1"], e["stage2"], e["stage3"], e["stage4"]
+        c1, c2, c3, c4 = st.columns(4)
+        with c1:
+            st.markdown("**Stage 1 · Retrieval**")
+            st.metric("Candidates", f"{s1['retrieved']}", f"{s1['from_session_quota']} from session quota", delta_color="off")
+            st.metric("Intent-category precision", f"{s1['intent_category_precision']:.0%}")
+            st.metric("Truly relevant in pool", f"{s1['precision_relevant']:.0%}", f"catalog base rate {s1['catalog_share_relevant']:.1%}", delta_color="off")
+        with c2:
+            st.markdown("**Stage 2 · Features**")
+            st.metric("Mean price / AOV", f"{s2['mean_price_to_aov']:.2f}")
+            st.metric("Within 0.7–1.4× AOV", f"{s2['share_within_0.7_1.4_aov']:.0%}")
+            st.metric("Mean session similarity", f"{s2['mean_session_similarity']:.2f}")
+        with c3:
+            st.markdown("**Stage 3 · LTR scoring**")
+            n = s3["ndcg_by_model"]
+            st.metric("NDCG@10 (DCN-v2)", f"{n['dcn_v2']['ndcg@10_true']:.2f}", f"{n['dcn_v2']['ndcg@10_true'] - n['popularity']['ndcg@10_true']:+.2f} vs popularity")
+            st.metric("Precision@50 (true rel)", f"{s3['precision@50']:.0%}", f"{s3['precision@50'] - s3['baseline_precision@50']:+.0%} vs popularity")
+        with c4:
+            st.markdown("**Stage 4 · Guardrails + MMR**")
+            st.metric("Precision@10 (true rel)", f"{s4['precision@10']:.0%}", f"{s4['precision@10'] - s4['baseline_precision@10']:+.0%} vs popularity")
+            st.metric("Mean true relevance @10", f"{s4['mean_true_rel@10']:.2f}", f"{s4['mean_true_rel@10'] - s4['baseline_mean_true_rel@10']:+.2f} vs popularity")
+            st.metric("Price-align error", f"{s4['price_alignment_error']:.2f}", f"{s4['price_alignment_error'] - s4['baseline_price_alignment_error']:+.2f}", delta_color="inverse")
+            st.metric("Dropped (stock / margin)", f"{s4['out_of_stock']} / {s4['below_margin_floor']}")
+        nd = pd.DataFrame(s3["ndcg_by_model"]).T
+        nd = nd.reset_index().rename(columns={"index": "ranker"})
+        st.plotly_chart(px.bar(nd, x="ranker", y="ndcg@10_true", text_auto=".2f", title=f"Stage 3 · NDCG@10 vs hidden relevance, this query ({fid}{k})", height=300),
+                        width="stretch")
+        la, lb = st.columns(2)
+        la.markdown("**Popularity baseline top-10**")
+        la.dataframe(pd.DataFrame(e["baseline_top10"])[["rank", "title", "price", "price_to_aov", "true_rel"]].round(2), hide_index=True, width="stretch")
+        lb.markdown("**Personalized top-10**")
+        lb.dataframe(pd.DataFrame(e["personalized_top10"])[["rank", "title", "price", "price_to_aov", "session_similarity", "rank_change", "true_rel"]].round(2),
+                     hide_index=True, width="stretch")
+        st.divider()
+    st.subheader("Overall metrics (all test queries)")
+    ov = pd.DataFrame(fl["overall"]).T[["ndcg@5_true", "ndcg@10_true", "ndcg@20_true", "ndcg@10", "mrr", "catalog_coverage", "popularity_gini", "price_alignment_error"]]
+    st.caption(f"{fl['n_test_queries']:,} held-out test queries.")
+    st.dataframe(ov.round(3), width="stretch")
+    ex = [e for f in fl["flows"] for e in f["examples"]]
+    avg = pd.DataFrame({"model": [m for m in ex[0]["stage3"]["ndcg_by_model"]],
+                        "mean NDCG@10 (these examples)": [np.mean([e["stage3"]["ndcg_by_model"][m]["ndcg@10_true"] for e in ex]) for m in ex[0]["stage3"]["ndcg_by_model"]]})
+    st.plotly_chart(px.bar(avg, x="model", y="mean NDCG@10 (these examples)", text_auto=".2f", height=300, title="Mean NDCG@10 across the 8 flow examples"), width="stretch")
+    lat = pd.DataFrame([{"stage": k, "ms": np.mean([e[k]["latency_ms"] for e in ex])} for k in ("stage1", "stage2", "stage3", "stage4")])
+    st.plotly_chart(px.bar(lat, x="stage", y="ms", text_auto=".1f", height=280, title="Mean per-stage latency across examples (ms)"), width="stretch")

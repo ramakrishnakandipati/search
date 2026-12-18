@@ -75,7 +75,7 @@ def check_ui() -> subprocess.Popen:
     except ImportError:
         check("Playwright installed", False, "pip install playwright && playwright install chromium")
         return proc
-    shots = OUT / "verify"
+    shots = OUT / "screenshots"
     shots.mkdir(exist_ok=True, parents=True)
     with sync_playwright() as pw:
         try:
@@ -87,13 +87,20 @@ def check_ui() -> subprocess.Popen:
         page.goto(f"http://127.0.0.1:{UI_PORT}", wait_until="domcontentloaded")
         page.wait_for_selector('[role="tab"]', timeout=180_000)
         tabs = page.locator('[role="tab"]')
-        check("UI renders 5 tabs", tabs.count() == 5, f"found {tabs.count()}")
+        check("UI renders 6 tabs", tabs.count() == 6, f"found {tabs.count()}")
         for i in range(tabs.count()):
             tabs.nth(i).click()
             page.wait_for_timeout(2500)
             errs = page.locator('[data-testid="stException"]').count()
             check(f"UI tab {i + 1} has no exception", errs == 0, tabs.nth(i).inner_text())
-            page.screenshot(path=str(shots / f"tab{i + 1}.png"), full_page=True)
+            if i == 5:           # End-to-End Flows: one screenshot per flow A-D
+                for fid in "ABCD":
+                    page.locator(f'label:has-text("{fid} · ")').locator("visible=true").first.click()
+                    page.wait_for_timeout(4000)
+                    check(f"UI flow {fid} has no exception", page.locator('[data-testid="stException"]').count() == 0)
+                    page.screenshot(path=str(shots / f"tab6_flow{fid}.png"), full_page=True)
+            else:
+                page.screenshot(path=str(shots / f"tab{i + 1}.png"), full_page=True)
         browser.close()
     return proc
 
@@ -114,7 +121,10 @@ def main() -> int:
             procs.append(check_ui())
     finally:
         for p in procs:                      # only stop what this script started
-            p.terminate()
+            if os.name == "nt":          # kill the whole process tree (streamlit spawns children)
+                subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True)
+            else:
+                p.terminate()
             try:
                 p.wait(10)
             except subprocess.TimeoutExpired:

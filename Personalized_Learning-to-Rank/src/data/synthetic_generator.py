@@ -119,6 +119,20 @@ def generate_users(cfg: dict[str, Any], rng: np.random.Generator) -> pd.DataFram
     return pd.DataFrame(rows)
 
 
+def hidden_logit(cand: np.ndarray, intent: int, aov: float, ps: float, da: float, bl: float, aff: np.ndarray,
+                 fav: np.ndarray, s_sim_c: np.ndarray, cat_id: np.ndarray, brand_id: np.ndarray, price: np.ndarray,
+                 disc: np.ndarray, quality: np.ndarray) -> np.ndarray:
+    """Noise-free hidden relevance logit used by the simulator (also usable as an oracle judge)."""
+    return (-5.2
+            + 3.3 * (cat_id[cand] == intent)
+            + 1.8 * bl * np.isin(brand_id[cand], fav)
+            + 2.0 * aff[cat_id[cand]]
+            - 1.7 * ps * np.abs(np.log(price[cand] / aov))
+            + 2.6 * da * disc[cand]
+            + 1.5 * np.clip(s_sim_c, -2, 3)
+            + 0.45 * quality[cand])
+
+
 def _simulate_logs(cfg: dict[str, Any], items: pd.DataFrame, users: pd.DataFrame, emb: np.ndarray,
                    rng: np.random.Generator) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Simulate sessions/queries and biased impression logs. Returns (queries, impressions)."""
@@ -186,15 +200,8 @@ def _simulate_logs(cfg: dict[str, Any], items: pd.DataFrame, users: pd.DataFrame
         # hidden relevance
         s_sim = (emb[cand] @ sess_vec) / (np.linalg.norm(sess_vec) + 1e-9) if sess_vec is not None else np.zeros(len(cand))
         s_sim_c = (s_sim - 0.55) * 6.0 if sess_vec is not None else np.zeros(len(cand))
-        z = (-5.2
-             + 3.3 * (cat_id[cand] == intent)
-             + 1.8 * u_bl[u] * np.isin(brand_id[cand], u_fav[u])
-             + 2.0 * u_aff[u][cat_id[cand]]
-             - 1.7 * u_ps[u] * np.abs(np.log(price[cand] / u_aov[u]))
-             + 2.6 * u_da[u] * disc[cand]
-             + 1.5 * np.clip(s_sim_c, -2, 3)
-             + 0.45 * quality[cand]
-             + rng.normal(0, 0.3, len(cand)))
+        z = hidden_logit(cand, intent, u_aov[u], u_ps[u], u_da[u], u_bl[u], u_aff[u], u_fav[u], s_sim_c,
+                         cat_id, brand_id, price, disc, quality) + rng.normal(0, 0.3, len(cand))
         rel = _sigmoid(z)
         p_click = exam_prob(position) * rel
         click = rng.random(len(cand)) < p_click

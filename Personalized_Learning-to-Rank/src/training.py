@@ -191,5 +191,7 @@ def run_pipeline(cfg: dict[str, Any], skip_data: bool = False, data_only: bool =
     from .engine import Engine
     eng = Engine(cfg)
     eng.benchmark_latency(met_dir / "latency_benchmarks.json", n=60)
+    from .flows import save_flows
+    save_flows(eng, met_dir / "flows.json")
     log.info(f"Pipeline finished in {time.time() - t_start:.0f}s")
     return out
