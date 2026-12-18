@@ -99,12 +99,12 @@
     "rrf_k": 60,
     "sparse_mode": "bm25",
     "timings": {
-      "bm25_ms": 2.82,
-      "dense_ms": 2491.89,
+      "bm25_ms": 3.05,
+      "dense_ms": 2319.94,
       "rerank_ms": 0.0,
-      "rrf_ms": 0.18,
-      "sparse_ms": 2.82,
-      "total_ms": 2492.92
+      "rrf_ms": 0.17,
+      "sparse_ms": 3.05,
+      "total_ms": 2321.58
     },
     "top_k": 3
   },
@@ -186,13 +186,13 @@
     "rrf_k": 60,
     "sparse_mode": "both",
     "timings": {
-      "bm25_ms": 0.03,
-      "dense_ms": 172.19,
-      "rerank_ms": 3480.82,
-      "rrf_ms": 0.36,
-      "sparse_ms": 348.19,
-      "splade_ms": 348.19,
-      "total_ms": 3831.04
+      "bm25_ms": 0.02,
+      "dense_ms": 40.58,
+      "rerank_ms": 3721.31,
+      "rrf_ms": 0.23,
+      "sparse_ms": 351.47,
+      "splade_ms": 351.47,
+      "total_ms": 4074.04
     },
     "top_k": 3
   },
@@ -440,11 +440,11 @@
       }
     ],
     "timings": {
-      "bm25_ms": 2.41,
-      "dense_ms": 14.84,
-      "rrf_ms": 0.17,
-      "sparse_ms": 2.41,
-      "total_ms": 15.9
+      "bm25_ms": 2.18,
+      "dense_ms": 15.37,
+      "rrf_ms": 0.15,
+      "sparse_ms": 2.18,
+      "total_ms": 16.23
     },
     "top_k": 3
   },
@@ -544,7 +544,7 @@
       }
     ],
     "name": "index_build",
-    "seconds": 0.67,
+    "seconds": 0.6,
     "stages": [
       {
         "metrics": {
@@ -587,7 +587,7 @@
         "metrics": {
           "artifacts": 5,
           "disk_mb": 13.89,
-          "reload_seconds": 0.106,
+          "reload_seconds": 0.1,
           "tombstoned_slots": 0
         },
         "stage": "5 \u00b7 Persistence & reload"
@@ -595,7 +595,7 @@
     ],
     "summary": {
       "documents": 2670,
-      "reload_seconds": 0.106,
+      "reload_seconds": 0.1,
       "total_build_seconds": 5.89
     },
     "title": "B \u00b7 Dual-index build & persistence"
@@ -903,7 +903,7 @@
             "semantic_intent": 96
           }
         },
-        "seconds": 2.06,
+        "seconds": 1.77,
         "stages": [
           {
             "metrics": {
@@ -971,7 +971,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 2.69
+                  "ms": 2.08
                 },
                 "stage": "sparse (BM25)",
                 "top3": [
@@ -983,7 +983,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 17,
-                  "ms": 14.17
+                  "ms": 13.27
                 },
                 "stage": "dense (BGE+FAISS)",
                 "top3": [
@@ -1007,17 +1007,17 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 148.7
+                  "ms": 43.31
                 },
                 "stage": "rerank (cross-encoder)",
                 "top3": [
                   "Vexilon Hydraulic Seal Kit PRT-4092-B [PRT-4092-B]",
                   "Orbit Gearbox Reducer PRT-3092-B [PRT-3092-B]",
-                  "Lumeris Pressure Transducer PRT-4042-B [PRT-4042-B]"
+                  "Vexilon Hydraulic Seal Kit PRT-4092-A [PRT-4092-A]"
                 ]
               }
             ],
-            "total_ms": 165.94,
+            "total_ms": 58.01,
             "trace": "Sparse #1 \u2192 Dense #17 \u2192 RRF #1 \u2192 Rerank #1"
           },
           {
@@ -1041,7 +1041,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 0.62
+                  "ms": 0.82
                 },
                 "stage": "sparse (BM25)",
                 "top3": [
@@ -1051,7 +1051,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 12.29
+                  "ms": 13.75
                 },
                 "stage": "dense (BGE+FAISS)",
                 "top3": [
@@ -1063,7 +1063,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 0.09
+                  "ms": 0.1
                 },
                 "stage": "RRF fusion",
                 "top3": [
@@ -1075,7 +1075,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 146.97
+                  "ms": 43.8
                 },
                 "stage": "rerank (cross-encoder)",
                 "top3": [
@@ -1085,7 +1085,7 @@
                 ]
               }
             ],
-            "total_ms": 162.01,
+            "total_ms": 59.14,
             "trace": "Sparse #1 \u2192 Dense #1 \u2192 RRF #1 \u2192 Rerank #1"
           },
           {
@@ -1110,7 +1110,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": null,
-                  "ms": 0.01
+                  "ms": 0.02
                 },
                 "stage": "sparse (BM25)",
                 "top3": []
@@ -1118,7 +1118,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 11.11
+                  "ms": 10.62
                 },
                 "stage": "dense (BGE+FAISS)",
                 "top3": [
@@ -1142,7 +1142,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 144.62
+                  "ms": 38.2
                 },
                 "stage": "rerank (cross-encoder)",
                 "top3": [
@@ -1152,7 +1152,7 @@
                 ]
               }
             ],
-            "total_ms": 158.23,
+            "total_ms": 50.04,
             "trace": "Sparse \u2014 \u2192 Dense #1 \u2192 RRF #1 \u2192 Rerank #1"
           },
           {
@@ -1177,7 +1177,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 2.8
+                  "ms": 1.85
                 },
                 "stage": "sparse (BM25)",
                 "top3": [
@@ -1189,7 +1189,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 14.52
+                  "ms": 12.29
                 },
                 "stage": "dense (BGE+FAISS)",
                 "top3": [
@@ -1201,7 +1201,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 0.17
+                  "ms": 0.14
                 },
                 "stage": "RRF fusion",
                 "top3": [
@@ -1213,7 +1213,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 133.89
+                  "ms": 30.16
                 },
                 "stage": "rerank (cross-encoder)",
                 "top3": [
@@ -1223,7 +1223,7 @@
                 ]
               }
             ],
-            "total_ms": 151.24,
+            "total_ms": 43.64,
             "trace": "Sparse #1 \u2192 Dense #1 \u2192 RRF #1 \u2192 Rerank #1"
           },
           {
@@ -1248,7 +1248,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 1.69
+                  "ms": 1.54
                 },
                 "stage": "sparse (BM25)",
                 "top3": [
@@ -1260,7 +1260,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 14.28
+                  "ms": 12.21
                 },
                 "stage": "dense (BGE+FAISS)",
                 "top3": [
@@ -1272,7 +1272,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 0.15
+                  "ms": 0.14
                 },
                 "stage": "RRF fusion",
                 "top3": [
@@ -1284,7 +1284,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 147.47
+                  "ms": 43.82
                 },
                 "stage": "rerank (cross-encoder)",
                 "top3": [
@@ -1294,7 +1294,7 @@
                 ]
               }
             ],
-            "total_ms": 164.69,
+            "total_ms": 57.27,
             "trace": "Sparse #1 \u2192 Dense #1 \u2192 RRF #1 \u2192 Rerank #1"
           },
           {
@@ -1319,7 +1319,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 1.86
+                  "ms": 1.42
                 },
                 "stage": "sparse (BM25)",
                 "top3": [
@@ -1331,7 +1331,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 12.87
+                  "ms": 11.46
                 },
                 "stage": "dense (BGE+FAISS)",
                 "top3": [
@@ -1343,7 +1343,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 0.18
+                  "ms": 0.14
                 },
                 "stage": "RRF fusion",
                 "top3": [
@@ -1355,7 +1355,7 @@
               {
                 "metrics": {
                   "ground_truth_rank": 1,
-                  "ms": 144.8
+                  "ms": 34.26
                 },
                 "stage": "rerank (cross-encoder)",
                 "top3": [
@@ -1365,41 +1365,41 @@
                 ]
               }
             ],
-            "total_ms": 160.61,
+            "total_ms": 46.92,
             "trace": "Sparse #1 \u2192 Dense #1 \u2192 RRF #1 \u2192 Rerank #1"
           }
         ],
         "latency": {
           "dense_ms": {
-            "mean": 14.14,
-            "p50": 13.73,
-            "p95": 18.99
+            "mean": 12.91,
+            "p50": 12.62,
+            "p95": 15.77
           },
           "rerank_ms": {
-            "mean": 145.65,
-            "p50": 146.58,
-            "p95": 165.07
+            "mean": 37.09,
+            "p50": 39.88,
+            "p95": 43.51
           },
           "rrf_ms": {
             "mean": 0.14,
-            "p50": 0.15,
-            "p95": 0.19
+            "p50": 0.14,
+            "p95": 0.2
           },
           "sparse_ms": {
-            "mean": 1.89,
-            "p50": 1.92,
-            "p95": 3.37
+            "mean": 1.55,
+            "p50": 1.57,
+            "p95": 2.95
           },
           "total_ms": {
-            "mean": 162.96,
-            "p50": 162.73,
-            "p95": 184.02
+            "mean": 51.28,
+            "p50": 53.63,
+            "p95": 58.01
           }
         },
         "name": "hybrid_search",
         "reranker_used": true,
         "sample_queries": 36,
-        "seconds": 6.98,
+        "seconds": 2.89,
         "stage_quality": {
           "RRF fusion": {
             "top1": 0.917,
@@ -1421,21 +1421,21 @@
         "stages": [
           {
             "metrics": {
-              "dense": 14.14,
-              "rerank": 145.65,
+              "dense": 12.91,
+              "rerank": 37.09,
               "rrf": 0.14,
-              "sparse": 1.89,
-              "total": 162.96
+              "sparse": 1.55,
+              "total": 51.28
             },
             "stage": "Per-stage latency \u00b7 mean ms"
           },
           {
             "metrics": {
-              "dense": 18.99,
-              "rerank": 165.07,
-              "rrf": 0.19,
-              "sparse": 3.37,
-              "total": 184.02
+              "dense": 15.77,
+              "rerank": 43.51,
+              "rrf": 0.2,
+              "sparse": 2.95,
+              "total": 58.01
             },
             "stage": "Per-stage latency \u00b7 p95 ms"
           },
@@ -1459,8 +1459,8 @@
           }
         ],
         "summary": {
-          "mean_total_ms": 162.96,
-          "p95_total_ms": 184.02,
+          "mean_total_ms": 51.28,
+          "p95_total_ms": 58.01,
           "sample_queries": 36
         },
         "title": "C \u00b7 Hybrid search & ablation"
@@ -1590,7 +1590,7 @@
             "metrics": {
               "artifacts": 5,
               "disk_mb": 13.89,
-              "reload_seconds": 0.106,
+              "reload_seconds": 0.1,
               "tombstoned_slots": 0
             },
             "stage": "5 \u00b7 Persistence & reload"
@@ -1598,7 +1598,7 @@
         ],
         "summary": {
           "documents": 2670,
-          "reload_seconds": 0.106,
+          "reload_seconds": 0.1,
           "total_build_seconds": 5.89
         },
         "title": "B \u00b7 Dual-index build & persistence"
@@ -1624,8 +1624,8 @@
               "flw4410z"
             ],
             "query_ms_after": [
-              15.38,
-              12.45
+              14.63,
+              11.59
             ],
             "rank1_hits": 2,
             "rank_after": [
@@ -1638,12 +1638,12 @@
             ],
             "replaced": 0,
             "stage_ms": {
-              "bm25_ms": 24.42,
-              "dense_ms": 14.14,
+              "bm25_ms": 23.85,
+              "dense_ms": 13.64,
               "persist_ms": 0.0,
-              "splade_ms": 8.7
+              "splade_ms": 9.75
             },
-            "upsert_ms": 47.3
+            "upsert_ms": 47.2
           },
           {
             "catalog_after": 2672,
@@ -1663,8 +1663,8 @@
               "keep my soup warm on an ice expedition"
             ],
             "query_ms_after": [
-              19.72,
-              23.79
+              15.58,
+              15.44
             ],
             "rank1_hits": 2,
             "rank_after": [
@@ -1677,12 +1677,12 @@
             ],
             "replaced": 0,
             "stage_ms": {
-              "bm25_ms": 25.4,
-              "dense_ms": 13.93,
+              "bm25_ms": 23.99,
+              "dense_ms": 10.3,
               "persist_ms": 0.0,
-              "splade_ms": 8.16
+              "splade_ms": 7.81
             },
-            "upsert_ms": 47.5
+            "upsert_ms": 42.1
           },
           {
             "catalog_after": 2672,
@@ -1702,8 +1702,8 @@
               "FLW-4411-Z"
             ],
             "query_ms_after": [
-              16.33,
-              16.66
+              14.1,
+              14.48
             ],
             "rank1_hits": 2,
             "rank_after": [
@@ -1716,17 +1716,17 @@
             ],
             "replaced": 1,
             "stage_ms": {
-              "bm25_ms": 27.24,
-              "dense_ms": 10.84,
+              "bm25_ms": 23.14,
+              "dense_ms": 9.98,
               "persist_ms": 0.0,
-              "splade_ms": 12.38
+              "splade_ms": 8.29
             },
             "stale_hits": 0,
-            "upsert_ms": 50.5
+            "upsert_ms": 41.4
           }
         ],
         "name": "live_ingestion",
-        "seconds": 0.55,
+        "seconds": 0.49,
         "stages": [
           {
             "metrics": {
@@ -1737,17 +1737,17 @@
           },
           {
             "metrics": {
-              "mean_bm25_ms": 25.7,
-              "mean_dense_ms": 13.0,
-              "mean_splade_ms": 9.7,
-              "mean_upsert_ms": 48.4
+              "mean_bm25_ms": 23.7,
+              "mean_dense_ms": 11.3,
+              "mean_splade_ms": 8.6,
+              "mean_upsert_ms": 43.6
             },
             "stage": "2 \u00b7 Update BM25 / SPLADE / dense in place"
           },
           {
             "metrics": {
               "found_at_rank_1": "6/6",
-              "mean_query_ms": 17.4,
+              "mean_query_ms": 14.3,
               "scenarios_passed": "3/3"
             },
             "stage": "3 \u00b7 Query immediately"
@@ -1763,13 +1763,13 @@
         ],
         "summary": {
           "all_passed": true,
-          "mean_query_ms": 17.4,
-          "mean_upsert_ms": 48.4
+          "mean_query_ms": 14.3,
+          "mean_upsert_ms": 43.6
         },
         "title": "E \u00b7 Live ingestion & query"
       }
     },
-    "generated_at": "2026-12-18T10:58:00",
+    "generated_at": "2026-12-18T11:07:26",
     "overall": {
       "all_checks_passed": true,
       "benchmark_queries": 400,
@@ -1818,7 +1818,7 @@
         "faiss_gpu": false,
         "precision": "FP16",
         "vram_allocated_mb": 1931.3,
-        "vram_reserved_mb": 3516.0
+        "vram_reserved_mb": 3514.0
       },
       "hybrid_vs_branches": {
         "beats_weaker_branch": 44,
@@ -1826,15 +1826,15 @@
         "queries_mined": 120,
         "worse_than_better_branch": 7
       },
-      "ingest_ms": 48.4,
+      "ingest_ms": 43.6,
       "latency_ms": {
-        "dense_ms": 14.14,
-        "rerank_ms": 145.65,
+        "dense_ms": 12.91,
+        "rerank_ms": 37.09,
         "rrf_ms": 0.14,
-        "sparse_ms": 1.89,
-        "total_ms": 162.96
+        "sparse_ms": 1.55,
+        "total_ms": 51.28
       },
-      "p95_total_ms": 184.02,
+      "p95_total_ms": 58.01,
       "quality": {
         "BGE dense": {
           "mrr@10": 0.722,
@@ -1867,9 +1867,9 @@
           "recall@20": 0.9523
         }
       },
-      "query_after_ingest_ms": 17.4,
-      "reload_seconds": 0.106
+      "query_after_ingest_ms": 14.3,
+      "reload_seconds": 0.1
     },
-    "total_seconds": 10.2
+    "total_seconds": 5.8
   }
 }

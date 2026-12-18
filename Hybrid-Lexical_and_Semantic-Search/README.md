@@ -142,9 +142,10 @@ Screenshots of every tab are in [`outputs/screenshots/`](outputs/screenshots) (r
 Full-page capture of the end-to-end tab: [`06_end_to_end_flow_full.png`](outputs/screenshots/06_end_to_end_flow_full.png). Real API responses used for the
 screenshots are in [`sample_api_responses.json`](outputs/screenshots/sample_api_responses.json).
 
+<!-- FLOWS:START -->
 ## End-to-end flows
 
-Five flows cover the platform from raw data to live ingestion. Each one reports **metrics at every stage** and includes **worked examples** (at least two each); an overall scorecard ties them together. They are computed by `src/flows.py`, shown in the Streamlit tab **6 · End-to-End Flow**, exposed over HTTP (`GET /api/v1/flows/<name>`, `POST /api/v1/flows/all`) and saved to `outputs/metrics/flows_report.json` by `scripts/run_e2e.py`. Numbers below are from that report (RTX 3090, FP16, faiss-cpu flat, 2,670 products).
+Five flows cover the platform from raw data to live ingestion. Each one reports **metrics at every stage** and includes **worked examples** (at least two each); an overall scorecard ties them together. They are computed by `src/flows.py`, shown in the Streamlit tab **6 · End-to-End Flow**, exposed over HTTP (`GET /api/v1/flows/<name>`, `POST /api/v1/flows/all`) and saved to `outputs/metrics/flows_report.json` (by `scripts/run_e2e.py` and `scripts/capture_screenshots.py`). Numbers below are from that report (RTX 3090, FP16, faiss-cpu flat, 2,670 products).
 
 ```mermaid
 flowchart LR
@@ -159,20 +160,20 @@ flowchart LR
 
 ### Overall metrics
 
-| Catalog | Benchmark | Index build | Reload | Mean query | p95 query | Upsert | Query right after upsert |
+| Catalog | Benchmark | Index build | Reload | Mean query (with rerank) | p95 query | Upsert | Query right after upsert |
 |---|---|---|---|---|---|---|---|
-| 2,670 products | 400 queries | 5.89 s | 0.096 s | 208.21 ms (incl. rerank) | 230.8 ms | 85.4 ms | 32.6 ms |
+| 2,670 products | 400 queries | 5.89 s | 0.1 s | 51.28 ms | 58.01 ms | 43.6 ms | 14.3 ms |
 
-Mean latency per stage (ms): sparse 3.39 · dense 31.15 · RRF 0.23 · rerank 171.23 · total 208.21. Without the reranker a hybrid query is roughly 35–45 ms.
+Mean latency per stage (ms): sparse 1.55 · dense 12.91 · RRF 0.14 · rerank 37.09 · total 51.28. Without the reranker a hybrid query takes about 14.2 ms; the reranker scores the top-30 fused candidates.
 
 | Method (overall, 400 queries) | NDCG@10 | Recall@20 | MRR@10 |
 |---|---:|---:|---:|
-| BM25 | 0.878 | 0.895 | 0.873 |
-| SPLADE | 0.894 | 0.952 | 0.881 |
 | BGE dense | 0.737 | 0.838 | 0.722 |
+| BM25 | 0.878 | 0.895 | 0.873 |
+| Hybrid + Reranker | 0.972 | 0.979 | 0.975 |
 | Hybrid RRF (BM25) | 0.934 | 0.960 | 0.932 |
 | Hybrid RRF (SPLADE) | 0.867 | 0.968 | 0.843 |
-| Hybrid + Reranker | 0.972 | 0.979 | 0.975 |
+| SPLADE | 0.894 | 0.952 | 0.881 |
 
 Per-query fusion check on 120 sampled queries: hybrid matches the better of BM25/dense on 113, beats the weaker branch on 44, and is worse than the better branch on 7.
 
@@ -184,9 +185,9 @@ Checks: ✅ indexes reload in < 2 s · ✅ exact-SKU examples rank the part #1 a
 
 | Stage | Metrics |
 |---|---|
-| 1 · Catalog synthesis | products **2670**; industrial parts **1950**; consumer products **720**; unique skus **2670**; distinct sku formats **8**; brands **18**; rare brand share pct **51.9**; avg description words **25.5** |
-| 2 · SKU hard negatives | sibling groups **650**; avg revisions per group **3.0**; oem cross ref codes **3900**; top sku formats **AAA-AA9999 ×705, AAA-9999-A ×327, AA999-AAA9 ×327, 99A-9999/A ×324** |
-| 3 · Benchmark labelling | queries **400**; exact sku queries **194**; rare brand queries **110**; semantic intent queries **96**; avg relevant exact sku **1.000**; avg relevant rare brand **1.89**; avg relevant semantic intent **15.0**; exact sku variants **exact ×60, oem_xref ×40, stripped_lower ×26, spaced ×23, stripped ×23, lower ×22** |
+| 1 · Catalog synthesis | avg description words **25.5**; brands **18**; consumer products **720**; distinct sku formats **8**; industrial parts **1950**; products **2670**; rare brand share pct **51.9**; unique skus **2670** |
+| 2 · SKU hard negatives | avg revisions per group **3.0**; oem cross ref codes **3900**; sibling groups **650**; top sku formats **AAA-AA9999 ×705, AAA-9999-A ×327, AA999-AAA9 ×327, 99A-9999/A ×324** |
+| 3 · Benchmark labelling | avg relevant exact sku **1.000**; avg relevant rare brand **1.89**; avg relevant semantic intent **15.0**; exact sku queries **194**; exact sku variants **exact ×60, oem_xref ×40, stripped_lower ×26, spaced ×23, stripped ×23, lower ×22**; queries **400**; rare brand queries **110**; semantic intent queries **96** |
 
 **Examples**
 
@@ -205,11 +206,11 @@ Checks: ✅ indexes reload in < 2 s · ✅ exact-SKU examples rank the part #1 a
 
 | Stage | Metrics |
 |---|---|
-| 1 · SKU-aware tokenization | documents **2670**; avg tokens per doc **46.0**; code like tokens **9204** |
-| 2 · BM25 index | vocabulary **12463**; build seconds **0.150**; title to doc recall@1 **1.000** |
-| 3 · SPLADE index (GPU) | docs **2670**; vocab dim **30522**; avg nonzero terms per doc **136.8**; sparsity pct **99.55**; build seconds **2.54** |
-| 4 · BGE + FAISS index (GPU) | vectors **2670**; dim **1024**; backend **faiss-cpu/flat**; precision **FP16**; build seconds **3.2**; title to doc recall@1 **0.875** |
-| 5 · Persistence & reload | artifacts **5**; disk mb **13.89**; reload seconds **0.096**; tombstoned slots **0** |
+| 1 · SKU-aware tokenization | avg tokens per doc **46.0**; code like tokens **9204**; documents **2670** |
+| 2 · BM25 index | build seconds **0.150**; title to doc recall@1 **1.000**; vocabulary **12463** |
+| 3 · SPLADE index (GPU) | avg nonzero terms per doc **136.8**; build seconds **2.54**; docs **2670**; sparsity pct **99.55**; vocab dim **30522** |
+| 4 · BGE + FAISS index (GPU) | backend **faiss-cpu/flat**; build seconds **3.2**; dim **1024**; precision **FP16**; title to doc recall@1 **0.875**; vectors **2670** |
+| 5 · Persistence & reload | artifacts **5**; disk mb **13.89**; reload seconds **0.100**; tombstoned slots **0** |
 
 **Examples**
 
@@ -224,23 +225,23 @@ Checks: ✅ indexes reload in < 2 s · ✅ exact-SKU examples rank the part #1 a
 
 | Stage | Metrics |
 |---|---|
-| Per-stage latency · mean ms | sparse **3.39**; dense **31.15**; rrf **0.230**; rerank **171.23**; total **208.21** |
-| Per-stage latency · p95 ms | sparse **6.14**; dense **39.48**; rrf **0.310**; rerank **191.22**; total **230.8** |
-| Ground truth ranked #1, by stage | sparse (BM25) **0.833**; dense (BGE) **0.833**; RRF fusion **0.917**; rerank **0.944** |
-| Ground truth in top-10, by stage | sparse (BM25) **0.833**; dense (BGE) **0.889**; RRF fusion **0.944**; rerank **1.000** |
+| Per-stage latency · mean ms | dense **12.91**; rerank **37.09**; rrf **0.140**; sparse **1.55**; total **51.28** |
+| Per-stage latency · p95 ms | dense **15.77**; rerank **43.51**; rrf **0.200**; sparse **2.95**; total **58.01** |
+| Ground truth ranked #1, by stage | RRF fusion **0.917**; dense (BGE) **0.833**; rerank **0.944**; sparse (BM25) **0.833** |
+| Ground truth in top-10, by stage | RRF fusion **0.944**; dense (BGE) **0.889**; rerank **1.000**; sparse (BM25) **0.833** |
 
-Stage latency and “ground truth ranked #1/top-10” are measured over 36 stratified labelled queries. **Examples** (rank of the labelled relevant document after each stage):
+Stage latency and “ground truth ranked #1/top-10” are measured over 36 stratified labelled queries with the production-shaped path (top-30 candidates reranked). **Examples** (rank of the labelled relevant document after each stage):
 
 | Query | Slice | Route | Rank trace | Total ms |
 |---|---|---|---|---:|
-| `PRT-4092-B` | Exact SKU | sku | Sparse #1 → Dense #17 → RRF #1 → Rerank #1 | 241.62 |
-| `XJ900REV2` | Exact SKU | sku | Sparse #1 → Dense #1 → RRF #1 → Rerank #1 | 225.46 |
-| `footwear for muddy trails` | Semantic Intent | natural | Sparse — → Dense #1 → RRF #1 → Rerank #1 | 205.87 |
-| `make river water safe to drink` | Semantic Intent | natural | Sparse #1 → Dense #1 → RRF #1 → Rerank #1 | 213.33 |
-| `Vexilon solenoid valve` | Rare Brand | natural | Sparse #1 → Dense #1 → RRF #1 → Rerank #1 | 236.59 |
-| `Krova robot vacuum` | Rare Brand | natural | Sparse #1 → Dense #1 → RRF #1 → Rerank #1 | 216.8 |
+| `PRT-4092-B` | Exact SKU | sku | Sparse #1 → Dense #17 → RRF #1 → Rerank #1 | 58.01 |
+| `XJ900REV2` | Exact SKU | sku | Sparse #1 → Dense #1 → RRF #1 → Rerank #1 | 59.14 |
+| `footwear for muddy trails` | Semantic Intent | natural | Sparse — → Dense #1 → RRF #1 → Rerank #1 | 50.04 |
+| `make river water safe to drink` | Semantic Intent | natural | Sparse #1 → Dense #1 → RRF #1 → Rerank #1 | 43.64 |
+| `Vexilon solenoid valve` | Rare Brand | natural | Sparse #1 → Dense #1 → RRF #1 → Rerank #1 | 57.27 |
+| `Krova robot vacuum` | Rare Brand | natural | Sparse #1 → Dense #1 → RRF #1 → Rerank #1 | 46.92 |
 
-The first example is the case fusion exists for: dense search puts the exact part number at #17 (similar sibling parts crowd it out), BM25 has it at #1, and the router's 2.0/0.5 weights keep it at #1 after fusion. In “footwear for muddy trails” BM25 finds nothing (zero-hit guard → no sparse contribution) and the dense branch carries the result. The reranker adds ~170 ms for 30 candidates.
+The first example is the case fusion exists for: dense search puts the exact part number at #17 (similar sibling parts crowd it out), BM25 has it at #1, and the router's 2.0/0.5 weights keep it at #1 after fusion. In “footwear for muddy trails” BM25 finds nothing (zero-hit guard → no sparse contribution) and the dense branch carries the result. The reranker adds about 37 ms for 30 candidates.
 
 ### D · Offline IR evaluation
 
@@ -248,9 +249,9 @@ The first example is the case fusion exists for: dense search puts the exact par
 
 | Stage | Metrics |
 |---|---|
-| 1 · Benchmark (eval_report.json) | queries **400**; exact sku **194**; rare brand **110**; semantic intent **96**; catalog size **2670**; eval seconds **38.8** |
-| 2 · Quality ladder (overall NDCG@10) | BM25 **0.878**; SPLADE **0.894**; BGE dense **0.737**; Hybrid RRF (BM25) **0.934**; Hybrid RRF (SPLADE) **0.867**; Hybrid + Reranker **0.972** |
-| 3 · Hybrid vs each branch (per-query, mined sample) | queries mined **120**; matches better branch **113**; beats weaker branch **44**; worse than better branch **7** |
+| 1 · Benchmark (eval_report.json) | catalog size **2670**; eval seconds **38.8**; exact sku **194**; queries **400**; rare brand **110**; semantic intent **96** |
+| 2 · Quality ladder (overall NDCG@10) | BGE dense **0.737**; BM25 **0.878**; Hybrid + Reranker **0.972**; Hybrid RRF (BM25) **0.934**; Hybrid RRF (SPLADE) **0.867**; SPLADE **0.894** |
+| 3 · Hybrid vs each branch (per-query, mined sample) | beats weaker branch **44**; matches better branch **113**; queries mined **120**; worse than better branch **7** |
 
 **Mined examples** (rank of the first relevant document):
 
@@ -262,7 +263,7 @@ The first example is the case fusion exists for: dense search puts the exact par
 | hybrid worse than the better branch | Semantic Intent | `light for reading at night without tiring eyes` | — | 1 | 27 |
 | hybrid worse than the better branch | Semantic Intent | `battery pack to recharge my phone on the road` | — | 1 | 16 |
 
-The two “worse” cases are honest regressions: for paraphrase queries BM25 has no useful match, so its noisy ranking drags the fused rank from #1 (dense) to #16–27. This per-query mining runs without the reranker, so it does not show whether stage 2 recovers them. The full per-slice tables are in [Measured results](#measured-results).
+The “worse” cases are honest regressions: for paraphrase queries BM25 has no useful match, so its noisy ranking drags the fused rank down from #1 (dense). This per-query mining runs without the reranker, so it does not show whether stage 2 recovers them. The full per-slice tables are in [Measured results](#measured-results).
 
 ### E · Live ingestion & query
 
@@ -271,25 +272,27 @@ The two “worse” cases are honest regressions: for paraphrase queries BM25 ha
 | Stage | Metrics |
 |---|---|
 | 1 · Validate & normalise | documents ingested **3**; replaced **1** |
-| 2 · Update BM25 / SPLADE / dense in place | mean upsert ms **85.4**; mean bm25 ms **39.2**; mean splade ms **17.8**; mean dense ms **28.4** |
-| 3 · Query immediately | mean query ms **32.6**; found at rank 1 **6/6**; scenarios passed **3/3** |
-| 4 · Roll back to snapshot | catalog before **2670**; catalog after rollback **2670**; tombstones after rollback **0** |
+| 2 · Update BM25 / SPLADE / dense in place | mean bm25 ms **23.7**; mean dense ms **11.3**; mean splade ms **8.6**; mean upsert ms **43.6** |
+| 3 · Query immediately | found at rank 1 **6/6**; mean query ms **14.3**; scenarios passed **3/3** |
+| 4 · Roll back to snapshot | catalog after rollback **2670**; catalog before **2670**; tombstones after rollback **0** |
 
 The flow runs on a snapshot of the index and rolls it back afterwards, so running it never changes your catalog. **Examples:**
 
 | Scenario | Queries | Rank before → after | Upsert (bm25 / splade / dense) | Passed |
 |---|---|---|---|---|
-| New part number: Krova Pressure Relief Valve FLW-4410-Z | `FLW-4410-Z`; `flw4410z` | — → 1; — → 1 | 81.4 ms (38.25 / 16.54 / 26.62) | ✅ |
-| New product, semantic query: Tavrix Glacier Soup Flask | `flask for hot soup on a glacier`; `keep my soup warm on an ice expedition` | — → 1; — → 1 | 86.9 ms (39.17 / 18.78 / 28.93) | ✅ |
-| Revise an existing doc (replace): Krova Pressure Relief Valve FLW-4411-Z | `FLW-4410-Z`; `FLW-4411-Z` | 1 → 1; 1 → 1 | 88.0 ms (40.19 / 18.0 / 29.79) | ✅ |
+| New part number: Krova Pressure Relief Valve FLW-4410-Z | `FLW-4410-Z`; `flw4410z` | — → 1; — → 1 | 47.2 ms (23.85 / 9.75 / 13.64) | ✅ |
+| New product, semantic query: Tavrix Glacier Soup Flask | `flask for hot soup on a glacier`; `keep my soup warm on an ice expedition` | — → 1; — → 1 | 42.1 ms (23.99 / 7.81 / 10.3) | ✅ |
+| Revise an existing doc (replace): Krova Pressure Relief Valve FLW-4411-Z | `FLW-4410-Z`; `FLW-4411-Z` | 1 → 1; 1 → 1 | 41.4 ms (23.14 / 8.29 / 9.98) | ✅ |
 
 (In the third scenario the doc_id already exists, so “before” is its old rank; the stale revision is tombstoned and never returned.)
+
+<!-- FLOWS:END -->
 
 ## Measured results
 
 Run on an RTX 3090 (FP16, torch 2.15 + CUDA 13.2), faiss-cpu FlatIP, 2,670 products, 400 queries
 (194 exact SKU, 110 rare brand, 96 semantic intent), candidate pool 100, rerank top-30. Hybrid rows use the BM25 branch
-with the auto router. Persisted indexes reload in ~0.1–0.3 s; a typical hybrid query takes ~25–40 ms (warm, no reranker).
+with the auto router. Persisted indexes reload in ~0.1–0.3 s; a warm hybrid query takes ~15–20 ms without the reranker and ~50–55 ms with it (top-30 reranked).
 
 **NDCG@10**
 
@@ -358,3 +361,9 @@ size halved), missing GPU (CPU/FP32), missing `faiss-gpu` (CPU index), reranker 
 - Upserts over HNSW append to the graph; tombstoned (replaced) documents are filtered at query time and only
   physically dropped by a rebuild.
 - `/api/v1/index/build` runs synchronously and holds the pipeline lock.
+
+## Presentation
+
+An 85-slide deck (PPTX + PDF) covering the end-to-end flow, all models compared with metrics at every stage,
+overall / flow / stage scorecards, a Streamlit screenshot story, an appendix and a glossary lives in
+[`presentation/`](presentation/README.md).

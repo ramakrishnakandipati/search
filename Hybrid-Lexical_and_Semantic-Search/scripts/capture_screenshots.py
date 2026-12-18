@@ -81,7 +81,9 @@ def main() -> int:
         samples["compare"] = requests.post(f"{API}/api/v1/search/compare", json={"query": "Krova ultralight stove", "top_k": 3}).json()
         samples["health_gpu"] = requests.get(f"{API}/health/gpu").json()
         samples["flows_index_build"] = requests.get(f"{API}/api/v1/flows/index_build").json()
+        # run the flows BEFORE the browser starts (idle machine -> clean latencies) and save them; the UI shows this report
         samples["flows_all"] = requests.post(f"{API}/api/v1/flows/all").json()
+        (ROOT / "outputs" / "metrics" / "flows_report.json").write_text(json.dumps(samples["flows_all"], indent=2), encoding="utf-8")
         (OUT / "sample_api_responses.json").write_text(json.dumps(samples, indent=2), encoding="utf-8")
         print("  saved sample_api_responses.json")
 
@@ -126,8 +128,7 @@ def main() -> int:
             # ---------------- End-to-end flow tab (tall viewport so every section is rendered)
             page.set_viewport_size({"width": 1600, "height": 9800})
             open_tab(page, "6 ·")
-            page.locator('button:has-text("Run all five flows")').first.click()
-            page.wait_for_selector(".st-key-flow_overall", timeout=300000)
+            page.wait_for_selector(".st-key-flow_overall", timeout=120000)  # loaded from flows_report.json
             page.wait_for_selector(".st-key-flow_live_ingestion", timeout=60000)
             settle(page, 3)
             shot(page, "06_end_to_end_flow_full.png")

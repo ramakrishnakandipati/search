@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any, Callable, Sequence
 
 from .evaluator import METHOD_LABELS, SLICE_LABELS, Evaluator, load_queries
+from .fusion import rrf_fuse
 from .gpu_utils import gpu_info
 from .tokenizer import is_sku_like, tokenize
 
@@ -238,11 +239,24 @@ def flow_index_build(pipe) -> dict[str, Any]:
 
 
 # ----------------------------------------------------------------------------- Flow C
-def _ground_truth_ranks(hits: list[dict[str, Any]], rel: dict[str, int]) -> dict[str, int | None]:
-    def best(key: str) -> int | None:
-        v = [h[key] for h in hits if rel.get(h["doc_id"], 0) > 0 and h.get(key)]
-        return min(v) if v else None
-    return {"sparse": best("sparse_rank"), "dense": best("dense_rank"), "rrf": best("rrf_rank"), "final": best("rank")}
+def _trace_query(pipe, q: dict[str, Any], mode: str, use_reranker: bool) -> dict[str, Any]:
+    """Run one labelled query through every stage and record the rank of its relevant doc after each.
+
+    Sparse/dense/RRF ranks come from the raw branch lists (candidate pool), so they are not capped by top-k.
+    Latency and the post-rerank rank come from a production-shaped search (top-30 reranked), so the numbers
+    match what the API does by default.
+    """
+    rel, cfg = q["relevant"], pipe.settings.rrf
+    raw = pipe.retrieve(q["query"], cfg.candidate_pool, mode)
+    ids = lambda hits: [pipe.docs[i]["doc_id"] for i, _ in hits]  # noqa: E731
+    sparse = pipe.sparse_branch(raw, mode, cfg.k)
+    route = pipe.router.route(q["query"])
+    fused = rrf_fuse(sparse, raw["dense"], k=cfg.k, sparse_weight=route.sparse_weight, dense_weight=route.dense_weight)
+    ranks = {"sparse": _best_rank(ids(sparse), rel), "dense": _best_rank(ids(raw["dense"]), rel),
+             "rrf": _best_rank(ids([(h["index"], 0) for h in fused]), rel)}
+    res = pipe.search(q["query"], top_k=cfg.rerank_top_n, sparse_mode=mode, use_reranker=use_reranker)
+    ranks["final"] = _best_rank([h["doc_id"] for h in res["hits"]], rel) if res.get("reranked") else ranks["rrf"]
+    return {"ranks": ranks, "res": res}
 
 
 def _pick_search_examples(qs: Sequence[dict[str, Any]], docs_by_id: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
@@ -270,12 +284,12 @@ def flow_hybrid_search(pipe, queries: Sequence[dict[str, Any]] | None = None, us
     for q in _pick_search_examples(qs, docs_by_id):
         rel = q["relevant"]
         cmp = pipe.compare(q["query"], top_k=3, sparse_mode=sparse_mode)
-        full = pipe.search(q["query"], top_k=100, sparse_mode=sparse_mode, use_reranker=use_reranker)
-        gt = _ground_truth_ranks(full["hits"], rel)
+        tr = _trace_query(pipe, q, sparse_mode, use_reranker)
+        full, gt = tr["res"], tr["ranks"]
         reranked = bool(full.get("reranked"))
         tm = full["timings"]
         short = lambda hs: [f"{h['title']} [{h['sku']}]" for h in hs[:3]]  # noqa: E731
-        rr_top = short(full["hits"]) if reranked else None
+        rr_top = short(full["hits"]) if reranked else None  # post-rerank order of the top-30 candidates
         stages = [
             {"stage": "route", "metrics": {**{k: full["routing"][k] for k in ("route", "sparse_weight", "dense_weight")},
                                             "detected_codes": ", ".join(full["routing"]["detected_codes"]) or "-"}},
@@ -295,11 +309,10 @@ def flow_hybrid_search(pipe, queries: Sequence[dict[str, Any]] | None = None, us
     sample = _stratified(qs, sample_per_slice)
     lat_rows, tops = [], {"sparse": [], "dense": [], "rrf": [], "final": []}
     for q in sample:
-        res = pipe.search(q["query"], top_k=100, sparse_mode=sparse_mode, use_reranker=use_reranker)
-        lat_rows.append(res["timings"])
-        gt = _ground_truth_ranks(res["hits"], q["relevant"])
+        tr = _trace_query(pipe, q, sparse_mode, use_reranker)
+        lat_rows.append(tr["res"]["timings"])
         for k in tops:
-            tops[k].append(gt[k])
+            tops[k].append(tr["ranks"][k])
     lat = _lat_stats(lat_rows)
 
     def rate(k: str, n: int) -> float:

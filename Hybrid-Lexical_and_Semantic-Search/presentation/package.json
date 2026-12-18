@@ -1,0 +1,10 @@
+{
+  "name": "hybrid-search-deck",
+  "private": true,
+  "description": "Builds Hybrid_Search_Platform_Deck.pptx",
+  "scripts": { "build": "node build_deck.js" },
+  "dependencies": {
+    "pptxgenjs": "^4.0.1",
+    "sharp": "^0.35.6"
+  }
+}
