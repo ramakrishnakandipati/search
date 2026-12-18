@@ -1,0 +1,2816 @@
+{
+  "flows": [
+    {
+      "id": "A",
+      "title": "Budget hunter: price-fit personalization",
+      "segment": "budget_hunter",
+      "drifted": false,
+      "story": "Popular items are often expensive for a low-AOV shopper. The funnel should keep relevance but pull prices toward the user's AOV.",
+      "examples": [
+        {
+          "flow": "A",
+          "query_id": 21254,
+          "query": "Glyph eyewear",
+          "intent_category": "sunglasses",
+          "drifted": false,
+          "user": {
+            "user_id": 1128,
+            "segment": "budget_hunter",
+            "aov": 41.15,
+            "price_sensitivity": 1.148523671687367,
+            "discount_affinity": 0.6799470036461853,
+            "brand_loyalty": 0.10415076825206748,
+            "pref_category": "headphones"
+          },
+          "session_clicks": [
+            {
+              "title": "Strata classic eyewear",
+              "category": "sunglasses",
+              "price": 63.26
+            },
+            {
+              "title": "Nimbus essential sunglasses",
+              "category": "sunglasses",
+              "price": 32.61
+            },
+            {
+              "title": "Kairo compact shades",
+              "category": "sunglasses",
+              "price": 27.42
+            },
+            {
+              "title": "Umbra sport shades",
+              "category": "sunglasses",
+              "price": 65.51
+            }
+          ],
+          "model": "DCN-v2",
+          "stage1": {
+            "catalog": 15000,
+            "retrieved": 500,
+            "from_session_quota": 50,
+            "bm25_top1": 11.438591003417969,
+            "dense_top1": 0.884765625,
+            "intent_category_precision": 0.324,
+            "precision_relevant": 0.202,
+            "mean_true_rel": 0.1391281998002797,
+            "catalog_share_relevant": 0.056466666666666665,
+            "latency_ms": 276.03
+          },
+          "stage2": {
+            "mean_price_to_aov": 7.566624641418457,
+            "share_within_0.7_1.4_aov": 0.11,
+            "mean_session_similarity": 0.730310320854187,
+            "share_category_match": 0.3240000009536743,
+            "share_discounted": 0.368,
+            "n_features": 42,
+            "latency_ms": 19.04
+          },
+          "stage3": {
+            "model": "DCN-v2",
+            "ndcg_by_model": {
+              "popularity": {
+                "ndcg@10_true": 0.17787357856873348,
+                "ndcg@10_logged": 0.0
+              },
+              "rrf": {
+                "ndcg@10_true": 0.36795700912029217,
+                "ndcg@10_logged": 0.24872141525284136
+              },
+              "lgbm": {
+                "ndcg@10_true": 0.6294416009105759,
+                "ndcg@10_logged": 0.0
+              },
+              "xgb": {
+                "ndcg@10_true": 0.4054574179308817,
+                "ndcg@10_logged": 0.0
+              },
+              "dcn_v2": {
+                "ndcg@10_true": 0.7170248719024683,
+                "ndcg@10_logged": 0.0
+              },
+              "ensemble": {
+                "ndcg@10_true": 0.6812680365347581,
+                "ndcg@10_logged": 0.0
+              }
+            },
+            "precision@50": 0.98,
+            "baseline_precision@50": 0.16,
+            "mean_true_rel@50": 0.6715633594315862,
+            "baseline_mean_true_rel@50": 0.11327012786441851,
+            "latency_ms": 26.52
+          },
+          "stage4": {
+            "out_of_stock": 1,
+            "below_margin_floor": 0,
+            "margin_floor_relaxed": 0,
+            "diversity_lambda": 0.3,
+            "n_candidates_after_filter": 49,
+            "categories_in_topk": 1,
+            "final": 10,
+            "precision@10": 0.9,
+            "baseline_precision@10": 0.1,
+            "mean_true_rel@10": 0.6642438553475869,
+            "baseline_mean_true_rel@10": 0.06145999970603851,
+            "price_alignment_error": 0.35944682028458996,
+            "baseline_price_alignment_error": 2.2197871296222376,
+            "mean_popularity": 0.0008460338944132672,
+            "baseline_mean_popularity": 0.003578225616365671,
+            "mean_margin": 0.29300000000000004,
+            "mean_discount_pct": 0.1301,
+            "baseline_mean_discount_pct": 0.15500000000000003,
+            "latency_ms": 1.17
+          },
+          "total_latency_ms": 322.75,
+          "personalized_top10": [
+            {
+              "rank": 1,
+              "title": "Glyph lightweight sunglasses",
+              "category": "sunglasses",
+              "price": 92.4,
+              "discount_pct": 0.088,
+              "popularity": 0.002474200911819935,
+              "rank_change": 5,
+              "price_to_aov": 2.245443344116211,
+              "session_similarity": 0.7901926040649414,
+              "true_rel": 0.42372329524630736
+            },
+            {
+              "rank": 2,
+              "title": "Helix eco eyewear",
+              "category": "sunglasses",
+              "price": 40.25,
+              "discount_pct": 0.0,
+              "popularity": 0.00018897472182288766,
+              "rank_change": 52,
+              "price_to_aov": 0.9781287312507629,
+              "session_similarity": 0.8137705326080322,
+              "true_rel": 0.7720970457694406
+            },
+            {
+              "rank": 3,
+              "title": "Tidal compact eyewear",
+              "category": "sunglasses",
+              "price": 57.5,
+              "discount_pct": 0.487,
+              "popularity": 0.00027480541029945016,
+              "rank_change": 31,
+              "price_to_aov": 1.3973268270492554,
+              "session_similarity": 0.845657229423523,
+              "true_rel": 0.8452918078740564
+            },
+            {
+              "rank": 4,
+              "title": "Glyph classic sunglasses",
+              "category": "sunglasses",
+              "price": 151.52,
+              "discount_pct": 0.0,
+              "popularity": 0.00445676501840353,
+              "rank_change": -2,
+              "price_to_aov": 3.682138442993164,
+              "session_similarity": 0.8234913349151611,
+              "true_rel": 0.1846218064561732
+            },
+            {
+              "rank": 5,
+              "title": "Glyph compact sunglasses",
+              "category": "sunglasses",
+              "price": 58.62,
+              "discount_pct": 0.0,
+              "popularity": 0.0005085918237455189,
+              "rank_change": 18,
+              "price_to_aov": 1.4245442152023315,
+              "session_similarity": 0.8450213074684143,
+              "true_rel": 0.608241212432131
+            },
+            {
+              "rank": 6,
+              "title": "Sable compact eyewear",
+              "category": "sunglasses",
+              "price": 36.25,
+              "discount_pct": 0.0,
+              "popularity": 6.583280628547072e-05,
+              "rank_change": 196,
+              "price_to_aov": 0.8809233903884888,
+              "session_similarity": 0.8762223720550537,
+              "true_rel": 0.8258819117048525
+            },
+            {
+              "rank": 7,
+              "title": "Terra ultra eyewear",
+              "category": "sunglasses",
+              "price": 44.51,
+              "discount_pct": 0.391,
+              "popularity": 4.188206003163941e-05,
+              "rank_change": 323,
+              "price_to_aov": 1.0816524028778076,
+              "session_similarity": 0.8543800711631775,
+              "true_rel": 0.8180540297766524
+            },
+            {
+              "rank": 8,
+              "title": "Helix ergonomic eyewear",
+              "category": "sunglasses",
+              "price": 54.32,
+              "discount_pct": 0.335,
+              "popularity": 7.487714174203575e-05,
+              "rank_change": 166,
+              "price_to_aov": 1.3200485706329346,
+              "session_similarity": 0.8364987373352051,
+              "true_rel": 0.6074170838034586
+            },
+            {
+              "rank": 9,
+              "title": "Fable vintage eyewear",
+              "category": "sunglasses",
+              "price": 51.36,
+              "discount_pct": 0.0,
+              "popularity": 0.00018692841695155948,
+              "rank_change": 49,
+              "price_to_aov": 1.2481166124343872,
+              "session_similarity": 0.7979799509048462,
+              "true_rel": 0.7371220738153073
+            },
+            {
+              "rank": 10,
+              "title": "Dusk compact eyewear",
+              "category": "sunglasses",
+              "price": 44.0,
+              "discount_pct": 0.0,
+              "popularity": 0.00018748063303064555,
+              "rank_change": 46,
+              "price_to_aov": 1.0692588090896606,
+              "session_similarity": 0.8774701952934265,
+              "true_rel": 0.81998828659749
+            }
+          ],
+          "baseline_top10": [
+            {
+              "rank": 1,
+              "title": "Glyph ultra jacket",
+              "category": "jackets",
+              "price": 698.63,
+              "discount_pct": 0.294,
+              "popularity": 0.012064812704920769,
+              "price_to_aov": 16.977642059326172,
+              "true_rel": 0.00012101974204178453
+            },
+            {
+              "rank": 2,
+              "title": "Glyph classic sunglasses",
+              "category": "sunglasses",
+              "price": 151.52,
+              "discount_pct": 0.0,
+              "popularity": 0.00445676501840353,
+              "price_to_aov": 3.682138442993164,
+              "true_rel": 0.1846218064561732
+            },
+            {
+              "rank": 3,
+              "title": "Glyph ergonomic smartphone",
+              "category": "smartphones",
+              "price": 800.0,
+              "discount_pct": 0.201,
+              "popularity": 0.0034619178622961044,
+              "price_to_aov": 19.441068649291992,
+              "true_rel": 0.00030919995070044504
+            },
+            {
+              "rank": 4,
+              "title": "Glyph essential loveseat",
+              "category": "sofas",
+              "price": 618.31,
+              "discount_pct": 0.49,
+              "popularity": 0.0033876162488013506,
+              "price_to_aov": 15.025758743286133,
+              "true_rel": 0.0009636497049745065
+            },
+            {
+              "rank": 5,
+              "title": "Glyph waterproof chronograph",
+              "category": "watches",
+              "price": 391.72,
+              "discount_pct": 0.0,
+              "popularity": 0.002733601024374366,
+              "price_to_aov": 9.519319534301758,
+              "true_rel": 0.0009837346095349336
+            },
+            {
+              "rank": 6,
+              "title": "Glyph lightweight sunglasses",
+              "category": "sunglasses",
+              "price": 92.4,
+              "discount_pct": 0.088,
+              "popularity": 0.002474200911819935,
+              "price_to_aov": 2.245443344116211,
+              "true_rel": 0.42372329524630736
+            },
+            {
+              "rank": 7,
+              "title": "Glyph ultra coat",
+              "category": "jackets",
+              "price": 172.0,
+              "discount_pct": 0.0,
+              "popularity": 0.0024704078678041697,
+              "price_to_aov": 4.1798295974731445,
+              "true_rel": 0.002882995100288275
+            },
+            {
+              "rank": 8,
+              "title": "Glyph waterproof camera",
+              "category": "cameras",
+              "price": 800.0,
+              "discount_pct": 0.0,
+              "popularity": 0.001700951368547976,
+              "price_to_aov": 19.441068649291992,
+              "true_rel": 0.00012462346223455334
+            },
+            {
+              "rank": 9,
+              "title": "Glyph wireless earbuds",
+              "category": "headphones",
+              "price": 315.01,
+              "discount_pct": 0.0,
+              "popularity": 0.0015599660109728575,
+              "price_to_aov": 7.655163764953613,
+              "true_rel": 0.0005467954527458364
+            },
+            {
+              "rank": 10,
+              "title": "Glyph ultra mirrorless",
+              "category": "cameras",
+              "price": 740.47,
+              "discount_pct": 0.477,
+              "popularity": 0.001472017145715654,
+              "price_to_aov": 17.994409561157227,
+              "true_rel": 0.000322877335384092
+            }
+          ]
+        },
+        {
+          "flow": "A",
+          "query_id": 21266,
+          "query": "lightweight treadmill",
+          "intent_category": "fitness",
+          "drifted": false,
+          "user": {
+            "user_id": 432,
+            "segment": "budget_hunter",
+            "aov": 68.4,
+            "price_sensitivity": 1.3890181913479007,
+            "discount_affinity": 0.5847950666392323,
+            "brand_loyalty": 0.08580340316684078,
+            "pref_category": "sofas"
+          },
+          "session_clicks": [
+            {
+              "title": "Fable classic yoga-mat",
+              "category": "fitness",
+              "price": 55.37
+            }
+          ],
+          "model": "DCN-v2",
+          "stage1": {
+            "catalog": 15000,
+            "retrieved": 500,
+            "from_session_quota": 50,
+            "bm25_top1": 9.729289054870605,
+            "dense_top1": 0.81494140625,
+            "intent_category_precision": 0.932,
+            "precision_relevant": 0.284,
+            "mean_true_rel": 0.21357060621187623,
+            "catalog_share_relevant": 0.0308,
+            "latency_ms": 29.98
+          },
+          "stage2": {
+            "mean_price_to_aov": 1.7208994626998901,
+            "share_within_0.7_1.4_aov": 0.326,
+            "mean_session_similarity": 0.6763685345649719,
+            "share_category_match": 0.9319999814033508,
+            "share_discounted": 0.392,
+            "n_features": 42,
+            "latency_ms": 2.79
+          },
+          "stage3": {
+            "model": "DCN-v2",
+            "ndcg_by_model": {
+              "popularity": {
+                "ndcg@10_true": 0.27432929084103075,
+                "ndcg@10_logged": 0.16387976786458416
+              },
+              "rrf": {
+                "ndcg@10_true": 0.15867396261320793,
+                "ndcg@10_logged": 0.0
+              },
+              "lgbm": {
+                "ndcg@10_true": 0.34418840005237594,
+                "ndcg@10_logged": 0.2834654253028414
+              },
+              "xgb": {
+                "ndcg@10_true": 0.6117063530740361,
+                "ndcg@10_logged": 0.0
+              },
+              "dcn_v2": {
+                "ndcg@10_true": 0.7565990186577322,
+                "ndcg@10_logged": 0.4080435952690607
+              },
+              "ensemble": {
+                "ndcg@10_true": 0.5733154661330065,
+                "ndcg@10_logged": 0.17066319149960588
+              }
+            },
+            "precision@50": 0.92,
+            "baseline_precision@50": 0.4,
+            "mean_true_rel@50": 0.5081786851202431,
+            "baseline_mean_true_rel@50": 0.2723741969702476,
+            "latency_ms": 5.94
+          },
+          "stage4": {
+            "out_of_stock": 1,
+            "below_margin_floor": 1,
+            "margin_floor_relaxed": 0,
+            "diversity_lambda": 0.3,
+            "n_candidates_after_filter": 48,
+            "categories_in_topk": 1,
+            "final": 10,
+            "precision@10": 0.8,
+            "baseline_precision@10": 0.4,
+            "mean_true_rel@10": 0.5487716603633637,
+            "baseline_mean_true_rel@10": 0.2913376670149742,
+            "price_alignment_error": 0.11520360592320059,
+            "baseline_price_alignment_error": 0.4934442308674189,
+            "mean_popularity": 0.10156805185324629,
+            "baseline_mean_popularity": 0.10238951710634865,
+            "mean_margin": 0.30189999999999995,
+            "mean_discount_pct": 0.0435,
+            "baseline_mean_discount_pct": 0.0523,
+            "latency_ms": 3.25
+          },
+          "total_latency_ms": 41.94,
+          "personalized_top10": [
+            {
+              "rank": 1,
+              "title": "Luma stylish treadmill",
+              "category": "fitness",
+              "price": 75.79,
+              "discount_pct": 0.0,
+              "popularity": 1.0,
+              "rank_change": 0,
+              "price_to_aov": 1.1080409288406372,
+              "session_similarity": 0.663358211517334,
+              "true_rel": 0.28861573456061984
+            },
+            {
+              "rank": 2,
+              "title": "Fable vintage yoga-mat",
+              "category": "fitness",
+              "price": 65.68,
+              "discount_pct": 0.226,
+              "popularity": 0.00036180258030071855,
+              "rank_change": 24,
+              "price_to_aov": 0.9602339267730713,
+              "session_similarity": 0.957589864730835,
+              "true_rel": 0.9297845426737565
+            },
+            {
+              "rank": 3,
+              "title": "Pulse pro treadmill",
+              "category": "fitness",
+              "price": 66.55,
+              "discount_pct": 0.0,
+              "popularity": 0.004362138919532299,
+              "rank_change": 0,
+              "price_to_aov": 0.9729532599449158,
+              "session_similarity": 0.6534499526023865,
+              "true_rel": 0.33064904936524475
+            },
+            {
+              "rank": 4,
+              "title": "Kairo smart treadmill",
+              "category": "fitness",
+              "price": 63.13,
+              "discount_pct": 0.0,
+              "popularity": 0.00152048550080508,
+              "rank_change": 3,
+              "price_to_aov": 0.922953188419342,
+              "session_similarity": 0.6999010443687439,
+              "true_rel": 0.5569551989550098
+            },
+            {
+              "rank": 5,
+              "title": "Halo premium treadmill",
+              "category": "fitness",
+              "price": 73.88,
+              "discount_pct": 0.209,
+              "popularity": 0.0005333019653335214,
+              "rank_change": 12,
+              "price_to_aov": 1.080116868019104,
+              "session_similarity": 0.7063086032867432,
+              "true_rel": 0.4968242002456843
+            },
+            {
+              "rank": 6,
+              "title": "Opal pro treadmill",
+              "category": "fitness",
+              "price": 52.45,
+              "discount_pct": 0.0,
+              "popularity": 0.007880994118750095,
+              "rank_change": -4,
+              "price_to_aov": 0.7668128609657288,
+              "session_similarity": 0.6676482558250427,
+              "true_rel": 0.20897893966907072
+            },
+            {
+              "rank": 7,
+              "title": "Fable pro treadmill",
+              "category": "fitness",
+              "price": 76.12,
+              "discount_pct": 0.0,
+              "popularity": 0.00016704878362361342,
+              "rank_change": 63,
+              "price_to_aov": 1.1128655672073364,
+              "session_similarity": 0.812091052532196,
+              "true_rel": 0.7836740648433947
+            },
+            {
+              "rank": 8,
+              "title": "Helix eco treadmill",
+              "category": "fitness",
+              "price": 81.37,
+              "discount_pct": 0.0,
+              "popularity": 0.0006675892509520054,
+              "rank_change": 6,
+              "price_to_aov": 1.1896198987960815,
+              "session_similarity": 0.6620863676071167,
+              "true_rel": 0.3757666569068861
+            },
+            {
+              "rank": 9,
+              "title": "Fable lightweight treadmill",
+              "category": "fitness",
+              "price": 76.28,
+              "discount_pct": 0.0,
+              "popularity": 0.00010111016308655962,
+              "rank_change": 119,
+              "price_to_aov": 1.1152046918869019,
+              "session_similarity": 0.8205223679542542,
+              "true_rel": 0.6306167232158226
+            },
+            {
+              "rank": 10,
+              "title": "Fable classic yoga-mat",
+              "category": "fitness",
+              "price": 57.76,
+              "discount_pct": 0.0,
+              "popularity": 8.604725007899106e-05,
+              "rank_change": 145,
+              "price_to_aov": 0.8444443941116333,
+              "session_similarity": 0.9935818910598755,
+              "true_rel": 0.8858514931981464
+            }
+          ],
+          "baseline_top10": [
+            {
+              "rank": 1,
+              "title": "Luma stylish treadmill",
+              "category": "fitness",
+              "price": 75.79,
+              "discount_pct": 0.0,
+              "popularity": 1.0,
+              "price_to_aov": 1.1080409288406372,
+              "true_rel": 0.28861573456061984
+            },
+            {
+              "rank": 2,
+              "title": "Opal pro treadmill",
+              "category": "fitness",
+              "price": 52.45,
+              "discount_pct": 0.0,
+              "popularity": 0.007880994118750095,
+              "price_to_aov": 0.7668128609657288,
+              "true_rel": 0.20897893966907072
+            },
+            {
+              "rank": 3,
+              "title": "Pulse pro treadmill",
+              "category": "fitness",
+              "price": 66.55,
+              "discount_pct": 0.0,
+              "popularity": 0.004362138919532299,
+              "price_to_aov": 0.9729532599449158,
+              "true_rel": 0.33064904936524475
+            },
+            {
+              "rank": 4,
+              "title": "Dusk lightweight dumbbells",
+              "category": "fitness",
+              "price": 101.59,
+              "discount_pct": 0.0,
+              "popularity": 0.0028388157952576876,
+              "price_to_aov": 1.4852337837219238,
+              "true_rel": 0.20603696833743793
+            },
+            {
+              "rank": 5,
+              "title": "Onyx premium treadmill",
+              "category": "fitness",
+              "price": 163.52,
+              "discount_pct": 0.384,
+              "popularity": 0.0020453750621527433,
+              "price_to_aov": 2.390643358230591,
+              "true_rel": 0.16213990116039803
+            },
+            {
+              "rank": 6,
+              "title": "Fable ergonomic dumbbells",
+              "category": "fitness",
+              "price": 117.91,
+              "discount_pct": 0.0,
+              "popularity": 0.0019540106877684593,
+              "price_to_aov": 1.7238304615020752,
+              "true_rel": 0.4649987020770197
+            },
+            {
+              "rank": 7,
+              "title": "Kairo smart treadmill",
+              "category": "fitness",
+              "price": 63.13,
+              "discount_pct": 0.0,
+              "popularity": 0.00152048550080508,
+              "price_to_aov": 0.922953188419342,
+              "true_rel": 0.5569551989550098
+            },
+            {
+              "rank": 8,
+              "title": "Sable lightweight yoga-mat",
+              "category": "fitness",
+              "price": 180.55,
+              "discount_pct": 0.0,
+              "popularity": 0.0012007085606455803,
+              "price_to_aov": 2.639619827270508,
+              "true_rel": 0.20671221990198296
+            },
+            {
+              "rank": 9,
+              "title": "Fable stylish treadmill",
+              "category": "fitness",
+              "price": 109.42,
+              "discount_pct": 0.139,
+              "popularity": 0.0011211620876565576,
+              "price_to_aov": 1.5997074842453003,
+              "true_rel": 0.42946727576304977
+            },
+            {
+              "rank": 10,
+              "title": "Glyph smart treadmill",
+              "category": "fitness",
+              "price": 228.6,
+              "discount_pct": 0.0,
+              "popularity": 0.0009714803309179842,
+              "price_to_aov": 3.3421053886413574,
+              "true_rel": 0.05882268035990846
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Luxury buyer: premium alignment",
+      "segment": "luxury_buyer",
+      "drifted": false,
+      "story": "Cheap bestsellers are the wrong answer for a luxury buyer; the ranker should surface higher-priced items near their AOV.",
+      "examples": [
+        {
+          "flow": "B",
+          "query_id": 21260,
+          "query": "Ember watch",
+          "intent_category": "watches",
+          "drifted": false,
+          "user": {
+            "user_id": 2857,
+            "segment": "luxury_buyer",
+            "aov": 693.61,
+            "price_sensitivity": 0.47608469043959634,
+            "discount_affinity": 0.01603404784278579,
+            "brand_loyalty": 0.26480976784793264,
+            "pref_category": "fitness"
+          },
+          "session_clicks": [
+            {
+              "title": "Strata ultra watch",
+              "category": "watches",
+              "price": 190.59
+            }
+          ],
+          "model": "DCN-v2",
+          "stage1": {
+            "catalog": 15000,
+            "retrieved": 500,
+            "from_session_quota": 50,
+            "bm25_top1": 11.372756958007812,
+            "dense_top1": 0.84765625,
+            "intent_category_precision": 0.342,
+            "precision_relevant": 0.116,
+            "mean_true_rel": 0.09543633920694351,
+            "catalog_share_relevant": 0.023066666666666666,
+            "latency_ms": 23.47
+          },
+          "stage2": {
+            "mean_price_to_aov": 0.40129581093788147,
+            "share_within_0.7_1.4_aov": 0.212,
+            "mean_session_similarity": 0.6486974954605103,
+            "share_category_match": 0.34200000762939453,
+            "share_discounted": 0.386,
+            "n_features": 42,
+            "latency_ms": 1.22
+          },
+          "stage3": {
+            "model": "DCN-v2",
+            "ndcg_by_model": {
+              "popularity": {
+                "ndcg@10_true": 0.13755696161763334,
+                "ndcg@10_logged": 0.0
+              },
+              "rrf": {
+                "ndcg@10_true": 0.21123479706155981,
+                "ndcg@10_logged": 0.0
+              },
+              "lgbm": {
+                "ndcg@10_true": 0.6401122029359827,
+                "ndcg@10_logged": 0.5787641110093001
+              },
+              "xgb": {
+                "ndcg@10_true": 0.6897412007716486,
+                "ndcg@10_logged": 0.45865970635647857
+              },
+              "dcn_v2": {
+                "ndcg@10_true": 0.5610739383359719,
+                "ndcg@10_logged": 0.3950679673211227
+              },
+              "ensemble": {
+                "ndcg@10_true": 0.6541270734386334,
+                "ndcg@10_logged": 0.5787641110093001
+              }
+            },
+            "precision@50": 0.7,
+            "baseline_precision@50": 0.06,
+            "mean_true_rel@50": 0.4024915697413202,
+            "baseline_mean_true_rel@50": 0.06621687059420231,
+            "latency_ms": 2.49
+          },
+          "stage4": {
+            "out_of_stock": 2,
+            "below_margin_floor": 1,
+            "margin_floor_relaxed": 0,
+            "diversity_lambda": 0.3,
+            "n_candidates_after_filter": 47,
+            "categories_in_topk": 1,
+            "final": 10,
+            "precision@10": 0.7,
+            "baseline_precision@10": 0.0,
+            "mean_true_rel@10": 0.46853224446178715,
+            "baseline_mean_true_rel@10": 0.06020188717252619,
+            "price_alignment_error": 0.2944699582772311,
+            "baseline_price_alignment_error": 1.033301700060053,
+            "mean_popularity": 0.0006255421423702501,
+            "baseline_mean_popularity": 0.0037340552429668606,
+            "mean_margin": 0.2807,
+            "mean_discount_pct": 0.1099,
+            "baseline_mean_discount_pct": 0.1781,
+            "latency_ms": 1.03
+          },
+          "total_latency_ms": 28.21,
+          "personalized_top10": [
+            {
+              "rank": 1,
+              "title": "Strata eco watch",
+              "category": "watches",
+              "price": 665.03,
+              "discount_pct": 0.0,
+              "popularity": 0.00011924354475922883,
+              "rank_change": 103,
+              "price_to_aov": 0.9587953686714172,
+              "session_similarity": 0.8549063205718994,
+              "true_rel": 0.7526236324153266
+            },
+            {
+              "rank": 2,
+              "title": "Aero premium watch",
+              "category": "watches",
+              "price": 634.54,
+              "discount_pct": 0.0,
+              "popularity": 0.003174298442900181,
+              "rank_change": 2,
+              "price_to_aov": 0.9148368835449219,
+              "session_similarity": 0.7024185657501221,
+              "true_rel": 0.25225808409517586
+            },
+            {
+              "rank": 3,
+              "title": "Sable wireless watch",
+              "category": "watches",
+              "price": 690.78,
+              "discount_pct": 0.0,
+              "popularity": 0.0007418704917654395,
+              "rank_change": 12,
+              "price_to_aov": 0.995919942855835,
+              "session_similarity": 0.7529752254486084,
+              "true_rel": 0.4063078489185114
+            },
+            {
+              "rank": 4,
+              "title": "Jolt essential watch",
+              "category": "watches",
+              "price": 241.35,
+              "discount_pct": 0.479,
+              "popularity": 0.0015363767743110657,
+              "rank_change": 3,
+              "price_to_aov": 0.3479621410369873,
+              "session_similarity": 0.7449538111686707,
+              "true_rel": 0.26911615299529074
+            },
+            {
+              "rank": 5,
+              "title": "Strata ergonomic watch",
+              "category": "watches",
+              "price": 765.22,
+              "discount_pct": 0.478,
+              "popularity": 3.380264388397336e-05,
+              "rank_change": 392,
+              "price_to_aov": 1.1032423973083496,
+              "session_similarity": 0.8528499007225037,
+              "true_rel": 0.6178664167683551
+            },
+            {
+              "rank": 6,
+              "title": "Strata sport watch",
+              "category": "watches",
+              "price": 270.85,
+              "discount_pct": 0.0,
+              "popularity": 4.062051448272541e-05,
+              "rank_change": 339,
+              "price_to_aov": 0.390493243932724,
+              "session_similarity": 0.8669139742851257,
+              "true_rel": 0.6143742804865021
+            },
+            {
+              "rank": 7,
+              "title": "Aero waterproof watch",
+              "category": "watches",
+              "price": 520.48,
+              "discount_pct": 0.0,
+              "popularity": 0.00021170378022361547,
+              "rank_change": 53,
+              "price_to_aov": 0.7503928542137146,
+              "session_similarity": 0.7080491781234741,
+              "true_rel": 0.47507643056195153
+            },
+            {
+              "rank": 8,
+              "title": "Prism compact watch",
+              "category": "watches",
+              "price": 800.0,
+              "discount_pct": 0.0,
+              "popularity": 0.0001543606340419501,
+              "rank_change": 71,
+              "price_to_aov": 1.153385877609253,
+              "session_similarity": 0.7384793758392334,
+              "true_rel": 0.5068063523314899
+            },
+            {
+              "rank": 9,
+              "title": "Brio eco watch",
+              "category": "watches",
+              "price": 800.0,
+              "discount_pct": 0.142,
+              "popularity": 0.00014266149082686752,
+              "rank_change": 78,
+              "price_to_aov": 1.153385877609253,
+              "session_similarity": 0.7222734689712524,
+              "true_rel": 0.5177298335559679
+            },
+            {
+              "rank": 10,
+              "title": "Glyph durable watch",
+              "category": "watches",
+              "price": 800.0,
+              "discount_pct": 0.0,
+              "popularity": 0.00010048310650745407,
+              "rank_change": 110,
+              "price_to_aov": 1.153385877609253,
+              "session_similarity": 0.7155660390853882,
+              "true_rel": 0.2731634124893007
+            }
+          ],
+          "baseline_top10": [
+            {
+              "rank": 1,
+              "title": "Ember compact phone",
+              "category": "smartphones",
+              "price": 393.47,
+              "discount_pct": 0.419,
+              "popularity": 0.012112831696867943,
+              "price_to_aov": 0.5672784447669983,
+              "true_rel": 0.012168275366112683
+            },
+            {
+              "rank": 2,
+              "title": "Ember pro parka",
+              "category": "jackets",
+              "price": 66.16,
+              "discount_pct": 0.377,
+              "popularity": 0.007893460802733898,
+              "price_to_aov": 0.09538502246141434,
+              "true_rel": 0.005548773023869406
+            },
+            {
+              "rank": 3,
+              "title": "Ember premium earbuds",
+              "category": "headphones",
+              "price": 121.54,
+              "discount_pct": 0.33,
+              "popularity": 0.003592002671211958,
+              "price_to_aov": 0.17522816359996796,
+              "true_rel": 0.0038254264131807486
+            },
+            {
+              "rank": 4,
+              "title": "Aero premium watch",
+              "category": "watches",
+              "price": 634.54,
+              "discount_pct": 0.0,
+              "popularity": 0.003174298442900181,
+              "price_to_aov": 0.9148368835449219,
+              "true_rel": 0.25225808409517586
+            },
+            {
+              "rank": 5,
+              "title": "Ember classic laptop",
+              "category": "laptops",
+              "price": 800.0,
+              "discount_pct": 0.0,
+              "popularity": 0.0031063605565577745,
+              "price_to_aov": 1.153385877609253,
+              "true_rel": 0.012217884416141007
+            },
+            {
+              "rank": 6,
+              "title": "Ember classic dumbbells",
+              "category": "fitness",
+              "price": 95.7,
+              "discount_pct": 0.0,
+              "popularity": 0.0019415655406191945,
+              "price_to_aov": 0.13797378540039062,
+              "true_rel": 0.014853730917961402
+            },
+            {
+              "rank": 7,
+              "title": "Jolt essential watch",
+              "category": "watches",
+              "price": 241.35,
+              "discount_pct": 0.479,
+              "popularity": 0.0015363767743110657,
+              "price_to_aov": 0.3479621410369873,
+              "true_rel": 0.26911615299529074
+            },
+            {
+              "rank": 8,
+              "title": "Ember lightweight smartphone",
+              "category": "smartphones",
+              "price": 800.0,
+              "discount_pct": 0.176,
+              "popularity": 0.0014602631563320756,
+              "price_to_aov": 1.153385877609253,
+              "true_rel": 0.015825836891070325
+            },
+            {
+              "rank": 9,
+              "title": "Ember lightweight sofa",
+              "category": "sofas",
+              "price": 800.0,
+              "discount_pct": 0.0,
+              "popularity": 0.001404314418323338,
+              "price_to_aov": 1.153385877609253,
+              "true_rel": 0.010324713625256443
+            },
+            {
+              "rank": 10,
+              "title": "Ember ultra headphones",
+              "category": "headphones",
+              "price": 83.16,
+              "discount_pct": 0.0,
+              "popularity": 0.0011190783698111773,
+              "price_to_aov": 0.11989447474479675,
+              "true_rel": 0.005879993981203322
+            }
+          ]
+        },
+        {
+          "flow": "B",
+          "query_id": 21270,
+          "query": "skillet",
+          "intent_category": "cookware",
+          "drifted": false,
+          "user": {
+            "user_id": 1498,
+            "segment": "luxury_buyer",
+            "aov": 625.4,
+            "price_sensitivity": 0.3980933934229818,
+            "discount_affinity": 0.12789294077464736,
+            "brand_loyalty": 0.496721874837199,
+            "pref_category": "sunglasses"
+          },
+          "session_clicks": [
+            {
+              "title": "Aero vintage skillet",
+              "category": "cookware",
+              "price": 65.54
+            },
+            {
+              "title": "Echo eco cookware",
+              "category": "cookware",
+              "price": 21.82
+            },
+            {
+              "title": "Nimbus compact saucepan",
+              "category": "cookware",
+              "price": 38.13
+            }
+          ],
+          "model": "DCN-v2",
+          "stage1": {
+            "catalog": 15000,
+            "retrieved": 500,
+            "from_session_quota": 50,
+            "bm25_top1": 5.213744163513184,
+            "dense_top1": 0.7841796875,
+            "intent_category_precision": 0.938,
+            "precision_relevant": 0.284,
+            "mean_true_rel": 0.24334856943449437,
+            "catalog_share_relevant": 0.028866666666666665,
+            "latency_ms": 23.08
+          },
+          "stage2": {
+            "mean_price_to_aov": 0.1334085315465927,
+            "share_within_0.7_1.4_aov": 0.02,
+            "mean_session_similarity": 0.7861290574073792,
+            "share_category_match": 0.9380000233650208,
+            "share_discounted": 0.48,
+            "n_features": 42,
+            "latency_ms": 2.21
+          },
+          "stage3": {
+            "model": "DCN-v2",
+            "ndcg_by_model": {
+              "popularity": {
+                "ndcg@10_true": 0.08492457726153733,
+                "ndcg@10_logged": 0.0
+              },
+              "rrf": {
+                "ndcg@10_true": 0.2992881752963239,
+                "ndcg@10_logged": 0.0
+              },
+              "lgbm": {
+                "ndcg@10_true": 0.6942936300686321,
+                "ndcg@10_logged": 0.3065735963827292
+              },
+              "xgb": {
+                "ndcg@10_true": 0.5987177157086198,
+                "ndcg@10_logged": 0.2640681225725909
+              },
+              "dcn_v2": {
+                "ndcg@10_true": 0.6581483509140166,
+                "ndcg@10_logged": 0.23719771276929622
+              },
+              "ensemble": {
+                "ndcg@10_true": 0.7747180224452204,
+                "ndcg@10_logged": 0.38685280723454163
+              }
+            },
+            "precision@50": 0.82,
+            "baseline_precision@50": 0.4,
+            "mean_true_rel@50": 0.46190059071896855,
+            "baseline_mean_true_rel@50": 0.28751590579636,
+            "latency_ms": 5.08
+          },
+          "stage4": {
+            "out_of_stock": 2,
+            "below_margin_floor": 0,
+            "margin_floor_relaxed": 0,
+            "diversity_lambda": 0.3,
+            "n_candidates_after_filter": 48,
+            "categories_in_topk": 1,
+            "final": 10,
+            "precision@10": 0.9,
+            "baseline_precision@10": 0.3,
+            "mean_true_rel@10": 0.5079813635903658,
+            "baseline_mean_true_rel@10": 0.26675336990637827,
+            "price_alignment_error": 1.3441327424518414,
+            "baseline_price_alignment_error": 2.400759691518071,
+            "mean_popularity": 0.002014942272035114,
+            "baseline_mean_popularity": 0.0032900035963393747,
+            "mean_margin": 0.29429999999999995,
+            "mean_discount_pct": 0.093,
+            "baseline_mean_discount_pct": 0.16499999999999998,
+            "latency_ms": 3.16
+          },
+          "total_latency_ms": 33.52,
+          "personalized_top10": [
+            {
+              "rank": 1,
+              "title": "Orbit ergonomic skillet",
+              "category": "cookware",
+              "price": 146.67,
+              "discount_pct": 0.0,
+              "popularity": 0.008356777019798756,
+              "rank_change": 0,
+              "price_to_aov": 0.23452189564704895,
+              "session_similarity": 0.7914063930511475,
+              "true_rel": 0.5042864154496016
+            },
+            {
+              "rank": 2,
+              "title": "Kite compact skillet",
+              "category": "cookware",
+              "price": 225.37,
+              "discount_pct": 0.0,
+              "popularity": 0.005598154384642839,
+              "rank_change": 0,
+              "price_to_aov": 0.36036133766174316,
+              "session_similarity": 0.7965289354324341,
+              "true_rel": 0.4254431004246392
+            },
+            {
+              "rank": 3,
+              "title": "Aero wireless skillet",
+              "category": "cookware",
+              "price": 413.99,
+              "discount_pct": 0.0,
+              "popularity": 0.00036034954246133566,
+              "rank_change": 24,
+              "price_to_aov": 0.6619603037834167,
+              "session_similarity": 0.8481570482254028,
+              "true_rel": 0.8563398245812707
+            },
+            {
+              "rank": 4,
+              "title": "Vireo lightweight skillet",
+              "category": "cookware",
+              "price": 80.81,
+              "discount_pct": 0.361,
+              "popularity": 0.003922818228602409,
+              "rank_change": 0,
+              "price_to_aov": 0.12921328842639923,
+              "session_similarity": 0.7847211360931396,
+              "true_rel": 0.14771827967863574
+            },
+            {
+              "rank": 5,
+              "title": "Glyph premium skillet",
+              "category": "cookware",
+              "price": 255.24,
+              "discount_pct": 0.0,
+              "popularity": 0.00033281659125350416,
+              "rank_change": 28,
+              "price_to_aov": 0.40812280774116516,
+              "session_similarity": 0.7867138385772705,
+              "true_rel": 0.5699156520605301
+            },
+            {
+              "rank": 6,
+              "title": "Terra pro skillet",
+              "category": "cookware",
+              "price": 87.43,
+              "discount_pct": 0.345,
+              "popularity": 0.0003482804459054023,
+              "rank_change": 25,
+              "price_to_aov": 0.13979852199554443,
+              "session_similarity": 0.7876155376434326,
+              "true_rel": 0.37889007788745
+            },
+            {
+              "rank": 7,
+              "title": "Orbit pro skillet",
+              "category": "cookware",
+              "price": 230.39,
+              "discount_pct": 0.0,
+              "popularity": 2.7403219064581208e-05,
+              "rank_change": 451,
+              "price_to_aov": 0.36838820576667786,
+              "session_similarity": 0.7802693843841553,
+              "true_rel": 0.5707792748926198
+            },
+            {
+              "rank": 8,
+              "title": "Glyph ergonomic saucepan",
+              "category": "cookware",
+              "price": 179.73,
+              "discount_pct": 0.107,
+              "popularity": 0.0006027243216522038,
+              "rank_change": 12,
+              "price_to_aov": 0.2873840630054474,
+              "session_similarity": 0.8280850648880005,
+              "true_rel": 0.45048645654686564
+            },
+            {
+              "rank": 9,
+              "title": "Orbit durable skillet",
+              "category": "cookware",
+              "price": 107.83,
+              "discount_pct": 0.117,
+              "popularity": 0.0003843237063847482,
+              "rank_change": 16,
+              "price_to_aov": 0.17241765558719635,
+              "session_similarity": 0.7710199952125549,
+              "true_rel": 0.5438837070825494
+            },
+            {
+              "rank": 10,
+              "title": "Orbit ultra skillet",
+              "category": "cookware",
+              "price": 120.77,
+              "discount_pct": 0.0,
+              "popularity": 0.00021577526058536023,
+              "rank_change": 43,
+              "price_to_aov": 0.19310839474201202,
+              "session_similarity": 0.7851212024688721,
+              "true_rel": 0.6320708472994959
+            }
+          ],
+          "baseline_top10": [
+            {
+              "rank": 1,
+              "title": "Orbit ergonomic skillet",
+              "category": "cookware",
+              "price": 146.67,
+              "discount_pct": 0.0,
+              "popularity": 0.008356777019798756,
+              "price_to_aov": 0.23452189564704895,
+              "true_rel": 0.5042864154496016
+            },
+            {
+              "rank": 2,
+              "title": "Kite compact skillet",
+              "category": "cookware",
+              "price": 225.37,
+              "discount_pct": 0.0,
+              "popularity": 0.005598154384642839,
+              "price_to_aov": 0.36036133766174316,
+              "true_rel": 0.4254431004246392
+            },
+            {
+              "rank": 3,
+              "title": "Mosaic premium skillet",
+              "category": "cookware",
+              "price": 68.69,
+              "discount_pct": 0.242,
+              "popularity": 0.00454774359241128,
+              "price_to_aov": 0.10983370244503021,
+              "true_rel": 0.2916395465354264
+            },
+            {
+              "rank": 4,
+              "title": "Vireo lightweight skillet",
+              "category": "cookware",
+              "price": 80.81,
+              "discount_pct": 0.361,
+              "popularity": 0.003922818228602409,
+              "price_to_aov": 0.12921328842639923,
+              "true_rel": 0.14771827967863574
+            },
+            {
+              "rank": 5,
+              "title": "Helix sport skillet",
+              "category": "cookware",
+              "price": 35.23,
+              "discount_pct": 0.306,
+              "popularity": 0.0025629678275436163,
+              "price_to_aov": 0.05633194372057915,
+              "true_rel": 0.16858401751490126
+            },
+            {
+              "rank": 6,
+              "title": "Jolt sport skillet",
+              "category": "cookware",
+              "price": 43.84,
+              "discount_pct": 0.0,
+              "popularity": 0.0023959027603268623,
+              "price_to_aov": 0.07009913772344589,
+              "true_rel": 0.11152607159726827
+            },
+            {
+              "rank": 7,
+              "title": "Quill vintage skillet",
+              "category": "cookware",
+              "price": 42.31,
+              "discount_pct": 0.404,
+              "popularity": 0.0015795374056324363,
+              "price_to_aov": 0.06765270233154297,
+              "true_rel": 0.31350187643690575
+            },
+            {
+              "rank": 8,
+              "title": "Summit smart skillet",
+              "category": "cookware",
+              "price": 31.47,
+              "discount_pct": 0.0,
+              "popularity": 0.0014832235174253583,
+              "price_to_aov": 0.050319790840148926,
+              "true_rel": 0.264978607417824
+            },
+            {
+              "rank": 9,
+              "title": "Nimbus durable skillet",
+              "category": "cookware",
+              "price": 20.85,
+              "discount_pct": 0.337,
+              "popularity": 0.0014622447779402137,
+              "price_to_aov": 0.03333866223692894,
+              "true_rel": 0.23053478681037176
+            },
+            {
+              "rank": 10,
+              "title": "Strata pro skillet",
+              "category": "cookware",
+              "price": 43.59,
+              "discount_pct": 0.0,
+              "popularity": 0.0009906664490699768,
+              "price_to_aov": 0.06969939172267914,
+              "true_rel": 0.20932099719820818
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Mid-session intent drift",
+      "segment": null,
+      "drifted": true,
+      "story": "The shopper browsed one category, then searched for another. The query/category features must outweigh the stale session history.",
+      "examples": [
+        {
+          "flow": "C",
+          "query_id": 21255,
+          "query": "eco rucksack",
+          "intent_category": "backpacks",
+          "drifted": true,
+          "user": {
+            "user_id": 1837,
+            "segment": "deal_seeker",
+            "aov": 127.31,
+            "price_sensitivity": 0.7381570825095293,
+            "discount_affinity": 0.8599563472815097,
+            "brand_loyalty": 0.09539547726533633,
+            "pref_category": "sunglasses"
+          },
+          "session_clicks": [
+            {
+              "title": "Delta pro sunglasses",
+              "category": "sunglasses",
+              "price": 236.7
+            },
+            {
+              "title": "Aero essential eyewear",
+              "category": "sunglasses",
+              "price": 117.78
+            },
+            {
+              "title": "Vireo stylish rucksack",
+              "category": "backpacks",
+              "price": 61.33
+            },
+            {
+              "title": "Delta stylish daypack",
+              "category": "backpacks",
+              "price": 97.88
+            }
+          ],
+          "model": "DCN-v2",
+          "stage1": {
+            "catalog": 15000,
+            "retrieved": 500,
+            "from_session_quota": 50,
+            "bm25_top1": 9.700660705566406,
+            "dense_top1": 0.84326171875,
+            "intent_category_precision": 0.904,
+            "precision_relevant": 0.682,
+            "mean_true_rel": 0.40339392087542086,
+            "catalog_share_relevant": 0.062266666666666665,
+            "latency_ms": 17.31
+          },
+          "stage2": {
+            "mean_price_to_aov": 0.6931922435760498,
+            "share_within_0.7_1.4_aov": 0.276,
+            "mean_session_similarity": 0.7665843367576599,
+            "share_category_match": 0.9039999842643738,
+            "share_discounted": 0.384,
+            "n_features": 42,
+            "latency_ms": 1.04
+          },
+          "stage3": {
+            "model": "DCN-v2",
+            "ndcg_by_model": {
+              "popularity": {
+                "ndcg@10_true": 0.16236680374893642,
+                "ndcg@10_logged": 0.0
+              },
+              "rrf": {
+                "ndcg@10_true": 0.2310029423226966,
+                "ndcg@10_logged": 0.0
+              },
+              "lgbm": {
+                "ndcg@10_true": 0.7472039044602204,
+                "ndcg@10_logged": 0.3621879295095206
+              },
+              "xgb": {
+                "ndcg@10_true": 0.7867081114441675,
+                "ndcg@10_logged": 0.045851828048001766
+              },
+              "dcn_v2": {
+                "ndcg@10_true": 0.6904921031538924,
+                "ndcg@10_logged": 0.0
+              },
+              "ensemble": {
+                "ndcg@10_true": 0.8126270917162839,
+                "ndcg@10_logged": 0.12437460717912402
+              }
+            },
+            "precision@50": 0.98,
+            "baseline_precision@50": 0.74,
+            "mean_true_rel@50": 0.7039937572793761,
+            "baseline_mean_true_rel@50": 0.4410232097208216,
+            "latency_ms": 2.5
+          },
+          "stage4": {
+            "out_of_stock": 3,
+            "below_margin_floor": 1,
+            "margin_floor_relaxed": 0,
+            "diversity_lambda": 0.3,
+            "n_candidates_after_filter": 46,
+            "categories_in_topk": 1,
+            "final": 10,
+            "precision@10": 1.0,
+            "baseline_precision@10": 0.7,
+            "mean_true_rel@10": 0.7764412169464684,
+            "baseline_mean_true_rel@10": 0.46338060086177846,
+            "price_alignment_error": 0.1502304681227106,
+            "baseline_price_alignment_error": 0.9157156251047514,
+            "mean_popularity": 0.00035231235015089626,
+            "baseline_mean_popularity": 0.002387517975876108,
+            "mean_margin": 0.31120000000000003,
+            "mean_discount_pct": 0.2859999999999999,
+            "baseline_mean_discount_pct": 0.15539999999999998,
+            "latency_ms": 1.03
+          },
+          "total_latency_ms": 21.88,
+          "personalized_top10": [
+            {
+              "rank": 1,
+              "title": "Ember lightweight rucksack",
+              "category": "backpacks",
+              "price": 133.53,
+              "discount_pct": 0.412,
+              "popularity": 0.00033640360925346613,
+              "rank_change": 36,
+              "price_to_aov": 1.0488570928573608,
+              "session_similarity": 0.7645418047904968,
+              "true_rel": 0.7088451281619408
+            },
+            {
+              "rank": 2,
+              "title": "Delta pro rucksack",
+              "category": "backpacks",
+              "price": 120.68,
+              "discount_pct": 0.166,
+              "popularity": 0.00012319050438236445,
+              "rank_change": 91,
+              "price_to_aov": 0.94792240858078,
+              "session_similarity": 0.8819882869720459,
+              "true_rel": 0.9556706436324395
+            },
+            {
+              "rank": 3,
+              "title": "Vireo ergonomic rucksack",
+              "category": "backpacks",
+              "price": 112.28,
+              "discount_pct": 0.401,
+              "popularity": 5.744261943618767e-05,
+              "rank_change": 222,
+              "price_to_aov": 0.8819417357444763,
+              "session_similarity": 0.8156302571296692,
+              "true_rel": 0.8987687214550407
+            },
+            {
+              "rank": 4,
+              "title": "Kite ergonomic rucksack",
+              "category": "backpacks",
+              "price": 148.0,
+              "discount_pct": 0.388,
+              "popularity": 0.0002151889493688941,
+              "rank_change": 54,
+              "price_to_aov": 1.162516713142395,
+              "session_similarity": 0.774614155292511,
+              "true_rel": 0.7124558264172881
+            },
+            {
+              "rank": 5,
+              "title": "Orbit lightweight rucksack",
+              "category": "backpacks",
+              "price": 135.94,
+              "discount_pct": 0.248,
+              "popularity": 0.00037716180668212473,
+              "rank_change": 27,
+              "price_to_aov": 1.0677872896194458,
+              "session_similarity": 0.7871116399765015,
+              "true_rel": 0.8575467802308622
+            },
+            {
+              "rank": 6,
+              "title": "Nova eco daypack",
+              "category": "backpacks",
+              "price": 126.7,
+              "discount_pct": 0.0,
+              "popularity": 0.0007917194161564112,
+              "rank_change": 5,
+              "price_to_aov": 0.9952085614204407,
+              "session_similarity": 0.7595056891441345,
+              "true_rel": 0.6057183604245618
+            },
+            {
+              "rank": 7,
+              "title": "Helix eco rucksack",
+              "category": "backpacks",
+              "price": 96.6,
+              "discount_pct": 0.083,
+              "popularity": 0.001295597990974784,
+              "rank_change": -3,
+              "price_to_aov": 0.7587777972221375,
+              "session_similarity": 0.757240891456604,
+              "true_rel": 0.5511504171585696
+            },
+            {
+              "rank": 8,
+              "title": "Echo essential rucksack",
+              "category": "backpacks",
+              "price": 97.4,
+              "discount_pct": 0.373,
+              "popularity": 0.0001868825638666749,
+              "rank_change": 61,
+              "price_to_aov": 0.7650616765022278,
+              "session_similarity": 0.7916433811187744,
+              "true_rel": 0.8115123974046344
+            },
+            {
+              "rank": 9,
+              "title": "Brio smart rucksack",
+              "category": "backpacks",
+              "price": 116.93,
+              "discount_pct": 0.316,
+              "popularity": 9.620084892958403e-05,
+              "rank_change": 116,
+              "price_to_aov": 0.9184667468070984,
+              "session_similarity": 0.784367561340332,
+              "true_rel": 0.8418707943774884
+            },
+            {
+              "rank": 10,
+              "title": "Nimbus essential rucksack",
+              "category": "backpacks",
+              "price": 83.18,
+              "discount_pct": 0.473,
+              "popularity": 4.333519245847128e-05,
+              "rank_change": 301,
+              "price_to_aov": 0.6533657908439636,
+              "session_similarity": 0.7969212532043457,
+              "true_rel": 0.8208731002018589
+            }
+          ],
+          "baseline_top10": [
+            {
+              "rank": 1,
+              "title": "Strata wireless rucksack",
+              "category": "backpacks",
+              "price": 59.93,
+              "discount_pct": 0.0,
+              "popularity": 0.011858992278575897,
+              "price_to_aov": 0.47074073553085327,
+              "true_rel": 0.27530730174667006
+            },
+            {
+              "rank": 2,
+              "title": "Fable ultra rucksack",
+              "category": "backpacks",
+              "price": 37.31,
+              "discount_pct": 0.365,
+              "popularity": 0.002882952569052577,
+              "price_to_aov": 0.2930641770362854,
+              "true_rel": 0.4999690956285188
+            },
+            {
+              "rank": 3,
+              "title": "Mesa smart rucksack",
+              "category": "backpacks",
+              "price": 62.45,
+              "discount_pct": 0.169,
+              "popularity": 0.0016900136834010482,
+              "price_to_aov": 0.4905349314212799,
+              "true_rel": 0.641109896290333
+            },
+            {
+              "rank": 4,
+              "title": "Helix eco rucksack",
+              "category": "backpacks",
+              "price": 96.6,
+              "discount_pct": 0.083,
+              "popularity": 0.001295597990974784,
+              "price_to_aov": 0.7587777972221375,
+              "true_rel": 0.5511504171585696
+            },
+            {
+              "rank": 5,
+              "title": "Onyx smart rucksack",
+              "category": "backpacks",
+              "price": 17.7,
+              "discount_pct": 0.0,
+              "popularity": 0.0012659805361181498,
+              "price_to_aov": 0.13903072476387024,
+              "true_rel": 0.11758699860049712
+            },
+            {
+              "rank": 6,
+              "title": "Glyph stylish rucksack",
+              "category": "backpacks",
+              "price": 75.44,
+              "discount_pct": 0.0,
+              "popularity": 0.0011295503936707973,
+              "price_to_aov": 0.5925693511962891,
+              "true_rel": 0.6724602098979265
+            },
+            {
+              "rank": 7,
+              "title": "Helix sport rucksack",
+              "category": "backpacks",
+              "price": 61.84,
+              "discount_pct": 0.251,
+              "popularity": 0.00111777416896075,
+              "price_to_aov": 0.4857434630393982,
+              "true_rel": 0.4880842586296417
+            },
+            {
+              "rank": 8,
+              "title": "Lumen classic rucksack",
+              "category": "backpacks",
+              "price": 75.23,
+              "discount_pct": 0.197,
+              "popularity": 0.0009600679040886462,
+              "price_to_aov": 0.5909198522567749,
+              "true_rel": 0.6048595325944067
+            },
+            {
+              "rank": 9,
+              "title": "Prism premium rucksack",
+              "category": "backpacks",
+              "price": 33.13,
+              "discount_pct": 0.0,
+              "popularity": 0.0008509773761034012,
+              "price_to_aov": 0.2602309584617615,
+              "true_rel": 0.2663874392215344
+            },
+            {
+              "rank": 10,
+              "title": "Nimbus pro rucksack",
+              "category": "backpacks",
+              "price": 42.49,
+              "discount_pct": 0.489,
+              "popularity": 0.0008232728578150272,
+              "price_to_aov": 0.33375227451324463,
+              "true_rel": 0.5168908588496869
+            }
+          ]
+        },
+        {
+          "flow": "C",
+          "query_id": 21258,
+          "query": "boots",
+          "intent_category": "footwear",
+          "drifted": true,
+          "user": {
+            "user_id": 4826,
+            "segment": "luxury_buyer",
+            "aov": 526.36,
+            "price_sensitivity": 0.35304195935189064,
+            "discount_affinity": 0.033799638476036356,
+            "brand_loyalty": 0.19059072804371757,
+            "pref_category": "cameras"
+          },
+          "session_clicks": [
+            {
+              "title": "Rune pro camcorder",
+              "category": "cameras",
+              "price": 237.27
+            },
+            {
+              "title": "Mesa wireless sneakers",
+              "category": "footwear",
+              "price": 87.25
+            },
+            {
+              "title": "Kairo sport boots",
+              "category": "footwear",
+              "price": 54.11
+            }
+          ],
+          "model": "DCN-v2",
+          "stage1": {
+            "catalog": 15000,
+            "retrieved": 500,
+            "from_session_quota": 50,
+            "bm25_top1": 5.120273590087891,
+            "dense_top1": 0.7421875,
+            "intent_category_precision": 0.92,
+            "precision_relevant": 0.518,
+            "mean_true_rel": 0.31813724542305305,
+            "catalog_share_relevant": 0.052533333333333335,
+            "latency_ms": 22.83
+          },
+          "stage2": {
+            "mean_price_to_aov": 0.2019745111465454,
+            "share_within_0.7_1.4_aov": 0.02,
+            "mean_session_similarity": 0.7636615633964539,
+            "share_category_match": 0.9200000166893005,
+            "share_discounted": 0.436,
+            "n_features": 42,
+            "latency_ms": 1.87
+          },
+          "stage3": {
+            "model": "DCN-v2",
+            "ndcg_by_model": {
+              "popularity": {
+                "ndcg@10_true": 0.28315915244335355,
+                "ndcg@10_logged": 0.11861329943102608
+              },
+              "rrf": {
+                "ndcg@10_true": 0.40100433926016,
+                "ndcg@10_logged": 0.41311732856427996
+              },
+              "lgbm": {
+                "ndcg@10_true": 0.7055724885051906,
+                "ndcg@10_logged": 0.13770577618809332
+              },
+              "xgb": {
+                "ndcg@10_true": 0.5914936641945585,
+                "ndcg@10_logged": 0.0
+              },
+              "dcn_v2": {
+                "ndcg@10_true": 0.6437147317421383,
+                "ndcg@10_logged": 0.27541155237618664
+              },
+              "ensemble": {
+                "ndcg@10_true": 0.7358812454677806,
+                "ndcg@10_logged": 0.10654373218155079
+              }
+            },
+            "precision@50": 0.96,
+            "baseline_precision@50": 0.58,
+            "mean_true_rel@50": 0.5619246580791873,
+            "baseline_mean_true_rel@50": 0.3394760586246126,
+            "latency_ms": 4.96
+          },
+          "stage4": {
+            "out_of_stock": 1,
+            "below_margin_floor": 2,
+            "margin_floor_relaxed": 0,
+            "diversity_lambda": 0.3,
+            "n_candidates_after_filter": 47,
+            "categories_in_topk": 1,
+            "final": 10,
+            "precision@10": 1.0,
+            "baseline_precision@10": 0.8,
+            "mean_true_rel@10": 0.6191102559238705,
+            "baseline_mean_true_rel@10": 0.44543534980738847,
+            "price_alignment_error": 0.9713006867792557,
+            "baseline_price_alignment_error": 1.8789368975906455,
+            "mean_popularity": 0.0013619948123960058,
+            "baseline_mean_popularity": 0.0024662016658112407,
+            "mean_margin": 0.3011,
+            "mean_discount_pct": 0.11939999999999999,
+            "baseline_mean_discount_pct": 0.1572,
+            "latency_ms": 3.13
+          },
+          "total_latency_ms": 32.79,
+          "personalized_top10": [
+            {
+              "rank": 1,
+              "title": "Kairo premium boots",
+              "category": "footwear",
+              "price": 83.97,
+              "discount_pct": 0.103,
+              "popularity": 0.00551445921882987,
+              "rank_change": 0,
+              "price_to_aov": 0.15952961146831512,
+              "session_similarity": 0.8343898057937622,
+              "true_rel": 0.6163294004921644
+            },
+            {
+              "rank": 2,
+              "title": "Jolt classic boots",
+              "category": "footwear",
+              "price": 311.18,
+              "discount_pct": 0.06,
+              "popularity": 0.0018362640403211117,
+              "rank_change": 4,
+              "price_to_aov": 0.591192364692688,
+              "session_similarity": 0.7480732202529907,
+              "true_rel": 0.556661896949996
+            },
+            {
+              "rank": 3,
+              "title": "Orbit stylish sneakers",
+              "category": "footwear",
+              "price": 306.79,
+              "discount_pct": 0.0,
+              "popularity": 0.0021163581404834986,
+              "rank_change": 2,
+              "price_to_aov": 0.5828520655632019,
+              "session_similarity": 0.7531765699386597,
+              "true_rel": 0.3901669574481306
+            },
+            {
+              "rank": 4,
+              "title": "Prism pro boots",
+              "category": "footwear",
+              "price": 595.29,
+              "discount_pct": 0.419,
+              "popularity": 0.0003132078854832798,
+              "rank_change": 38,
+              "price_to_aov": 1.1309559345245361,
+              "session_similarity": 0.8375006914138794,
+              "true_rel": 0.747496932269669
+            },
+            {
+              "rank": 5,
+              "title": "Quanta vintage boots",
+              "category": "footwear",
+              "price": 493.05,
+              "discount_pct": 0.0,
+              "popularity": 0.00023797809262759984,
+              "rank_change": 49,
+              "price_to_aov": 0.9367163181304932,
+              "session_similarity": 0.7257193326950073,
+              "true_rel": 0.6708711022453668
+            },
+            {
+              "rank": 6,
+              "title": "Rune sport boots",
+              "category": "footwear",
+              "price": 52.63,
+              "discount_pct": 0.33,
+              "popularity": 0.0022501666098833084,
+              "rank_change": -2,
+              "price_to_aov": 0.09998860210180283,
+              "session_similarity": 0.8583310842514038,
+              "true_rel": 0.46064068428950433
+            },
+            {
+              "rank": 7,
+              "title": "Kairo smart boots",
+              "category": "footwear",
+              "price": 257.63,
+              "discount_pct": 0.0,
+              "popularity": 4.672108116210438e-05,
+              "rank_change": 280,
+              "price_to_aov": 0.489455908536911,
+              "session_similarity": 0.8503990769386292,
+              "true_rel": 0.7896196317617289
+            },
+            {
+              "rank": 8,
+              "title": "Helix classic boots",
+              "category": "footwear",
+              "price": 107.05,
+              "discount_pct": 0.152,
+              "popularity": 0.0010670352494344115,
+              "rank_change": 2,
+              "price_to_aov": 0.20337793231010437,
+              "session_similarity": 0.7768880128860474,
+              "true_rel": 0.6897420721549136
+            },
+            {
+              "rank": 9,
+              "title": "Kairo eco boots",
+              "category": "footwear",
+              "price": 97.38,
+              "discount_pct": 0.13,
+              "popularity": 6.614314042963088e-05,
+              "rank_change": 191,
+              "price_to_aov": 0.18500645458698273,
+              "session_similarity": 0.819153904914856,
+              "true_rel": 0.5879606801467887
+            },
+            {
+              "rank": 10,
+              "title": "Nova sport boots",
+              "category": "footwear",
+              "price": 379.78,
+              "discount_pct": 0.0,
+              "popularity": 0.00017161466530524194,
+              "rank_change": 67,
+              "price_to_aov": 0.7215214371681213,
+              "session_similarity": 0.8038432598114014,
+              "true_rel": 0.6816132014804428
+            }
+          ],
+          "baseline_top10": [
+            {
+              "rank": 1,
+              "title": "Kairo premium boots",
+              "category": "footwear",
+              "price": 83.97,
+              "discount_pct": 0.103,
+              "popularity": 0.00551445921882987,
+              "price_to_aov": 0.15952961146831512,
+              "true_rel": 0.6163294004921644
+            },
+            {
+              "rank": 2,
+              "title": "Ivory stylish shoes",
+              "category": "footwear",
+              "price": 19.19,
+              "discount_pct": 0.207,
+              "popularity": 0.005196953658014536,
+              "price_to_aov": 0.03645794093608856,
+              "true_rel": 0.1321330808833947
+            },
+            {
+              "rank": 3,
+              "title": "Rune stylish boots",
+              "category": "footwear",
+              "price": 53.27,
+              "discount_pct": 0.0,
+              "popularity": 0.0028052020352333784,
+              "price_to_aov": 0.10120449960231781,
+              "true_rel": 0.25277758085560303
+            },
+            {
+              "rank": 4,
+              "title": "Rune sport boots",
+              "category": "footwear",
+              "price": 52.63,
+              "discount_pct": 0.33,
+              "popularity": 0.0022501666098833084,
+              "price_to_aov": 0.09998860210180283,
+              "true_rel": 0.46064068428950433
+            },
+            {
+              "rank": 5,
+              "title": "Orbit stylish sneakers",
+              "category": "footwear",
+              "price": 306.79,
+              "discount_pct": 0.0,
+              "popularity": 0.0021163581404834986,
+              "price_to_aov": 0.5828520655632019,
+              "true_rel": 0.3901669574481306
+            },
+            {
+              "rank": 6,
+              "title": "Jolt classic boots",
+              "category": "footwear",
+              "price": 311.18,
+              "discount_pct": 0.06,
+              "popularity": 0.0018362640403211117,
+              "price_to_aov": 0.591192364692688,
+              "true_rel": 0.556661896949996
+            },
+            {
+              "rank": 7,
+              "title": "Strata durable boots",
+              "category": "footwear",
+              "price": 55.08,
+              "discount_pct": 0.1,
+              "popularity": 0.0014189251232892275,
+              "price_to_aov": 0.10464321821928024,
+              "true_rel": 0.4690402247501406
+            },
+            {
+              "rank": 8,
+              "title": "Rune stylish boots",
+              "category": "footwear",
+              "price": 43.54,
+              "discount_pct": 0.481,
+              "popularity": 0.0013171716127544641,
+              "price_to_aov": 0.08271905779838562,
+              "true_rel": 0.4281382636745215
+            },
+            {
+              "rank": 9,
+              "title": "Summit compact boots",
+              "category": "footwear",
+              "price": 101.97,
+              "discount_pct": 0.139,
+              "popularity": 0.0011394809698686004,
+              "price_to_aov": 0.19372673332691193,
+              "true_rel": 0.458723336575516
+            },
+            {
+              "rank": 10,
+              "title": "Helix classic boots",
+              "category": "footwear",
+              "price": 107.05,
+              "discount_pct": 0.152,
+              "popularity": 0.0010670352494344115,
+              "price_to_aov": 0.20337793231010437,
+              "true_rel": 0.6897420721549136
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Deal seeker: discount affinity",
+      "segment": "deal_seeker",
+      "drifted": false,
+      "story": "Discounted items should rise for users with high discount affinity, while guardrails keep stock and margin healthy.",
+      "examples": [
+        {
+          "flow": "D",
+          "query_id": 21271,
+          "query": "smartphone",
+          "intent_category": "smartphones",
+          "drifted": false,
+          "user": {
+            "user_id": 1033,
+            "segment": "deal_seeker",
+            "aov": 94.05,
+            "price_sensitivity": 0.7475112605925625,
+            "discount_affinity": 0.9147099629537371,
+            "brand_loyalty": 0.049736068641803,
+            "pref_category": "watches"
+          },
+          "session_clicks": [
+            {
+              "title": "Cobalt sport mobile",
+              "category": "smartphones",
+              "price": 216.75
+            },
+            {
+              "title": "Helix durable phone",
+              "category": "smartphones",
+              "price": 148.94
+            },
+            {
+              "title": "Kite classic mobile",
+              "category": "smartphones",
+              "price": 282.86
+            }
+          ],
+          "model": "DCN-v2",
+          "stage1": {
+            "catalog": 15000,
+            "retrieved": 500,
+            "from_session_quota": 50,
+            "bm25_top1": 5.2100419998168945,
+            "dense_top1": 0.732421875,
+            "intent_category_precision": 1.0,
+            "precision_relevant": 0.474,
+            "mean_true_rel": 0.3287448487811542,
+            "catalog_share_relevant": 0.03933333333333333,
+            "latency_ms": 20.31
+          },
+          "stage2": {
+            "mean_price_to_aov": 4.925838947296143,
+            "share_within_0.7_1.4_aov": 0.028,
+            "mean_session_similarity": 0.7984773516654968,
+            "share_category_match": 1.0,
+            "share_discounted": 0.44,
+            "n_features": 42,
+            "latency_ms": 1.01
+          },
+          "stage3": {
+            "model": "DCN-v2",
+            "ndcg_by_model": {
+              "popularity": {
+                "ndcg@10_true": 0.3890710190290105,
+                "ndcg@10_logged": 0.3065735963827292
+              },
+              "rrf": {
+                "ndcg@10_true": 0.33633922675339134,
+                "ndcg@10_logged": 0.21840743681816419
+              },
+              "lgbm": {
+                "ndcg@10_true": 0.9100066762422248,
+                "ndcg@10_logged": 0.6131471927654584
+              },
+              "xgb": {
+                "ndcg@10_true": 0.8341767562582861,
+                "ndcg@10_logged": 0.6131471927654584
+              },
+              "dcn_v2": {
+                "ndcg@10_true": 0.9042686063516601,
+                "ndcg@10_logged": 0.6131471927654584
+              },
+              "ensemble": {
+                "ndcg@10_true": 0.9143056921535955,
+                "ndcg@10_logged": 0.6131471927654584
+              }
+            },
+            "precision@50": 0.96,
+            "baseline_precision@50": 0.56,
+            "mean_true_rel@50": 0.6724818456160061,
+            "baseline_mean_true_rel@50": 0.3728637852544328,
+            "latency_ms": 2.41
+          },
+          "stage4": {
+            "out_of_stock": 1,
+            "below_margin_floor": 3,
+            "margin_floor_relaxed": 0,
+            "diversity_lambda": 0.3,
+            "n_candidates_after_filter": 46,
+            "categories_in_topk": 1,
+            "final": 10,
+            "precision@10": 1.0,
+            "baseline_precision@10": 0.6,
+            "mean_true_rel@10": 0.7852245431289187,
+            "baseline_mean_true_rel@10": 0.3833045979265838,
+            "price_alignment_error": 0.489503055870501,
+            "baseline_price_alignment_error": 1.6797663382408552,
+            "mean_popularity": 0.0033034148589649705,
+            "baseline_mean_popularity": 0.014688981277868152,
+            "mean_margin": 0.2879,
+            "mean_discount_pct": 0.2994,
+            "baseline_mean_discount_pct": 0.1659,
+            "latency_ms": 1.01
+          },
+          "total_latency_ms": 24.75,
+          "personalized_top10": [
+            {
+              "rank": 1,
+              "title": "Cobalt eco smartphone",
+              "category": "smartphones",
+              "price": 241.73,
+              "discount_pct": 0.0,
+              "popularity": 0.027986345812678337,
+              "rank_change": 1,
+              "price_to_aov": 2.5702285766601562,
+              "session_similarity": 0.853437066078186,
+              "true_rel": 0.7127243443459707
+            },
+            {
+              "rank": 2,
+              "title": "Ivory stylish smartphone",
+              "category": "smartphones",
+              "price": 114.14,
+              "discount_pct": 0.346,
+              "popularity": 0.001332222600467503,
+              "rank_change": 9,
+              "price_to_aov": 1.2136096954345703,
+              "session_similarity": 0.7732269763946533,
+              "true_rel": 0.8254696063065949
+            },
+            {
+              "rank": 3,
+              "title": "Onyx waterproof smartphone",
+              "category": "smartphones",
+              "price": 100.09,
+              "discount_pct": 0.427,
+              "popularity": 0.00022532782168127596,
+              "rank_change": 45,
+              "price_to_aov": 1.0642211437225342,
+              "session_similarity": 0.7902144193649292,
+              "true_rel": 0.7911221498940451
+            },
+            {
+              "rank": 4,
+              "title": "Rune lightweight smartphone",
+              "category": "smartphones",
+              "price": 83.5,
+              "discount_pct": 0.298,
+              "popularity": 4.7197536332532763e-05,
+              "rank_change": 277,
+              "price_to_aov": 0.887825608253479,
+              "session_similarity": 0.8132153749465942,
+              "true_rel": 0.9017171833289936
+            },
+            {
+              "rank": 5,
+              "title": "Helix waterproof smartphone",
+              "category": "smartphones",
+              "price": 118.15,
+              "discount_pct": 0.304,
+              "popularity": 9.97022507362999e-05,
+              "rank_change": 116,
+              "price_to_aov": 1.2562466859817505,
+              "session_similarity": 0.8287301063537598,
+              "true_rel": 0.8699280940634578
+            },
+            {
+              "rank": 6,
+              "title": "Halo durable smartphone",
+              "category": "smartphones",
+              "price": 203.17,
+              "discount_pct": 0.417,
+              "popularity": 0.0003190965508110821,
+              "rank_change": 26,
+              "price_to_aov": 2.160233736038208,
+              "session_similarity": 0.8421080112457275,
+              "true_rel": 0.7921173103176473
+            },
+            {
+              "rank": 7,
+              "title": "Summit wireless smartphone",
+              "category": "smartphones",
+              "price": 147.0,
+              "discount_pct": 0.424,
+              "popularity": 0.0002227222139481455,
+              "rank_change": 42,
+              "price_to_aov": 1.5629982948303223,
+              "session_similarity": 0.7916332483291626,
+              "true_rel": 0.6721680200008944
+            },
+            {
+              "rank": 8,
+              "title": "Pulse eco smartphone",
+              "category": "smartphones",
+              "price": 123.14,
+              "discount_pct": 0.326,
+              "popularity": 9.927181963576004e-05,
+              "rank_change": 115,
+              "price_to_aov": 1.3093035221099854,
+              "session_similarity": 0.7960431575775146,
+              "true_rel": 0.7847310152911903
+            },
+            {
+              "rank": 9,
+              "title": "Ivory compact mobile",
+              "category": "smartphones",
+              "price": 220.24,
+              "discount_pct": 0.0,
+              "popularity": 0.0026359634939581156,
+              "rank_change": -3,
+              "price_to_aov": 2.34173321723938,
+              "session_similarity": 0.7999639511108398,
+              "true_rel": 0.6067519587437404
+            },
+            {
+              "rank": 10,
+              "title": "Kite durable phone",
+              "category": "smartphones",
+              "price": 258.45,
+              "discount_pct": 0.452,
+              "popularity": 6.62984894006513e-05,
+              "rank_change": 183,
+              "price_to_aov": 2.7480063438415527,
+              "session_similarity": 0.8906864523887634,
+              "true_rel": 0.8955157489966522
+            }
+          ],
+          "baseline_top10": [
+            {
+              "rank": 1,
+              "title": "Echo eco mobile",
+              "category": "smartphones",
+              "price": 800.0,
+              "discount_pct": 0.135,
+              "popularity": 0.09872454404830933,
+              "price_to_aov": 8.506113052368164,
+              "true_rel": 0.261700502898091
+            },
+            {
+              "rank": 2,
+              "title": "Cobalt eco smartphone",
+              "category": "smartphones",
+              "price": 241.73,
+              "discount_pct": 0.0,
+              "popularity": 0.027986345812678337,
+              "price_to_aov": 2.5702285766601562,
+              "true_rel": 0.7127243443459707
+            },
+            {
+              "rank": 3,
+              "title": "Umbra wireless smartphone",
+              "category": "smartphones",
+              "price": 304.07,
+              "discount_pct": 0.0,
+              "popularity": 0.0039300634525716305,
+              "price_to_aov": 3.233067512512207,
+              "true_rel": 0.31214488354076025
+            },
+            {
+              "rank": 4,
+              "title": "Glyph ergonomic smartphone",
+              "category": "smartphones",
+              "price": 800.0,
+              "discount_pct": 0.201,
+              "popularity": 0.0034619178622961044,
+              "price_to_aov": 8.506113052368164,
+              "true_rel": 0.27814270358478504
+            },
+            {
+              "rank": 5,
+              "title": "Strata eco smartphone",
+              "category": "smartphones",
+              "price": 655.91,
+              "discount_pct": 0.236,
+              "popularity": 0.0027915050741285086,
+              "price_to_aov": 6.974055767059326,
+              "true_rel": 0.3869486244647207
+            },
+            {
+              "rank": 6,
+              "title": "Ivory compact mobile",
+              "category": "smartphones",
+              "price": 220.24,
+              "discount_pct": 0.0,
+              "popularity": 0.0026359634939581156,
+              "price_to_aov": 2.34173321723938,
+              "true_rel": 0.6067519587437404
+            },
+            {
+              "rank": 7,
+              "title": "Luma vintage smartphone",
+              "category": "smartphones",
+              "price": 486.79,
+              "discount_pct": 0.468,
+              "popularity": 0.0022497670724987984,
+              "price_to_aov": 5.175863742828369,
+              "true_rel": 0.33020658448544604
+            },
+            {
+              "rank": 8,
+              "title": "Lumen compact smartphone",
+              "category": "smartphones",
+              "price": 736.89,
+              "discount_pct": 0.443,
+              "popularity": 0.0021259067580103874,
+              "price_to_aov": 7.835087776184082,
+              "true_rel": 0.502992672129138
+            },
+            {
+              "rank": 9,
+              "title": "Kite ergonomic smartphone",
+              "category": "smartphones",
+              "price": 547.85,
+              "discount_pct": 0.0,
+              "popularity": 0.001523536047898233,
+              "price_to_aov": 5.825092792510986,
+              "true_rel": 0.25381249136493034
+            },
+            {
+              "rank": 10,
+              "title": "Ember lightweight smartphone",
+              "category": "smartphones",
+              "price": 800.0,
+              "discount_pct": 0.176,
+              "popularity": 0.0014602631563320756,
+              "price_to_aov": 8.506113052368164,
+              "true_rel": 0.18762121370825552
+            }
+          ]
+        },
+        {
+          "flow": "D",
+          "query_id": 21283,
+          "query": "Cobalt backpack",
+          "intent_category": "backpacks",
+          "drifted": false,
+          "user": {
+            "user_id": 4410,
+            "segment": "deal_seeker",
+            "aov": 195.52,
+            "price_sensitivity": 0.6943852632219493,
+            "discount_affinity": 0.9735466130787456,
+            "brand_loyalty": 0.1409582185404893,
+            "pref_category": "sofas"
+          },
+          "session_clicks": [
+            {
+              "title": "Tidal classic daypack",
+              "category": "backpacks",
+              "price": 73.12
+            },
+            {
+              "title": "Sable lightweight daypack",
+              "category": "backpacks",
+              "price": 47.09
+            },
+            {
+              "title": "Cirro eco rucksack",
+              "category": "backpacks",
+              "price": 80.81
+            },
+            {
+              "title": "Delta compact rucksack",
+              "category": "backpacks",
+              "price": 77.83
+            }
+          ],
+          "model": "DCN-v2",
+          "stage1": {
+            "catalog": 15000,
+            "retrieved": 500,
+            "from_session_quota": 50,
+            "bm25_top1": 11.326922416687012,
+            "dense_top1": 0.85400390625,
+            "intent_category_precision": 0.302,
+            "precision_relevant": 0.19,
+            "mean_true_rel": 0.12608320202748932,
+            "catalog_share_relevant": 0.06233333333333333,
+            "latency_ms": 17.37
+          },
+          "stage2": {
+            "mean_price_to_aov": 1.0657602548599243,
+            "share_within_0.7_1.4_aov": 0.124,
+            "mean_session_similarity": 0.7074819207191467,
+            "share_category_match": 0.3019999861717224,
+            "share_discounted": 0.408,
+            "n_features": 42,
+            "latency_ms": 1.76
+          },
+          "stage3": {
+            "model": "DCN-v2",
+            "ndcg_by_model": {
+              "popularity": {
+                "ndcg@10_true": 0.21682236941208194,
+                "ndcg@10_logged": 0.18154179253735267
+              },
+              "rrf": {
+                "ndcg@10_true": 0.40090102420287294,
+                "ndcg@10_logged": 0.3295827480202853
+              },
+              "lgbm": {
+                "ndcg@10_true": 0.8200684967613537,
+                "ndcg@10_logged": 0.6713860725233041
+              },
+              "xgb": {
+                "ndcg@10_true": 0.6430848869575684,
+                "ndcg@10_logged": 0.34337431936037655
+              },
+              "dcn_v2": {
+                "ndcg@10_true": 0.7511572882428188,
+                "ndcg@10_logged": 0.6049306994552042
+              },
+              "ensemble": {
+                "ndcg@10_true": 0.8664852524325112,
+                "ndcg@10_logged": 0.49818925746641285
+              }
+            },
+            "precision@50": 0.88,
+            "baseline_precision@50": 0.18,
+            "mean_true_rel@50": 0.5173858779232766,
+            "baseline_mean_true_rel@50": 0.11900150244781284,
+            "latency_ms": 4.77
+          },
+          "stage4": {
+            "out_of_stock": 2,
+            "below_margin_floor": 1,
+            "margin_floor_relaxed": 0,
+            "diversity_lambda": 0.3,
+            "n_candidates_after_filter": 47,
+            "categories_in_topk": 1,
+            "final": 10,
+            "precision@10": 1.0,
+            "baseline_precision@10": 0.1,
+            "mean_true_rel@10": 0.6459070060432507,
+            "baseline_mean_true_rel@10": 0.09797934571862735,
+            "price_alignment_error": 0.7403401124181006,
+            "baseline_price_alignment_error": 0.7572233551458505,
+            "mean_popularity": 0.0007652125072127091,
+            "baseline_mean_popularity": 0.006722101423656568,
+            "mean_margin": 0.26280000000000003,
+            "mean_discount_pct": 0.2945,
+            "baseline_mean_discount_pct": 0.10049999999999999,
+            "latency_ms": 3.12
+          },
+          "total_latency_ms": 27.02,
+          "personalized_top10": [
+            {
+              "rank": 1,
+              "title": "Sable eco daypack",
+              "category": "backpacks",
+              "price": 27.84,
+              "discount_pct": 0.359,
+              "popularity": 0.006171894259750843,
+              "rank_change": 2,
+              "price_to_aov": 0.14238952100276947,
+              "session_similarity": 0.8853035569190979,
+              "true_rel": 0.5642688813092379
+            },
+            {
+              "rank": 2,
+              "title": "Echo essential backpack",
+              "category": "backpacks",
+              "price": 149.48,
+              "discount_pct": 0.492,
+              "popularity": 4.6278033551061526e-05,
+              "rank_change": 294,
+              "price_to_aov": 0.7645253539085388,
+              "session_similarity": 0.7899452447891235,
+              "true_rel": 0.8313135663514858
+            },
+            {
+              "rank": 3,
+              "title": "Atlas eco backpack",
+              "category": "backpacks",
+              "price": 57.41,
+              "discount_pct": 0.39,
+              "popularity": 0.0003217386547476053,
+              "rank_change": 23,
+              "price_to_aov": 0.29362723231315613,
+              "session_similarity": 0.8078404068946838,
+              "true_rel": 0.641625628481603
+            },
+            {
+              "rank": 4,
+              "title": "Sable compact daypack",
+              "category": "backpacks",
+              "price": 135.79,
+              "discount_pct": 0.253,
+              "popularity": 5.201291787670925e-05,
+              "rank_change": 265,
+              "price_to_aov": 0.6945068836212158,
+              "session_similarity": 0.8853045701980591,
+              "true_rel": 0.7747641776682564
+            },
+            {
+              "rank": 5,
+              "title": "Cobalt sport rucksack",
+              "category": "backpacks",
+              "price": 56.89,
+              "discount_pct": 0.156,
+              "popularity": 0.000657086493447423,
+              "rank_change": 7,
+              "price_to_aov": 0.2909676730632782,
+              "session_similarity": 0.8361154794692993,
+              "true_rel": 0.5812042980620344
+            },
+            {
+              "rank": 6,
+              "title": "Sable eco backpack",
+              "category": "backpacks",
+              "price": 109.2,
+              "discount_pct": 0.443,
+              "popularity": 8.16400715848431e-05,
+              "rank_change": 144,
+              "price_to_aov": 0.5585106015205383,
+              "session_similarity": 0.8445578813552856,
+              "true_rel": 0.8239897719575622
+            },
+            {
+              "rank": 7,
+              "title": "Echo stylish backpack",
+              "category": "backpacks",
+              "price": 101.52,
+              "discount_pct": 0.489,
+              "popularity": 2.898150160035584e-05,
+              "rank_change": 437,
+              "price_to_aov": 0.5192307233810425,
+              "session_similarity": 0.7692955732345581,
+              "true_rel": 0.6384000834623286
+            },
+            {
+              "rank": 8,
+              "title": "Delta stylish backpack",
+              "category": "backpacks",
+              "price": 174.82,
+              "discount_pct": 0.0,
+              "popularity": 7.165480201365426e-05,
+              "rank_change": 173,
+              "price_to_aov": 0.8941285014152527,
+              "session_similarity": 0.8109703063964844,
+              "true_rel": 0.4923866191298131
+            },
+            {
+              "rank": 9,
+              "title": "Vertex wireless backpack",
+              "category": "backpacks",
+              "price": 151.71,
+              "discount_pct": 0.0,
+              "popularity": 0.00010918375483015552,
+              "rank_change": 84,
+              "price_to_aov": 0.7759308815002441,
+              "session_similarity": 0.806227445602417,
+              "true_rel": 0.6230694682659227
+            },
+            {
+              "rank": 10,
+              "title": "Atlas ergonomic backpack",
+              "category": "backpacks",
+              "price": 91.65,
+              "discount_pct": 0.363,
+              "popularity": 0.00011165458272444084,
+              "rank_change": 80,
+              "price_to_aov": 0.46875,
+              "session_similarity": 0.7699764370918274,
+              "true_rel": 0.48804756574426206
+            }
+          ],
+          "baseline_top10": [
+            {
+              "rank": 1,
+              "title": "Cobalt eco smartphone",
+              "category": "smartphones",
+              "price": 241.73,
+              "discount_pct": 0.0,
+              "popularity": 0.027986345812678337,
+              "price_to_aov": 1.2363440990447998,
+              "true_rel": 0.03206035341172028
+            },
+            {
+              "rank": 2,
+              "title": "Cobalt ultra earbuds",
+              "category": "headphones",
+              "price": 89.68,
+              "discount_pct": 0.0,
+              "popularity": 0.022945109754800797,
+              "price_to_aov": 0.45867428183555603,
+              "true_rel": 0.007999711205066144
+            },
+            {
+              "rank": 3,
+              "title": "Sable eco daypack",
+              "category": "backpacks",
+              "price": 27.84,
+              "discount_pct": 0.359,
+              "popularity": 0.006171894259750843,
+              "price_to_aov": 0.14238952100276947,
+              "true_rel": 0.5642688813092379
+            },
+            {
+              "rank": 4,
+              "title": "Cobalt smart jacket",
+              "category": "jackets",
+              "price": 138.79,
+              "discount_pct": 0.0,
+              "popularity": 0.004653820767998695,
+              "price_to_aov": 0.7098506093025208,
+              "true_rel": 0.02773820119358122
+            },
+            {
+              "rank": 5,
+              "title": "Cobalt eco chronograph",
+              "category": "watches",
+              "price": 146.43,
+              "discount_pct": 0.0,
+              "popularity": 0.001257576048374176,
+              "price_to_aov": 0.7489258646965027,
+              "true_rel": 0.013332194103407104
+            },
+            {
+              "rank": 6,
+              "title": "Cobalt waterproof earbuds",
+              "category": "headphones",
+              "price": 94.51,
+              "discount_pct": 0.0,
+              "popularity": 0.001110631856136024,
+              "price_to_aov": 0.4833776652812958,
+              "true_rel": 0.01276101893038018
+            },
+            {
+              "rank": 7,
+              "title": "Ivory pro backpack",
+              "category": "backpacks",
+              "price": 29.67,
+              "discount_pct": 0.0,
+              "popularity": 0.000900797953363508,
+              "price_to_aov": 0.15174917876720428,
+              "true_rel": 0.2414757314430928
+            },
+            {
+              "rank": 8,
+              "title": "Cobalt durable coat",
+              "category": "jackets",
+              "price": 164.02,
+              "discount_pct": 0.412,
+              "popularity": 0.0007668722537346184,
+              "price_to_aov": 0.8388911485671997,
+              "true_rel": 0.03046086867890051
+            },
+            {
+              "rank": 9,
+              "title": "Cobalt classic camera",
+              "category": "cameras",
+              "price": 219.21,
+              "discount_pct": 0.0,
+              "popularity": 0.0007604031707160175,
+              "price_to_aov": 1.121164083480835,
+              "true_rel": 0.032695663612660436
+            },
+            {
+              "rank": 10,
+              "title": "Cobalt sport coat",
+              "category": "jackets",
+              "price": 65.27,
+              "discount_pct": 0.234,
+              "popularity": 0.0006675623590126634,
+              "price_to_aov": 0.3338277041912079,
+              "true_rel": 0.017000833298226943
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "overall": {
+    "Popularity Baseline": {
+      "ndcg@5": 0.11057423282689609,
+      "ndcg@10": 0.15556589499671725,
+      "ndcg@20": 0.20931421087392965,
+      "mrr": 0.2510357837761062,
+      "map": 0.15482457830601898,
+      "ndcg@5_true": 0.2049287587093108,
+      "ndcg@10_true": 0.2556042551170808,
+      "ndcg@20_true": 0.32161696914245014,
+      "mrr_true": 0.4517960589212075,
+      "catalog_coverage": 0.04473333333333333,
+      "popularity_gini": 0.989674432,
+      "price_alignment_error": 1.1068272194333542
+    },
+    "Hybrid Retrieval (RRF)": {
+      "ndcg@5": 0.076205439169831,
+      "ndcg@10": 0.11442350171590686,
+      "ndcg@20": 0.17899562700440524,
+      "mrr": 0.19981943816043057,
+      "map": 0.1341389703091859,
+      "ndcg@5_true": 0.47394787757500545,
+      "ndcg@10_true": 0.4952611072609109,
+      "ndcg@20_true": 0.548586160435472,
+      "mrr_true": 0.8486932072843105,
+      "catalog_coverage": 0.7452666666666666,
+      "popularity_gini": 0.6008448,
+      "price_alignment_error": 1.0840894882593786
+    },
+    "LightGBM": {
+      "ndcg@5": 0.20188255301881275,
+      "ndcg@10": 0.252583427462908,
+      "ndcg@20": 0.32323797214915,
+      "mrr": 0.38912065660339473,
+      "map": 0.23248033135352922,
+      "ndcg@5_true": 0.7340235352483216,
+      "ndcg@10_true": 0.742962362378587,
+      "ndcg@20_true": 0.7748615340530713,
+      "mrr_true": 0.9643122920767939,
+      "catalog_coverage": 0.3808,
+      "popularity_gini": 0.8576504213333334,
+      "price_alignment_error": 0.651122057244888
+    },
+    "XGBoost": {
+      "ndcg@5": 0.18456856295975238,
+      "ndcg@10": 0.24050435837151452,
+      "ndcg@20": 0.3127364228228029,
+      "mrr": 0.3530645064726158,
+      "map": 0.21816663978736928,
+      "ndcg@5_true": 0.6128805375541905,
+      "ndcg@10_true": 0.6665189639775665,
+      "ndcg@20_true": 0.7213478973762358,
+      "mrr_true": 0.7455105947864629,
+      "catalog_coverage": 0.3459333333333333,
+      "popularity_gini": 0.8916269688888888,
+      "price_alignment_error": 0.7153377723957458
+    },
+    "DCN-v2": {
+      "ndcg@5": 0.24379516238018922,
+      "ndcg@10": 0.3030182399198878,
+      "ndcg@20": 0.37482658306695826,
+      "mrr": 0.43363474505055255,
+      "map": 0.2700761321868983,
+      "ndcg@5_true": 0.7609476421231156,
+      "ndcg@10_true": 0.7802405372743634,
+      "ndcg@20_true": 0.8230530840025346,
+      "mrr_true": 0.9720343646334955,
+      "catalog_coverage": 0.33626666666666666,
+      "popularity_gini": 0.9090597724444444,
+      "price_alignment_error": 0.7102309387472436
+    },
+    "Ensemble": {
+      "ndcg@5": 0.21584485117045704,
+      "ndcg@10": 0.2785715688095876,
+      "ndcg@20": 0.3513607846518179,
+      "mrr": 0.3948681111904495,
+      "map": 0.2451778878584481,
+      "ndcg@5_true": 0.7821306946249066,
+      "ndcg@10_true": 0.7927819665285112,
+      "ndcg@20_true": 0.8221019314459784,
+      "mrr_true": 0.9729665749989183,
+      "catalog_coverage": 0.3280666666666667,
+      "popularity_gini": 0.8967116088888889,
+      "price_alignment_error": 0.6538791314844382
+    },
+    "DCN-v2 (point-wise BCE)": {
+      "ndcg@5": 0.24526711147591893,
+      "ndcg@10": 0.3005965283785712,
+      "ndcg@20": 0.3696957809261118,
+      "mrr": 0.44618683756639504,
+      "map": 0.2752388325167084,
+      "ndcg@5_true": 0.7152363716933217,
+      "ndcg@10_true": 0.7351688268814985,
+      "ndcg@20_true": 0.7857446127070105,
+      "mrr_true": 0.9727682661957514,
+      "catalog_coverage": 0.2462,
+      "popularity_gini": 0.9377697173333334,
+      "price_alignment_error": 0.790896964747343
+    }
+  },
+  "n_test_queries": 3750
+}
