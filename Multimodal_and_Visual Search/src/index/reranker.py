@@ -9,7 +9,8 @@ class Reranker:
         self.siglip, self.s = siglip, get_settings()
 
     def rerank(self, meta_rows, cand_vecs: np.ndarray, ann_scores: np.ndarray,
-               text_emb: np.ndarray | None = None, w_cross: float = 0.35):
+               text_emb: np.ndarray | None = None, w_cross: float | None = None):
+        w_cross = self.s.cross_weight_text if w_cross is None else w_cross
         """final = (1-w)*cosine + w*sigmoid_match(text, image) + margin_weight*margin - stock_penalty*oos."""
         n = len(ann_scores)
         if n == 0:
@@ -23,7 +24,7 @@ class Reranker:
             base = cos
         margin = meta_rows["margin"].to_numpy(np.float32)
         oos = (~meta_rows["in_stock"].to_numpy(bool)).astype(np.float32)
-        final = base + self.s.margin_weight * margin - self.s.stock_penalty * oos * 0.1
+        final = base + self.s.margin_weight * margin - self.s.stock_penalty * oos
         order = np.argsort(-final)
         parts = [dict(sim=float(cos[i]), cross=float(cross[i]), business=float(self.s.margin_weight * margin[i])) for i in range(n)]
         return order, final[order], [parts[i] for i in order]

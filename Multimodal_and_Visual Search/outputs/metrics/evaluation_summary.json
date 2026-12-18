@@ -3,66 +3,65 @@
   "siglip": {
    "image_to_image": {
     "n_queries": 40,
-    "recall@1": 0.6,
-    "recall@5": 0.825,
-    "recall@10": 0.875,
-    "mrr@10": 0.6979166666666666,
-    "ndcg@10": 0.7413662191964322,
-    "attribute_accuracy": 0.86875,
-    "latency_p50_ms": 42.49290001462214,
-    "latency_p95_ms": 48.03899498656392
+    "recall@1": 0.675,
+    "recall@5": 0.925,
+    "recall@10": 0.975,
+    "mrr@10": 0.7746825396825396,
+    "ndcg@10": 0.8232946989438057,
+    "attribute_accuracy": 0.90625,
+    "latency_p50_ms": 27.03094997559674,
+    "latency_p95_ms": 53.55349500314332
    },
    "text_to_image": {
     "n_queries": 40,
-    "recall@1": 0.325,
-    "recall@5": 0.825,
-    "recall@10": 0.925,
-    "mrr@10": 0.5050694444444443,
-    "ndcg@10": 0.6058449291688761,
+    "recall@1": 0.35,
+    "recall@5": 0.8,
+    "recall@10": 0.95,
+    "mrr@10": 0.5204166666666666,
+    "ndcg@10": 0.6228345592575609,
     "attribute_accuracy": 0.74375,
-    "latency_p50_ms": 33.081900008255616,
-    "latency_p95_ms": 37.089425028534606
+    "latency_p50_ms": 13.290550006786361,
+    "latency_p95_ms": 21.877575028338462
    }
   },
   "openclip": {
    "image_to_image": {
     "n_queries": 40,
-    "recall@1": 0.75,
-    "recall@5": 0.95,
-    "recall@10": 0.975,
-    "mrr@10": 0.8331249999999999,
-    "ndcg@10": 0.8681509174576526,
-    "attribute_accuracy": 0.9375,
-    "latency_p50_ms": 38.396500021917745,
-    "latency_p95_ms": 43.72523001511581
+    "recall@1": 0.775,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr@10": 0.86875,
+    "ndcg@10": 0.902133133148267,
+    "attribute_accuracy": 0.95,
+    "latency_p50_ms": 19.2490000044927,
+    "latency_p95_ms": 34.60819002939388
    },
    "text_to_image": {
     "n_queries": 40,
-    "recall@1": 0.525,
-    "recall@5": 0.8,
-    "recall@10": 0.875,
-    "mrr@10": 0.6571825396825396,
-    "ndcg@10": 0.7106215337977886,
-    "attribute_accuracy": 0.81875,
-    "latency_p50_ms": 20.932449988322333,
-    "latency_p95_ms": 27.69661500351503
+    "recall@1": 0.55,
+    "recall@5": 0.9,
+    "recall@10": 0.925,
+    "mrr@10": 0.6925,
+    "ndcg@10": 0.7505230346372389,
+    "attribute_accuracy": 0.83125,
+    "latency_p50_ms": 9.228499984601513,
+    "latency_p95_ms": 13.369994980166664
    }
   }
  },
  "fusion": {
   "vlm_guided": {
    "n_queries": 40,
-   "recall@1": 0.3,
-   "recall@5": 0.8,
+   "recall@1": 0.45,
+   "recall@5": 0.9,
    "recall@10": 0.9,
-   "mrr@10": 0.5025595238095237,
-   "ndcg@10": 0.5998063589535908,
-   "attribute_accuracy": 0.76875,
-   "latency_p50_ms": 3033.8186500011943,
-   "latency_p95_ms": 14533.794169992312,
+   "mrr@10": 0.6458333333333333,
+   "ndcg@10": 0.7110056822321509,
+   "attribute_accuracy": 0.825,
+   "latency_p50_ms": 1366.6628499922808,
+   "latency_p95_ms": 1603.8457800430479,
    "reasoner_sources": {
-    "qwen-vl": 39,
-    "fallback": 1
+    "qwen-vl": 40
    }
   },
   "combiner_mlp": {
@@ -70,36 +69,36 @@
    "recall@1": 0.725,
    "recall@5": 1.0,
    "recall@10": 1.0,
-   "mrr@10": 0.8541666666666667,
-   "ndcg@10": 0.891959194553578,
+   "mrr@10": 0.8625,
+   "ndcg@10": 0.8985056822321509,
    "attribute_accuracy": 0.93125,
-   "latency_p50_ms": 81.26455001183785,
-   "latency_p95_ms": 127.65090002212673
+   "latency_p50_ms": 44.769750005798414,
+   "latency_p95_ms": 72.80590500449759
   },
   "vector_arithmetic": {
    "n_queries": 40,
-   "recall@1": 0.15,
-   "recall@5": 0.725,
-   "recall@10": 0.9,
-   "mrr@10": 0.3598809523809524,
-   "ndcg@10": 0.4887110275229577,
-   "attribute_accuracy": 0.7125,
-   "latency_p50_ms": 71.15815000724979,
-   "latency_p95_ms": 105.22343000338877,
+   "recall@1": 0.55,
+   "recall@5": 0.875,
+   "recall@10": 0.95,
+   "mrr@10": 0.6825297619047619,
+   "ndcg@10": 0.7476965022116425,
+   "attribute_accuracy": 0.875,
+   "latency_p50_ms": 40.101699996739626,
+   "latency_p95_ms": 60.71469498274381,
    "reasoner_sources": {
     "siglip-probe": 40
    }
   },
   "vlm_guided_no_hard_filters": {
    "n_queries": 40,
-   "recall@1": 0.2,
-   "recall@5": 0.55,
-   "recall@10": 0.775,
-   "mrr@10": 0.3590575396825397,
-   "ndcg@10": 0.4571894268994498,
-   "attribute_accuracy": 0.6625,
-   "latency_p50_ms": 6522.078450012486,
-   "latency_p95_ms": 12152.181859983826,
+   "recall@1": 0.325,
+   "recall@5": 0.675,
+   "recall@10": 0.9,
+   "mrr@10": 0.48989087301587303,
+   "ndcg@10": 0.5861766392420569,
+   "attribute_accuracy": 0.80625,
+   "latency_p50_ms": 1332.8315000107978,
+   "latency_p95_ms": 1646.9035750429612,
    "reasoner_sources": {
     "qwen-vl": 40
    }

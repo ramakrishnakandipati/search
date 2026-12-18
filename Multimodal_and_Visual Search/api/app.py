@@ -222,6 +222,20 @@ def create_app(engine=None) -> Flask:
         return jsonify(summary=json.loads(mp.read_text()), plots=[dict(name=n, path=f"outputs/plots/{n}", url=f"/api/v1/plots/{n}") for n in plots],
                        comparison_csv="outputs/metrics/model_comparison.csv")
 
+    @app.get("/api/v1/flows")
+    def flows():
+        """End-to-end flows report: per-stage metrics, worked examples and overall scorecard (outputs/metrics/flows_report.json).
+        ---
+        tags: [System]
+        responses:
+          200: {description: flows report}
+          404: {description: not generated yet (python -m src.flows)}
+        """
+        fp = s.metrics_dir / "flows_report.json"
+        if not fp.exists():
+            raise ApiError("no flows report yet - run `python -m src.flows`", 404)
+        return jsonify(json.loads(fp.read_text(encoding="utf-8")))
+
     @app.get("/api/v1/plots/<path:name>")
     def plot(name):
         """Serve a plot PNG.

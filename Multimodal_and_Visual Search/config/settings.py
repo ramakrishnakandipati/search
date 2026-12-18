@@ -30,8 +30,10 @@ class Settings(BaseSettings):
     fusion_alpha: float = 1.0   # reference image weight
     fusion_beta: float = 1.0    # target text weight
     fusion_gamma: float = 0.5   # source text weight (arithmetic)
-    margin_weight: float = 0.05
-    stock_penalty: float = 0.5
+    margin_weight: float = 0.01      # business tie-breaker (swept: scripts/sweep_rerank.py)
+    stock_penalty: float = 0.02      # soft demotion of out-of-stock items
+    cross_weight_text: float = 0.35  # weight of SigLIP sigmoid text<->image match when re-ranking text queries
+    cross_weight_composed: float = 0.0   # sweep: 0.0->R@1 .55, 0.1->.375, .35->.175 (vector_arithmetic); caption sigmoid hurts composed
 
     api_port: int = 5055
     api_url: str = "http://127.0.0.1:5055"

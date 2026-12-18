@@ -87,3 +87,9 @@ def test_metrics(client, settings):
     (settings.plots_dir / "x.png").write_bytes(b"png")
     j = client.get("/api/v1/metrics").get_json()
     assert j["plots"][0]["name"] == "x.png" and "summary" in j
+
+
+def test_flows_endpoint(client, settings):
+    assert client.get("/api/v1/flows").status_code == 404
+    (settings.metrics_dir / "flows_report.json").write_text(json.dumps({"flows": [], "overall": [], "system": {}}))
+    assert client.get("/api/v1/flows").get_json()["overall"] == []

@@ -96,6 +96,8 @@ def api_tests(base):
     check("upserted SKU retrievable top-1", r.ok and r.json()["results"][0]["sku_id"] == sku)
     r = requests.get(f"{base}/api/v1/metrics", timeout=30)
     check("GET /api/v1/metrics", r.ok and "summary" in r.json() and r.json()["plots"], f"{len(r.json().get('plots', []))} plots" if r.ok else r.text[:100])
+    r = requests.get(f"{base}/api/v1/flows", timeout=30)
+    check("GET /api/v1/flows", r.ok and len(r.json()["overall"]) >= 6, f"{len(r.json().get('overall', []))} flows" if r.ok else r.text[:100])
     check("validation error -> 400", requests.post(f"{base}/api/v1/search/composed", json={"modifier_text": "x"}, timeout=30).status_code == 400)
 
 
@@ -108,7 +110,7 @@ def screenshots(api_base, st_url):
         except Exception:
             subprocess.run([PY, "-m", "playwright", "install", "chromium"], check=True)
             b = pw.chromium.launch()
-        pg = b.new_page(viewport={"width": 1500, "height": 1100})
+        pg = b.new_page(viewport={"width": 1500, "height": 2300})
         pg.goto(f"{api_base}/apidocs/"); pg.wait_for_selector(".swagger-ui .opblock", timeout=30000)
         for sel in pg.query_selector_all(".opblock-summary-control")[:0]: pass
         pg.screenshot(path=str(S.screenshots_dir / "swagger_ui.png"), full_page=True)
@@ -129,6 +131,15 @@ def screenshots(api_base, st_url):
         check("screenshot streamlit_benchmarks.png", True)
         tabs.nth(4).click(); pg.wait_for_selector("text=Cold-start SKU onboarding", timeout=60000); time.sleep(2)
         pg.screenshot(path=str(S.screenshots_dir / "streamlit_onboarding.png"), full_page=True)
+        pg.set_viewport_size({"width": 1500, "height": 4600})   # Streamlit scrolls an inner container: use a tall viewport
+        tabs.nth(5).click(); pg.wait_for_selector("text=Overall scorecard", timeout=120000); time.sleep(4)
+        pg.screenshot(path=str(S.screenshots_dir / "streamlit_flows_overall.png"), full_page=True)
+        check("screenshot streamlit_flows_overall.png", True)
+        import re
+        for fid in "ABCDEFG":
+            pg.get_by_role("tab", name=re.compile(rf"^{fid} ·")).click(); time.sleep(2.5)
+            pg.screenshot(path=str(S.screenshots_dir / f"streamlit_flow_{fid}.png"), full_page=True)
+        check("screenshots streamlit_flow_A..G.png", all((S.screenshots_dir / f"streamlit_flow_{x}.png").exists() for x in "ABCDEFG"))
         exc = pg.query_selector_all("[data-testid='stException']")
         check("no Streamlit exceptions rendered", len(exc) == 0, f"{len(exc)} exception blocks")
         b.close()

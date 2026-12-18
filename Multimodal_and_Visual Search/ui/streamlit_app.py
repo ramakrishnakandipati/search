@@ -158,7 +158,7 @@ PRESETS = [("Beige sofa → navy blue", ("sofas", "cream beige"), "in navy blue"
 
 st.session_state.setdefault("q_ref", None)
 st.session_state.setdefault("q_mod", "in navy blue")
-t1, t2, t3, t4, t5 = st.tabs(["① Composed Search", "② Visual & Cross-Modal", "③ Latent Space", "④ GPU Benchmarks", "⑤ Cold-Start Onboarding"])
+t1, t2, t3, t4, t5, t6 = st.tabs(["① Composed Search", "② Visual & Cross-Modal", "③ Latent Space", "④ GPU Benchmarks", "⑤ Cold-Start Onboarding", "⑥ End-to-End Flows"])
 
 # ============================================================ Tab 1
 with t1:
@@ -334,3 +334,84 @@ with t5:
                 st.write(f"Top-1: **{top['sku_id']}** ({top['title']}) — {'✅ new SKU retrieved' if top['sku_id'] == st.session_state['new_sku'] else '⚠️ not top-1'}")
                 cards(res["results"], 5)
             st.caption("Server-side files for the new SKU are written under outputs/data/images and the FAISS index is re-persisted.")
+
+
+# ============================================================ Tab 6
+with t6:
+    from src.flows import FLOWS, load_report, run_all_flows, save_report, trace
+    st.subheader("End-to-end flows - metrics at every stage")
+    rep = load_report()
+    direct = isinstance(be, DirectBackend)
+    if st.button("Recompute flows report (≈3 min with live VLM)", disabled=not direct,
+                 help="Runs all 7 flows over the benchmark queries (direct-engine mode only)"):
+        from src.evaluation.visualizer import plot_flows
+        with st.spinner("Running flows A-G ..."):
+            qs = json.loads((S.data_dir / "queries.json").read_text())
+            rep = run_all_flows(be.e, qs); save_report(rep); plot_flows(rep)
+        st.success("flows_report.json updated")
+    if not rep:
+        st.warning("No flows report yet - run `python -m src.flows --readme` or click recompute."); st.stop()
+    sy = rep["system"]
+    st.caption(f"GPU {sy['gpu']} · {sy['amp_dtype']} · FAISS `{sy['faiss_backend']}` · {sy['catalog_size']} SKUs · peak VRAM {sy['peak_vram_gb']} GB · "
+               f"local VLM reachable during run: **{sy['vlm_status']['reachable']}** · {sy['total_runtime_s']} s total. {sy['note']}")
+    ov = pd.DataFrame(rep["overall"]).drop(columns=["flow", "elapsed_s"])
+    num = ["candidate_recall_at_50", "recall@1", "recall@5", "recall@10", "mrr@10", "ndcg@10", "attribute_accuracy"]
+    for c in num:
+        ov[c] = pd.to_numeric(ov[c], errors="coerce")
+    ov["name"] = ov["name"].str.replace(r"^\w · ", "", regex=True)
+    ov = ov.rename(columns={"name": "flow", "n_queries": "n", "candidate_recall_at_50": "ANN R@50", "recall@1": "R@1", "recall@5": "R@5", "recall@10": "R@10",
+                            "mrr@10": "MRR@10", "ndcg@10": "NDCG@10", "attribute_accuracy": "attr.acc", "latency_p50_ms": "p50 ms",
+                            "latency_p95_ms": "p95 ms", "dominant_stage": "slowest stage"})
+    st.markdown("#### Overall scorecard")
+    fmt3 = lambda x: "–" if pd.isna(x) else f"{x:.3f}"  # noqa: E731
+    st.dataframe(ov.style.format({c: fmt3 for c in ["ANN R@50", "R@1", "R@5", "R@10", "MRR@10", "NDCG@10", "attr.acc"]} | {"p50 ms": "{:.0f}", "p95 ms": "{:.0f}"}),
+                 use_container_width=True, hide_index=True)
+    ofp = S.plots_dir / "flows_overview.png"
+    if ofp.exists():
+        st.image(str(ofp), use_container_width=True)
+    ft = st.tabs([f["id"] + " · " + f["name"].split("·", 1)[1].strip()[:26] for f in rep["flows"]])
+    for tab, f in zip(ft, rep["flows"]):
+        with tab:
+            st.markdown(f"### {f['name']}"); st.write(f["description"])
+            if f.get("skipped"):
+                st.info("Skipped: " + f["skipped"]); continue
+            st.graphviz_chart(f["diagram"]["dot"], use_container_width=True)
+            st.markdown(f"**Metrics at every stage** (n = {f['n_queries']})")
+            rows = [{"stage": m["stage"], "p50 ms": m["p50_ms"], "p95 ms": m["p95_ms"],
+                     "metrics": " · ".join(f"{k} = {v:.3f}" if isinstance(v, float) else f"{k} = {v}" for k, v in m["metrics"].items())} for m in f["stage_metrics"]]
+            st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+            for e in f["examples"]:
+                q = e["query"]
+                st.markdown(f"**Example {e['example']}** · `{e['qid']}` · "
+                            f"“{q.get('modifier') or q.get('text') or q.get('note') or 'noisy crop of a catalog image'}” · **{e['verdict']}** · {e['total_ms']:.0f} ms")
+                ip = ROOT / e["image"]
+                if ip.exists():
+                    st.image(str(ip), use_container_width=True)
+                st.dataframe(pd.DataFrame([{"stage": x["name"], "ms": round(x["ms"], 1),
+                                            "output": "; ".join(f"{k}={v}" for k, v in x["info"].items() if v not in (None, "", []))} for x in e["stages"]]),
+                             use_container_width=True, hide_index=True)
+    st.markdown("---\n#### Live tracer")
+    if not direct:
+        st.info("The live tracer needs the in-process engine - switch Backend to *Direct engine* in the sidebar.")
+    else:
+        lf = st.selectbox("Flow", [k for k in FLOWS if k != "G"], format_func=lambda k: FLOWS[k]["name"], key="lt_flow")
+        kind = FLOWS[lf]["kind"]
+        qd: dict = {}
+        if kind == "text":
+            qd = {"text": st.text_input("Query text", "a charcoal leather high-top sneaker", key="lt_txt")}
+        else:
+            lc1, lc2 = st.columns(2)
+            sku = lc1.selectbox("Reference catalog SKU", meta.sku_id.tolist(), index=min(10, len(meta) - 1), key="lt_sku")
+            qimg = lc1.file_uploader("…or upload", type=["png", "jpg"], key="lt_up")
+            qd["image"] = Image.open(qimg).convert("RGB") if qimg else load_img(meta_i.loc[sku, "image_path"])
+            lc1.image(qd["image"], width=140)
+            if kind == "composed":
+                qd["modifier"] = lc2.text_input("Modifier", "in navy blue under $900", key="lt_mod")
+        if st.button("Trace", type="primary", key="lt_go"):
+            with st.spinner("tracing ..."):
+                tr = trace(be.e, lf, qd)
+            st.dataframe(pd.DataFrame([{"stage": x["name"], "ms": round(x["ms"], 2),
+                                        "output": "; ".join(f"{k}={v}" for k, v in x["info"].items() if v not in (None, "", []))} for x in tr["stages"]]),
+                         use_container_width=True, hide_index=True)
+            st.caption(f"total {tr['total_ms']:.0f} ms · applied filters {tr['applied_filters']}")
+            cards([dict(r, rank=i + 1, similarity=r["score"], cross_modal=0.0, image_path=meta_i.loc[r["sku_id"], "image_path"]) for i, r in enumerate(tr["results"])], 5)

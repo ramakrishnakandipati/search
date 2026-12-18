@@ -1,0 +1,2210 @@
+{
+ "flows": [
+  {
+   "id": "A",
+   "name": "A \u00b7 Image \u2192 Image",
+   "description": "Upload a product photo; retrieve visually similar SKUs. Queries are noisy crops (82-95 %) of catalog images. Hard rule: in-stock only (metrics use the in-stock subset of ground truth).",
+   "diagram": {
+    "mermaid": "flowchart LR\n  Q[\"image query\"]\n  E[\"SigLIP image encoder<br/>bf16 \u00b7 L2\"]\n  A[\"FAISS ANN<br/>top-50\"]\n  F[\"hard filters<br/>in_stock\"]\n  R[\"re-rank<br/>sigmoid + margin\"]\n  O[\"top-K SKUs\"]\n  Q --> E\n  E -->|\"z\"| A\n  A -->|\"50 cand.\"| F\n  F -->|\"pool\"| R\n  R --> O",
+    "dot": "digraph G {\nrankdir=LR;\nnode [shape=box, style=\"rounded,filled\", fillcolor=\"#eef3fb\", color=\"#3b6fb6\", fontname=\"Helvetica\"];\nQ [label=\"image query\"];\nE [label=\"SigLIP image encoder\\nbf16 \u00b7 L2\"];\nA [label=\"FAISS ANN\\ntop-50\"];\nF [label=\"hard filters\\nin_stock\"];\nR [label=\"re-rank\\nsigmoid + margin\"];\nO [label=\"top-K SKUs\"];\nQ -> E;\nE -> A [label=\"z\", fontsize=10];\nA -> F [label=\"50 cand.\", fontsize=10];\nF -> R [label=\"pool\", fontsize=10];\nR -> O;\n}"
+   },
+   "n_queries": 32,
+   "stage_metrics": [
+    {
+     "stage": "1 Encode query",
+     "p50_ms": 20.4,
+     "p95_ms": 24.25,
+     "metrics": {
+      "mean_l2_norm": 1.0
+     }
+    },
+    {
+     "stage": "2 ANN retrieval (top-50)",
+     "p50_ms": 0.16,
+     "p95_ms": 0.2,
+     "metrics": {
+      "candidate_recall@50": 1.0,
+      "mean_rank_when_found": 1.5
+     }
+    },
+    {
+     "stage": "3 Hard filters",
+     "p50_ms": 0.12,
+     "p95_ms": 0.14,
+     "metrics": {
+      "target_kept_rate": 1.0,
+      "mean_pool_size": 50.0,
+      "empty_pool_rate": 0.0
+     }
+    },
+    {
+     "stage": "4 Re-rank + top-K",
+     "p50_ms": 0.35,
+     "p95_ms": 0.42,
+     "metrics": {
+      "recall@1": 0.7812,
+      "recall@5": 0.9688,
+      "recall@10": 1.0,
+      "mrr@10": 0.8638,
+      "ndcg@10": 0.8977,
+      "attribute_accuracy": 0.9375,
+      "recall@1_before_rerank": 0.7812,
+      "rerank_uplift_r@1": 0.0
+     }
+    }
+   ],
+   "examples": [
+    {
+     "example": 1,
+     "qid": "i2i-01",
+     "query": {
+      "text": null,
+      "modifier": null,
+      "image_path": "queries/i2i_01.png",
+      "ref_sku": null,
+      "relevant": [
+       "SKU-0175"
+      ],
+      "expected": {
+       "category": "armchairs",
+       "color": "white",
+       "silhouette": "wingback armchair",
+       "material": "leather"
+      }
+     },
+     "verdict": "\u2714 target @1",
+     "rank_final": 1,
+     "total_ms": 20.92,
+     "stages": [
+      {
+       "name": "1 Encode query",
+       "ms": 20.08,
+       "info": {
+        "embedding_dim": 1152,
+        "l2_norm": 1.0
+       }
+      },
+      {
+       "name": "2 ANN retrieval (top-50)",
+       "ms": 0.16,
+       "info": {
+        "candidates": 50,
+        "target_in_candidates": true,
+        "target_rank_in_ann": 1,
+        "top1_cosine": 0.9622
+       }
+      },
+      {
+       "name": "3 Hard filters",
+       "ms": 0.11,
+       "info": {
+        "filters": {
+         "in_stock_only": true
+        },
+        "pool_size": 50,
+        "target_kept": true
+       }
+      },
+      {
+       "name": "4 Re-rank + top-K",
+       "ms": 0.35,
+       "info": {
+        "returned": 10,
+        "target_rank_ann_order": 1,
+        "target_rank_final": 1,
+        "top1": "SKU-0175",
+        "top1_title": "White Leather Wingback Armchair"
+       }
+      }
+     ],
+     "top5": [
+      {
+       "sku_id": "SKU-0175",
+       "title": "White Leather Wingback Armchair",
+       "price": 664.99,
+       "score": 0.966,
+       "color": "white",
+       "category": "armchairs",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0152",
+       "title": "White Fabric Wingback Armchair",
+       "price": 689.99,
+       "score": 0.9527,
+       "color": "white",
+       "category": "armchairs",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0161",
+       "title": "White Fabric Round Club Armchair",
+       "price": 444.99,
+       "score": 0.9417,
+       "color": "white",
+       "category": "armchairs",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0080",
+       "title": "White Fabric Compact Loveseat",
+       "price": 609.99,
+       "score": 0.9166,
+       "color": "white",
+       "category": "sofas",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0179",
+       "title": "Charcoal Velvet Wingback Armchair",
+       "price": 749.99,
+       "score": 0.9145,
+       "color": "charcoal",
+       "category": "armchairs",
+       "in_stock": true
+      }
+     ],
+     "image": "outputs/flows/A_ex1.jpg"
+    },
+    {
+     "example": 2,
+     "qid": "i2i-00",
+     "query": {
+      "text": null,
+      "modifier": null,
+      "image_path": "queries/i2i_00.png",
+      "ref_sku": null,
+      "relevant": [
+       "SKU-0004"
+      ],
+      "expected": {
+       "category": "sofas",
+       "color": "cream beige",
+       "silhouette": "three-seater sofa",
+       "material": "fabric"
+      }
+     },
+     "verdict": "target @2",
+     "rank_final": 2,
+     "total_ms": 23.49,
+     "stages": [
+      {
+       "name": "1 Encode query",
+       "ms": 22.54,
+       "info": {
+        "embedding_dim": 1152,
+        "l2_norm": 1.0
+       }
+      },
+      {
+       "name": "2 ANN retrieval (top-50)",
+       "ms": 0.17,
+       "info": {
+        "candidates": 50,
+        "target_in_candidates": true,
+        "target_rank_in_ann": 2,
+        "top1_cosine": 0.9397
+       }
+      },
+      {
+       "name": "3 Hard filters",
+       "ms": 0.13,
+       "info": {
+        "filters": {
+         "in_stock_only": true
+        },
+        "pool_size": 50,
+        "target_kept": true
+       }
+      },
+      {
+       "name": "4 Re-rank + top-K",
+       "ms": 0.36,
+       "info": {
+        "returned": 10,
+        "target_rank_ann_order": 2,
+        "target_rank_final": 2,
+        "top1": "SKU-0007",
+        "top1_title": "White Fabric Three-Seater Sofa"
+       }
+      }
+     ],
+     "top5": [
+      {
+       "sku_id": "SKU-0007",
+       "title": "White Fabric Three-Seater Sofa",
+       "price": 529.99,
+       "score": 0.9426,
+       "color": "white",
+       "category": "sofas",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0004",
+       "title": "Cream Beige Fabric Three-Seater Sofa",
+       "price": 1324.99,
+       "score": 0.9387,
+       "color": "cream beige",
+       "category": "sofas",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0020",
+       "title": "Terracotta Velvet Three-Seater Sofa",
+       "price": 1254.99,
+       "score": 0.9342,
+       "color": "terracotta",
+       "category": "sofas",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0022",
+       "title": "Cream Beige Velvet Three-Seater Sofa",
+       "price": 724.99,
+       "score": 0.9327,
+       "color": "cream beige",
+       "category": "sofas",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0025",
+       "title": "White Velvet Three-Seater Sofa",
+       "price": 1574.99,
+       "score": 0.9311,
+       "color": "white",
+       "category": "sofas",
+       "in_stock": true
+      }
+     ],
+     "image": "outputs/flows/A_ex2.jpg"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "name": "B \u00b7 Text \u2192 Image",
+   "description": "Natural-language description matched against product imagery (SigLIP sigmoid scorer drives the cross-modal re-rank). In-stock only.",
+   "diagram": {
+    "mermaid": "flowchart LR\n  Q[\"text query\"]\n  E[\"SigLIP text encoder<br/>bf16 \u00b7 L2\"]\n  A[\"FAISS ANN<br/>top-50\"]\n  F[\"hard filters<br/>in_stock\"]\n  R[\"re-rank<br/>sigmoid + margin\"]\n  O[\"top-K SKUs\"]\n  Q --> E\n  E -->|\"z\"| A\n  A -->|\"50 cand.\"| F\n  F -->|\"pool\"| R\n  R --> O",
+    "dot": "digraph G {\nrankdir=LR;\nnode [shape=box, style=\"rounded,filled\", fillcolor=\"#eef3fb\", color=\"#3b6fb6\", fontname=\"Helvetica\"];\nQ [label=\"text query\"];\nE [label=\"SigLIP text encoder\\nbf16 \u00b7 L2\"];\nA [label=\"FAISS ANN\\ntop-50\"];\nF [label=\"hard filters\\nin_stock\"];\nR [label=\"re-rank\\nsigmoid + margin\"];\nO [label=\"top-K SKUs\"];\nQ -> E;\nE -> A [label=\"z\", fontsize=10];\nA -> F [label=\"50 cand.\", fontsize=10];\nF -> R [label=\"pool\", fontsize=10];\nR -> O;\n}"
+   },
+   "n_queries": 36,
+   "stage_metrics": [
+    {
+     "stage": "1 Encode query",
+     "p50_ms": 12.29,
+     "p95_ms": 18.97,
+     "metrics": {
+      "mean_l2_norm": 1.0
+     }
+    },
+    {
+     "stage": "2 ANN retrieval (top-50)",
+     "p50_ms": 0.14,
+     "p95_ms": 0.2,
+     "metrics": {
+      "candidate_recall@50": 1.0,
+      "mean_rank_when_found": 3.36
+     }
+    },
+    {
+     "stage": "3 Hard filters",
+     "p50_ms": 0.1,
+     "p95_ms": 0.14,
+     "metrics": {
+      "target_kept_rate": 1.0,
+      "mean_pool_size": 50.0,
+      "empty_pool_rate": 0.0
+     }
+    },
+    {
+     "stage": "4 Re-rank + top-K",
+     "p50_ms": 0.31,
+     "p95_ms": 0.45,
+     "metrics": {
+      "recall@1": 0.3889,
+      "recall@5": 0.8333,
+      "recall@10": 0.9722,
+      "mrr@10": 0.5611,
+      "ndcg@10": 0.6599,
+      "attribute_accuracy": 0.7708,
+      "recall@1_before_rerank": 0.3333,
+      "rerank_uplift_r@1": 0.0556
+     }
+    }
+   ],
+   "examples": [
+    {
+     "example": 1,
+     "qid": "t2i-03",
+     "query": {
+      "text": "a terracotta silk a-line midi dress with navy blue color block pattern",
+      "modifier": null,
+      "image_path": null,
+      "ref_sku": null,
+      "relevant": [
+       "SKU-0328"
+      ],
+      "expected": {
+       "category": "dresses",
+       "color": "terracotta",
+       "silhouette": "a-line midi dress",
+       "material": "silk"
+      }
+     },
+     "verdict": "\u2714 target @1",
+     "rank_final": 1,
+     "total_ms": 13.96,
+     "stages": [
+      {
+       "name": "1 Encode query",
+       "ms": 13.0,
+       "info": {
+        "embedding_dim": 1152,
+        "l2_norm": 1.0
+       }
+      },
+      {
+       "name": "2 ANN retrieval (top-50)",
+       "ms": 0.21,
+       "info": {
+        "candidates": 50,
+        "target_in_candidates": true,
+        "target_rank_in_ann": 1,
+        "top1_cosine": 0.168
+       }
+      },
+      {
+       "name": "3 Hard filters",
+       "ms": 0.09,
+       "info": {
+        "filters": {
+         "in_stock_only": true
+        },
+        "pool_size": 50,
+        "target_kept": true
+       }
+      },
+      {
+       "name": "4 Re-rank + top-K",
+       "ms": 0.44,
+       "info": {
+        "returned": 10,
+        "target_rank_ann_order": 1,
+        "target_rank_final": 1,
+        "top1": "SKU-0328",
+        "top1_title": "Terracotta Silk A-Line Midi Dress"
+       }
+      }
+     ],
+     "top5": [
+      {
+       "sku_id": "SKU-0328",
+       "title": "Terracotta Silk A-Line Midi Dress",
+       "price": 169.99,
+       "score": 0.432,
+       "color": "terracotta",
+       "category": "dresses",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0352",
+       "title": "Terracotta Silk Sleeved Shift Dress",
+       "price": 229.99,
+       "score": 0.1805,
+       "color": "terracotta",
+       "category": "dresses",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0351",
+       "title": "Terracotta Linen Sleeved Shift Dress",
+       "price": 204.99,
+       "score": 0.1337,
+       "color": "terracotta",
+       "category": "dresses",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0346",
+       "title": "White Linen A-Line Midi Dress",
+       "price": 64.99,
+       "score": 0.1274,
+       "color": "white",
+       "category": "dresses",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0347",
+       "title": "Burgundy Cotton A-Line Midi Dress",
+       "price": 114.99,
+       "score": 0.1161,
+       "color": "burgundy",
+       "category": "dresses",
+       "in_stock": true
+      }
+     ],
+     "image": "outputs/flows/B_ex1.jpg"
+    },
+    {
+     "example": 2,
+     "qid": "t2i-00",
+     "query": {
+      "text": "a terracotta leather compact loveseat",
+      "modifier": null,
+      "image_path": null,
+      "ref_sku": null,
+      "relevant": [
+       "SKU-0038"
+      ],
+      "expected": {
+       "category": "sofas",
+       "color": "terracotta",
+       "silhouette": "compact loveseat",
+       "material": "leather"
+      }
+     },
+     "verdict": "target @4",
+     "rank_final": 4,
+     "total_ms": 20.05,
+     "stages": [
+      {
+       "name": "1 Encode query",
+       "ms": 18.93,
+       "info": {
+        "embedding_dim": 1152,
+        "l2_norm": 1.0
+       }
+      },
+      {
+       "name": "2 ANN retrieval (top-50)",
+       "ms": 0.18,
+       "info": {
+        "candidates": 50,
+        "target_in_candidates": true,
+        "target_rank_in_ann": 4,
+        "top1_cosine": 0.1599
+       }
+      },
+      {
+       "name": "3 Hard filters",
+       "ms": 0.15,
+       "info": {
+        "filters": {
+         "in_stock_only": true
+        },
+        "pool_size": 50,
+        "target_kept": true
+       }
+      },
+      {
+       "name": "4 Re-rank + top-K",
+       "ms": 0.48,
+       "info": {
+        "returned": 10,
+        "target_rank_ann_order": 4,
+        "target_rank_final": 4,
+        "top1": "SKU-0101",
+        "top1_title": "Terracotta Leather Wingback Armchair"
+       }
+      }
+     ],
+     "top5": [
+      {
+       "sku_id": "SKU-0101",
+       "title": "Terracotta Leather Wingback Armchair",
+       "price": 349.99,
+       "score": 0.3874,
+       "color": "terracotta",
+       "category": "armchairs",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0144",
+       "title": "Terracotta Velvet Wingback Armchair",
+       "price": 479.99,
+       "score": 0.3869,
+       "color": "terracotta",
+       "category": "armchairs",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0110",
+       "title": "Terracotta Velvet Wingback Armchair",
+       "price": 714.99,
+       "score": 0.382,
+       "color": "terracotta",
+       "category": "armchairs",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0038",
+       "title": "Terracotta Leather Compact Loveseat",
+       "price": 989.99,
+       "score": 0.3744,
+       "color": "terracotta",
+       "category": "sofas",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0128",
+       "title": "Terracotta Leather Round Club Armchair",
+       "price": 444.99,
+       "score": 0.3545,
+       "color": "terracotta",
+       "category": "armchairs",
+       "in_stock": true
+      }
+     ],
+     "image": "outputs/flows/B_ex2.jpg"
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "name": "C \u00b7 Composed \u2014 vlm_guided (live Qwen3-VL)",
+   "description": "Reference image + modifier go to the local VLM; its target caption is encoded by SigLIP and fused with the image embedding; VLM-extracted hard filters (guarded by the SigLIP category probe) cut the pool.",
+   "diagram": {
+    "mermaid": "flowchart LR\n  Q[\"reference image<br/>+ modifier\"]\n  E[\"SigLIP image enc.\"]\n  M[\"qwen3-vl-30b-a3b<br/>JSON: caption + filters<br/>+ SigLIP-probe guards\"]\n  A[\"FAISS ANN<br/>top-50\"]\n  F[\"VLM filters<br/>category \u00b7 color \u00b7 price\"]\n  R[\"re-rank\"]\n  O[\"top-K SKUs\"]\n  Q --> E\n  E -->|\"z_img\"| M\n  M -->|\"fused q\"| A\n  A --> F\n  F --> R\n  R --> O",
+    "dot": "digraph G {\nrankdir=LR;\nnode [shape=box, style=\"rounded,filled\", fillcolor=\"#eef3fb\", color=\"#3b6fb6\", fontname=\"Helvetica\"];\nQ [label=\"reference image\\n+ modifier\"];\nE [label=\"SigLIP image enc.\"];\nM [label=\"qwen3-vl-30b-a3b\\nJSON: caption + filters\\n+ SigLIP-probe guards\"];\nA [label=\"FAISS ANN\\ntop-50\"];\nF [label=\"VLM filters\\ncategory \u00b7 color \u00b7 price\"];\nR [label=\"re-rank\"];\nO [label=\"top-K SKUs\"];\nQ -> E;\nE -> M [label=\"z_img\", fontsize=10];\nM -> A [label=\"fused q\", fontsize=10];\nA -> F;\nF -> R;\nR -> O;\n}"
+   },
+   "n_queries": 40,
+   "stage_metrics": [
+    {
+     "stage": "1 Encode reference image",
+     "p50_ms": 26.45,
+     "p95_ms": 36.35,
+     "metrics": {
+      "mean_l2_norm": 1.0
+     }
+    },
+    {
+     "stage": "2 Reason / fuse query",
+     "p50_ms": 1283.66,
+     "p95_ms": 1524.51,
+     "metrics": {
+      "fused_margin_target_vs_ref(mean)": -0.0037,
+      "fused_prefers_target": 0.475,
+      "live_vlm_rate": 1.0,
+      "fallback_rate": 0.0,
+      "category_accuracy": 0.825,
+      "caption_has_target_color": 1.0,
+      "color_filter_accuracy": 1.0,
+      "guard_override_rate": 0.725
+     }
+    },
+    {
+     "stage": "3 ANN retrieval (top-50)",
+     "p50_ms": 0.16,
+     "p95_ms": 0.32,
+     "metrics": {
+      "candidate_recall@50": 1.0,
+      "mean_rank_when_found": 5.1
+     }
+    },
+    {
+     "stage": "4 Hard filters",
+     "p50_ms": 0.88,
+     "p95_ms": 1.32,
+     "metrics": {
+      "target_kept_rate": 0.9,
+      "mean_pool_size": 9.5,
+      "empty_pool_rate": 0.0
+     }
+    },
+    {
+     "stage": "5 Re-rank + top-K",
+     "p50_ms": 0.33,
+     "p95_ms": 0.54,
+     "metrics": {
+      "recall@1": 0.45,
+      "recall@5": 0.9,
+      "recall@10": 0.9,
+      "mrr@10": 0.6458,
+      "ndcg@10": 0.711,
+      "attribute_accuracy": 0.825,
+      "recall@1_before_rerank": 0.5,
+      "rerank_uplift_r@1": -0.05
+     }
+    }
+   ],
+   "examples": [
+    {
+     "example": 1,
+     "qid": "cmp-00",
+     "query": {
+      "text": null,
+      "modifier": "same style but in cream beige",
+      "image_path": "images/SKU-0489.png",
+      "ref_sku": "SKU-0489",
+      "relevant": [
+       "SKU-0490"
+      ],
+      "expected": {
+       "category": "table_lamps",
+       "color": "cream beige",
+       "silhouette": "cone shade table lamp",
+       "material": "ceramic"
+      }
+     },
+     "verdict": "\u2714 target @1",
+     "rank_final": 1,
+     "total_ms": 1292.06,
+     "stages": [
+      {
+       "name": "1 Encode reference image",
+       "ms": 27.44,
+       "info": {
+        "embedding_dim": 1152,
+        "l2_norm": 1.0
+       }
+      },
+      {
+       "name": "2 Reason / fuse query",
+       "ms": 1262.29,
+       "info": {
+        "mode": "vlm_guided",
+        "fused_margin_target_vs_ref": 0.0085,
+        "reasoner_source": "qwen-vl",
+        "reasoner_error": null,
+        "vlm_category": "table_lamps",
+        "vlm_color": "black",
+        "vlm_material": "matte plastic",
+        "target_caption": "a modern minimalist table lamp with a conical lampshade, slender stem, and circular base in cream beige",
+        "guard_notes": [],
+        "category_correct": true,
+        "caption_mentions_target_color": true,
+        "color_filter_correct": true
+       }
+      },
+      {
+       "name": "3 ANN retrieval (top-50)",
+       "ms": 0.2,
+       "info": {
+        "candidates": 50,
+        "target_in_candidates": true,
+        "target_rank_in_ann": 1,
+        "top1_cosine": 0.7465
+       }
+      },
+      {
+       "name": "4 Hard filters",
+       "ms": 1.23,
+       "info": {
+        "filters": {
+         "category": "table_lamps",
+         "color": "cream beige"
+        },
+        "pool_size": 9,
+        "target_kept": true
+       }
+      },
+      {
+       "name": "5 Re-rank + top-K",
+       "ms": 0.44,
+       "info": {
+        "returned": 9,
+        "target_rank_ann_order": 1,
+        "target_rank_final": 1,
+        "top1": "SKU-0490",
+        "top1_title": "Cream Beige Ceramic Cone Shade Table Lamp"
+       }
+      }
+     ],
+     "top5": [
+      {
+       "sku_id": "SKU-0490",
+       "title": "Cream Beige Ceramic Cone Shade Table Lamp",
+       "price": 134.99,
+       "score": 0.7503,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0506",
+       "title": "Cream Beige Fabric Cone Shade Table Lamp",
+       "price": 109.99,
+       "score": 0.7271,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0481",
+       "title": "Cream Beige Metal Cone Shade Table Lamp",
+       "price": 124.99,
+       "score": 0.726,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0499",
+       "title": "Cream Beige Fabric Cone Shade Table Lamp",
+       "price": 124.99,
+       "score": 0.7168,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": false
+      },
+      {
+       "sku_id": "SKU-0463",
+       "title": "Cream Beige Ceramic Drum Shade Table Lamp",
+       "price": 119.99,
+       "score": 0.6815,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": true
+      }
+     ],
+     "image": "outputs/flows/C_ex1.jpg"
+    },
+    {
+     "example": 2,
+     "qid": "cmp-01",
+     "query": {
+      "text": null,
+      "modifier": "this one in white",
+      "image_path": "images/SKU-0477.png",
+      "ref_sku": "SKU-0477",
+      "relevant": [
+       "SKU-0484"
+      ],
+      "expected": {
+       "category": "table_lamps",
+       "color": "white",
+       "silhouette": "cone shade table lamp",
+       "material": "metal"
+      }
+     },
+     "verdict": "target @2",
+     "rank_final": 2,
+     "total_ms": 1284.66,
+     "stages": [
+      {
+       "name": "1 Encode reference image",
+       "ms": 23.73,
+       "info": {
+        "embedding_dim": 1152,
+        "l2_norm": 1.0
+       }
+      },
+      {
+       "name": "2 Reason / fuse query",
+       "ms": 1259.5,
+       "info": {
+        "mode": "vlm_guided",
+        "fused_margin_target_vs_ref": -0.0244,
+        "reasoner_source": "qwen-vl",
+        "reasoner_error": null,
+        "vlm_category": "table_lamps",
+        "vlm_color": "navy blue",
+        "vlm_material": "fabric",
+        "target_caption": "a table lamp with a conical lampshade, cylindrical stem, and circular base in white",
+        "guard_notes": [],
+        "category_correct": true,
+        "caption_mentions_target_color": true,
+        "color_filter_correct": true
+       }
+      },
+      {
+       "name": "3 ANN retrieval (top-50)",
+       "ms": 0.13,
+       "info": {
+        "candidates": 50,
+        "target_in_candidates": true,
+        "target_rank_in_ann": 9,
+        "top1_cosine": 0.742
+       }
+      },
+      {
+       "name": "4 Hard filters",
+       "ms": 0.81,
+       "info": {
+        "filters": {
+         "category": "table_lamps",
+         "color": "white"
+        },
+        "pool_size": 11,
+        "target_kept": true
+       }
+      },
+      {
+       "name": "5 Re-rank + top-K",
+       "ms": 0.28,
+       "info": {
+        "returned": 10,
+        "target_rank_ann_order": 3,
+        "target_rank_final": 2,
+        "top1": "SKU-0493",
+        "top1_title": "White Ceramic Cone Shade Table Lamp"
+       }
+      }
+     ],
+     "top5": [
+      {
+       "sku_id": "SKU-0493",
+       "title": "White Ceramic Cone Shade Table Lamp",
+       "price": 79.99,
+       "score": 0.73,
+       "color": "white",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0484",
+       "title": "White Metal Cone Shade Table Lamp",
+       "price": 129.99,
+       "score": 0.721,
+       "color": "white",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0507",
+       "title": "White Metal Cone Shade Table Lamp",
+       "price": 119.99,
+       "score": 0.715,
+       "color": "white",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0502",
+       "title": "White Fabric Cone Shade Table Lamp",
+       "price": 139.99,
+       "score": 0.7027,
+       "color": "white",
+       "category": "table_lamps",
+       "in_stock": false
+      },
+      {
+       "sku_id": "SKU-0512",
+       "title": "White Ceramic Cone Shade Table Lamp",
+       "price": 49.99,
+       "score": 0.679,
+       "color": "white",
+       "category": "table_lamps",
+       "in_stock": true
+      }
+     ],
+     "image": "outputs/flows/C_ex2.jpg"
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "name": "D \u00b7 Composed \u2014 vlm_guided, VLM offline (fallback)",
+   "description": "Same queries with the VLM endpoint unreachable. The engine logs the fallback and answers with a SigLIP attribute probe + regex parser. This is the real fallback path.",
+   "diagram": {
+    "mermaid": "flowchart LR\n  Q[\"reference image<br/>+ modifier\"]\n  E[\"SigLIP image enc.\"]\n  M[\"VLM unreachable -> fallback<br/>SigLIP zero-shot probe<br/>+ regex parser\"]\n  A[\"FAISS ANN<br/>top-50\"]\n  F[\"regex filters<br/>color \u00b7 material \u00b7 price\"]\n  R[\"re-rank\"]\n  O[\"top-K SKUs\"]\n  Q --> E\n  E -->|\"z_img\"| M\n  M -->|\"fused q\"| A\n  A --> F\n  F --> R\n  R --> O",
+    "dot": "digraph G {\nrankdir=LR;\nnode [shape=box, style=\"rounded,filled\", fillcolor=\"#eef3fb\", color=\"#3b6fb6\", fontname=\"Helvetica\"];\nQ [label=\"reference image\\n+ modifier\"];\nE [label=\"SigLIP image enc.\"];\nM [label=\"VLM unreachable -> fallback\\nSigLIP zero-shot probe\\n+ regex parser\"];\nA [label=\"FAISS ANN\\ntop-50\"];\nF [label=\"regex filters\\ncolor \u00b7 material \u00b7 price\"];\nR [label=\"re-rank\"];\nO [label=\"top-K SKUs\"];\nQ -> E;\nE -> M [label=\"z_img\", fontsize=10];\nM -> A [label=\"fused q\", fontsize=10];\nA -> F;\nF -> R;\nR -> O;\n}"
+   },
+   "n_queries": 40,
+   "stage_metrics": [
+    {
+     "stage": "1 Encode reference image",
+     "p50_ms": 20.74,
+     "p95_ms": 49.33,
+     "metrics": {
+      "mean_l2_norm": 1.0
+     }
+    },
+    {
+     "stage": "2 Reason / fuse query",
+     "p50_ms": 14.45,
+     "p95_ms": 15.57,
+     "metrics": {
+      "fused_margin_target_vs_ref(mean)": 0.0018,
+      "fused_prefers_target": 0.5,
+      "live_vlm_rate": 0.0,
+      "fallback_rate": 1.0,
+      "category_accuracy": 0.9,
+      "caption_has_target_color": 1.0,
+      "color_filter_accuracy": 1.0,
+      "guard_override_rate": 0.0
+     }
+    },
+    {
+     "stage": "3 ANN retrieval (top-50)",
+     "p50_ms": 0.17,
+     "p95_ms": 0.2,
+     "metrics": {
+      "candidate_recall@50": 1.0,
+      "mean_rank_when_found": 4.38
+     }
+    },
+    {
+     "stage": "4 Hard filters",
+     "p50_ms": 0.89,
+     "p95_ms": 0.96,
+     "metrics": {
+      "target_kept_rate": 0.9,
+      "mean_pool_size": 9.5,
+      "empty_pool_rate": 0.0
+     }
+    },
+    {
+     "stage": "5 Re-rank + top-K",
+     "p50_ms": 0.34,
+     "p95_ms": 0.42,
+     "metrics": {
+      "recall@1": 0.55,
+      "recall@5": 0.875,
+      "recall@10": 0.9,
+      "mrr@10": 0.6937,
+      "ndcg@10": 0.7459,
+      "attribute_accuracy": 0.8562,
+      "recall@1_before_rerank": 0.525,
+      "rerank_uplift_r@1": 0.025
+     }
+    }
+   ],
+   "examples": [
+    {
+     "example": 1,
+     "qid": "cmp-00",
+     "query": {
+      "text": null,
+      "modifier": "same style but in cream beige",
+      "image_path": "images/SKU-0489.png",
+      "ref_sku": "SKU-0489",
+      "relevant": [
+       "SKU-0490"
+      ],
+      "expected": {
+       "category": "table_lamps",
+       "color": "cream beige",
+       "silhouette": "cone shade table lamp",
+       "material": "ceramic"
+      }
+     },
+     "verdict": "\u2714 target @1",
+     "rank_final": 1,
+     "total_ms": 2068.04,
+     "stages": [
+      {
+       "name": "1 Encode reference image",
+       "ms": 32.96,
+       "info": {
+        "embedding_dim": 1152,
+        "l2_norm": 1.0
+       }
+      },
+      {
+       "name": "2 Reason / fuse query",
+       "ms": 2033.54,
+       "info": {
+        "mode": "vlm_guided",
+        "fused_margin_target_vs_ref": 0.0081,
+        "reasoner_source": "fallback",
+        "reasoner_error": "VLM unreachable",
+        "vlm_category": "table_lamps",
+        "vlm_color": "charcoal",
+        "vlm_material": "metal",
+        "target_caption": "a cream beige metal table lamps",
+        "guard_notes": [],
+        "category_correct": true,
+        "caption_mentions_target_color": true,
+        "color_filter_correct": true
+       }
+      },
+      {
+       "name": "3 ANN retrieval (top-50)",
+       "ms": 0.13,
+       "info": {
+        "candidates": 50,
+        "target_in_candidates": true,
+        "target_rank_in_ann": 1,
+        "top1_cosine": 0.7413
+       }
+      },
+      {
+       "name": "4 Hard filters",
+       "ms": 0.75,
+       "info": {
+        "filters": {
+         "category": "table_lamps",
+         "color": "cream beige"
+        },
+        "pool_size": 9,
+        "target_kept": true
+       }
+      },
+      {
+       "name": "5 Re-rank + top-K",
+       "ms": 0.25,
+       "info": {
+        "returned": 9,
+        "target_rank_ann_order": 1,
+        "target_rank_final": 1,
+        "top1": "SKU-0490",
+        "top1_title": "Cream Beige Ceramic Cone Shade Table Lamp"
+       }
+      }
+     ],
+     "top5": [
+      {
+       "sku_id": "SKU-0490",
+       "title": "Cream Beige Ceramic Cone Shade Table Lamp",
+       "price": 134.99,
+       "score": 0.7451,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0506",
+       "title": "Cream Beige Fabric Cone Shade Table Lamp",
+       "price": 109.99,
+       "score": 0.7227,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0481",
+       "title": "Cream Beige Metal Cone Shade Table Lamp",
+       "price": 124.99,
+       "score": 0.7167,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0499",
+       "title": "Cream Beige Fabric Cone Shade Table Lamp",
+       "price": 124.99,
+       "score": 0.7143,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": false
+      },
+      {
+       "sku_id": "SKU-0463",
+       "title": "Cream Beige Ceramic Drum Shade Table Lamp",
+       "price": 119.99,
+       "score": 0.693,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": true
+      }
+     ],
+     "image": "outputs/flows/D_ex1.jpg"
+    },
+    {
+     "example": 2,
+     "qid": "cmp-01",
+     "query": {
+      "text": null,
+      "modifier": "this one in white",
+      "image_path": "images/SKU-0477.png",
+      "ref_sku": "SKU-0477",
+      "relevant": [
+       "SKU-0484"
+      ],
+      "expected": {
+       "category": "table_lamps",
+       "color": "white",
+       "silhouette": "cone shade table lamp",
+       "material": "metal"
+      }
+     },
+     "verdict": "target @2",
+     "rank_final": 2,
+     "total_ms": 90.73,
+     "stages": [
+      {
+       "name": "1 Encode reference image",
+       "ms": 72.74,
+       "info": {
+        "embedding_dim": 1152,
+        "l2_norm": 1.0
+       }
+      },
+      {
+       "name": "2 Reason / fuse query",
+       "ms": 16.35,
+       "info": {
+        "mode": "vlm_guided",
+        "fused_margin_target_vs_ref": -0.0165,
+        "reasoner_source": "fallback",
+        "reasoner_error": "VLM unreachable",
+        "vlm_category": "table_lamps",
+        "vlm_color": "navy blue",
+        "vlm_material": "fabric",
+        "target_caption": "a white fabric table lamps",
+        "guard_notes": [],
+        "category_correct": true,
+        "caption_mentions_target_color": true,
+        "color_filter_correct": true
+       }
+      },
+      {
+       "name": "3 ANN retrieval (top-50)",
+       "ms": 0.15,
+       "info": {
+        "candidates": 50,
+        "target_in_candidates": true,
+        "target_rank_in_ann": 6,
+        "top1_cosine": 0.7458
+       }
+      },
+      {
+       "name": "4 Hard filters",
+       "ms": 0.91,
+       "info": {
+        "filters": {
+         "category": "table_lamps",
+         "color": "white"
+        },
+        "pool_size": 11,
+        "target_kept": true
+       }
+      },
+      {
+       "name": "5 Re-rank + top-K",
+       "ms": 0.31,
+       "info": {
+        "returned": 10,
+        "target_rank_ann_order": 3,
+        "target_rank_final": 2,
+        "top1": "SKU-0493",
+        "top1_title": "White Ceramic Cone Shade Table Lamp"
+       }
+      }
+     ],
+     "top5": [
+      {
+       "sku_id": "SKU-0493",
+       "title": "White Ceramic Cone Shade Table Lamp",
+       "price": 79.99,
+       "score": 0.7371,
+       "color": "white",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0484",
+       "title": "White Metal Cone Shade Table Lamp",
+       "price": 129.99,
+       "score": 0.7324,
+       "color": "white",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0507",
+       "title": "White Metal Cone Shade Table Lamp",
+       "price": 119.99,
+       "score": 0.7219,
+       "color": "white",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0502",
+       "title": "White Fabric Cone Shade Table Lamp",
+       "price": 139.99,
+       "score": 0.7189,
+       "color": "white",
+       "category": "table_lamps",
+       "in_stock": false
+      },
+      {
+       "sku_id": "SKU-0512",
+       "title": "White Ceramic Cone Shade Table Lamp",
+       "price": 49.99,
+       "score": 0.6767,
+       "color": "white",
+       "category": "table_lamps",
+       "in_stock": true
+      }
+     ],
+     "image": "outputs/flows/D_ex2.jpg"
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "name": "E \u00b7 Composed \u2014 combiner_mlp",
+   "description": "Trained residual CombinerNet maps (reference image emb, modifier text emb) to a target embedding. Only the price rule from the modifier is applied.",
+   "diagram": {
+    "mermaid": "flowchart LR\n  Q[\"reference image<br/>+ modifier\"]\n  E[\"SigLIP image enc.\"]\n  M[\"CombinerNet (residual MLP)<br/>img + modifier-text emb\"]\n  A[\"FAISS ANN<br/>top-50\"]\n  F[\"price from modifier\"]\n  R[\"re-rank\"]\n  O[\"top-K SKUs\"]\n  Q --> E\n  E -->|\"z_img\"| M\n  M -->|\"fused q\"| A\n  A --> F\n  F --> R\n  R --> O",
+    "dot": "digraph G {\nrankdir=LR;\nnode [shape=box, style=\"rounded,filled\", fillcolor=\"#eef3fb\", color=\"#3b6fb6\", fontname=\"Helvetica\"];\nQ [label=\"reference image\\n+ modifier\"];\nE [label=\"SigLIP image enc.\"];\nM [label=\"CombinerNet (residual MLP)\\nimg + modifier-text emb\"];\nA [label=\"FAISS ANN\\ntop-50\"];\nF [label=\"price from modifier\"];\nR [label=\"re-rank\"];\nO [label=\"top-K SKUs\"];\nQ -> E;\nE -> M [label=\"z_img\", fontsize=10];\nM -> A [label=\"fused q\", fontsize=10];\nA -> F;\nF -> R;\nR -> O;\n}"
+   },
+   "n_queries": 40,
+   "stage_metrics": [
+    {
+     "stage": "1 Encode reference image",
+     "p50_ms": 20.38,
+     "p95_ms": 21.97,
+     "metrics": {
+      "mean_l2_norm": 1.0
+     }
+    },
+    {
+     "stage": "2 Reason / fuse query",
+     "p50_ms": 14.73,
+     "p95_ms": 26.79,
+     "metrics": {
+      "fused_margin_target_vs_ref(mean)": 0.1363,
+      "fused_prefers_target": 1.0
+     }
+    },
+    {
+     "stage": "3 ANN retrieval (top-50)",
+     "p50_ms": 0.22,
+     "p95_ms": 0.26,
+     "metrics": {
+      "candidate_recall@50": 1.0,
+      "mean_rank_when_found": 1.38
+     }
+    },
+    {
+     "stage": "4 Hard filters",
+     "p50_ms": 0.0,
+     "p95_ms": 0.26,
+     "metrics": {
+      "target_kept_rate": 1.0,
+      "mean_pool_size": 50.0,
+      "empty_pool_rate": 0.0
+     }
+    },
+    {
+     "stage": "5 Re-rank + top-K",
+     "p50_ms": 0.38,
+     "p95_ms": 0.54,
+     "metrics": {
+      "recall@1": 0.725,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.8625,
+      "ndcg@10": 0.8985,
+      "attribute_accuracy": 0.9313,
+      "recall@1_before_rerank": 0.65,
+      "rerank_uplift_r@1": 0.075
+     }
+    }
+   ],
+   "examples": [
+    {
+     "example": 1,
+     "qid": "cmp-00",
+     "query": {
+      "text": null,
+      "modifier": "same style but in cream beige",
+      "image_path": "images/SKU-0489.png",
+      "ref_sku": "SKU-0489",
+      "relevant": [
+       "SKU-0490"
+      ],
+      "expected": {
+       "category": "table_lamps",
+       "color": "cream beige",
+       "silhouette": "cone shade table lamp",
+       "material": "ceramic"
+      }
+     },
+     "verdict": "\u2714 target @1",
+     "rank_final": 1,
+     "total_ms": 123.68,
+     "stages": [
+      {
+       "name": "1 Encode reference image",
+       "ms": 20.96,
+       "info": {
+        "embedding_dim": 1152,
+        "l2_norm": 1.0
+       }
+      },
+      {
+       "name": "2 Reason / fuse query",
+       "ms": 101.95,
+       "info": {
+        "mode": "combiner_mlp",
+        "fused_margin_target_vs_ref": 0.1148,
+        "modifier_text": "same style but in cream beige",
+        "note": "residual MLP: img + gate*delta + W_t*txt"
+       }
+      },
+      {
+       "name": "3 ANN retrieval (top-50)",
+       "ms": 0.22,
+       "info": {
+        "candidates": 50,
+        "target_in_candidates": true,
+        "target_rank_in_ann": 2,
+        "top1_cosine": 0.3203
+       }
+      },
+      {
+       "name": "4 Hard filters",
+       "ms": 0.0,
+       "info": {
+        "filters": {},
+        "pool_size": 50,
+        "target_kept": true
+       }
+      },
+      {
+       "name": "5 Re-rank + top-K",
+       "ms": 0.45,
+       "info": {
+        "returned": 10,
+        "target_rank_ann_order": 2,
+        "target_rank_final": 1,
+        "top1": "SKU-0490",
+        "top1_title": "Cream Beige Ceramic Cone Shade Table Lamp"
+       }
+      }
+     ],
+     "top5": [
+      {
+       "sku_id": "SKU-0490",
+       "title": "Cream Beige Ceramic Cone Shade Table Lamp",
+       "price": 134.99,
+       "score": 0.3165,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0499",
+       "title": "Cream Beige Fabric Cone Shade Table Lamp",
+       "price": 124.99,
+       "score": 0.3042,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": false
+      },
+      {
+       "sku_id": "SKU-0481",
+       "title": "Cream Beige Metal Cone Shade Table Lamp",
+       "price": 124.99,
+       "score": 0.2958,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0493",
+       "title": "White Ceramic Cone Shade Table Lamp",
+       "price": 79.99,
+       "score": 0.2616,
+       "color": "white",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0506",
+       "title": "Cream Beige Fabric Cone Shade Table Lamp",
+       "price": 109.99,
+       "score": 0.2538,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": true
+      }
+     ],
+     "image": "outputs/flows/E_ex1.jpg"
+    },
+    {
+     "example": 2,
+     "qid": "cmp-02",
+     "query": {
+      "text": null,
+      "modifier": "same style but in emerald green",
+      "image_path": "images/SKU-0185.png",
+      "ref_sku": "SKU-0185",
+      "relevant": [
+       "SKU-0181"
+      ],
+      "expected": {
+       "category": "sneakers",
+       "color": "emerald green",
+       "silhouette": "high-top sneaker",
+       "material": "leather"
+      }
+     },
+     "verdict": "target @2",
+     "rank_final": 2,
+     "total_ms": 36.53,
+     "stages": [
+      {
+       "name": "1 Encode reference image",
+       "ms": 21.09,
+       "info": {
+        "embedding_dim": 1152,
+        "l2_norm": 1.0
+       }
+      },
+      {
+       "name": "2 Reason / fuse query",
+       "ms": 14.78,
+       "info": {
+        "mode": "combiner_mlp",
+        "fused_margin_target_vs_ref": 0.1444,
+        "modifier_text": "same style but in emerald green",
+        "note": "residual MLP: img + gate*delta + W_t*txt"
+       }
+      },
+      {
+       "name": "3 ANN retrieval (top-50)",
+       "ms": 0.22,
+       "info": {
+        "candidates": 50,
+        "target_in_candidates": true,
+        "target_rank_in_ann": 2,
+        "top1_cosine": 0.3843
+       }
+      },
+      {
+       "name": "4 Hard filters",
+       "ms": 0.0,
+       "info": {
+        "filters": {},
+        "pool_size": 50,
+        "target_kept": true
+       }
+      },
+      {
+       "name": "5 Re-rank + top-K",
+       "ms": 0.37,
+       "info": {
+        "returned": 10,
+        "target_rank_ann_order": 2,
+        "target_rank_final": 2,
+        "top1": "SKU-0199",
+        "top1_title": "Emerald Green Suede High-Top Sneaker"
+       }
+      }
+     ],
+     "top5": [
+      {
+       "sku_id": "SKU-0199",
+       "title": "Emerald Green Suede High-Top Sneaker",
+       "price": 209.99,
+       "score": 0.3878,
+       "color": "emerald green",
+       "category": "sneakers",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0181",
+       "title": "Emerald Green Leather High-Top Sneaker",
+       "price": 134.99,
+       "score": 0.3535,
+       "color": "emerald green",
+       "category": "sneakers",
+       "in_stock": false
+      },
+      {
+       "sku_id": "SKU-0190",
+       "title": "Emerald Green Canvas High-Top Sneaker",
+       "price": 179.99,
+       "score": 0.3486,
+       "color": "emerald green",
+       "category": "sneakers",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0226",
+       "title": "Emerald Green Suede Low-Top Sneaker",
+       "price": 154.99,
+       "score": 0.2746,
+       "color": "emerald green",
+       "category": "sneakers",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0208",
+       "title": "Emerald Green Leather Low-Top Sneaker",
+       "price": 179.99,
+       "score": 0.2741,
+       "color": "emerald green",
+       "category": "sneakers",
+       "in_stock": true
+      }
+     ],
+     "image": "outputs/flows/E_ex2.jpg"
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "name": "F \u00b7 Composed \u2014 vector_arithmetic",
+   "description": "Training-free: q = norm(\u03b1\u00b7z_img + \u03b2\u00b7z_target_text \u2212 \u03b3\u00b7z_source_text), captions built from the SigLIP probe and a regex parse of the modifier.",
+   "diagram": {
+    "mermaid": "flowchart LR\n  Q[\"reference image<br/>+ modifier\"]\n  E[\"SigLIP image enc.\"]\n  M[\"norm(\u03b1\u00b7z_img + \u03b2\u00b7z_tgt \u2212 \u03b3\u00b7z_src)<br/>captions from probe + regex\"]\n  A[\"FAISS ANN<br/>top-50\"]\n  F[\"price from modifier\"]\n  R[\"re-rank\"]\n  O[\"top-K SKUs\"]\n  Q --> E\n  E -->|\"z_img\"| M\n  M -->|\"fused q\"| A\n  A --> F\n  F --> R\n  R --> O",
+    "dot": "digraph G {\nrankdir=LR;\nnode [shape=box, style=\"rounded,filled\", fillcolor=\"#eef3fb\", color=\"#3b6fb6\", fontname=\"Helvetica\"];\nQ [label=\"reference image\\n+ modifier\"];\nE [label=\"SigLIP image enc.\"];\nM [label=\"norm(\u03b1\u00b7z_img + \u03b2\u00b7z_tgt \u2212 \u03b3\u00b7z_src)\\ncaptions from probe + regex\"];\nA [label=\"FAISS ANN\\ntop-50\"];\nF [label=\"price from modifier\"];\nR [label=\"re-rank\"];\nO [label=\"top-K SKUs\"];\nQ -> E;\nE -> M [label=\"z_img\", fontsize=10];\nM -> A [label=\"fused q\", fontsize=10];\nA -> F;\nF -> R;\nR -> O;\n}"
+   },
+   "n_queries": 40,
+   "stage_metrics": [
+    {
+     "stage": "1 Encode reference image",
+     "p50_ms": 20.18,
+     "p95_ms": 26.91,
+     "metrics": {
+      "mean_l2_norm": 1.0
+     }
+    },
+    {
+     "stage": "2 Reason / fuse query",
+     "p50_ms": 12.91,
+     "p95_ms": 14.26,
+     "metrics": {
+      "fused_margin_target_vs_ref(mean)": 0.0295,
+      "fused_prefers_target": 0.85,
+      "parsed_color_accuracy": 1.0
+     }
+    },
+    {
+     "stage": "3 ANN retrieval (top-50)",
+     "p50_ms": 0.2,
+     "p95_ms": 0.25,
+     "metrics": {
+      "candidate_recall@50": 1.0,
+      "mean_rank_when_found": 2.88
+     }
+    },
+    {
+     "stage": "4 Hard filters",
+     "p50_ms": 0.0,
+     "p95_ms": 0.27,
+     "metrics": {
+      "target_kept_rate": 1.0,
+      "mean_pool_size": 50.0,
+      "empty_pool_rate": 0.0
+     }
+    },
+    {
+     "stage": "5 Re-rank + top-K",
+     "p50_ms": 0.39,
+     "p95_ms": 0.46,
+     "metrics": {
+      "recall@1": 0.55,
+      "recall@5": 0.875,
+      "recall@10": 0.95,
+      "mrr@10": 0.6825,
+      "ndcg@10": 0.7477,
+      "attribute_accuracy": 0.875,
+      "recall@1_before_rerank": 0.525,
+      "rerank_uplift_r@1": 0.025
+     }
+    }
+   ],
+   "examples": [
+    {
+     "example": 1,
+     "qid": "cmp-00",
+     "query": {
+      "text": null,
+      "modifier": "same style but in cream beige",
+      "image_path": "images/SKU-0489.png",
+      "ref_sku": "SKU-0489",
+      "relevant": [
+       "SKU-0490"
+      ],
+      "expected": {
+       "category": "table_lamps",
+       "color": "cream beige",
+       "silhouette": "cone shade table lamp",
+       "material": "ceramic"
+      }
+     },
+     "verdict": "\u2714 target @1",
+     "rank_final": 1,
+     "total_ms": 34.75,
+     "stages": [
+      {
+       "name": "1 Encode reference image",
+       "ms": 20.97,
+       "info": {
+        "embedding_dim": 1152,
+        "l2_norm": 1.0
+       }
+      },
+      {
+       "name": "2 Reason / fuse query",
+       "ms": 13.13,
+       "info": {
+        "mode": "vector_arithmetic",
+        "fused_margin_target_vs_ref": 0.0254,
+        "source_caption": null,
+        "target_caption": "a cream beige table lamp",
+        "probed_category": "table lamps",
+        "probed_color": "charcoal",
+        "parsed_color_correct": true
+       }
+      },
+      {
+       "name": "3 ANN retrieval (top-50)",
+       "ms": 0.2,
+       "info": {
+        "candidates": 50,
+        "target_in_candidates": true,
+        "target_rank_in_ann": 1,
+        "top1_cosine": 0.8661
+       }
+      },
+      {
+       "name": "4 Hard filters",
+       "ms": 0.0,
+       "info": {
+        "filters": {},
+        "pool_size": 50,
+        "target_kept": true
+       }
+      },
+      {
+       "name": "5 Re-rank + top-K",
+       "ms": 0.38,
+       "info": {
+        "returned": 10,
+        "target_rank_ann_order": 1,
+        "target_rank_final": 1,
+        "top1": "SKU-0490",
+        "top1_title": "Cream Beige Ceramic Cone Shade Table Lamp"
+       }
+      }
+     ],
+     "top5": [
+      {
+       "sku_id": "SKU-0490",
+       "title": "Cream Beige Ceramic Cone Shade Table Lamp",
+       "price": 134.99,
+       "score": 0.8699,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0493",
+       "title": "White Ceramic Cone Shade Table Lamp",
+       "price": 79.99,
+       "score": 0.8472,
+       "color": "white",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0506",
+       "title": "Cream Beige Fabric Cone Shade Table Lamp",
+       "price": 109.99,
+       "score": 0.8458,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0489",
+       "title": "Charcoal Ceramic Cone Shade Table Lamp",
+       "price": 119.99,
+       "score": 0.8425,
+       "color": "charcoal",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0480",
+       "title": "Charcoal Metal Cone Shade Table Lamp",
+       "price": 64.99,
+       "score": 0.8421,
+       "color": "charcoal",
+       "category": "table_lamps",
+       "in_stock": true
+      }
+     ],
+     "image": "outputs/flows/F_ex1.jpg"
+    },
+    {
+     "example": 2,
+     "qid": "cmp-01",
+     "query": {
+      "text": null,
+      "modifier": "this one in white",
+      "image_path": "images/SKU-0477.png",
+      "ref_sku": "SKU-0477",
+      "relevant": [
+       "SKU-0484"
+      ],
+      "expected": {
+       "category": "table_lamps",
+       "color": "white",
+       "silhouette": "cone shade table lamp",
+       "material": "metal"
+      }
+     },
+     "verdict": "target @3",
+     "rank_final": 3,
+     "total_ms": 34.17,
+     "stages": [
+      {
+       "name": "1 Encode reference image",
+       "ms": 20.32,
+       "info": {
+        "embedding_dim": 1152,
+        "l2_norm": 1.0
+       }
+      },
+      {
+       "name": "2 Reason / fuse query",
+       "ms": 13.17,
+       "info": {
+        "mode": "vector_arithmetic",
+        "fused_margin_target_vs_ref": 0.002,
+        "source_caption": null,
+        "target_caption": "a white table lamp",
+        "probed_category": "table lamps",
+        "probed_color": "navy blue",
+        "parsed_color_correct": true
+       }
+      },
+      {
+       "name": "3 ANN retrieval (top-50)",
+       "ms": 0.22,
+       "info": {
+        "candidates": 50,
+        "target_in_candidates": true,
+        "target_rank_in_ann": 2,
+        "top1_cosine": 0.849
+       }
+      },
+      {
+       "name": "4 Hard filters",
+       "ms": 0.0,
+       "info": {
+        "filters": {},
+        "pool_size": 50,
+        "target_kept": true
+       }
+      },
+      {
+       "name": "5 Re-rank + top-K",
+       "ms": 0.4,
+       "info": {
+        "returned": 10,
+        "target_rank_ann_order": 2,
+        "target_rank_final": 3,
+        "top1": "SKU-0493",
+        "top1_title": "White Ceramic Cone Shade Table Lamp"
+       }
+      }
+     ],
+     "top5": [
+      {
+       "sku_id": "SKU-0493",
+       "title": "White Ceramic Cone Shade Table Lamp",
+       "price": 79.99,
+       "score": 0.8528,
+       "color": "white",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0490",
+       "title": "Cream Beige Ceramic Cone Shade Table Lamp",
+       "price": 134.99,
+       "score": 0.8453,
+       "color": "cream beige",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0484",
+       "title": "White Metal Cone Shade Table Lamp",
+       "price": 129.99,
+       "score": 0.8452,
+       "color": "white",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0477",
+       "title": "Navy Blue Metal Cone Shade Table Lamp",
+       "price": 99.99,
+       "score": 0.8437,
+       "color": "navy blue",
+       "category": "table_lamps",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0480",
+       "title": "Charcoal Metal Cone Shade Table Lamp",
+       "price": 64.99,
+       "score": 0.8369,
+       "color": "charcoal",
+       "category": "table_lamps",
+       "in_stock": true
+      }
+     ],
+     "image": "outputs/flows/F_ex2.jpg"
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "name": "G \u00b7 Cold-start SKU onboarding",
+   "description": "20 SKUs are removed from a copy of the index, then live-upserted one by one and queried again with a noisy crop. Measures whether a brand-new SKU becomes top-1 immediately.",
+   "diagram": {
+    "mermaid": "flowchart LR\n  N[\"new product<br/>image + metadata\"]\n  E[\"SigLIP encode<br/>GPU\"]\n  U[\"append to FAISS<br/>+ metadata row\"]\n  P[\"persist index<br/>files\"]\n  T[\"image search<br/>(noisy crop)\"]\n  N --> E\n  E -->|\"z\"| U\n  U --> P\n  P -->|\"retrievable?\"| T",
+    "dot": "digraph G {\nrankdir=LR;\nnode [shape=box, style=\"rounded,filled\", fillcolor=\"#eef3fb\", color=\"#3b6fb6\", fontname=\"Helvetica\"];\nN [label=\"new product\\nimage + metadata\"];\nE [label=\"SigLIP encode\\nGPU\"];\nU [label=\"append to FAISS\\n+ metadata row\"];\nP [label=\"persist index\\nfiles\"];\nT [label=\"image search\\n(noisy crop)\"];\nN -> E;\nE -> U [label=\"z\", fontsize=10];\nU -> P;\nP -> T [label=\"retrievable?\", fontsize=10];\n}"
+   },
+   "n_queries": 20,
+   "stage_metrics": [
+    {
+     "stage": "1 Encode new image",
+     "p50_ms": 20.67,
+     "p95_ms": 28.44,
+     "metrics": {
+      "embedding_dim": 1152
+     }
+    },
+    {
+     "stage": "2 Append to FAISS + metadata",
+     "p50_ms": 8.52,
+     "p95_ms": 11.08,
+     "metrics": {
+      "index_growth_per_upsert": 1,
+      "index_size_before\u2192after": "520\u2192540"
+     }
+    },
+    {
+     "stage": "3 Persist index",
+     "p50_ms": 5.82,
+     "p95_ms": 7.3,
+     "metrics": {
+      "persisted_files": 3
+     }
+    },
+    {
+     "stage": "4 Retrieve new SKU",
+     "p50_ms": 21.57,
+     "p95_ms": 23.37,
+     "metrics": {
+      "recall@1": 0.7,
+      "recall@5": 0.9,
+      "recall@10": 1.0,
+      "mrr@10": 0.7725
+     }
+    }
+   ],
+   "examples": [
+    {
+     "example": 1,
+     "qid": "SKU-0331",
+     "query": {
+      "note": "noisy crop of the just-onboarded product",
+      "relevant": [
+       "COLD-SKU-0331"
+      ]
+     },
+     "verdict": "\u2714 new SKU top-1",
+     "rank_final": 1,
+     "total_ms": 101.5,
+     "stages": [
+      {
+       "name": "1 Encode new image",
+       "ms": 34.8,
+       "info": {
+        "sku": "COLD-SKU-0331"
+       }
+      },
+      {
+       "name": "2 Append to FAISS + metadata",
+       "ms": 9.3,
+       "info": {
+        "index_size": "520\u2192521"
+       }
+      },
+      {
+       "name": "3 Persist index",
+       "ms": 6.3,
+       "info": {
+        "files": "faiss + vectors + meta + id_map"
+       }
+      },
+      {
+       "name": "4 Retrieve new SKU",
+       "ms": 22.5,
+       "info": {
+        "target_rank": 1,
+        "top1": "COLD-SKU-0331"
+       }
+      }
+     ],
+     "top5": [
+      {
+       "sku_id": "COLD-SKU-0331",
+       "title": "[cold] Terracotta Cotton Sleeved Shift Dress",
+       "price": 179.99,
+       "score": 0.9756,
+       "color": "terracotta",
+       "category": "dresses",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0335",
+       "title": "Mustard Yellow Cotton Sleeved Shift Dress",
+       "price": 49.99,
+       "score": 0.9446,
+       "color": "mustard yellow",
+       "category": "dresses",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0338",
+       "title": "Mustard Yellow Silk Sleeved Shift Dress",
+       "price": 244.99,
+       "score": 0.9381,
+       "color": "mustard yellow",
+       "category": "dresses",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0342",
+       "title": "Mustard Yellow Linen Sleeved Shift Dress",
+       "price": 49.99,
+       "score": 0.9264,
+       "color": "mustard yellow",
+       "category": "dresses",
+       "in_stock": false
+      },
+      {
+       "sku_id": "SKU-0351",
+       "title": "Terracotta Linen Sleeved Shift Dress",
+       "price": 204.99,
+       "score": 0.8962,
+       "color": "terracotta",
+       "category": "dresses",
+       "in_stock": true
+      }
+     ],
+     "image": "outputs/flows/G_ex1.jpg"
+    },
+    {
+     "example": 2,
+     "qid": "SKU-0404",
+     "query": {
+      "note": "noisy crop of the just-onboarded product",
+      "relevant": [
+       "COLD-SKU-0404"
+      ]
+     },
+     "verdict": "rank 3",
+     "rank_final": 3,
+     "total_ms": 71.6,
+     "stages": [
+      {
+       "name": "1 Encode new image",
+       "ms": 21.3,
+       "info": {
+        "sku": "COLD-SKU-0404"
+       }
+      },
+      {
+       "name": "2 Append to FAISS + metadata",
+       "ms": 8.0,
+       "info": {
+        "index_size": "522\u2192523"
+       }
+      },
+      {
+       "name": "3 Persist index",
+       "ms": 6.5,
+       "info": {
+        "files": "faiss + vectors + meta + id_map"
+       }
+      },
+      {
+       "name": "4 Retrieve new SKU",
+       "ms": 20.9,
+       "info": {
+        "target_rank": 3,
+        "top1": "SKU-0395"
+       }
+      }
+     ],
+     "top5": [
+      {
+       "sku_id": "SKU-0395",
+       "title": "Black Canvas Rounded Daypack",
+       "price": 44.99,
+       "score": 0.9751,
+       "color": "black",
+       "category": "backpacks",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0413",
+       "title": "Black Nylon Rounded Daypack",
+       "price": 154.99,
+       "score": 0.9728,
+       "color": "black",
+       "category": "backpacks",
+       "in_stock": true
+      },
+      {
+       "sku_id": "COLD-SKU-0404",
+       "title": "[cold] Black Leather Rounded Daypack",
+       "price": 129.99,
+       "score": 0.9714,
+       "color": "black",
+       "category": "backpacks",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0390",
+       "title": "Charcoal Canvas Rounded Daypack",
+       "price": 94.99,
+       "score": 0.9703,
+       "color": "charcoal",
+       "category": "backpacks",
+       "in_stock": true
+      },
+      {
+       "sku_id": "SKU-0408",
+       "title": "Charcoal Nylon Rounded Daypack",
+       "price": 84.99,
+       "score": 0.9698,
+       "color": "charcoal",
+       "category": "backpacks",
+       "in_stock": true
+      }
+     ],
+     "image": "outputs/flows/G_ex2.jpg"
+    }
+   ]
+  }
+ ],
+ "overall": [
+  {
+   "flow": "A",
+   "name": "A \u00b7 Image \u2192 Image",
+   "n_queries": 32,
+   "candidate_recall_at_50": 1.0,
+   "recall@1": 0.7812,
+   "recall@5": 0.9688,
+   "recall@10": 1.0,
+   "mrr@10": 0.8638,
+   "ndcg@10": 0.8977,
+   "attribute_accuracy": 0.9375,
+   "latency_p50_ms": 21.3,
+   "latency_p95_ms": 25.1,
+   "dominant_stage": "1 Encode query",
+   "elapsed_s": 0.8
+  },
+  {
+   "flow": "B",
+   "name": "B \u00b7 Text \u2192 Image",
+   "n_queries": 36,
+   "candidate_recall_at_50": 1.0,
+   "recall@1": 0.3889,
+   "recall@5": 0.8333,
+   "recall@10": 0.9722,
+   "mrr@10": 0.5611,
+   "ndcg@10": 0.6599,
+   "attribute_accuracy": 0.7708,
+   "latency_p50_ms": 13.0,
+   "latency_p95_ms": 19.9,
+   "dominant_stage": "1 Encode query",
+   "elapsed_s": 0.6
+  },
+  {
+   "flow": "C",
+   "name": "C \u00b7 Composed \u2014 vlm_guided (live Qwen3-VL)",
+   "n_queries": 40,
+   "candidate_recall_at_50": 1.0,
+   "recall@1": 0.45,
+   "recall@5": 0.9,
+   "recall@10": 0.9,
+   "mrr@10": 0.6458,
+   "ndcg@10": 0.711,
+   "attribute_accuracy": 0.825,
+   "latency_p50_ms": 1311.2,
+   "latency_p95_ms": 1550.8,
+   "dominant_stage": "2 Reason / fuse query",
+   "elapsed_s": 54.0
+  },
+  {
+   "flow": "D",
+   "name": "D \u00b7 Composed \u2014 vlm_guided, VLM offline (fallback)",
+   "n_queries": 40,
+   "candidate_recall_at_50": 1.0,
+   "recall@1": 0.55,
+   "recall@5": 0.875,
+   "recall@10": 0.9,
+   "mrr@10": 0.6937,
+   "ndcg@10": 0.7459,
+   "attribute_accuracy": 0.8562,
+   "latency_p50_ms": 37.1,
+   "latency_p95_ms": 71.9,
+   "dominant_stage": "1 Encode reference image",
+   "elapsed_s": 3.8
+  },
+  {
+   "flow": "E",
+   "name": "E \u00b7 Composed \u2014 combiner_mlp",
+   "n_queries": 40,
+   "candidate_recall_at_50": 1.0,
+   "recall@1": 0.725,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr@10": 0.8625,
+   "ndcg@10": 0.8985,
+   "attribute_accuracy": 0.9313,
+   "latency_p50_ms": 36.1,
+   "latency_p95_ms": 55.0,
+   "dominant_stage": "1 Encode reference image",
+   "elapsed_s": 1.7
+  },
+  {
+   "flow": "F",
+   "name": "F \u00b7 Composed \u2014 vector_arithmetic",
+   "n_queries": 40,
+   "candidate_recall_at_50": 1.0,
+   "recall@1": 0.55,
+   "recall@5": 0.875,
+   "recall@10": 0.95,
+   "mrr@10": 0.6825,
+   "ndcg@10": 0.7477,
+   "attribute_accuracy": 0.875,
+   "latency_p50_ms": 34.0,
+   "latency_p95_ms": 41.0,
+   "dominant_stage": "1 Encode reference image",
+   "elapsed_s": 1.5
+  },
+  {
+   "flow": "G",
+   "name": "G \u00b7 Cold-start SKU onboarding",
+   "n_queries": 20,
+   "candidate_recall_at_50": 1.0,
+   "recall@1": 0.7,
+   "recall@5": 0.9,
+   "recall@10": 1.0,
+   "mrr@10": 0.7725,
+   "ndcg@10": null,
+   "attribute_accuracy": null,
+   "latency_p50_ms": 71.4,
+   "latency_p95_ms": 86.3,
+   "dominant_stage": "4 Retrieve new SKU",
+   "elapsed_s": 0
+  }
+ ],
+ "system": {
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "amp_dtype": "torch.bfloat16",
+  "peak_vram_gb": 1.73,
+  "faiss_backend": "faiss-cpu IndexHNSWFlat",
+  "catalog_size": 540,
+  "vlm_status": {
+   "reachable": true,
+   "base_url": "http://127.0.0.1:1234/v1",
+   "model": "qwen3-vl-30b-a3b-instruct",
+   "model_available": true
+  },
+  "total_runtime_s": 65.1,
+  "note": "Synthetic catalog - numbers describe synthetic data only."
+ }
+}

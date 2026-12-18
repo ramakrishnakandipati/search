@@ -97,3 +97,33 @@ def plot_latent(vecs: np.ndarray, meta, extra: dict | None = None):
     ax.set_title(f"SigLIP catalog embeddings – {method} projection"); ax.legend(frameon=False, fontsize=8, markerscale=1.5)
     ax.set_xticks([]); ax.set_yticks([])
     fig.tight_layout(); fig.savefig(s.plots_dir / "latent_space_umap.png", dpi=200); plt.close(fig)
+
+
+def plot_flows(rep: dict):
+    """Overview: retrieval funnel (ANN recall@50 -> R@10 -> R@1) and per-stage p50 latency for every flow."""
+    s = get_settings()
+    ov = [o for o in rep["overall"]]
+    ids = [o["flow"] for o in ov]
+    fig, ax = plt.subplots(1, 2, figsize=(13, 4.6))
+    w = 0.26
+    for j, (k, lab) in enumerate([("candidate_recall_at_50", "ANN candidate recall@50"), ("recall@10", "final Recall@10"), ("recall@1", "final Recall@1")]):
+        ax[0].bar(np.arange(len(ids)) + (j - 1) * w, [o[k] or 0 for o in ov], w, label=lab, color=PAL[j])
+    ax[0].set_xticks(range(len(ids))); ax[0].set_xticklabels([f"{o['flow']}" for o in ov]); ax[0].set_ylim(0, 1.05)
+    ax[0].set_ylim(0, 1.22); ax[0].set_title("Retrieval funnel per flow"); ax[0].legend(frameon=False, fontsize=8, loc="upper center", ncol=3)
+    flows = {f["id"]: f for f in rep["flows"] if f.get("stage_metrics")}
+    stage_names = ["encode", "reason / fuse / persist", "ANN", "filters", "re-rank / retrieve"]
+    bottom = np.zeros(len(ids))
+    for j in range(5):
+        vals = []
+        for i in ids:
+            sm = flows[i]["stage_metrics"]
+            if i == "G":
+                vals.append([sm[0]["p50_ms"], sm[1]["p50_ms"], sm[2]["p50_ms"], 0, sm[3]["p50_ms"]][j])
+            elif len(sm) == 5:
+                vals.append(sm[j]["p50_ms"])
+            else:  # 4-stage simple flows: encode, ANN, filters, rerank
+                vals.append([sm[0]["p50_ms"], 0, sm[1]["p50_ms"], sm[2]["p50_ms"], sm[3]["p50_ms"]][j])
+        ax[1].bar(ids, vals, bottom=bottom, label=stage_names[j], color=PAL[j % len(PAL)]); bottom += np.array(vals)
+    ax[1].set_yscale("symlog", linthresh=10); ax[1].set_title("Stage p50 latency (ms, symlog)"); ax[1].legend(frameon=False, fontsize=8, loc="upper left")
+    fig.suptitle("End-to-end flows overview (synthetic catalog)", y=1.0)
+    fig.tight_layout(); fig.savefig(s.plots_dir / "flows_overview.png", dpi=200); plt.close(fig)

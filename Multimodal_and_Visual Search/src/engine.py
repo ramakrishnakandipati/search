@@ -37,13 +37,13 @@ class Retriever:
         self.reranker = Reranker(encoder if siglip_scoring else None)
         self.s = get_settings()
 
-    def search_vec(self, q, filters=None, top_k=10, text_emb=None, t: Timer | None = None):
+    def search_vec(self, q, filters=None, top_k=10, text_emb=None, t: Timer | None = None, w_cross=None):
         t = t or Timer()
         with t.stage("ann_retrieval"):
             idx, sc = self.store.search(q, self.s.top_k_ann, filters)
         with t.stage("rerank"):
             rows = self.store.meta.iloc[idx]
-            order, final, parts = self.reranker.rerank(rows, self.store.vecs[idx], sc, text_emb)
+            order, final, parts = self.reranker.rerank(rows, self.store.vecs[idx], sc, text_emb, w_cross)
         out = []
         for rank, (o, f, p) in enumerate(zip(order[:top_k], final[:top_k], parts[:top_k]), 1):
             r = rows.iloc[o]
@@ -193,7 +193,7 @@ class SearchEngine:
             analysis = VLMAnalysis(category=src["category"], color=src["color"], material=src["material"],
                                    target_visual_caption=tgt_cap, source="siglip-probe",
                                    filters=HardFilters(color=pm["color"], material=pm["material"], max_price=pm["max_price"]))
-        res = self.primary.search_vec(q, flt, top_k, cross_txt, t)
+        res = self.primary.search_vec(q, flt, top_k, cross_txt, t, s.cross_weight_composed)
         return dict(results=res, mode=mode, analysis=analysis.model_dump() if analysis else None, applied_filters=flt,
                     latency_ms={**t.ms, "total": t.total()},
                     _vectors=dict(image=z_img, text=z_txt if z_txt is not None else cross_txt, fused=q))
