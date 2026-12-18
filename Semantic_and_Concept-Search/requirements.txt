@@ -1,0 +1,22 @@
+torch>=2.2
+sentence-transformers>=3.0
+transformers>=4.40
+faiss-cpu>=1.8          # for GPU: pip install faiss-gpu (Linux/conda only)
+rank_bm25>=0.2.2
+openai>=1.30
+pydantic>=2.5
+pydantic-settings>=2.2
+python-dotenv>=1.0
+numpy
+pandas
+scikit-learn
+umap-learn
+matplotlib
+seaborn
+plotly
+Flask>=3.0
+flasgger>=0.9.7
+flask-cors
+requests
+streamlit>=1.35
+pytest
