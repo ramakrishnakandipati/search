@@ -1,0 +1,3028 @@
+{
+  "generated_at": "2026-12-18T22:36:22",
+  "n_queries": 100,
+  "n_docs": 1000,
+  "stage_descriptions": {
+    "query": "Query",
+    "filter": "Metadata pre-filter",
+    "llm_rewrite": "Qwen3 rewrite",
+    "bm25": "Stage 1a BM25",
+    "dense": "Stage 1b BGE dense",
+    "rrf": "Stage 2 RRF",
+    "bypass": "Dynamic bypass",
+    "ce": "Stage 3 Cross-Encoder",
+    "ltr": "Stage 3b LTR",
+    "onnx": "Stage 3 ONNX CE",
+    "judge": "Qwen3 judge",
+    "results": "Results"
+  },
+  "flows": {
+    "A": {
+      "title": "Exact SKU lookup",
+      "desc": "A part number is typed verbatim. BM25 matches the intact SKU token, RRF ranks it first and the dynamic bypass skips the GPU Cross-Encoder and pins the exact hit to rank 1.",
+      "path": [
+        "query",
+        "filter",
+        "bm25",
+        "dense",
+        "rrf",
+        "bypass",
+        "results"
+      ],
+      "kind": "standard",
+      "cohort": "exact_sku",
+      "stage_metrics": [
+        {
+          "stage": "Stage 1a BM25",
+          "recall@20": 1.0,
+          "recall@100": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "biz_ndcg@10": 1.0,
+          "p50 ms": 4.538299981504679,
+          "note": "avg 100 candidates"
+        },
+        {
+          "stage": "Stage 1b Dense",
+          "recall@20": 1.0,
+          "recall@100": 1.0,
+          "mrr@10": 0.94,
+          "ndcg@10": 0.9510661273424251,
+          "biz_ndcg@10": 0.9511798090837016,
+          "p50 ms": 27.679699996951967,
+          "note": "avg 100 candidates"
+        },
+        {
+          "stage": "Stage 2 RRF",
+          "recall@20": 1.0,
+          "recall@100": 1.0,
+          "mrr@10": 0.98,
+          "ndcg@10": 0.9838645683753975,
+          "biz_ndcg@10": 0.9839386694781279,
+          "p50 ms": 0.1276000402867794,
+          "note": "top-20 forwarded to Stage 3"
+        },
+        {
+          "stage": "Stage 3 Cross-Encoder",
+          "recall@20": 1.0,
+          "recall@100": 1.0,
+          "mrr@10": 0.96,
+          "ndcg@10": 0.9691017585182559,
+          "biz_ndcg@10": 0.9691758596209863,
+          "p50 ms": 30.401900003198534,
+          "note": "bypass would skip it for 100% of queries"
+        }
+      ],
+      "overall": {
+        "recall@20": 1.0,
+        "recall@100": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9986273782325392,
+        "biz_ndcg@10": 0.9987014793352696,
+        "bypass rate": 1.0,
+        "e2e p50 ms": 61.137900047469884,
+        "e2e p95 ms": 66.58974003512412,
+        "queries": 25,
+        "ndcg@10 gain vs RRF": 0.014762809857141734
+      },
+      "examples": [
+        {
+          "query": "MN-6464-PRO",
+          "type": "exact_sku",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201cMN-6464-PRO\u201d (type: exact_sku)"
+            },
+            {
+              "stage": "Stage 1a BM25",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 4.7,
+              "top": [
+                {
+                  "sku": "MN-6464-PRO",
+                  "title": "LGenix MN-6464-PRO monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 35.3124
+                },
+                {
+                  "sku": "MN-8043-PRO",
+                  "title": "BenQo MN-8043-PRO monitor - 4k 60hz ultrawide",
+                  "rel": 0,
+                  "score": 10.6714
+                },
+                {
+                  "sku": "MN-7189-PRO",
+                  "title": "LGenix MN-7189-PRO monitor - 4k 144hz ultrawide",
+                  "rel": 0,
+                  "score": 10.6714
+                }
+              ]
+            },
+            {
+              "stage": "Stage 1b Dense",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 27.2,
+              "top": [
+                {
+                  "sku": "MN-6464-PRO",
+                  "title": "LGenix MN-6464-PRO monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 0.6539
+                },
+                {
+                  "sku": "MN-8471-PRO",
+                  "title": "Dellta MN-8471-PRO monitor - 1440p 60hz standard",
+                  "rel": 0,
+                  "score": 0.6339
+                },
+                {
+                  "sku": "MN-9071-PRO",
+                  "title": "Dellta MN-9071-PRO monitor - 1440p 60hz standard",
+                  "rel": 0,
+                  "score": 0.6151
+                }
+              ]
+            },
+            {
+              "stage": "Stage 2 RRF",
+              "detail": "140 fused; first relevant at rank 1",
+              "ms": 0.14,
+              "top": [
+                {
+                  "sku": "MN-6464-PRO",
+                  "title": "LGenix MN-6464-PRO monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 0.0328
+                },
+                {
+                  "sku": "MN-8471-PRO",
+                  "title": "Dellta MN-8471-PRO monitor - 1440p 60hz standard",
+                  "rel": 0,
+                  "score": 0.0308
+                },
+                {
+                  "sku": "MN-9071-PRO",
+                  "title": "Dellta MN-9071-PRO monitor - 1440p 60hz standard",
+                  "rel": 0,
+                  "score": 0.0304
+                }
+              ]
+            },
+            {
+              "stage": "Dynamic bypass",
+              "detail": "BYPASS (exact_sku) -> Cross-Encoder skipped, exact SKU pinned to #1"
+            },
+            {
+              "stage": "Stage 3 Cross-Encoder",
+              "detail": "20 pairs scored; first relevant at rank 1 (computed for comparison; production would skip)",
+              "ms": 27.5,
+              "top": [
+                {
+                  "sku": "MN-6464-PRO",
+                  "title": "LGenix MN-6464-PRO monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 0.997
+                },
+                {
+                  "sku": "MN-6241PRO",
+                  "title": "ViewMax MN-6241PRO monitor - 1080p 60hz ultrawide",
+                  "rel": 0,
+                  "score": 0.3961
+                },
+                {
+                  "sku": "MN-4475-PRO",
+                  "title": "ViewMax MN-4475-PRO monitor - 4k 144hz ultrawide",
+                  "rel": 0,
+                  "score": 0.1409
+                }
+              ]
+            },
+            {
+              "stage": "Final top-5",
+              "detail": "first relevant at rank 1; relevant in top-5: 1",
+              "top": [
+                {
+                  "sku": "MN-6464-PRO",
+                  "title": "LGenix MN-6464-PRO monitor - 1440p 60hz standard",
+                  "rel": 3
+                },
+                {
+                  "sku": "MN-8471-PRO",
+                  "title": "Dellta MN-8471-PRO monitor - 1440p 60hz standard",
+                  "rel": 0
+                },
+                {
+                  "sku": "MN-9071-PRO",
+                  "title": "Dellta MN-9071-PRO monitor - 1440p 60hz standard",
+                  "rel": 0
+                },
+                {
+                  "sku": "MN-1430-PRO",
+                  "title": "Dellta MN-1430-PRO monitor - 1080p 60hz standard",
+                  "rel": 0
+                },
+                {
+                  "sku": "MN-1237-PRO",
+                  "title": "Samsong MN-1237-PRO monitor - 1440p 60hz standard",
+                  "rel": 0
+                }
+              ]
+            }
+          ],
+          "latency_ms": {
+            "stage1_bm25_ms": 4.73,
+            "stage1_dense_ms": 27.23,
+            "stage2_rrf_ms": 0.14,
+            "stage3_ce_ms": 27.47,
+            "stage3_ltr_ms": 2.51
+          },
+          "bypassed": true
+        },
+        {
+          "query": "GP-2479OC",
+          "type": "exact_sku",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201cGP-2479OC\u201d (type: exact_sku)"
+            },
+            {
+              "stage": "Stage 1a BM25",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 4.8,
+              "top": [
+                {
+                  "sku": "GP-2479OC",
+                  "title": "AMDx GP-2479OC graphics card - flagship oc",
+                  "rel": 3,
+                  "score": 26.5672
+                },
+                {
+                  "sku": "GP-2479PRO",
+                  "title": "AMDx GP-2479PRO graphics card - flagship oc",
+                  "rel": 0,
+                  "score": 12.659
+                },
+                {
+                  "sku": "GP-2479B",
+                  "title": "AMDx GP-2479B graphics card - flagship compact",
+                  "rel": 0,
+                  "score": 11.719
+                }
+              ]
+            },
+            {
+              "stage": "Stage 1b Dense",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 20.7,
+              "top": [
+                {
+                  "sku": "GP-2479OC",
+                  "title": "AMDx GP-2479OC graphics card - flagship oc",
+                  "rel": 3,
+                  "score": 0.6863
+                },
+                {
+                  "sku": "GP-2479PRO",
+                  "title": "AMDx GP-2479PRO graphics card - flagship oc",
+                  "rel": 0,
+                  "score": 0.6537
+                },
+                {
+                  "sku": "GP-4770OC",
+                  "title": "AMDx GP-4770OC graphics card - flagship oc",
+                  "rel": 0,
+                  "score": 0.6032
+                }
+              ]
+            },
+            {
+              "stage": "Stage 2 RRF",
+              "detail": "146 fused; first relevant at rank 1",
+              "ms": 0.119,
+              "top": [
+                {
+                  "sku": "GP-2479OC",
+                  "title": "AMDx GP-2479OC graphics card - flagship oc",
+                  "rel": 3,
+                  "score": 0.0328
+                },
+                {
+                  "sku": "GP-2479PRO",
+                  "title": "AMDx GP-2479PRO graphics card - flagship oc",
+                  "rel": 0,
+                  "score": 0.0323
+                },
+                {
+                  "sku": "GP-2479B",
+                  "title": "AMDx GP-2479B graphics card - flagship compact",
+                  "rel": 0,
+                  "score": 0.0315
+                }
+              ]
+            },
+            {
+              "stage": "Dynamic bypass",
+              "detail": "BYPASS (exact_sku) -> Cross-Encoder skipped, exact SKU pinned to #1"
+            },
+            {
+              "stage": "Stage 3 Cross-Encoder",
+              "detail": "20 pairs scored; first relevant at rank 1 (computed for comparison; production would skip)",
+              "ms": 37.3,
+              "top": [
+                {
+                  "sku": "GP-2479OC",
+                  "title": "AMDx GP-2479OC graphics card - flagship oc",
+                  "rel": 3,
+                  "score": 0.9974
+                },
+                {
+                  "sku": "GP-2479PRO",
+                  "title": "AMDx GP-2479PRO graphics card - flagship oc",
+                  "rel": 0,
+                  "score": 0.993
+                },
+                {
+                  "sku": "GP-2479B",
+                  "title": "AMDx GP-2479B graphics card - flagship compact",
+                  "rel": 0,
+                  "score": 0.7385
+                }
+              ]
+            },
+            {
+              "stage": "Final top-5",
+              "detail": "first relevant at rank 1; relevant in top-5: 1",
+              "top": [
+                {
+                  "sku": "GP-2479OC",
+                  "title": "AMDx GP-2479OC graphics card - flagship oc",
+                  "rel": 3
+                },
+                {
+                  "sku": "GP-2479PRO",
+                  "title": "AMDx GP-2479PRO graphics card - flagship oc",
+                  "rel": 0
+                },
+                {
+                  "sku": "GP-2479B",
+                  "title": "AMDx GP-2479B graphics card - flagship compact",
+                  "rel": 0
+                },
+                {
+                  "sku": "GP-6431-OC",
+                  "title": "AMDx GP-6431-OC graphics card - flagship oc",
+                  "rel": 0
+                },
+                {
+                  "sku": "GP-9039-OC",
+                  "title": "MSIx GP-9039-OC graphics card - midrange oc",
+                  "rel": 0
+                }
+              ]
+            }
+          ],
+          "latency_ms": {
+            "stage1_bm25_ms": 4.77,
+            "stage1_dense_ms": 20.69,
+            "stage2_rrf_ms": 0.12,
+            "stage3_ce_ms": 37.26,
+            "stage3_ltr_ms": 2.92
+          },
+          "bypassed": true
+        }
+      ]
+    },
+    "B": {
+      "title": "Semantic / synonym query",
+      "desc": "The shopper uses different words than the catalog ('silent cordless keypad'). Dense retrieval bridges the vocabulary gap, RRF merges it with lexical hits and the Cross-Encoder re-orders the top-20.",
+      "path": [
+        "query",
+        "filter",
+        "bm25",
+        "dense",
+        "rrf",
+        "ce",
+        "results"
+      ],
+      "kind": "standard",
+      "cohort": "semantic",
+      "stage_metrics": [
+        {
+          "stage": "Stage 1a BM25",
+          "recall@20": 0.47149954332385663,
+          "recall@100": 0.889090909090909,
+          "mrr@10": 0.6716666666666665,
+          "ndcg@10": 0.6264939407317123,
+          "biz_ndcg@10": 0.532943482708427,
+          "p50 ms": 4.76929999422282,
+          "note": "avg 86 candidates"
+        },
+        {
+          "stage": "Stage 1b Dense",
+          "recall@20": 0.6351595620176955,
+          "recall@100": 1.0,
+          "mrr@10": 0.9333333333333335,
+          "ndcg@10": 0.8943727684883186,
+          "biz_ndcg@10": 0.7686897999916034,
+          "p50 ms": 28.100700001232326,
+          "note": "avg 100 candidates"
+        },
+        {
+          "stage": "Stage 2 RRF",
+          "recall@20": 0.6023558414713335,
+          "recall@100": 0.9846563192904657,
+          "mrr@10": 0.8759999999999999,
+          "ndcg@10": 0.800580421142205,
+          "biz_ndcg@10": 0.6792752012158154,
+          "p50 ms": 0.1221999991685152,
+          "note": "top-20 forwarded to Stage 3"
+        },
+        {
+          "stage": "Stage 3 Cross-Encoder",
+          "recall@20": 0.6023558414713335,
+          "recall@100": 0.9846563192904657,
+          "mrr@10": 0.98,
+          "ndcg@10": 0.9107482998720716,
+          "biz_ndcg@10": 0.7840697146121505,
+          "p50 ms": 38.5835999622941,
+          "note": "bypass would skip it for 0% of queries"
+        }
+      ],
+      "overall": {
+        "recall@20": 0.6023558414713335,
+        "recall@100": 0.9846563192904657,
+        "mrr@10": 0.98,
+        "ndcg@10": 0.9107482998720716,
+        "biz_ndcg@10": 0.7840697146121505,
+        "bypass rate": 0.0,
+        "e2e p50 ms": 73.01900000311434,
+        "e2e p95 ms": 84.61691999109462,
+        "queries": 25,
+        "ndcg@10 gain vs RRF": 0.11016787872986666
+      },
+      "examples": [
+        {
+          "query": "27 inch QHD monitor",
+          "type": "semantic",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201c27 inch QHD monitor\u201d (type: semantic)"
+            },
+            {
+              "stage": "Stage 1a BM25",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 4.0,
+              "top": [
+                {
+                  "sku": "MN-7922",
+                  "title": "Dellta MN-7922 monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 9.6309
+                },
+                {
+                  "sku": "MN-1393A",
+                  "title": "LGenix MN-1393A monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 9.4729
+                },
+                {
+                  "sku": "MN-4919B",
+                  "title": "Samsong MN-4919B monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 9.4729
+                }
+              ]
+            },
+            {
+              "stage": "Stage 1b Dense",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 27.7,
+              "top": [
+                {
+                  "sku": "MN-6353-B",
+                  "title": "ViewMax MN-6353-B monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 0.7025
+                },
+                {
+                  "sku": "MN-7060",
+                  "title": "BenQo MN-7060 monitor - 1440p 144hz ultrawide",
+                  "rel": 1,
+                  "score": 0.6982
+                },
+                {
+                  "sku": "MN-1724-OC",
+                  "title": "BenQo MN-1724-OC monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 0.6978
+                }
+              ]
+            },
+            {
+              "stage": "Stage 2 RRF",
+              "detail": "114 fused; first relevant at rank 1",
+              "ms": 0.105,
+              "top": [
+                {
+                  "sku": "MN-7922",
+                  "title": "Dellta MN-7922 monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 0.0315
+                },
+                {
+                  "sku": "MN-5521-A",
+                  "title": "ViewMax MN-5521-A monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 0.0299
+                },
+                {
+                  "sku": "MN-7922B",
+                  "title": "Dellta MN-7922B monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 0.0296
+                }
+              ]
+            },
+            {
+              "stage": "Dynamic bypass",
+              "detail": "no bypass -> Cross-Encoder runs"
+            },
+            {
+              "stage": "Stage 3 Cross-Encoder",
+              "detail": "20 pairs scored; first relevant at rank 1",
+              "ms": 30.8,
+              "top": [
+                {
+                  "sku": "MN-6353-B",
+                  "title": "ViewMax MN-6353-B monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 0.9783
+                },
+                {
+                  "sku": "MN-6353-MAX",
+                  "title": "ViewMax MN-6353-MAX monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 0.9779
+                },
+                {
+                  "sku": "MN-6353-OC",
+                  "title": "ViewMax MN-6353-OC monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 0.9764
+                }
+              ]
+            },
+            {
+              "stage": "Final top-5",
+              "detail": "first relevant at rank 1; relevant in top-5: 5",
+              "top": [
+                {
+                  "sku": "MN-6353-B",
+                  "title": "ViewMax MN-6353-B monitor - 1440p 144hz standard",
+                  "rel": 3
+                },
+                {
+                  "sku": "MN-6353-MAX",
+                  "title": "ViewMax MN-6353-MAX monitor - 1440p 144hz standard",
+                  "rel": 3
+                },
+                {
+                  "sku": "MN-6353-OC",
+                  "title": "ViewMax MN-6353-OC monitor - 1440p 60hz standard",
+                  "rel": 3
+                },
+                {
+                  "sku": "MN-5521-A",
+                  "title": "ViewMax MN-5521-A monitor - 1440p 60hz standard",
+                  "rel": 3
+                },
+                {
+                  "sku": "MN-2381PRO",
+                  "title": "ViewMax MN-2381PRO monitor - 1440p 60hz standard",
+                  "rel": 3
+                }
+              ]
+            }
+          ],
+          "latency_ms": {
+            "stage1_bm25_ms": 4.01,
+            "stage1_dense_ms": 27.71,
+            "stage2_rrf_ms": 0.1,
+            "stage3_ce_ms": 30.78,
+            "stage3_ltr_ms": 2.54
+          },
+          "bypassed": false
+        },
+        {
+          "query": "gaming wired mouse",
+          "type": "semantic",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201cgaming wired mouse\u201d (type: semantic)"
+            },
+            {
+              "stage": "Stage 1a BM25",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 3.8,
+              "top": [
+                {
+                  "sku": "MS-7401",
+                  "title": "Glorio MS-7401 mouse - wired gaming",
+                  "rel": 3,
+                  "score": 6.3483
+                },
+                {
+                  "sku": "MS-5979",
+                  "title": "Pulsar MS-5979 mouse - wired gaming",
+                  "rel": 3,
+                  "score": 6.3483
+                },
+                {
+                  "sku": "MS-3262",
+                  "title": "Razur MS-3262 mouse - wired gaming",
+                  "rel": 3,
+                  "score": 6.3483
+                }
+              ]
+            },
+            {
+              "stage": "Stage 1b Dense",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 26.2,
+              "top": [
+                {
+                  "sku": "MS-4365-PRO",
+                  "title": "Logix MS-4365-PRO mouse - wired gaming",
+                  "rel": 3,
+                  "score": 0.764
+                },
+                {
+                  "sku": "MS-5631B",
+                  "title": "Logix MS-5631B mouse - wired gaming",
+                  "rel": 3,
+                  "score": 0.7629
+                },
+                {
+                  "sku": "MS-9561B",
+                  "title": "Logix MS-9561B mouse - wired gaming",
+                  "rel": 3,
+                  "score": 0.7621
+                }
+              ]
+            },
+            {
+              "stage": "Stage 2 RRF",
+              "detail": "108 fused; first relevant at rank 1",
+              "ms": 0.093,
+              "top": [
+                {
+                  "sku": "MS-5631B",
+                  "title": "Logix MS-5631B mouse - wired gaming",
+                  "rel": 3,
+                  "score": 0.0296
+                },
+                {
+                  "sku": "MS-8433B",
+                  "title": "Logix MS-8433B mouse - wired gaming",
+                  "rel": 3,
+                  "score": 0.0293
+                },
+                {
+                  "sku": "MS-9561B",
+                  "title": "Logix MS-9561B mouse - wired gaming",
+                  "rel": 3,
+                  "score": 0.029
+                }
+              ]
+            },
+            {
+              "stage": "Dynamic bypass",
+              "detail": "no bypass -> Cross-Encoder runs"
+            },
+            {
+              "stage": "Stage 3 Cross-Encoder",
+              "detail": "20 pairs scored; first relevant at rank 1",
+              "ms": 31.6,
+              "top": [
+                {
+                  "sku": "MS-3526",
+                  "title": "Pulsar MS-3526 mouse - wired gaming",
+                  "rel": 3,
+                  "score": 0.9958
+                },
+                {
+                  "sku": "MS-2531PRO",
+                  "title": "Zowi MS-2531PRO mouse - wired gaming",
+                  "rel": 3,
+                  "score": 0.9957
+                },
+                {
+                  "sku": "MS-4365A",
+                  "title": "Logix MS-4365A mouse - wired gaming",
+                  "rel": 3,
+                  "score": 0.9956
+                }
+              ]
+            },
+            {
+              "stage": "Final top-5",
+              "detail": "first relevant at rank 1; relevant in top-5: 5",
+              "top": [
+                {
+                  "sku": "MS-3526",
+                  "title": "Pulsar MS-3526 mouse - wired gaming",
+                  "rel": 3
+                },
+                {
+                  "sku": "MS-2531PRO",
+                  "title": "Zowi MS-2531PRO mouse - wired gaming",
+                  "rel": 3
+                },
+                {
+                  "sku": "MS-4365A",
+                  "title": "Logix MS-4365A mouse - wired gaming",
+                  "rel": 3
+                },
+                {
+                  "sku": "MS-5979",
+                  "title": "Pulsar MS-5979 mouse - wired gaming",
+                  "rel": 3
+                },
+                {
+                  "sku": "MS-9561A",
+                  "title": "Logix MS-9561A mouse - wired gaming",
+                  "rel": 3
+                }
+              ]
+            }
+          ],
+          "latency_ms": {
+            "stage1_bm25_ms": 3.81,
+            "stage1_dense_ms": 26.2,
+            "stage2_rrf_ms": 0.09,
+            "stage3_ce_ms": 31.63,
+            "stage3_ltr_ms": 2.55
+          },
+          "bypassed": false
+        }
+      ]
+    },
+    "C": {
+      "title": "Multi-constraint query + metadata pre-filter",
+      "desc": "Free text plus a structured price cap. The max_price constraint is applied as a pre-filter before Stage 1, so over-budget items never reach the Cross-Encoder.",
+      "path": [
+        "query",
+        "filter",
+        "bm25",
+        "dense",
+        "rrf",
+        "ce",
+        "results"
+      ],
+      "kind": "standard",
+      "cohort": "multi_constraint",
+      "stage_metrics": [
+        {
+          "stage": "Stage 1a BM25",
+          "recall@20": 0.5999467626814081,
+          "recall@100": 0.9473291925465839,
+          "mrr@10": 0.5944444444444444,
+          "ndcg@10": 0.5793416267847455,
+          "biz_ndcg@10": 0.5143847069232622,
+          "p50 ms": 4.557800013571978,
+          "note": "avg 78 candidates"
+        },
+        {
+          "stage": "Stage 1b Dense",
+          "recall@20": 0.6544661474436189,
+          "recall@100": 0.9853586139261197,
+          "mrr@10": 0.84,
+          "ndcg@10": 0.75309657515957,
+          "biz_ndcg@10": 0.6663147951088605,
+          "p50 ms": 28.336799994576722,
+          "note": "avg 100 candidates"
+        },
+        {
+          "stage": "Stage 2 RRF",
+          "recall@20": 0.7029975303483269,
+          "recall@100": 0.994832298136646,
+          "mrr@10": 0.7616666666666666,
+          "ndcg@10": 0.7345810210384599,
+          "biz_ndcg@10": 0.6466361561870603,
+          "p50 ms": 0.10870001278817654,
+          "note": "top-20 forwarded to Stage 3"
+        },
+        {
+          "stage": "Stage 3 Cross-Encoder",
+          "recall@20": 0.7029975303483269,
+          "recall@100": 0.994832298136646,
+          "mrr@10": 0.9466666666666668,
+          "ndcg@10": 0.8860196514130593,
+          "biz_ndcg@10": 0.8008982237385964,
+          "p50 ms": 30.503800022415817,
+          "note": "bypass would skip it for 0% of queries"
+        }
+      ],
+      "overall": {
+        "recall@20": 0.7029975303483269,
+        "recall@100": 0.994832298136646,
+        "mrr@10": 0.9466666666666668,
+        "ndcg@10": 0.8860196514130593,
+        "biz_ndcg@10": 0.8008982237385964,
+        "bypass rate": 0.0,
+        "e2e p50 ms": 62.37530004000291,
+        "e2e p95 ms": 68.88305996544658,
+        "queries": 25,
+        "ndcg@10 gain vs RRF": 0.15143863037459937
+      },
+      "examples": [
+        {
+          "query": "fps cordless pointing device under 110",
+          "type": "multi_constraint",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201cfps cordless pointing device under 110\u201d (type: multi_constraint), filters: {'max_price': 110.0}"
+            },
+            {
+              "stage": "Stage 1a BM25",
+              "detail": "0 candidates; first relevant at rank None",
+              "ms": 4.9,
+              "top": []
+            },
+            {
+              "stage": "Stage 1b Dense",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 31.0,
+              "top": [
+                {
+                  "sku": "MS-9570",
+                  "title": "Pulsar MS-9570 mouse - wireless gaming",
+                  "rel": 3,
+                  "score": 0.621
+                },
+                {
+                  "sku": "MS-9570B",
+                  "title": "Pulsar MS-9570B mouse - wireless gaming",
+                  "rel": 3,
+                  "score": 0.6177
+                },
+                {
+                  "sku": "MS-4261B",
+                  "title": "Pulsar MS-4261B mouse - wireless ergonomic",
+                  "rel": 1,
+                  "score": 0.6137
+                }
+              ]
+            },
+            {
+              "stage": "Stage 2 RRF",
+              "detail": "100 fused; first relevant at rank 1",
+              "ms": 0.067,
+              "top": [
+                {
+                  "sku": "MS-9570",
+                  "title": "Pulsar MS-9570 mouse - wireless gaming",
+                  "rel": 3,
+                  "score": 0.0164
+                },
+                {
+                  "sku": "MS-9570B",
+                  "title": "Pulsar MS-9570B mouse - wireless gaming",
+                  "rel": 3,
+                  "score": 0.0161
+                },
+                {
+                  "sku": "MS-4261B",
+                  "title": "Pulsar MS-4261B mouse - wireless ergonomic",
+                  "rel": 1,
+                  "score": 0.0159
+                }
+              ]
+            },
+            {
+              "stage": "Dynamic bypass",
+              "detail": "no bypass -> Cross-Encoder runs"
+            },
+            {
+              "stage": "Stage 3 Cross-Encoder",
+              "detail": "20 pairs scored; first relevant at rank 1",
+              "ms": 29.9,
+              "top": [
+                {
+                  "sku": "MS-8685",
+                  "title": "Pulsar MS-8685 mouse - wireless gaming",
+                  "rel": 3,
+                  "score": 0.0131
+                },
+                {
+                  "sku": "MS-9570",
+                  "title": "Pulsar MS-9570 mouse - wireless gaming",
+                  "rel": 3,
+                  "score": 0.0116
+                },
+                {
+                  "sku": "MS-7655A",
+                  "title": "Pulsar MS-7655A mouse - wireless gaming",
+                  "rel": 3,
+                  "score": 0.0116
+                }
+              ]
+            },
+            {
+              "stage": "Final top-5",
+              "detail": "first relevant at rank 1; relevant in top-5: 5",
+              "top": [
+                {
+                  "sku": "MS-8685",
+                  "title": "Pulsar MS-8685 mouse - wireless gaming",
+                  "rel": 3
+                },
+                {
+                  "sku": "MS-9570",
+                  "title": "Pulsar MS-9570 mouse - wireless gaming",
+                  "rel": 3
+                },
+                {
+                  "sku": "MS-7655A",
+                  "title": "Pulsar MS-7655A mouse - wireless gaming",
+                  "rel": 3
+                },
+                {
+                  "sku": "MS-8685OC",
+                  "title": "Pulsar MS-8685OC mouse - wireless gaming",
+                  "rel": 3
+                },
+                {
+                  "sku": "MS-1158OC",
+                  "title": "Glorio MS-1158OC mouse - wireless gaming",
+                  "rel": 3
+                }
+              ]
+            }
+          ],
+          "latency_ms": {
+            "stage1_bm25_ms": 4.88,
+            "stage1_dense_ms": 30.95,
+            "stage2_rrf_ms": 0.07,
+            "stage3_ce_ms": 29.91,
+            "stage3_ltr_ms": 2.7
+          },
+          "bypassed": false
+        },
+        {
+          "query": "wireless macbook keyboard under 110",
+          "type": "multi_constraint",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201cwireless macbook keyboard under 110\u201d (type: multi_constraint), filters: {'max_price': 110.0}"
+            },
+            {
+              "stage": "Stage 1a BM25",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 4.7,
+              "top": [
+                {
+                  "sku": "KB-7229",
+                  "title": "Logix KB-7229 mechanical keyboard - quiet wireless mac",
+                  "rel": 3,
+                  "score": 6.9296
+                },
+                {
+                  "sku": "KB-8751",
+                  "title": "Nuphy KB-8751 mechanical keyboard - quiet wireless mac",
+                  "rel": 3,
+                  "score": 6.9296
+                },
+                {
+                  "sku": "KB-8744",
+                  "title": "Nuphy KB-8744 mechanical keyboard - clicky wireless mac",
+                  "rel": 3,
+                  "score": 6.8376
+                }
+              ]
+            },
+            {
+              "stage": "Stage 1b Dense",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 28.0,
+              "top": [
+                {
+                  "sku": "KB-8869-MAX",
+                  "title": "KeyForge KB-8869-MAX mechanical keyboard - quiet wireless mac",
+                  "rel": 3,
+                  "score": 0.7455
+                },
+                {
+                  "sku": "KB-7267OC",
+                  "title": "Nuphy KB-7267OC mechanical keyboard - tactile wireless mac",
+                  "rel": 3,
+                  "score": 0.7334
+                },
+                {
+                  "sku": "KB-8974A",
+                  "title": "Keychron KB-8974A mechanical keyboard - tactile wireless mac",
+                  "rel": 3,
+                  "score": 0.7296
+                }
+              ]
+            },
+            {
+              "stage": "Stage 2 RRF",
+              "detail": "113 fused; first relevant at rank 1",
+              "ms": 0.109,
+              "top": [
+                {
+                  "sku": "KB-8751",
+                  "title": "Nuphy KB-8751 mechanical keyboard - quiet wireless mac",
+                  "rel": 3,
+                  "score": 0.0311
+                },
+                {
+                  "sku": "KB-6091",
+                  "title": "Keychron KB-6091 mechanical keyboard - clicky wireless mac",
+                  "rel": 3,
+                  "score": 0.0308
+                },
+                {
+                  "sku": "KB-7267OC",
+                  "title": "Nuphy KB-7267OC mechanical keyboard - tactile wireless mac",
+                  "rel": 3,
+                  "score": 0.0304
+                }
+              ]
+            },
+            {
+              "stage": "Dynamic bypass",
+              "detail": "no bypass -> Cross-Encoder runs"
+            },
+            {
+              "stage": "Stage 3 Cross-Encoder",
+              "detail": "20 pairs scored; first relevant at rank 1",
+              "ms": 31.2,
+              "top": [
+                {
+                  "sku": "KB-6091",
+                  "title": "Keychron KB-6091 mechanical keyboard - clicky wireless mac",
+                  "rel": 3,
+                  "score": 0.173
+                },
+                {
+                  "sku": "KB-1169-B",
+                  "title": "Logix KB-1169-B mechanical keyboard - clicky wireless mac",
+                  "rel": 3,
+                  "score": 0.1615
+                },
+                {
+                  "sku": "KB-5016-A",
+                  "title": "Keychron KB-5016-A mechanical keyboard - clicky wireless mac",
+                  "rel": 3,
+                  "score": 0.1577
+                }
+              ]
+            },
+            {
+              "stage": "Final top-5",
+              "detail": "first relevant at rank 1; relevant in top-5: 5",
+              "top": [
+                {
+                  "sku": "KB-6091",
+                  "title": "Keychron KB-6091 mechanical keyboard - clicky wireless mac",
+                  "rel": 3
+                },
+                {
+                  "sku": "KB-1169-B",
+                  "title": "Logix KB-1169-B mechanical keyboard - clicky wireless mac",
+                  "rel": 3
+                },
+                {
+                  "sku": "KB-5016-A",
+                  "title": "Keychron KB-5016-A mechanical keyboard - clicky wireless mac",
+                  "rel": 3
+                },
+                {
+                  "sku": "KB-8974A",
+                  "title": "Keychron KB-8974A mechanical keyboard - tactile wireless mac",
+                  "rel": 3
+                },
+                {
+                  "sku": "KB-5951PRO",
+                  "title": "KeyForge KB-5951PRO mechanical keyboard - clicky wireless mac",
+                  "rel": 3
+                }
+              ]
+            }
+          ],
+          "latency_ms": {
+            "stage1_bm25_ms": 4.7,
+            "stage1_dense_ms": 28.02,
+            "stage2_rrf_ms": 0.11,
+            "stage3_ce_ms": 31.16,
+            "stage3_ltr_ms": 3.06
+          },
+          "bypassed": false
+        }
+      ]
+    },
+    "D": {
+      "title": "Hard-negative distractor query",
+      "desc": "Three attributes must all match, and the catalog is full of items matching two of three. This is where lexical and dense retrieval blur and the Cross-Encoder earns its latency.",
+      "path": [
+        "query",
+        "filter",
+        "bm25",
+        "dense",
+        "rrf",
+        "ce",
+        "results"
+      ],
+      "kind": "standard",
+      "cohort": "hard_negative",
+      "stage_metrics": [
+        {
+          "stage": "Stage 1a BM25",
+          "recall@20": 0.6615819291819293,
+          "recall@100": 0.9105882352941177,
+          "mrr@10": 0.6579999999999999,
+          "ndcg@10": 0.674058799376189,
+          "biz_ndcg@10": 0.5959975346230539,
+          "p50 ms": 4.227700002957135,
+          "note": "avg 91 candidates"
+        },
+        {
+          "stage": "Stage 1b Dense",
+          "recall@20": 0.7615787291140234,
+          "recall@100": 1.0,
+          "mrr@10": 0.7593333333333334,
+          "ndcg@10": 0.750313389036408,
+          "biz_ndcg@10": 0.6688203442709192,
+          "p50 ms": 27.388399990741163,
+          "note": "avg 100 candidates"
+        },
+        {
+          "stage": "Stage 2 RRF",
+          "recall@20": 0.752523708317826,
+          "recall@100": 1.0,
+          "mrr@10": 0.79,
+          "ndcg@10": 0.7498004985239696,
+          "biz_ndcg@10": 0.6664894133286885,
+          "p50 ms": 0.11560000712051988,
+          "note": "top-20 forwarded to Stage 3"
+        },
+        {
+          "stage": "Stage 3 Cross-Encoder",
+          "recall@20": 0.752523708317826,
+          "recall@100": 1.0,
+          "mrr@10": 0.8363809523809524,
+          "ndcg@10": 0.8361881307208714,
+          "biz_ndcg@10": 0.7671030944008287,
+          "p50 ms": 30.041699996218085,
+          "note": "bypass would skip it for 0% of queries"
+        }
+      ],
+      "overall": {
+        "recall@20": 0.752523708317826,
+        "recall@100": 1.0,
+        "mrr@10": 0.8363809523809524,
+        "ndcg@10": 0.8361881307208714,
+        "biz_ndcg@10": 0.7671030944008287,
+        "bypass rate": 0.0,
+        "e2e p50 ms": 60.14160002814606,
+        "e2e p95 ms": 67.85232000984251,
+        "queries": 25,
+        "ndcg@10 gain vs RRF": 0.08638763219690182
+      },
+      "examples": [
+        {
+          "query": "SATA 1TB SSD",
+          "type": "hard_negative",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201cSATA 1TB SSD\u201d (type: hard_negative)"
+            },
+            {
+              "stage": "Stage 1a BM25",
+              "detail": "78 candidates; first relevant at rank 1",
+              "ms": 4.4,
+              "top": [
+                {
+                  "sku": "SD-4077OC",
+                  "title": "Kingstone SD-4077OC solid state drive - 1tb sata",
+                  "rel": 3,
+                  "score": 8.6249
+                },
+                {
+                  "sku": "SD-7305OC",
+                  "title": "Seagat SD-7305OC solid state drive - 1tb sata",
+                  "rel": 3,
+                  "score": 8.6249
+                },
+                {
+                  "sku": "SD-6739B",
+                  "title": "Crucia SD-6739B solid state drive - 1tb sata",
+                  "rel": 3,
+                  "score": 8.6249
+                }
+              ]
+            },
+            {
+              "stage": "Stage 1b Dense",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 17.5,
+              "top": [
+                {
+                  "sku": "SD-5584MAX",
+                  "title": "Samsong SD-5584MAX solid state drive - 1tb sata",
+                  "rel": 3,
+                  "score": 0.797
+                },
+                {
+                  "sku": "SD-3958-B",
+                  "title": "Samsong SD-3958-B solid state drive - 1tb sata",
+                  "rel": 3,
+                  "score": 0.7892
+                },
+                {
+                  "sku": "SD-3958-MAX",
+                  "title": "Samsong SD-3958-MAX solid state drive - 1tb sata",
+                  "rel": 3,
+                  "score": 0.7891
+                }
+              ]
+            },
+            {
+              "stage": "Stage 2 RRF",
+              "detail": "107 fused; first relevant at rank 1",
+              "ms": 0.107,
+              "top": [
+                {
+                  "sku": "SD-5584MAX",
+                  "title": "Samsong SD-5584MAX solid state drive - 1tb sata",
+                  "rel": 3,
+                  "score": 0.0318
+                },
+                {
+                  "sku": "SD-4077OC",
+                  "title": "Kingstone SD-4077OC solid state drive - 1tb sata",
+                  "rel": 3,
+                  "score": 0.0315
+                },
+                {
+                  "sku": "SD-1402-A",
+                  "title": "Samsong SD-1402-A solid state drive - 1tb sata",
+                  "rel": 3,
+                  "score": 0.0305
+                }
+              ]
+            },
+            {
+              "stage": "Dynamic bypass",
+              "detail": "no bypass -> Cross-Encoder runs"
+            },
+            {
+              "stage": "Stage 3 Cross-Encoder",
+              "detail": "20 pairs scored; first relevant at rank 1",
+              "ms": 32.1,
+              "top": [
+                {
+                  "sku": "SD-1891-MAX",
+                  "title": "Seagat SD-1891-MAX solid state drive - 1tb sata",
+                  "rel": 3,
+                  "score": 0.9653
+                },
+                {
+                  "sku": "SD-3165B",
+                  "title": "Seagat SD-3165B solid state drive - 1tb sata",
+                  "rel": 3,
+                  "score": 0.9651
+                },
+                {
+                  "sku": "SD-7305OC",
+                  "title": "Seagat SD-7305OC solid state drive - 1tb sata",
+                  "rel": 3,
+                  "score": 0.9625
+                }
+              ]
+            },
+            {
+              "stage": "Final top-5",
+              "detail": "first relevant at rank 1; relevant in top-5: 5",
+              "top": [
+                {
+                  "sku": "SD-1891-MAX",
+                  "title": "Seagat SD-1891-MAX solid state drive - 1tb sata",
+                  "rel": 3
+                },
+                {
+                  "sku": "SD-3165B",
+                  "title": "Seagat SD-3165B solid state drive - 1tb sata",
+                  "rel": 3
+                },
+                {
+                  "sku": "SD-7305OC",
+                  "title": "Seagat SD-7305OC solid state drive - 1tb sata",
+                  "rel": 3
+                },
+                {
+                  "sku": "SD-6739-PRO",
+                  "title": "Crucia SD-6739-PRO solid state drive - 1tb sata",
+                  "rel": 3
+                },
+                {
+                  "sku": "SD-1268-MAX",
+                  "title": "Crucia SD-1268-MAX solid state drive - 1tb sata",
+                  "rel": 3
+                }
+              ]
+            }
+          ],
+          "latency_ms": {
+            "stage1_bm25_ms": 4.42,
+            "stage1_dense_ms": 17.48,
+            "stage2_rrf_ms": 0.11,
+            "stage3_ce_ms": 32.14,
+            "stage3_ltr_ms": 2.64
+          },
+          "bypassed": false
+        },
+        {
+          "query": "16 inch business 32 gig notebook computer",
+          "type": "hard_negative",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201c16 inch business 32 gig notebook computer\u201d (type: hard_negative)"
+            },
+            {
+              "stage": "Stage 1a BM25",
+              "detail": "100 candidates; first relevant at rank 6",
+              "ms": 5.5,
+              "top": [
+                {
+                  "sku": "LT-6052",
+                  "title": "HPex LT-6052 laptop - business 64GB 16in",
+                  "rel": 1,
+                  "score": 7.2098
+                },
+                {
+                  "sku": "LT-6818",
+                  "title": "Acerra LT-6818 laptop - business 64GB 16in",
+                  "rel": 1,
+                  "score": 7.2098
+                },
+                {
+                  "sku": "LT-4079-A",
+                  "title": "Lenavo LT-4079-A laptop - business 64GB 16in",
+                  "rel": 1,
+                  "score": 7.1046
+                }
+              ]
+            },
+            {
+              "stage": "Stage 1b Dense",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 18.4,
+              "top": [
+                {
+                  "sku": "LT-3308A",
+                  "title": "Asuron LT-3308A laptop - business 32GB 16in",
+                  "rel": 3,
+                  "score": 0.7501
+                },
+                {
+                  "sku": "LT-8365-PRO",
+                  "title": "Dellta LT-8365-PRO laptop - business 16GB 16in",
+                  "rel": 1,
+                  "score": 0.7455
+                },
+                {
+                  "sku": "LT-8365-A",
+                  "title": "Dellta LT-8365-A laptop - business 16GB 16in",
+                  "rel": 1,
+                  "score": 0.7454
+                }
+              ]
+            },
+            {
+              "stage": "Stage 2 RRF",
+              "detail": "144 fused; first relevant at rank 1",
+              "ms": 0.111,
+              "top": [
+                {
+                  "sku": "LT-3308A",
+                  "title": "Asuron LT-3308A laptop - business 32GB 16in",
+                  "rel": 3,
+                  "score": 0.0315
+                },
+                {
+                  "sku": "LT-8365-A",
+                  "title": "Dellta LT-8365-A laptop - business 16GB 16in",
+                  "rel": 1,
+                  "score": 0.0306
+                },
+                {
+                  "sku": "LT-3481OC",
+                  "title": "Lenavo LT-3481OC laptop - business 64GB 16in",
+                  "rel": 1,
+                  "score": 0.0303
+                }
+              ]
+            },
+            {
+              "stage": "Dynamic bypass",
+              "detail": "no bypass -> Cross-Encoder runs"
+            },
+            {
+              "stage": "Stage 3 Cross-Encoder",
+              "detail": "20 pairs scored; first relevant at rank 1",
+              "ms": 30.4,
+              "top": [
+                {
+                  "sku": "LT-2752-OC",
+                  "title": "Acerra LT-2752-OC laptop - business 32GB 16in",
+                  "rel": 3,
+                  "score": 0.9915
+                },
+                {
+                  "sku": "LT-7532-MAX",
+                  "title": "Asuron LT-7532-MAX laptop - business 32GB 16in",
+                  "rel": 3,
+                  "score": 0.99
+                },
+                {
+                  "sku": "LT-7532-PRO",
+                  "title": "Asuron LT-7532-PRO laptop - business 32GB 16in",
+                  "rel": 3,
+                  "score": 0.9894
+                }
+              ]
+            },
+            {
+              "stage": "Final top-5",
+              "detail": "first relevant at rank 1; relevant in top-5: 5",
+              "top": [
+                {
+                  "sku": "LT-2752-OC",
+                  "title": "Acerra LT-2752-OC laptop - business 32GB 16in",
+                  "rel": 3
+                },
+                {
+                  "sku": "LT-7532-MAX",
+                  "title": "Asuron LT-7532-MAX laptop - business 32GB 16in",
+                  "rel": 3
+                },
+                {
+                  "sku": "LT-7532-PRO",
+                  "title": "Asuron LT-7532-PRO laptop - business 32GB 16in",
+                  "rel": 3
+                },
+                {
+                  "sku": "LT-3308A",
+                  "title": "Asuron LT-3308A laptop - business 32GB 16in",
+                  "rel": 3
+                },
+                {
+                  "sku": "LT-5920-PRO",
+                  "title": "HPex LT-5920-PRO laptop - business 32GB 16in",
+                  "rel": 3
+                }
+              ]
+            }
+          ],
+          "latency_ms": {
+            "stage1_bm25_ms": 5.5,
+            "stage1_dense_ms": 18.36,
+            "stage2_rrf_ms": 0.11,
+            "stage3_ce_ms": 30.39,
+            "stage3_ltr_ms": 2.73
+          },
+          "bypassed": false
+        }
+      ]
+    },
+    "E": {
+      "title": "Qwen3 query expansion",
+      "desc": "The local Qwen3-VL rewrites the query with synonyms before Stage 1 (offline fallback: a synonym map). Compared against the same queries without expansion.",
+      "path": [
+        "query",
+        "llm_rewrite",
+        "filter",
+        "bm25",
+        "dense",
+        "rrf",
+        "ce",
+        "results"
+      ],
+      "kind": "expansion",
+      "cohort": "semantic",
+      "stage_metrics": [
+        {
+          "stage": "Stage 0 Qwen3 rewrite",
+          "p50 ms": 219.33709998847917,
+          "note": "95% of queries changed; LLM online=True"
+        },
+        {
+          "stage": "Stage 1a BM25 (baseline)",
+          "recall@20": 0.550707762488154,
+          "recall@100": 0.9113636363636364,
+          "mrr@10": 0.7895833333333333,
+          "ndcg@10": 0.7188443761444786,
+          "biz_ndcg@10": 0.6100542475713161,
+          "p50 ms": 4.205050005111843,
+          "note": ""
+        },
+        {
+          "stage": "Stage 1a BM25 (+ expansion)",
+          "recall@20": 0.4846787965354076,
+          "recall@100": 0.9976190476190476,
+          "mrr@10": 0.6718055555555555,
+          "ndcg@10": 0.6459776860809312,
+          "biz_ndcg@10": 0.5427021912373705,
+          "p50 ms": 4.119999997783452,
+          "note": ""
+        },
+        {
+          "stage": "Stage 1b Dense (baseline)",
+          "recall@20": 0.6467113183159,
+          "recall@100": 1.0,
+          "mrr@10": 0.95,
+          "ndcg@10": 0.8931184951182294,
+          "biz_ndcg@10": 0.7682916123547694,
+          "p50 ms": 27.037100022425875,
+          "note": ""
+        },
+        {
+          "stage": "Stage 1b Dense (+ expansion)",
+          "recall@20": 0.6380471418564261,
+          "recall@100": 1.0,
+          "mrr@10": 0.975,
+          "ndcg@10": 0.8753795410454034,
+          "biz_ndcg@10": 0.751918801506547,
+          "p50 ms": 14.988249982707202,
+          "note": ""
+        },
+        {
+          "stage": "Stage 2 RRF (baseline)",
+          "recall@20": 0.6383989753252554,
+          "recall@100": 0.980820399113082,
+          "mrr@10": 0.885,
+          "ndcg@10": 0.8092016521695979,
+          "biz_ndcg@10": 0.6898519244791664,
+          "p50 ms": 0.12079995940439403,
+          "note": ""
+        },
+        {
+          "stage": "Stage 2 RRF (+ expansion)",
+          "recall@20": 0.587624761196486,
+          "recall@100": 1.0,
+          "mrr@10": 0.8708333333333333,
+          "ndcg@10": 0.8199039574171259,
+          "biz_ndcg@10": 0.6927029158788269,
+          "p50 ms": 0.06885000038892031,
+          "note": ""
+        },
+        {
+          "stage": "Stage 3 Cross-Encoder (baseline)",
+          "recall@20": 0.6383989753252554,
+          "recall@100": 0.980820399113082,
+          "mrr@10": 0.975,
+          "ndcg@10": 0.8982837581290047,
+          "biz_ndcg@10": 0.7823703643707388,
+          "p50 ms": 29.978450009366497,
+          "note": ""
+        },
+        {
+          "stage": "Stage 3 Cross-Encoder (+ expansion)",
+          "recall@20": 0.587624761196486,
+          "recall@100": 1.0,
+          "mrr@10": 0.9333333333333333,
+          "ndcg@10": 0.903118710107624,
+          "biz_ndcg@10": 0.7857474570711569,
+          "p50 ms": 16.703550034435466,
+          "note": ""
+        }
+      ],
+      "overall": {
+        "recall@20 (expanded)": 0.587624761196486,
+        "recall@100 (expanded)": 1.0,
+        "mrr@10 (expanded)": 0.9333333333333333,
+        "ndcg@10 (expanded)": 0.903118710107624,
+        "biz_ndcg@10 (expanded)": 0.7857474570711569,
+        "ndcg@10 delta vs baseline": 0.004834951978619273,
+        "recall@100 delta": 0.019179600886917947,
+        "e2e p50 ms (expanded)": 253.57425000402145,
+        "e2e p50 ms (baseline)": 60.790150018874556,
+        "queries": 20
+      },
+      "examples": [
+        {
+          "query": "27 inch QHD monitor",
+          "type": "semantic",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201c27 inch QHD monitor\u201d (type: semantic)"
+            },
+            {
+              "stage": "Qwen3 rewrite",
+              "detail": "-> \u201c27-inch QHD display monitor\u201d",
+              "ms": 1113.7
+            },
+            {
+              "stage": "Stage 1a BM25",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 5.2,
+              "top": [
+                {
+                  "sku": "MN-7922",
+                  "title": "Dellta MN-7922 monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 9.6309
+                },
+                {
+                  "sku": "MN-1393A",
+                  "title": "LGenix MN-1393A monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 9.4729
+                },
+                {
+                  "sku": "MN-4919B",
+                  "title": "Samsong MN-4919B monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 9.4729
+                }
+              ]
+            },
+            {
+              "stage": "Stage 1b Dense",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 16.9,
+              "top": [
+                {
+                  "sku": "MN-6353-B",
+                  "title": "ViewMax MN-6353-B monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 0.705
+                },
+                {
+                  "sku": "MN-7060",
+                  "title": "BenQo MN-7060 monitor - 1440p 144hz ultrawide",
+                  "rel": 1,
+                  "score": 0.7025
+                },
+                {
+                  "sku": "MN-1724-OC",
+                  "title": "BenQo MN-1724-OC monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 0.6993
+                }
+              ]
+            },
+            {
+              "stage": "Stage 2 RRF",
+              "detail": "113 fused; first relevant at rank 1",
+              "ms": 0.073,
+              "top": [
+                {
+                  "sku": "MN-7922",
+                  "title": "Dellta MN-7922 monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 0.0318
+                },
+                {
+                  "sku": "MN-7922B",
+                  "title": "Dellta MN-7922B monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 0.0301
+                },
+                {
+                  "sku": "MN-5521-A",
+                  "title": "ViewMax MN-5521-A monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 0.0296
+                }
+              ]
+            },
+            {
+              "stage": "Dynamic bypass",
+              "detail": "no bypass -> Cross-Encoder runs"
+            },
+            {
+              "stage": "Stage 3 Cross-Encoder",
+              "detail": "20 pairs scored; first relevant at rank 1",
+              "ms": 17.1,
+              "top": [
+                {
+                  "sku": "MN-6353-B",
+                  "title": "ViewMax MN-6353-B monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 0.9783
+                },
+                {
+                  "sku": "MN-6353-MAX",
+                  "title": "ViewMax MN-6353-MAX monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 0.9779
+                },
+                {
+                  "sku": "MN-6353-OC",
+                  "title": "ViewMax MN-6353-OC monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 0.9764
+                }
+              ]
+            },
+            {
+              "stage": "Final top-5",
+              "detail": "first relevant at rank 1; relevant in top-5: 5",
+              "top": [
+                {
+                  "sku": "MN-6353-B",
+                  "title": "ViewMax MN-6353-B monitor - 1440p 144hz standard",
+                  "rel": 3
+                },
+                {
+                  "sku": "MN-6353-MAX",
+                  "title": "ViewMax MN-6353-MAX monitor - 1440p 144hz standard",
+                  "rel": 3
+                },
+                {
+                  "sku": "MN-6353-OC",
+                  "title": "ViewMax MN-6353-OC monitor - 1440p 60hz standard",
+                  "rel": 3
+                },
+                {
+                  "sku": "MN-5521-A",
+                  "title": "ViewMax MN-5521-A monitor - 1440p 60hz standard",
+                  "rel": 3
+                },
+                {
+                  "sku": "MN-2381PRO",
+                  "title": "ViewMax MN-2381PRO monitor - 1440p 60hz standard",
+                  "rel": 3
+                }
+              ]
+            }
+          ],
+          "baseline_first_rel_rank": 1,
+          "expanded_first_rel_rank": 1,
+          "latency_ms": {
+            "llm_rewrite_ms": 1113.65,
+            "stage1_bm25_ms": 5.19,
+            "stage1_dense_ms": 16.93,
+            "stage2_rrf_ms": 0.07,
+            "stage3_ce_ms": 17.13,
+            "stage3_ltr_ms": 1.52
+          },
+          "bypassed": false
+        },
+        {
+          "query": "16-inch creator laptop",
+          "type": "semantic",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201c16-inch creator laptop\u201d (type: semantic)"
+            },
+            {
+              "stage": "Qwen3 rewrite",
+              "detail": "-> \u201c16-inch professional designer laptop\u201d",
+              "ms": 216.6
+            },
+            {
+              "stage": "Stage 1a BM25",
+              "detail": "100 candidates; first relevant at rank 13",
+              "ms": 4.2,
+              "top": [
+                {
+                  "sku": "LT-3689PRO",
+                  "title": "HPex LT-3689PRO laptop - gaming 32GB 16in",
+                  "rel": 1,
+                  "score": 5.5228
+                },
+                {
+                  "sku": "LT-6052",
+                  "title": "HPex LT-6052 laptop - business 64GB 16in",
+                  "rel": 1,
+                  "score": 5.5228
+                },
+                {
+                  "sku": "LT-5272OC",
+                  "title": "Dellta LT-5272OC laptop - gaming 32GB 16in",
+                  "rel": 1,
+                  "score": 5.5228
+                }
+              ]
+            },
+            {
+              "stage": "Stage 1b Dense",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 14.7,
+              "top": [
+                {
+                  "sku": "LT-5232-PRO",
+                  "title": "Dellta LT-5232-PRO laptop - creator 64GB 16in",
+                  "rel": 3,
+                  "score": 0.701
+                },
+                {
+                  "sku": "LT-3546A",
+                  "title": "Dellta LT-3546A laptop - creator 16GB 16in",
+                  "rel": 3,
+                  "score": 0.6902
+                },
+                {
+                  "sku": "LT-8365-PRO",
+                  "title": "Dellta LT-8365-PRO laptop - business 16GB 16in",
+                  "rel": 1,
+                  "score": 0.6901
+                }
+              ]
+            },
+            {
+              "stage": "Stage 2 RRF",
+              "detail": "121 fused; first relevant at rank 1",
+              "ms": 0.957,
+              "top": [
+                {
+                  "sku": "LT-5232A",
+                  "title": "Dellta LT-5232A laptop - creator 64GB 16in",
+                  "rel": 3,
+                  "score": 0.0278
+                },
+                {
+                  "sku": "LT-3522B",
+                  "title": "Dellta LT-3522B laptop - creator 64GB 16in",
+                  "rel": 3,
+                  "score": 0.0277
+                },
+                {
+                  "sku": "LT-3522OC",
+                  "title": "Dellta LT-3522OC laptop - creator 64GB 16in",
+                  "rel": 3,
+                  "score": 0.0273
+                }
+              ]
+            },
+            {
+              "stage": "Dynamic bypass",
+              "detail": "no bypass -> Cross-Encoder runs"
+            },
+            {
+              "stage": "Stage 3 Cross-Encoder",
+              "detail": "20 pairs scored; first relevant at rank 1",
+              "ms": 17.0,
+              "top": [
+                {
+                  "sku": "LT-2752-PRO",
+                  "title": "Acerra LT-2752-PRO laptop - creator 16GB 16in",
+                  "rel": 3,
+                  "score": 0.9948
+                },
+                {
+                  "sku": "LT-3546A",
+                  "title": "Dellta LT-3546A laptop - creator 16GB 16in",
+                  "rel": 3,
+                  "score": 0.9933
+                },
+                {
+                  "sku": "LT-3932-A",
+                  "title": "Acerra LT-3932-A laptop - creator 64GB 16in",
+                  "rel": 3,
+                  "score": 0.9913
+                }
+              ]
+            },
+            {
+              "stage": "Final top-5",
+              "detail": "first relevant at rank 1; relevant in top-5: 5",
+              "top": [
+                {
+                  "sku": "LT-2752-PRO",
+                  "title": "Acerra LT-2752-PRO laptop - creator 16GB 16in",
+                  "rel": 3
+                },
+                {
+                  "sku": "LT-3546A",
+                  "title": "Dellta LT-3546A laptop - creator 16GB 16in",
+                  "rel": 3
+                },
+                {
+                  "sku": "LT-3932-A",
+                  "title": "Acerra LT-3932-A laptop - creator 64GB 16in",
+                  "rel": 3
+                },
+                {
+                  "sku": "LT-7296MAX",
+                  "title": "Acerra LT-7296MAX laptop - creator 64GB 16in",
+                  "rel": 3
+                },
+                {
+                  "sku": "LT-7296A",
+                  "title": "Acerra LT-7296A laptop - creator 64GB 16in",
+                  "rel": 3
+                }
+              ]
+            }
+          ],
+          "baseline_first_rel_rank": 1,
+          "expanded_first_rel_rank": 1,
+          "latency_ms": {
+            "llm_rewrite_ms": 216.57,
+            "stage1_bm25_ms": 4.18,
+            "stage1_dense_ms": 14.71,
+            "stage2_rrf_ms": 0.96,
+            "stage3_ce_ms": 17.0,
+            "stage3_ltr_ms": 1.53
+          },
+          "bypassed": false
+        }
+      ]
+    },
+    "F": {
+      "title": "Business LTR meta-ranking",
+      "desc": "LightGBM LambdaMART fuses the Cross-Encoder logit with RRF rank signals and CTR / CVR / margin, trading a little pure relevance for business value.",
+      "path": [
+        "query",
+        "filter",
+        "bm25",
+        "dense",
+        "rrf",
+        "ce",
+        "ltr",
+        "results"
+      ],
+      "kind": "ltr",
+      "cohort": "all",
+      "stage_metrics": [
+        {
+          "stage": "Stage 1a BM25",
+          "recall@20": 0.6832570587967984,
+          "recall@100": 0.9367520842329027,
+          "mrr@10": 0.7310277777777777,
+          "ndcg@10": 0.7199735917231617,
+          "biz_ndcg@10": 0.6608314310636857,
+          "p50 ms": 4.4123999832663685,
+          "note": "avg 89 candidates"
+        },
+        {
+          "stage": "Stage 1b Dense",
+          "recall@20": 0.7628011096438344,
+          "recall@100": 0.99633965348153,
+          "mrr@10": 0.8681666666666666,
+          "ndcg@10": 0.8372122150066804,
+          "biz_ndcg@10": 0.7637511871137712,
+          "p50 ms": 27.630249998765066,
+          "note": "avg 100 candidates"
+        },
+        {
+          "stage": "Stage 2 RRF",
+          "recall@20": 0.7644692700343715,
+          "recall@100": 0.994872154356778,
+          "mrr@10": 0.8519166666666667,
+          "ndcg@10": 0.817206627270008,
+          "biz_ndcg@10": 0.7440848600524232,
+          "p50 ms": 0.11464999988675117,
+          "note": "top-20 forwarded to Stage 3"
+        },
+        {
+          "stage": "Stage 3 Cross-Encoder",
+          "recall@20": 0.7644692700343715,
+          "recall@100": 0.994872154356778,
+          "mrr@10": 0.9307619047619048,
+          "ndcg@10": 0.9005144601310644,
+          "biz_ndcg@10": 0.8303117230931403,
+          "p50 ms": 31.647050025640056,
+          "note": "bypass would skip it for 25% of queries"
+        },
+        {
+          "stage": "Stage 3b LTR",
+          "recall@20": 0.7644692700343715,
+          "recall@100": 0.994872154356778,
+          "mrr@10": 0.9070952380952381,
+          "ndcg@10": 0.8864926047384105,
+          "biz_ndcg@10": 0.8554753147239738,
+          "p50 ms": 2.667199994903058,
+          "note": "business-aware re-score"
+        }
+      ],
+      "overall": {
+        "recall@20": 0.7644692700343715,
+        "recall@100": 0.994872154356778,
+        "mrr@10": 0.9070952380952381,
+        "ndcg@10": 0.8864926047384105,
+        "biz_ndcg@10": 0.8554753147239738,
+        "bypass rate": 0.25,
+        "e2e p50 ms": 62.12400001822971,
+        "e2e p95 ms": 68.72112000710331,
+        "queries": 100,
+        "ndcg@10 gain vs RRF": 0.06928597746840248
+      },
+      "examples": [
+        {
+          "query": "27 inch QHD monitor",
+          "type": "semantic",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201c27 inch QHD monitor\u201d (type: semantic)"
+            },
+            {
+              "stage": "Stage 1a BM25",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 4.6,
+              "top": [
+                {
+                  "sku": "MN-7922",
+                  "title": "Dellta MN-7922 monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 9.6309
+                },
+                {
+                  "sku": "MN-1393A",
+                  "title": "LGenix MN-1393A monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 9.4729
+                },
+                {
+                  "sku": "MN-4919B",
+                  "title": "Samsong MN-4919B monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 9.4729
+                }
+              ]
+            },
+            {
+              "stage": "Stage 1b Dense",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 31.2,
+              "top": [
+                {
+                  "sku": "MN-6353-B",
+                  "title": "ViewMax MN-6353-B monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 0.7025
+                },
+                {
+                  "sku": "MN-7060",
+                  "title": "BenQo MN-7060 monitor - 1440p 144hz ultrawide",
+                  "rel": 1,
+                  "score": 0.6982
+                },
+                {
+                  "sku": "MN-1724-OC",
+                  "title": "BenQo MN-1724-OC monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 0.6978
+                }
+              ]
+            },
+            {
+              "stage": "Stage 2 RRF",
+              "detail": "114 fused; first relevant at rank 1",
+              "ms": 0.114,
+              "top": [
+                {
+                  "sku": "MN-7922",
+                  "title": "Dellta MN-7922 monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 0.0315
+                },
+                {
+                  "sku": "MN-5521-A",
+                  "title": "ViewMax MN-5521-A monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 0.0299
+                },
+                {
+                  "sku": "MN-7922B",
+                  "title": "Dellta MN-7922B monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 0.0296
+                }
+              ]
+            },
+            {
+              "stage": "Dynamic bypass",
+              "detail": "no bypass -> Cross-Encoder runs"
+            },
+            {
+              "stage": "Stage 3 Cross-Encoder",
+              "detail": "20 pairs scored; first relevant at rank 1",
+              "ms": 32.8,
+              "top": [
+                {
+                  "sku": "MN-6353-B",
+                  "title": "ViewMax MN-6353-B monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 0.9783
+                },
+                {
+                  "sku": "MN-6353-MAX",
+                  "title": "ViewMax MN-6353-MAX monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 0.9779
+                },
+                {
+                  "sku": "MN-6353-OC",
+                  "title": "ViewMax MN-6353-OC monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 0.9764
+                }
+              ]
+            },
+            {
+              "stage": "Stage 3b LTR",
+              "detail": "LightGBM re-score; first relevant at rank 1",
+              "ms": 2.6,
+              "top": [
+                {
+                  "sku": "MN-5352PRO",
+                  "title": "ViewMax MN-5352PRO monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 5.4051
+                },
+                {
+                  "sku": "MN-6353-MAX",
+                  "title": "ViewMax MN-6353-MAX monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 4.7745
+                },
+                {
+                  "sku": "MN-2463-OC",
+                  "title": "BenQo MN-2463-OC monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 4.654
+                }
+              ]
+            },
+            {
+              "stage": "Final top-5",
+              "detail": "first relevant at rank 1; relevant in top-5: 5",
+              "top": [
+                {
+                  "sku": "MN-5352PRO",
+                  "title": "ViewMax MN-5352PRO monitor - 1440p 144hz standard",
+                  "rel": 3
+                },
+                {
+                  "sku": "MN-6353-MAX",
+                  "title": "ViewMax MN-6353-MAX monitor - 1440p 144hz standard",
+                  "rel": 3
+                },
+                {
+                  "sku": "MN-2463-OC",
+                  "title": "BenQo MN-2463-OC monitor - 1440p 60hz standard",
+                  "rel": 3
+                },
+                {
+                  "sku": "MN-5521-A",
+                  "title": "ViewMax MN-5521-A monitor - 1440p 60hz standard",
+                  "rel": 3
+                },
+                {
+                  "sku": "MN-6353-B",
+                  "title": "ViewMax MN-6353-B monitor - 1440p 144hz standard",
+                  "rel": 3
+                }
+              ]
+            }
+          ],
+          "latency_ms": {
+            "stage1_bm25_ms": 4.63,
+            "stage1_dense_ms": 31.21,
+            "stage2_rrf_ms": 0.11,
+            "stage3_ce_ms": 32.85,
+            "stage3_ltr_ms": 2.63
+          },
+          "bypassed": false
+        },
+        {
+          "query": "fps cordless pointing device under 110",
+          "type": "multi_constraint",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201cfps cordless pointing device under 110\u201d (type: multi_constraint), filters: {'max_price': 110.0}"
+            },
+            {
+              "stage": "Stage 1a BM25",
+              "detail": "0 candidates; first relevant at rank None",
+              "ms": 4.6,
+              "top": []
+            },
+            {
+              "stage": "Stage 1b Dense",
+              "detail": "100 candidates; first relevant at rank 1",
+              "ms": 29.5,
+              "top": [
+                {
+                  "sku": "MS-9570",
+                  "title": "Pulsar MS-9570 mouse - wireless gaming",
+                  "rel": 3,
+                  "score": 0.621
+                },
+                {
+                  "sku": "MS-9570B",
+                  "title": "Pulsar MS-9570B mouse - wireless gaming",
+                  "rel": 3,
+                  "score": 0.6177
+                },
+                {
+                  "sku": "MS-4261B",
+                  "title": "Pulsar MS-4261B mouse - wireless ergonomic",
+                  "rel": 1,
+                  "score": 0.6137
+                }
+              ]
+            },
+            {
+              "stage": "Stage 2 RRF",
+              "detail": "100 fused; first relevant at rank 1",
+              "ms": 0.071,
+              "top": [
+                {
+                  "sku": "MS-9570",
+                  "title": "Pulsar MS-9570 mouse - wireless gaming",
+                  "rel": 3,
+                  "score": 0.0164
+                },
+                {
+                  "sku": "MS-9570B",
+                  "title": "Pulsar MS-9570B mouse - wireless gaming",
+                  "rel": 3,
+                  "score": 0.0161
+                },
+                {
+                  "sku": "MS-4261B",
+                  "title": "Pulsar MS-4261B mouse - wireless ergonomic",
+                  "rel": 1,
+                  "score": 0.0159
+                }
+              ]
+            },
+            {
+              "stage": "Dynamic bypass",
+              "detail": "no bypass -> Cross-Encoder runs"
+            },
+            {
+              "stage": "Stage 3 Cross-Encoder",
+              "detail": "20 pairs scored; first relevant at rank 1",
+              "ms": 32.2,
+              "top": [
+                {
+                  "sku": "MS-8685",
+                  "title": "Pulsar MS-8685 mouse - wireless gaming",
+                  "rel": 3,
+                  "score": 0.0131
+                },
+                {
+                  "sku": "MS-9570",
+                  "title": "Pulsar MS-9570 mouse - wireless gaming",
+                  "rel": 3,
+                  "score": 0.0116
+                },
+                {
+                  "sku": "MS-7655A",
+                  "title": "Pulsar MS-7655A mouse - wireless gaming",
+                  "rel": 3,
+                  "score": 0.0116
+                }
+              ]
+            },
+            {
+              "stage": "Stage 3b LTR",
+              "detail": "LightGBM re-score; first relevant at rank 2",
+              "ms": 2.6,
+              "top": [
+                {
+                  "sku": "MS-1756-B",
+                  "title": "Pulsar MS-1756-B mouse - wired gaming",
+                  "rel": 1,
+                  "score": -0.6236
+                },
+                {
+                  "sku": "MS-9570",
+                  "title": "Pulsar MS-9570 mouse - wireless gaming",
+                  "rel": 3,
+                  "score": -0.7287
+                },
+                {
+                  "sku": "MS-1158OC",
+                  "title": "Glorio MS-1158OC mouse - wireless gaming",
+                  "rel": 3,
+                  "score": -0.7975
+                }
+              ]
+            },
+            {
+              "stage": "Final top-5",
+              "detail": "first relevant at rank 2; relevant in top-5: 4",
+              "top": [
+                {
+                  "sku": "MS-1756-B",
+                  "title": "Pulsar MS-1756-B mouse - wired gaming",
+                  "rel": 1
+                },
+                {
+                  "sku": "MS-9570",
+                  "title": "Pulsar MS-9570 mouse - wireless gaming",
+                  "rel": 3
+                },
+                {
+                  "sku": "MS-1158OC",
+                  "title": "Glorio MS-1158OC mouse - wireless gaming",
+                  "rel": 3
+                },
+                {
+                  "sku": "MS-4261PRO",
+                  "title": "Pulsar MS-4261PRO mouse - wireless gaming",
+                  "rel": 3
+                },
+                {
+                  "sku": "MS-8685",
+                  "title": "Pulsar MS-8685 mouse - wireless gaming",
+                  "rel": 3
+                }
+              ]
+            }
+          ],
+          "latency_ms": {
+            "stage1_bm25_ms": 4.58,
+            "stage1_dense_ms": 29.45,
+            "stage2_rrf_ms": 0.07,
+            "stage3_ce_ms": 32.17,
+            "stage3_ltr_ms": 2.59
+          },
+          "bypassed": false
+        }
+      ]
+    },
+    "G": {
+      "title": "LLM-as-a-Judge audit",
+      "desc": "Qwen3 grades the top-5 of Hybrid RRF and of the Cross-Encoder 0-3 with rationales, as an independent check on the re-ranker (offline fallback: a token-overlap heuristic).",
+      "path": [
+        "query",
+        "filter",
+        "bm25",
+        "dense",
+        "rrf",
+        "ce",
+        "results",
+        "judge"
+      ],
+      "kind": "judge",
+      "cohort": "all",
+      "stage_metrics": [
+        {
+          "stage": "Stage 2 RRF top-5",
+          "judge_mean_grade": 1.7166666666666661,
+          "qrel_precision@5": 0.5833333333333334,
+          "judge_vs_qrel_agreement": 0.9833333333333334,
+          "note": "judged"
+        },
+        {
+          "stage": "Stage 3 Cross-Encoder top-5",
+          "judge_mean_grade": 2.216666666666667,
+          "qrel_precision@5": 0.7333333333333334,
+          "judge_vs_qrel_agreement": 0.9,
+          "note": "judged"
+        }
+      ],
+      "overall": {
+        "judge grade RRF": 1.7166666666666661,
+        "judge grade CE": 2.216666666666667,
+        "judge grade gain (CE-RRF)": 0.5000000000000007,
+        "qrel P@5 gain (CE-RRF)": 0.15000000000000002,
+        "judge/qrel agreement": 0.9416666666666667,
+        "queries": 12,
+        "grader": "qwen3-vl-30b-a3b-instruct"
+      },
+      "examples": [
+        {
+          "query": "MN-6464-PRO",
+          "type": "exact_sku",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201cMN-6464-PRO\u201d (type: exact_sku)"
+            },
+            {
+              "stage": "Judge: hybrid rrf top-5",
+              "detail": "mean grade 0.60 (qwen3-vl-30b-a3b-instruct)",
+              "top": [
+                {
+                  "sku": "MN-6464-PRO",
+                  "title": "LGenix MN-6464-PRO monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "rationale": "The product title matches the query exactly in terms of model number (MN-6464-PRO) and includes relevant details like resolution and refresh rate, making it a perfect match."
+                },
+                {
+                  "sku": "MN-8471-PRO",
+                  "title": "Dellta MN-8471-PRO monitor - 1440p 60hz standard",
+                  "rel": 0,
+                  "rationale": "The model number differs (MN-8471-PRO vs MN-6464-PRO), so it is irrelevant to the query."
+                },
+                {
+                  "sku": "MN-9071-PRO",
+                  "title": "Dellta MN-9071-PRO monitor - 1440p 60hz standard",
+                  "rel": 0,
+                  "rationale": "The model number differs (MN-9071-PRO vs MN-6464-PRO), making it irrelevant to the query."
+                },
+                {
+                  "sku": "MN-1430-PRO",
+                  "title": "Dellta MN-1430-PRO monitor - 1080p 60hz standard",
+                  "rel": 0,
+                  "rationale": "The model number differs (MN-1430-PRO vs MN-6464-PRO) and the resolution is different (1080p vs 1440p), so it is irrelevant."
+                },
+                {
+                  "sku": "MN-1237-PRO",
+                  "title": "Samsong MN-1237-PRO monitor - 1440p 60hz standard",
+                  "rel": 0,
+                  "rationale": "The model number differs (MN-1237-PRO vs MN-6464-PRO), making it irrelevant to the query."
+                }
+              ]
+            },
+            {
+              "stage": "Judge: hybrid ce top-5",
+              "detail": "mean grade 0.60 (qwen3-vl-30b-a3b-instruct)",
+              "top": [
+                {
+                  "sku": "MN-6464-PRO",
+                  "title": "LGenix MN-6464-PRO monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "rationale": "The product title matches the query exactly in model number (MN-6464-PRO) and includes relevant specifications (1440p 60hz standard), making it a perfect match."
+                },
+                {
+                  "sku": "MN-6241PRO",
+                  "title": "ViewMax MN-6241PRO monitor - 1080p 60hz ultrawide",
+                  "rel": 0,
+                  "rationale": "The model number is MN-6241PRO, which does not match the query MN-6464-PRO; different product."
+                },
+                {
+                  "sku": "MN-4475-PRO",
+                  "title": "ViewMax MN-4475-PRO monitor - 4k 144hz ultrawide",
+                  "rel": 0,
+                  "rationale": "The model number is MN-4475-PRO, which does not match the query MN-6464-PRO; different product."
+                },
+                {
+                  "sku": "MN-8471PRO",
+                  "title": "Dellta MN-8471PRO monitor - 1440p 60hz standard",
+                  "rel": 0,
+                  "rationale": "The model number is MN-8471PRO, which does not match the query MN-6464-PRO; different product."
+                },
+                {
+                  "sku": "MN-8471-PRO",
+                  "title": "Dellta MN-8471-PRO monitor - 1440p 60hz standard",
+                  "rel": 0,
+                  "rationale": "The model number is MN-8471-PRO, which does not match the query MN-6464-PRO; different product."
+                }
+              ]
+            }
+          ],
+          "latency_ms": {
+            "stage1_bm25_ms": 4.78,
+            "stage1_dense_ms": 29.46,
+            "stage2_rrf_ms": 0.14,
+            "stage3_ce_ms": 28.76,
+            "stage3_ltr_ms": 1.36
+          },
+          "bypassed": false
+        },
+        {
+          "query": "27 inch QHD monitor",
+          "type": "semantic",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201c27 inch QHD monitor\u201d (type: semantic)"
+            },
+            {
+              "stage": "Judge: hybrid rrf top-5",
+              "detail": "mean grade 2.60 (qwen3-vl-30b-a3b-instruct)",
+              "top": [
+                {
+                  "sku": "MN-7922",
+                  "title": "Dellta MN-7922 monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "rationale": "The product is a 27-inch QHD (1440p) monitor with a 60Hz refresh rate, matching the query's specifications perfectly."
+                },
+                {
+                  "sku": "MN-5521-A",
+                  "title": "ViewMax MN-5521-A monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "rationale": "The product is a 27-inch QHD (1440p) monitor with a 60Hz refresh rate, meeting the query requirements exactly."
+                },
+                {
+                  "sku": "MN-7922B",
+                  "title": "Dellta MN-7922B monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "rationale": "This is a 27-inch QHD (1440p) monitor at 60Hz, fully matching the query's criteria."
+                },
+                {
+                  "sku": "MN-3868-A",
+                  "title": "BenQo MN-3868-A monitor - 1440p 144hz standard",
+                  "rel": 2,
+                  "rationale": "The product is a 27-inch QHD monitor but has a higher refresh rate of 144Hz, which is not specified in the query. However, it still meets the core requirement of being a 27-inch QHD display."
+                },
+                {
+                  "sku": "MN-1724-OC",
+                  "title": "BenQo MN-1724-OC monitor - 1440p 144hz standard",
+                  "rel": 2,
+                  "rationale": "This product is a 27-inch QHD monitor with a 144Hz refresh rate, which exceeds the query's standard but still satisfies the core requirement of being a 27-inch QHD display."
+                }
+              ]
+            },
+            {
+              "stage": "Judge: hybrid ce top-5",
+              "detail": "mean grade 1.00 (qwen3-vl-30b-a3b-instruct)",
+              "top": [
+                {
+                  "sku": "MN-6353-B",
+                  "title": "ViewMax MN-6353-B monitor - 1440p 144hz standard",
+                  "rel": 2,
+                  "rationale": "The product is a 27-inch QHD (1440p) monitor with a 144Hz refresh rate, matching the query's key attributes of size and resolution. The 'standard' specification suggests it meets general requirements for a QHD display."
+                },
+                {
+                  "sku": "MN-6353-MAX",
+                  "title": "ViewMax MN-6353-MAX monitor - 1440p 144hz standard",
+                  "rel": 2,
+                  "rationale": "This product is also a 27-inch QHD (1440p) monitor with a 144Hz refresh rate. The 'MAX' variant likely indicates enhanced features but still satisfies the core query requirements."
+                },
+                {
+                  "sku": "MN-6353-OC",
+                  "title": "ViewMax MN-6353-OC monitor - 1440p 60hz standard",
+                  "rel": 1,
+                  "rationale": "While this is a 27-inch QHD (1440p) monitor, it only supports 60Hz, which does not meet the implied performance expectation of a high-refresh-rate display often associated with 'QHD' monitors in gaming or professional use."
+                },
+                {
+                  "sku": "MN-5521-A",
+                  "title": "ViewMax MN-5521-A monitor - 1440p 60hz standard",
+                  "rel": 0,
+                  "rationale": "This product is a 27-inch QHD monitor but has a different model number (MN-5521-A) and lacks the specified refresh rate. It may not be the intended model or could have different specifications."
+                },
+                {
+                  "sku": "MN-2381PRO",
+                  "title": "ViewMax MN-2381PRO monitor - 1440p 60hz standard",
+                  "rel": 0,
+                  "rationale": "This product is a 27-inch QHD monitor but has a different model number (MN-2381PRO) and lacks the specified refresh rate. It may not be the intended model or could have different specifications."
+                }
+              ]
+            }
+          ],
+          "latency_ms": {
+            "stage1_bm25_ms": 4.19,
+            "stage1_dense_ms": 28.83,
+            "stage2_rrf_ms": 0.13,
+            "stage3_ce_ms": 31.69,
+            "stage3_ltr_ms": 2.63
+          },
+          "bypassed": false
+        }
+      ]
+    },
+    "H": {
+      "title": "ONNX Runtime serving",
+      "desc": "The same Stage-3 scoring through the exported ONNX graph on CUDA Runtime, checked against PyTorch FP16 for ranking agreement and throughput.",
+      "path": [
+        "query",
+        "filter",
+        "bm25",
+        "dense",
+        "rrf",
+        "onnx",
+        "results"
+      ],
+      "kind": "onnx",
+      "cohort": "all",
+      "stage_metrics": [
+        {
+          "stage": "Stage 3 CE PyTorch FP16",
+          "ndcg@10": 0.9476727644482196,
+          "p50 ms": 18.635649990756065,
+          "p95 ms": 30.170109961181883,
+          "pairs/s": 1073.2118283999057,
+          "note": "20 pairs / query"
+        },
+        {
+          "stage": "Stage 3 CE ONNX (CUDA)",
+          "ndcg@10": 0.9476727644482196,
+          "p50 ms": 32.71230001701042,
+          "p95 ms": 35.919330001343056,
+          "pairs/s": 611.3908220944411,
+          "note": "exported graph"
+        }
+      ],
+      "overall": {
+        "top-1 agreement": 1.0,
+        "top-5 overlap": 1.0,
+        "max |dlogit|": 0.010584235191345215,
+        "ONNX speed vs PyTorch (x)": 0.5696832684056307,
+        "ndcg@10 delta (ONNX-PyTorch)": 0.0,
+        "queries": 20
+      },
+      "examples": [
+        {
+          "query": "MN-6464-PRO",
+          "type": "exact_sku",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201cMN-6464-PRO\u201d (type: exact_sku)"
+            },
+            {
+              "stage": "Stage 3 PyTorch FP16",
+              "detail": "20 pairs in 18.0 ms",
+              "top": [
+                {
+                  "sku": "MN-6464-PRO",
+                  "title": "LGenix MN-6464-PRO monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 5.809
+                },
+                {
+                  "sku": "MN-6241PRO",
+                  "title": "ViewMax MN-6241PRO monitor - 1080p 60hz ultrawide",
+                  "rel": 0,
+                  "score": -0.422
+                },
+                {
+                  "sku": "MN-4475-PRO",
+                  "title": "ViewMax MN-4475-PRO monitor - 4k 144hz ultrawide",
+                  "rel": 0,
+                  "score": -1.808
+                }
+              ]
+            },
+            {
+              "stage": "Stage 3 ONNX Runtime",
+              "detail": "20 pairs in 34.2 ms; max |dlogit| 0.0080",
+              "top": [
+                {
+                  "sku": "MN-6464-PRO",
+                  "title": "LGenix MN-6464-PRO monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 5.807
+                },
+                {
+                  "sku": "MN-6241PRO",
+                  "title": "ViewMax MN-6241PRO monitor - 1080p 60hz ultrawide",
+                  "rel": 0,
+                  "score": -0.418
+                },
+                {
+                  "sku": "MN-4475-PRO",
+                  "title": "ViewMax MN-4475-PRO monitor - 4k 144hz ultrawide",
+                  "rel": 0,
+                  "score": -1.806
+                }
+              ]
+            }
+          ],
+          "latency_ms": {
+            "pytorch_ms": 17.97,
+            "onnx_ms": 34.16
+          },
+          "bypassed": false
+        },
+        {
+          "query": "27 inch QHD monitor",
+          "type": "semantic",
+          "steps": [
+            {
+              "stage": "Query",
+              "detail": "\u201c27 inch QHD monitor\u201d (type: semantic)"
+            },
+            {
+              "stage": "Stage 3 PyTorch FP16",
+              "detail": "20 pairs in 19.6 ms",
+              "top": [
+                {
+                  "sku": "MN-6353-B",
+                  "title": "ViewMax MN-6353-B monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 3.811
+                },
+                {
+                  "sku": "MN-6353-MAX",
+                  "title": "ViewMax MN-6353-MAX monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 3.789
+                },
+                {
+                  "sku": "MN-6353-OC",
+                  "title": "ViewMax MN-6353-OC monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 3.723
+                }
+              ]
+            },
+            {
+              "stage": "Stage 3 ONNX Runtime",
+              "detail": "20 pairs in 34.5 ms; max |dlogit| 0.0026",
+              "top": [
+                {
+                  "sku": "MN-6353-B",
+                  "title": "ViewMax MN-6353-B monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 3.811
+                },
+                {
+                  "sku": "MN-6353-MAX",
+                  "title": "ViewMax MN-6353-MAX monitor - 1440p 144hz standard",
+                  "rel": 3,
+                  "score": 3.789
+                },
+                {
+                  "sku": "MN-6353-OC",
+                  "title": "ViewMax MN-6353-OC monitor - 1440p 60hz standard",
+                  "rel": 3,
+                  "score": 3.725
+                }
+              ]
+            }
+          ],
+          "latency_ms": {
+            "pytorch_ms": 19.58,
+            "onnx_ms": 34.45
+          },
+          "bypassed": false
+        }
+      ]
+    }
+  },
+  "overall_system": {
+    "overall": {
+      "bm25_only": {
+        "recall@20": 0.6832570587967984,
+        "recall@100": 0.9367520842329027,
+        "mrr@10": 0.7310277777777777,
+        "ndcg@10": 0.7199735917231617,
+        "biz_ndcg@10": 0.6608314310636857
+      },
+      "dense_only": {
+        "recall@20": 0.7628011096438344,
+        "recall@100": 0.99633965348153,
+        "mrr@10": 0.8681666666666666,
+        "ndcg@10": 0.8372122150066804,
+        "biz_ndcg@10": 0.7637511871137712
+      },
+      "hybrid_rrf": {
+        "recall@20": 0.7644692700343715,
+        "recall@100": 0.994872154356778,
+        "mrr@10": 0.8519166666666667,
+        "ndcg@10": 0.817206627270008,
+        "biz_ndcg@10": 0.7440848600524232
+      },
+      "hybrid_ce": {
+        "recall@20": 0.7644692700343715,
+        "recall@100": 0.994872154356778,
+        "mrr@10": 0.9307619047619048,
+        "ndcg@10": 0.9005144601310644,
+        "biz_ndcg@10": 0.8303117230931403
+      },
+      "hybrid_ce_bypass": {
+        "recall@20": 0.7644692700343715,
+        "recall@100": 0.994872154356778,
+        "mrr@10": 0.9407619047619048,
+        "ndcg@10": 0.9078958650596354,
+        "biz_ndcg@10": 0.8376931280217113
+      },
+      "hybrid_ce_ltr": {
+        "recall@20": 0.7644692700343715,
+        "recall@100": 0.994872154356778,
+        "mrr@10": 0.9070952380952381,
+        "ndcg@10": 0.8864926047384105,
+        "biz_ndcg@10": 0.8554753147239738
+      }
+    },
+    "by_type": {
+      "bm25_only": {
+        "exact_sku": {
+          "recall@20": 1.0,
+          "recall@100": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "biz_ndcg@10": 1.0
+        },
+        "hard_negative": {
+          "recall@20": 0.6616,
+          "recall@100": 0.9106,
+          "mrr@10": 0.658,
+          "ndcg@10": 0.6741,
+          "biz_ndcg@10": 0.596
+        },
+        "multi_constraint": {
+          "recall@20": 0.5999,
+          "recall@100": 0.9473,
+          "mrr@10": 0.5944,
+          "ndcg@10": 0.5793,
+          "biz_ndcg@10": 0.5144
+        },
+        "semantic": {
+          "recall@20": 0.4715,
+          "recall@100": 0.8891,
+          "mrr@10": 0.6717,
+          "ndcg@10": 0.6265,
+          "biz_ndcg@10": 0.5329
+        }
+      },
+      "dense_only": {
+        "exact_sku": {
+          "recall@20": 1.0,
+          "recall@100": 1.0,
+          "mrr@10": 0.94,
+          "ndcg@10": 0.9511,
+          "biz_ndcg@10": 0.9512
+        },
+        "hard_negative": {
+          "recall@20": 0.7616,
+          "recall@100": 1.0,
+          "mrr@10": 0.7593,
+          "ndcg@10": 0.7503,
+          "biz_ndcg@10": 0.6688
+        },
+        "multi_constraint": {
+          "recall@20": 0.6545,
+          "recall@100": 0.9854,
+          "mrr@10": 0.84,
+          "ndcg@10": 0.7531,
+          "biz_ndcg@10": 0.6663
+        },
+        "semantic": {
+          "recall@20": 0.6352,
+          "recall@100": 1.0,
+          "mrr@10": 0.9333,
+          "ndcg@10": 0.8944,
+          "biz_ndcg@10": 0.7687
+        }
+      },
+      "hybrid_rrf": {
+        "exact_sku": {
+          "recall@20": 1.0,
+          "recall@100": 1.0,
+          "mrr@10": 0.98,
+          "ndcg@10": 0.9839,
+          "biz_ndcg@10": 0.9839
+        },
+        "hard_negative": {
+          "recall@20": 0.7525,
+          "recall@100": 1.0,
+          "mrr@10": 0.79,
+          "ndcg@10": 0.7498,
+          "biz_ndcg@10": 0.6665
+        },
+        "multi_constraint": {
+          "recall@20": 0.703,
+          "recall@100": 0.9948,
+          "mrr@10": 0.7617,
+          "ndcg@10": 0.7346,
+          "biz_ndcg@10": 0.6466
+        },
+        "semantic": {
+          "recall@20": 0.6024,
+          "recall@100": 0.9847,
+          "mrr@10": 0.876,
+          "ndcg@10": 0.8006,
+          "biz_ndcg@10": 0.6793
+        }
+      },
+      "hybrid_ce": {
+        "exact_sku": {
+          "recall@20": 1.0,
+          "recall@100": 1.0,
+          "mrr@10": 0.96,
+          "ndcg@10": 0.9691,
+          "biz_ndcg@10": 0.9692
+        },
+        "hard_negative": {
+          "recall@20": 0.7525,
+          "recall@100": 1.0,
+          "mrr@10": 0.8364,
+          "ndcg@10": 0.8362,
+          "biz_ndcg@10": 0.7671
+        },
+        "multi_constraint": {
+          "recall@20": 0.703,
+          "recall@100": 0.9948,
+          "mrr@10": 0.9467,
+          "ndcg@10": 0.886,
+          "biz_ndcg@10": 0.8009
+        },
+        "semantic": {
+          "recall@20": 0.6024,
+          "recall@100": 0.9847,
+          "mrr@10": 0.98,
+          "ndcg@10": 0.9107,
+          "biz_ndcg@10": 0.7841
+        }
+      },
+      "hybrid_ce_bypass": {
+        "exact_sku": {
+          "recall@20": 1.0,
+          "recall@100": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9986,
+          "biz_ndcg@10": 0.9987
+        },
+        "hard_negative": {
+          "recall@20": 0.7525,
+          "recall@100": 1.0,
+          "mrr@10": 0.8364,
+          "ndcg@10": 0.8362,
+          "biz_ndcg@10": 0.7671
+        },
+        "multi_constraint": {
+          "recall@20": 0.703,
+          "recall@100": 0.9948,
+          "mrr@10": 0.9467,
+          "ndcg@10": 0.886,
+          "biz_ndcg@10": 0.8009
+        },
+        "semantic": {
+          "recall@20": 0.6024,
+          "recall@100": 0.9847,
+          "mrr@10": 0.98,
+          "ndcg@10": 0.9107,
+          "biz_ndcg@10": 0.7841
+        }
+      },
+      "hybrid_ce_ltr": {
+        "exact_sku": {
+          "recall@20": 1.0,
+          "recall@100": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9979,
+          "biz_ndcg@10": 0.9982
+        },
+        "hard_negative": {
+          "recall@20": 0.7525,
+          "recall@100": 1.0,
+          "mrr@10": 0.816,
+          "ndcg@10": 0.8002,
+          "biz_ndcg@10": 0.784
+        },
+        "multi_constraint": {
+          "recall@20": 0.703,
+          "recall@100": 0.9948,
+          "mrr@10": 0.9057,
+          "ndcg@10": 0.8661,
+          "biz_ndcg@10": 0.8134
+        },
+        "semantic": {
+          "recall@20": 0.6024,
+          "recall@100": 0.9847,
+          "mrr@10": 0.9067,
+          "ndcg@10": 0.8817,
+          "biz_ndcg@10": 0.8264
+        }
+      }
+    },
+    "bypass_rate": 0.25,
+    "latency_per_strategy_ms": {
+      "bm25_only": {
+        "p50": 4.596550017595291,
+        "p95": 5.704405001597479,
+        "p99": 5.8813890104647735,
+        "mean": 4.686858000350185
+      },
+      "dense_only": {
+        "p50": 28.04239999386482,
+        "p95": 30.912059982074425,
+        "p99": 36.07471001334491,
+        "mean": 26.82316899939906
+      },
+      "hybrid_rrf": {
+        "p50": 28.202999965287745,
+        "p95": 31.096595007693395,
+        "p99": 36.216745044803275,
+        "mean": 26.970851000514813
+      },
+      "hybrid_ce": {
+        "p50": 59.52975002583116,
+        "p95": 68.11446503270417,
+        "p99": 74.54739498090932,
+        "mean": 59.440416999859735
+      },
+      "hybrid_ce_ltr": {
+        "p50": 62.21355000161566,
+        "p95": 71.19914502254687,
+        "p99": 77.30208594410216,
+        "mean": 62.29983399796765
+      },
+      "hybrid_ce_bypass": {
+        "p50": 58.08580000302754,
+        "p95": 66.18198496871628,
+        "p99": 73.26742397330239,
+        "mean": 51.497299000038765
+      }
+    },
+    "n_queries": 100
+  }
+}

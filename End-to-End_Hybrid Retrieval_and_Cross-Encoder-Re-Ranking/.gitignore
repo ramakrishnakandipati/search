@@ -3,3 +3,4 @@ outputs/logs/
 outputs/**/history/
 __pycache__/
 .env
+presentation/qa/

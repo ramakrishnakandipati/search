@@ -11,6 +11,22 @@ st.set_page_config(page_title="Hybrid Retrieval + CE Re-Ranking", layout="wide")
 PATHS = Paths()
 SAMPLES = {"Exact SKU lookup": "KB-2824-MAX", "Semantic / synonym": "silent cordless keypad for macbook",
            "Multi-constraint": "quiet wireless mac keyboard under 150", "Hard-negative distractor": "windows wireless clicky keyboard"}
+
+
+def _samples():
+    """Curated sample queries: first eval query of each type (so they exist in whatever catalog is indexed)."""
+    try:
+        import json as _j
+        pick = {}
+        for line in open(PATHS.data / "qrels.jsonl", encoding="utf-8"):
+            q = _j.loads(line); pick.setdefault(q["type"], q["query"])
+        names = {"exact_sku": "Exact SKU lookup", "semantic": "Semantic / synonym", "multi_constraint": "Multi-constraint", "hard_negative": "Hard-negative distractor"}
+        got = {names[t]: pick[t] for t in names if t in pick}
+        return got or SAMPLES
+    except Exception:
+        return SAMPLES
+
+
 STAGES = ["stage1_bm25_ms", "stage1_dense_ms", "stage2_rrf_ms", "stage3_ce_ms", "stage3_ltr_ms"]
 
 
@@ -93,8 +109,8 @@ tabs = st.tabs(["1 Live search", "2 Stage diff", "3 Evaluation", "4 Qwen3 Studio
 
 # ------------------------------------------------------------------ tab 1
 with tabs[0]:
-    c = st.columns(len(SAMPLES))
-    for col, (name, q) in zip(c, SAMPLES.items()):
+    _S = _samples(); c = st.columns(len(_S))
+    for col, (name, q) in zip(c, _S.items()):
         if col.button(name, width="stretch"): st.session_state["q"] = q
     query = st.text_input("Query", key="q", value=st.session_state.get("q", "quiet wireless mac keyboard under 150"))
     if query:
@@ -103,7 +119,7 @@ with tabs[0]:
         lat = res["latency_ms"]
         m = st.columns(3); m[0].metric("Total", f"{lat['total_ms']:.0f} ms"); m[1].metric("Stage-3 bypassed", "yes" if res["stage3_bypassed"] else "no", res.get("bypass_reason") or None)
         m[2].metric("Retrieval query", res["retrieval_query"][:40])
-        st.bar_chart(pd.DataFrame({"ms": [lat.get(s, 0) for s in STAGES]}, index=["BM25", "Dense", "RRF", "Cross-Encoder", "LTR"]))
+        st.bar_chart(pd.DataFrame({"ms": [lat.get(s, 0) for s in STAGES]}, index=["1 BM25", "2 Dense", "3 RRF", "4 Cross-Encoder", "5 LTR"]))
         for r in res["results"]:
             with st.container(border=True):
                 a, b = st.columns([5, 2])
