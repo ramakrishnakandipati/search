@@ -78,6 +78,11 @@ class LocalLLM:
             "keyboard": "keypad", "gpu": "graphics card", "headphones": "headset", "ssd": "solid state drive"}
 
     def rewrite_query(self, query: str) -> str:
+        cache = self.__dict__.setdefault("_rw_cache", {})
+        if (query, self.is_online()) not in cache: cache[(query, self.is_online())] = self._rewrite(query)
+        return cache[(query, self.is_online())]
+
+    def _rewrite(self, query: str) -> str:
         out = self.chat_json("You expand e-commerce search queries. Reply JSON {\"rewritten\": str} with synonyms added; keep SKUs verbatim.",
                              query, temperature=0.2, max_tokens=200)
         if isinstance(out, dict) and out.get("rewritten"):

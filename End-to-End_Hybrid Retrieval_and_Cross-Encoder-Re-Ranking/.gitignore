@@ -1,3 +1,5 @@
-outputs/
+outputs/models/
+outputs/logs/
+outputs/**/history/
 __pycache__/
 .env

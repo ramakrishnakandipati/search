@@ -1,4 +1,4 @@
-"""5-tab Streamlit workbench. Sidebar toggle: in-process engine or Flask API."""
+"""6-tab Streamlit workbench. Sidebar toggle: in-process engine or Flask API."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -89,7 +89,7 @@ if mode == "In-process" and not (PATHS.models / "docstore.parquet").exists():
         st.rerun()
     st.stop()
 
-tabs = st.tabs(["1 Live search", "2 Stage diff", "3 Evaluation", "4 Qwen3 Studio", "5 Index & diagnostics"])
+tabs = st.tabs(["1 Live search", "2 Stage diff", "3 Evaluation", "4 Qwen3 Studio", "5 Index & diagnostics", "6 End-to-end flows"])
 
 # ------------------------------------------------------------------ tab 1
 with tabs[0]:
@@ -183,3 +183,81 @@ with tabs[4]:
         nd = st.number_input("Docs for rebuild", 50, 5000, 500)
         if st.button("Rebuild indexes (regenerate catalog)"):
             with st.spinner("Rebuilding..."): st.json(be.rebuild(int(nd)))
+
+# ------------------------------------------------------------------ tab 6
+def flow_dot(path, skipped=()):
+    lab = {"query": "Query", "filter": "Metadata\\npre-filter", "llm_rewrite": "Qwen3\\nrewrite", "bm25": "Stage 1a\\nBM25", "dense": "Stage 1b\\nBGE dense",
+           "rrf": "Stage 2\\nRRF", "bypass": "Dynamic\\nbypass", "ce": "Stage 3\\nCross-Encoder", "ltr": "Stage 3b\\nLTR", "onnx": "Stage 3\\nONNX CE",
+           "judge": "Qwen3\\njudge", "results": "Results"}
+    d = ["digraph G {rankdir=LR; bgcolor=transparent; node [shape=box, style=\"rounded,filled\", fontname=Helvetica, fontsize=11, color=\"#0072b2\", fillcolor=\"#dff0ff\"]; edge [color=\"#666666\"];"]
+    for n in path: d.append(f'{n} [label="{lab[n]}"];')
+    for n in skipped: d.append(f'{n} [label="{lab[n]}\\n(skipped)", style="rounded,dashed", fillcolor="#eeeeee", color="#999999"];')
+    seq = [n for n in path if n != "dense"]
+    for a, b in zip(seq, seq[1:]):
+        if a == "filter" and b == "bm25":
+            d.append("filter -> bm25; filter -> dense;")
+        elif a == "bm25":
+            d.append(f"bm25 -> {b}; dense -> {b};")
+        else:
+            d.append(f"{a} -> {b};")
+    for n in skipped: d.append(f"rrf -> {n} [style=dashed, color=\"#bbbbbb\"];")
+    return "\n".join(d) + "}"
+
+
+def fmt_table(rows, pct=("recall@20", "recall@100", "mrr@10", "ndcg@10", "biz_ndcg@10")):
+    df = pd.DataFrame(rows)
+    for c in df.columns:
+        if df[c].dtype.kind == "f": df[c] = df[c].round(3)
+    return df
+
+
+with tabs[5]:
+    import json as _json
+    fp = PATHS.metrics / "flows_report.json"
+    if not fp.exists():
+        st.info("No flows report yet.")
+        if mode == "In-process" and st.button("Generate flows report (about 1-2 min)"):
+            with st.spinner("Running 8 flows on the eval queries..."):
+                from src.data_generator import load_dataset
+                from src.flows import run_flows
+                run_flows(get_engine(), load_dataset(PATHS)[1], PATHS)
+            st.rerun()
+    else:
+        FR = _json.loads(fp.read_text(encoding="utf-8"))
+        st.subheader("Overall system metrics")
+        st.caption(f"{FR['n_queries']} queries over {FR['n_docs']} docs; each stage of the full pipeline scored on the same queries. Latency p50 per strategy (Stage 1 runs in parallel).")
+        ov = FR["overall_system"]; lat = ov["latency_per_strategy_ms"]
+        nice = {"bm25_only": "BM25", "dense_only": "Dense", "hybrid_rrf": "Hybrid RRF", "hybrid_ce": "Hybrid + CE", "hybrid_ce_bypass": "Hybrid + CE (bypass)", "hybrid_ce_ltr": "Hybrid + CE + LTR"}
+        rows = [{"strategy": nice[k], **v, "p50 ms": lat[k]["p50"], "p95 ms": lat[k]["p95"]} for k, v in ov["overall"].items()]
+        st.dataframe(fmt_table(rows), hide_index=True, width="stretch")
+        best = ov["overall"]["hybrid_ce"]; rr = ov["overall"]["hybrid_rrf"]
+        c = st.columns(4); c[0].metric("NDCG@10 (Hybrid + CE)", f"{best['ndcg@10']:.3f}", f"{best['ndcg@10'] - rr['ndcg@10']:+.3f} vs RRF")
+        c[1].metric("MRR@10 (Hybrid + CE)", f"{best['mrr@10']:.3f}", f"{best['mrr@10'] - rr['mrr@10']:+.3f} vs RRF"); c[2].metric("Recall@100", f"{best['recall@100']:.3f}")
+        c[3].metric("Bypass rate", f"{ov['bypass_rate']:.0%}")
+        bt = pd.DataFrame({t: m["ndcg@10"] for t, m in ov["by_type"]["hybrid_ce"].items()}, index=["Hybrid + CE"])
+        bt.loc["Hybrid RRF"] = {t: m["ndcg@10"] for t, m in ov["by_type"]["hybrid_rrf"].items()}
+        st.caption("NDCG@10 by query type"); st.dataframe(bt.round(3), width="stretch")
+        st.divider()
+        ids = list(FR["flows"])
+        fid = st.radio("Flow", ids, format_func=lambda i: f"{i} · {FR['flows'][i]['title']}", horizontal=True, key="flow_pick")
+        F = FR["flows"][fid]
+        st.markdown(f"### Flow {fid} · {F['title']}"); st.write(F["desc"])
+        st.graphviz_chart(flow_dot(F["path"], ["ce"] if fid == "A" else []))
+        st.markdown("#### Stage-level metrics")
+        if F["stage_metrics"]:
+            st.dataframe(fmt_table(F["stage_metrics"]), hide_index=True, width="stretch")
+        else:
+            st.warning("skipped")
+        st.markdown("#### Flow-level metrics (overall for this flow)")
+        items = list(F["overall"].items()); cols = st.columns(min(4, len(items)))
+        for i, (k_, v_) in enumerate(items):
+            if isinstance(v_, float): v_ = f"{v_:.1%}" if ("rate" in k_ or "agreement" in k_ or "overlap" in k_) else f"{v_:+.3f}" if ("delta" in k_ or "gain" in k_) else f"{v_:.3f}"
+            cols[i % len(cols)].metric(k_, str(v_))
+        st.markdown("#### Worked examples")
+        for n, ex in enumerate(F["examples"], 1):
+            with st.expander(f"Example {n}: {ex['query']}", expanded=True):
+                lat_ = ex.get("latency_ms", {}); st.caption("latency: " + ", ".join(f"{k_.replace('_ms', '')} {v_:.1f} ms" for k_, v_ in lat_.items() if v_) + (" · Stage 3 bypassed" if ex.get("bypassed") else ""))
+                for stp in ex["steps"]:
+                    st.markdown(f"**{stp['stage']}**" + (f" · {stp['ms']} ms" if "ms" in stp else "") + f" · {stp['detail']}")
+                    if stp.get("top"):
+                        t_ = pd.DataFrame(stp["top"]); t_ = t_.rename(columns={"rel": "grade"}); st.dataframe(t_, hide_index=True, width="stretch")

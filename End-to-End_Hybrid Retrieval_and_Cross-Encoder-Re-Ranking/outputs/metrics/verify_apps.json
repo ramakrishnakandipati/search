@@ -1,0 +1,107 @@
+[
+  {
+    "check": "Flask up",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "Streamlit up",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "GET /health",
+    "pass": true,
+    "detail": "docs=1000 gpu=NVIDIA GeForce RTX 3090 llm=True"
+  },
+  {
+    "check": "POST /search",
+    "pass": true,
+    "detail": "top=KB-5544A 3601 ms"
+  },
+  {
+    "check": "POST /search 400",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "POST /compare",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "GET /apidocs",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI tab1_live_search renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI tab2_stage_diff renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI tab3_evaluation renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI tab4_qwen3_studio renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI tab5_index_diagnostics renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI tab6_end_to_end_flows renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow A renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow B renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow C renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow D renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow E renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow F renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow G renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow H renders",
+    "pass": true,
+    "detail": ""
+  }
+]

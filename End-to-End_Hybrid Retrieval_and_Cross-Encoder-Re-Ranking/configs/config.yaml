@@ -23,6 +23,6 @@ data:
   seed: 42
 api:
   host: 127.0.0.1
-  port: 5060
+  port: 5070
 ui:
   port: 8560
