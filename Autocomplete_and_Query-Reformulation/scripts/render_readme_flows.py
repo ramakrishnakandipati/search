@@ -8,6 +8,46 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.flows import CASCADE_STAGES, FLOWS
 
+def flow_diagram(fd, f):
+    """Mermaid diagram of the flow's stages annotated with that flow's measured stage metrics + a numbered step list."""
+    lines = ["```mermaid", "flowchart LR"]
+    steps = []
+    if fd["kind"] == "autocomplete":
+        prev = 'Q["typed prefix"]'
+        lines.append("  " + prev)
+        for i, (sid, label, desc) in enumerate(fd["stages"]):
+            m = f["stage_metrics"].get(sid, {})
+            v = m.get("value")
+            vs = "" if v is None else (P(v) if isinstance(v, float) and v <= 1 else f"{v:,}")
+            lat = m.get("latency_ms")
+            extra = "<br/>".join(x for x in [m.get("metric", ""), vs, (f"p50 {lat['p50']:.3f} ms" if lat else "")] if x)
+            lines.append(f'  N{i}["{label}<br/>{extra}"]')
+            lines.append(f"  {'Q' if i == 0 else 'N' + str(i - 1)} --> N{i}")
+            lines.append(f"  style N{i} fill:#dbeafe,stroke:#2563eb")
+            steps.append(f"{i + 1}. **{label.split('· ')[-1]}** — {desc}.  *Measured:* {m.get('metric', '')} {vs} {('(p50 ' + format(lat['p50'], '.3f') + ' ms)') if lat else ''}".rstrip())
+        lines.append(f'  N{len(fd["stages"]) - 1} --> R["ranked suggestions"]')
+    else:
+        lines.append('  Q["zero-result query"]')
+        prev = "Q"
+        for i, (st, label, desc) in enumerate(CASCADE_STAGES):
+            m = f["stage_metrics"][st]
+            lat = m["latency_ms"]["p50"] if m.get("latency_ms") else None
+            txt = f"{label}<br/>reached {m['reached']} · won {m['won']}" + (f"<br/>p50 {lat:.1f} ms" if lat is not None else "<br/>not reached")
+            lines.append(f'  S{i}["{txt}"]')
+            lines.append(f'  {prev} {"-->" if i == 0 else "-- no valid rewrite -->"} S{i}')
+            lines.append(f"  style S{i} fill:{'#bbf7d0' if m['won'] else '#e2e8f0'},stroke:#475569")
+            lines.append(f'  S{i} -- "valid: hits>=1, cos>=0.70" --> W["rewrite served"]')
+            prev = f"S{i}"
+            steps.append(f"{i + 1}. **{label.split('· ')[-1]}** — {desc}.  *Measured:* reached {m['reached']}, won {m['won']}"
+                         + (f" ({P(m['win_rate_of_reached'])})" if m["win_rate_of_reached"] is not None else "")
+                         + f", {m['rejected_no_hits']} candidates rejected for 0 hits, {m['rejected_by_drift_guardrail']} for drift.")
+        lines.append(f'  {prev} -- "all failed" --> U["unresolved: never force a rewrite"]')
+        lines.append("  style W fill:#bbf7d0,stroke:#10b981")
+        lines.append("  style U fill:#fee2e2,stroke:#e4572e")
+    lines.append("```")
+    return lines + ["", "**Steps**", ""] + steps + [""]
+
+
 rep = json.loads((ROOT / "outputs/metrics/flows_report.json").read_text(encoding="utf-8"))
 fl, ov = rep["flows"], rep["overall"]
 P = lambda x: "–" if x is None else f"{x:.1%}"
@@ -32,6 +72,7 @@ shots = {"A": "streamlit_flow_A.png"}
 for fd in FLOWS:
     f = fl[fd["id"]]
     out += ["", f"### Flow {fd['id']} — {fd['name']} ({fd['tier']})", "", fd["summary"], ""]
+    out += flow_diagram(fd, f)
     if fd["kind"] == "autocomplete":
         out += ["| Stage | What it does | Metric | Value | Latency p50 / p95 (ms) |", "|---|---|---|---|---|"]
         for sid, label, desc in fd["stages"]:
@@ -46,9 +87,9 @@ for fd in FLOWS:
             out.append(f"| {label} | {m['reached']} | {m['won']} | {P(m['win_rate_of_reached'])} | {m['avg_candidates']:.1f} | {m['rejected_no_hits']} | "
                        f"{m['rejected_by_drift_guardrail']} | {L(m['latency_ms'])} |")
     sc = {k: v for k, v in f["overall"].items() if not isinstance(v, dict)}
-    out += ["", "**Flow metrics:** " + " · ".join(f"{k} {P(v) if isinstance(v, float) and v <= 1 and 'ms' not in k and 'q/s' not in k else (f'{v:,.3f}' if isinstance(v, float) else v)}" for k, v in sc.items())]
+    out += ["", "**Flow metrics:** " + " · ".join(f"{k} {P(v) if isinstance(v, float) and v <= 1 and not any(x in k for x in ('ms', 'q/s', 'MRR', 'NDCG', 'F1', 'similarity')) else (f'{v:,.3f}' if isinstance(v, float) else v)}" for k, v in sc.items())]
     if "Stage attribution" in f["overall"]:
-        out.append("**Won by:** " + ", ".join(f"{k} {v}" for k, v in f["overall"]["Stage attribution"].items()))
+        out.append("\n**Won by:** " + ", ".join(f"{k} {v}" for k, v in f["overall"]["Stage attribution"].items()))
     out += ["", "**Worked examples**", ""]
     if fd["kind"] == "autocomplete":
         out += ["| Typed prefix | Exact-walk hits | Top suggestion(s) | Latency (ms) |", "|---|---|---|---|"]
