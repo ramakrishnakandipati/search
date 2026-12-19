@@ -1,0 +1,25 @@
+torch>=2.1
+transformers>=4.40
+sentence-transformers>=2.7
+faiss-cpu>=1.7.4   # or faiss-gpu (Linux/conda) for GPU search
+rank-bm25>=0.2.2
+lightgbm>=4.0
+onnx>=1.15
+onnxruntime-gpu>=1.17
+openai>=1.0
+pydantic>=2.0
+pydantic-settings>=2.0
+pyyaml
+python-dotenv
+pandas
+pyarrow
+numpy
+matplotlib
+seaborn
+flask>=3.0
+flask-cors
+flasgger
+streamlit>=1.30
+requests
+rich
+pytest

@@ -1,0 +1,28 @@
+models:
+  bi_encoder: BAAI/bge-large-en-v1.5
+  # switch to cross-encoder/ms-marco-MiniLM-L-6-v2 for ultra-low latency
+  cross_encoder: BAAI/bge-reranker-v2-m3
+  cross_encoder_fallbacks: [BAAI/bge-reranker-large, cross-encoder/ms-marco-MiniLM-L-6-v2]
+  query_instruction: "Represent this sentence for searching relevant passages: "
+  max_length: 256
+retrieval:
+  stage1_top_n: 100
+  stage2_top_k: 20
+  final_top_k: 10
+  rrf_k: 60
+  bypass_margin_threshold: 0.005
+  hnsw_m: 32
+  hnsw_ef_search: 128
+  hnsw_ef_construction: 200
+ltr:
+  device_type: cpu
+  n_estimators: 200
+  learning_rate: 0.05
+  num_leaves: 15
+data:
+  seed: 42
+api:
+  host: 127.0.0.1
+  port: 5060
+ui:
+  port: 8560
