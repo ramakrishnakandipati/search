@@ -1,0 +1,282 @@
+{
+  "autocomplete": {
+    "n_queries": 2000,
+    "n_prefix_lookups": 59910,
+    "prefix_mrr_at_5": 0.6467682610948021,
+    "ndcg_at_5": 0.6687594469532061,
+    "keystroke_savings_rate": 0.6464282641001419,
+    "typo_prefix_recovery_rate_fuzzy": 0.9159159159159159,
+    "typo_prefix_recovery_rate_no_fuzzy": 0.0,
+    "typo_prefix_trials": 999,
+    "latency_ms": {
+      "p50": 0.008800008799880743,
+      "p95": 0.04010001430287957,
+      "p99": 0.05249099223874471,
+      "mean": 0.011625865477568963,
+      "n": 59910
+    }
+  },
+  "reformulation": {
+    "n_queries": 767,
+    "zrr_before": 1.0,
+    "zrr_after": 0.018252933507170794,
+    "zrr_reduction_pct": 98.17470664928291,
+    "zrr_curve": {
+      "baseline": 1.0,
+      "after_trie": 0.45632333767926986,
+      "after_t5": 0.03259452411994785,
+      "after_faiss": 0.018252933507170794,
+      "after_llm": 0.018252933507170794
+    },
+    "stage_attribution_pct": {
+      "trie": 54.367666232073006,
+      "t5": 42.3728813559322,
+      "faiss": 1.4341590612777053,
+      "llm": 0.0,
+      "unresolved": 1.8252933507170794
+    },
+    "stage_attribution_count": {
+      "trie": 417,
+      "t5": 325,
+      "faiss": 11,
+      "llm": 0,
+      "unresolved": 14
+    },
+    "exact_match_all": 0.9413298565840938,
+    "exact_match_rescued": 0.9588313413014609,
+    "token_f1_all": 0.9705511061443265,
+    "bleu_all": 96.94150950730935,
+    "bleu_baseline_no_rewrite": 10.035221024601633,
+    "semantic_drift": {
+      "p50": 0.8605,
+      "p95": 0.96022,
+      "p99": 0.980988,
+      "mean": 0.8591644090305446,
+      "n": 753,
+      "min": 0.7013,
+      "guardrail_threshold": 0.7,
+      "n_candidates_accepted": 1203,
+      "n_candidates_rejected_by_guardrail_or_hits": 1078
+    },
+    "by_corruption": {
+      "overconstrained": {
+        "n": 200,
+        "rescue_rate": 1.0,
+        "exact_match_all": 0.97,
+        "stage_attribution": {
+          "trie": 0,
+          "t5": 199,
+          "faiss": 1,
+          "llm": 0,
+          "unresolved": 0
+        }
+      },
+      "overconstrained+typo": {
+        "n": 130,
+        "rescue_rate": 1.0,
+        "exact_match_all": 0.9153846153846154,
+        "stage_attribution": {
+          "trie": 3,
+          "t5": 123,
+          "faiss": 4,
+          "llm": 0,
+          "unresolved": 0
+        }
+      },
+      "phonetic": {
+        "n": 168,
+        "rescue_rate": 0.9940476190476191,
+        "exact_match_all": 0.9702380952380952,
+        "stage_attribution": {
+          "trie": 165,
+          "t5": 0,
+          "faiss": 2,
+          "llm": 0,
+          "unresolved": 1
+        }
+      },
+      "typo": {
+        "n": 269,
+        "rescue_rate": 0.9516728624535316,
+        "exact_match_all": 0.9144981412639405,
+        "stage_attribution": {
+          "trie": 249,
+          "t5": 3,
+          "faiss": 4,
+          "llm": 0,
+          "unresolved": 13
+        }
+      }
+    },
+    "llm_stage_sources": {
+      "rules": 1
+    }
+  },
+  "false_trigger_check": {
+    "n": 300,
+    "unneeded_rewrites": 0
+  },
+  "standalone_stages": {
+    "trie": {
+      "n": 250,
+      "rescue_rate": 0.5,
+      "exact_match_rate": 0.5,
+      "token_f1_rescued": 1.0,
+      "latency_ms": {
+        "p50": 0.4185,
+        "p95": 1.2203499999999994,
+        "p99": 1.4728099999999986,
+        "mean": 0.543508,
+        "n": 250
+      }
+    },
+    "t5": {
+      "n": 250,
+      "rescue_rate": 0.972,
+      "exact_match_rate": 0.94,
+      "token_f1_rescued": 0.9912143183748122,
+      "latency_ms": {
+        "p50": 80.2445,
+        "p95": 135.83719999999994,
+        "p99": 154.14231999999996,
+        "mean": 85.54340400000001,
+        "n": 250
+      }
+    },
+    "faiss": {
+      "n": 250,
+      "rescue_rate": 0.992,
+      "exact_match_rate": 0.632,
+      "token_f1_rescued": 0.8944540450588837,
+      "latency_ms": {
+        "p50": 8.3725,
+        "p95": 10.272049999999995,
+        "p99": 11.7964,
+        "mean": 7.5812479999999995,
+        "n": 250
+      }
+    },
+    "llm": {
+      "n": 250,
+      "rescue_rate": 0.88,
+      "exact_match_rate": 0.624,
+      "token_f1_rescued": 0.9311248852157943,
+      "latency_ms": {
+        "p50": 8.0655,
+        "p95": 12.531699999999997,
+        "p99": 16.15229999999999,
+        "mean": 6.995056000000001,
+        "n": 250
+      }
+    }
+  },
+  "stage_latency_ms": {
+    "trie": {
+      "p50": 9.531,
+      "p95": 14.1675,
+      "p99": 16.039920000000002,
+      "mean": 9.761599739243808,
+      "n": 767
+    },
+    "t5": {
+      "p50": 89.3435,
+      "p95": 144.56820000000002,
+      "p99": 161.71620000000001,
+      "mean": 95.09028571428571,
+      "n": 350
+    },
+    "t5_gpu_only": {
+      "p50": 80.88499999999999,
+      "p95": 133.68450000000004,
+      "p99": 151.0208,
+      "mean": 85.54388571428572,
+      "n": 350
+    },
+    "faiss": {
+      "p50": 10.788,
+      "p95": 15.066199999999997,
+      "p99": 15.713199999999999,
+      "mean": 11.02116,
+      "n": 25
+    },
+    "llm": {
+      "p50": 13.047,
+      "p95": 13.047,
+      "p99": 13.047,
+      "mean": 13.047,
+      "n": 1
+    }
+  },
+  "sla": {
+    "autocomplete_p95_ms": 20,
+    "trie_lookup_p99_ms": 5,
+    "autocomplete_p95_met": true,
+    "trie_lookup_p99_met": true
+  },
+  "llm_health": {
+    "online": false,
+    "base_url": "http://127.0.0.1:8000/v1",
+    "model": "qwen3-vl-30b-a3b-instruct",
+    "error": "ConnectTimeout"
+  },
+  "hardware": {
+    "cuda_available": true,
+    "torch": "2.15.0+cu132",
+    "cuda_version": "13.2",
+    "device": "NVIDIA GeForce RTX 3090",
+    "total_vram_gb": 25.77,
+    "allocated_vram_mb": 311.6,
+    "bf16_supported": true
+  },
+  "notes": [
+    "Ground truth comes from a synthetic corruption model; absolute numbers reflect that generator.",
+    "When the local Qwen3-VL server is offline the 'llm' stage runs the deterministic rule fallback (see reformulation.llm_stage_sources)."
+  ],
+  "data_validation": {
+    "ok": true,
+    "overlaps": {
+      "train-val": {
+        "targets": 0,
+        "sources": 0
+      },
+      "train-test": {
+        "targets": 0,
+        "sources": 0
+      },
+      "val-test": {
+        "targets": 0,
+        "sources": 0
+      }
+    },
+    "sizes": {
+      "train": 6431,
+      "val": 802,
+      "test": 767
+    }
+  },
+  "faiss_index": {
+    "n_indexed": 2670,
+    "dim": 384,
+    "encode_ms": 2067.0,
+    "index_type": "IndexFlatIP"
+  },
+  "dataset_sizes": {
+    "catalog": 5200,
+    "query_log": 25000,
+    "pairs_train": 6431,
+    "pairs_val": 802,
+    "pairs_test": 767
+  },
+  "trie": {
+    "n_queries": 25000,
+    "n_suppressed": 2689
+  },
+  "t5_training": {
+    "best_val_loss": 0.014274615557730267,
+    "train_seconds": 43.4,
+    "peak_vram_mb": 1713.0,
+    "dtype": "torch.bfloat16",
+    "n_train": 6431,
+    "n_val": 802
+  }
+}
