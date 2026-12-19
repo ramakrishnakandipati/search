@@ -61,7 +61,7 @@ flowchart TB
   end
   subgraph Engine["SearchEngine (src/pipeline.py) - loaded once, thread-safe"]
     PF[Pre-filter mask]
-    S1[Stage 1 retrievers<br/>BM25 || BGE+FAISS]
+    S1["Stage 1 retrievers<br/>BM25 and BGE+FAISS in parallel"]
     S2[Stage 2 RRF + bypass]
     S3[Stage 3 Cross-Encoder<br/>PyTorch FP16 / ONNX RT]
     S3B[Stage 3b LightGBM LTR]
