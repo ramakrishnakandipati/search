@@ -1,8 +1,33 @@
 # Hybrid Retrieval + Cross-Encoder Re-Ranking Engine (GPU)
 
-A 3-stage enterprise search pipeline: **BM25 || BGE dense -> RRF fusion (with dynamic bypass) -> FP16 Cross-Encoder -> optional LightGBM business LTR**. It ships with a Flask API, a 6-tab Streamlit workbench, ONNX Runtime export, and a local Qwen3-VL integration (synthetic data, query rewriting, LLM-as-a-Judge).
+A 3-stage enterprise search pipeline: **BM25 || BGE dense -> RRF fusion (with dynamic bypass) -> FP16 Cross-Encoder -> optional LightGBM business LTR**. It ships with a Flask API, a 6-tab Streamlit workbench, ONNX Runtime export, a local Qwen3-VL integration (synthetic data, query rewriting, LLM-as-a-Judge) and a 97-slide presentation deck (`presentation/`).
 
-## Measured results (1000 docs, 100 queries, RTX 3090, `bge-reranker-v2-m3`)
+## Contents
+1. [Overview and headline results](#1-overview-and-headline-results)
+2. [Architecture](#2-architecture) - system view, offline build, online request lifecycle, candidate funnel
+3. [Stage-by-stage flows](#3-stage-by-stage-flows) - one diagram and step list per stage
+4. [Metrics](#4-metrics) - definitions, overall, by query type, latency, stage and flow level
+5. [Model comparison](#5-model-comparison) - every model, with explanation and trade-offs
+6. [Quickstart](#quickstart) - [Artifacts](#artifacts-outputs) - [CUDA / FAISS](#cuda--faiss-notes) - [Qwen3](#local-qwen3-configuration) - [API](#api-port-5070-swagger-at-apidocs)
+7. [End-to-end flows A-H](#end-to-end-flows-1000-docs-100-eval-queries) - 2 worked examples each, stage and flow metrics
+8. [Streamlit workbench, deck, design notes](#streamlit-tabs)
+
+---
+
+## 1. Overview and headline results
+
+**The problem.** Lexical search (BM25) is unbeatable on part numbers but blind to meaning ("silent cordless keypad" shares no words with "quiet wireless keyboard"). Dense embeddings handle meaning but blur near-identical strings (`MN-6464-PRO` vs `MN-8471-PRO`) and cannot read a query and a document *together*. A Cross-Encoder can, but is too slow to run over a whole catalog. The pipeline therefore spends compute progressively: cheap retrievers over everything, a cheap fusion, an expensive re-ranker over only 20 documents.
+
+| Stage | Component | Sees | Job | Median cost |
+|---|---|---|---|---|
+| 0 | Pre-filter | whole catalog | Drop ineligible items (stock, price, category, brand) | ~0 ms |
+| 1a | BM25 (rank-bm25) | whole catalog | Exact tokens, SKUs, rare terms | 4.5 ms |
+| 1b | BGE-large-en-v1.5 FP16 + FAISS | whole catalog | Meaning, synonyms | 17.6 ms |
+| 2 | RRF (k=60) + dynamic bypass | ~118 candidates | Merge two rankings; skip Stage 3 when the answer is certain | 0.12 ms |
+| 3 | Cross-Encoder `bge-reranker-v2-m3` FP16 | top 20 | Joint query-document relevance | 30.6 ms |
+| 3b | LightGBM LambdaMART (optional) | top 20 | Blend relevance with CTR / CVR / margin | 2.6 ms |
+
+### Measured results (1000 docs, 100 queries, RTX 3090, `bge-reranker-v2-m3`)
 
 | Strategy | Recall@20 | Recall@100 | MRR@10 | NDCG@10 | Biz-NDCG@10 | p50 ms | p95 ms |
 |---|---|---|---|---|---|---|---|
@@ -14,39 +39,377 @@ A 3-stage enterprise search pipeline: **BM25 || BGE dense -> RRF fusion (with dy
 | Hybrid + CE + LTR | 0.764 | 0.995 | 0.907 | 0.886 | 0.855 | 50.9 | 59.7 |
 
 How to read this honestly:
-* On this synthetic corpus **Dense alone beats RRF on NDCG@10** (0.837 vs 0.817); RRF's value here is recall robustness (it fixes BM25's misses) rather than top-10 precision. The Cross-Encoder then adds about +0.08 NDCG@10.
-* Recall@20 is capped by the Cross-Encoder only re-ordering the Stage-2 top-K: reranked lists keep the RRF tail so Recall@100 is unchanged.
-* **LTR trades pure relevance for business value** (NDCG -0.015, Biz-NDCG +0.025). Business signals (CTR/CVR/margin) are **synthetic**, and the LTR label gives a bonus to high-value perfect matches, so Biz-NDCG is a measure of what the ranker was trained to do, not real revenue.
+* On this synthetic corpus **Dense alone beats RRF on NDCG@10** (0.837 vs 0.817); RRF's value here is recall robustness (it repairs BM25's misses) rather than top-10 precision. The Cross-Encoder then adds about +0.08 NDCG@10.
+* Recall@20 is capped because the Cross-Encoder only re-orders the Stage-2 top-K: reranked lists keep the RRF tail so Recall@100 is unchanged.
+* **LTR trades pure relevance for business value** (NDCG -0.015, Biz-NDCG +0.025). CTR/CVR/margin are **synthetic**, so Biz-NDCG measures what the ranker was trained to do, not real revenue.
 * Bypass rate was 25% (exact-SKU queries; exact matches are pinned to rank 1).
-* ONNX (FP32, CUDA EP) was **slower** than PyTorch FP16 (batch 20: 34.9 ms vs 17.9 ms). The FP16 ONNX graph produced inconsistent types, so the exporter validates it and falls back to FP32. Logit parity: max abs diff 0.006.
-* Ground truth is synthetic (attribute-matching rules), so absolute numbers are not comparable to real catalogs. If the local LLM is online during generation, ~15 semantic queries are paraphrased by Qwen3, so the dataset is then not bit-reproducible.
+* ONNX (FP32, CUDA EP) was **slower** than PyTorch FP16 (batch 20: 34.9 vs 17.9 ms). The FP16 ONNX graph had inconsistent types, so the exporter validates it and falls back to FP32. Logit parity: max abs diff 0.006.
+* Ground truth is synthetic (attribute-matching rules), so absolute numbers do not transfer to real catalogs. If the local LLM is online during generation, ~15 semantic queries are paraphrased, so the dataset is then not bit-reproducible.
 
-## Architecture
+---
 
-```mermaid
-flowchart LR
-  Q[Query] --> RW{Qwen3 rewrite?}
-  RW --> F[Metadata pre-filter<br/>category, brand, in_stock, max_price]
-  F --> B[Stage 1a BM25<br/>SKU-preserving tokens]
-  F --> D[Stage 1b BGE-large FP16<br/>FAISS GPU flat / CPU HNSW]
-  B --> R[Stage 2 RRF k=60]
-  D --> R
-  R --> BY{Bypass?<br/>exact SKU or RRF margin}
-  BY -- yes --> OUT[Results]
-  BY -- no --> CE[Stage 3 Cross-Encoder FP16<br/>PyTorch or ONNX Runtime]
-  CE --> LTR{Stage 3b LightGBM LTR?}
-  LTR --> OUT
-```
+## 2. Architecture
+
+### 2.1 System view
 
 ```mermaid
 flowchart TB
-  G[data_generator] --> I[indexing: bm25.pkl, dense.faiss, docstore.parquet]
-  I --> T[train LTR on disjoint queries]
-  I --> X[ONNX export + parity check]
-  T --> E[ablation + latency]
-  X --> E
-  E --> M[outputs/metrics] & P[outputs/plots]
+  subgraph Surfaces
+    API[Flask REST API<br/>port 5070 + Swagger]
+    UI[Streamlit workbench<br/>port 8560, 6 tabs]
+    CLI[scripts/*.py]
+  end
+  subgraph Engine["SearchEngine (src/pipeline.py) - loaded once, thread-safe"]
+    PF[Pre-filter mask]
+    S1[Stage 1 retrievers<br/>BM25 || BGE+FAISS]
+    S2[Stage 2 RRF + bypass]
+    S3[Stage 3 Cross-Encoder<br/>PyTorch FP16 / ONNX RT]
+    S3B[Stage 3b LightGBM LTR]
+    PF --> S1 --> S2 --> S3 --> S3B
+  end
+  subgraph Art["outputs/models + outputs/data"]
+    A1[bm25.pkl]
+    A2[dense.faiss]
+    A3[docstore.parquet]
+    A4[lgbm_meta_ranker.txt]
+    A5[cross_encoder.onnx]
+  end
+  LLM[(Local Qwen3-VL<br/>OpenAI-compatible)]
+  API --> Engine
+  UI --> Engine
+  UI -. API mode .-> API
+  CLI --> Engine
+  Art --> Engine
+  LLM -. rewrite / generate / judge .-> Engine
 ```
+
+All surfaces share one config (`configs/config.yaml`) and one engine class, so the API, UI and batch benchmark exercise identical code paths.
+
+**Step-by-step: what each layer does**
+1. **Surfaces** accept a request (REST JSON, a Streamlit widget, or a CLI call) and translate it to one `SearchEngine.search()` / `compare()` call.
+2. **SearchEngine** owns the loaded indexes and models. It is created once (the first request pays the model load, several seconds) and guarded by a lock around GPU work.
+3. **Artifacts** are files produced by the offline build and read at startup; the engine never recomputes embeddings for documents online.
+4. **Qwen3-VL** is optional and out of the hot path: it rewrites queries (if enabled), generates synthetic data and audits rankings. When unreachable, deterministic fallbacks keep everything runnable.
+
+### 2.2 Offline build (`scripts/run_end_to_end.py`, ~2 min for 1000 docs / 100 queries)
+
+```mermaid
+flowchart LR
+  G[1 Generate catalog<br/>+ graded qrels] --> I[2 Build BM25 + FAISS<br/>+ docstore]
+  I --> T[3 Train LTR on<br/>disjoint queries]
+  I --> X[4 Export ONNX<br/>+ parity check]
+  T --> E[5 Ablation +<br/>latency benchmark]
+  X --> E
+  E --> F[6 Flows A-H<br/>+ plots]
+  F --> O[outputs/metrics, plots]
+```
+
+1. **Generate** a deterministic multi-category catalog (8 categories, SKU families with near-miss siblings) and four query types with graded relevance 0/1/3. Qwen3 paraphrases a few queries if online.
+2. **Index**: SKU-preserving tokenizer -> `BM25Okapi`; BGE-large FP16 embeddings (L2-normalised) -> FAISS; metadata -> `docstore.parquet`.
+3. **Train LTR**: for each training query, score the Stage-2 top-20 with the Cross-Encoder, build 10 features, fit LambdaMART grouped by query. Training queries use a different seed and disjoint text from evaluation queries (no leakage).
+4. **Export ONNX** with dynamic batch/sequence axes; validate that ONNX Runtime can load it, compare logits with PyTorch; fall back from FP16 to FP32 if the graph is invalid.
+5. **Evaluate** six strategies on every query: Recall@20/100, MRR@10, NDCG@10, Biz-NDCG@10, plus per-stage p50/p95/p99 latency.
+6. **Flows and plots**: eight flows with stage/flow metrics and worked examples; four 200-dpi plots.
+
+### 2.3 Online request lifecycle
+
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant E as SearchEngine
+  participant B as BM25
+  participant D as Dense+FAISS
+  participant R as RRF + bypass
+  participant X as Cross-Encoder
+  participant L as LTR
+  C->>E: query + filters + options
+  E->>E: optional Qwen3 rewrite, build allow-mask
+  par Stage 1 in parallel
+    E->>B: masked scores, top-N
+    E->>D: embed query, search, top-N
+  end
+  B-->>R: ranking 1
+  D-->>R: ranking 2
+  R->>R: fuse, dedupe, bypass check
+  alt bypass (exact SKU or large margin)
+    R-->>C: pinned / fused top-K
+  else re-rank
+    R->>X: top-20 (query, doc) pairs
+    X-->>L: logits + probabilities
+    L-->>C: final top-K + telemetry
+  end
+```
+
+### 2.4 The candidate funnel
+
+| Step | Candidates | Detail |
+|---|---|---|
+| Catalog | 1,000 | Title + description indexed |
+| After pre-filter | <= catalog | Applied as a boolean mask before scoring |
+| Stage 1 output | <= 100 + 100 | BM25 top-N and dense top-N (N = `stage1_top_n`) |
+| Stage 2 output | ~118 unique -> **20** | RRF merges and dedupes; `stage2_top_k` goes to Stage 3 |
+| Stage 3 output | 20 scored | Logits + sigmoid probability (25% of eval queries bypass) |
+| Final | 10 | `final_top_k`, with scores, rank deltas and latency breakdown |
+
+Why it works: Recall@100 of the pool is 99.5%, so almost every relevant document is already inside it; the re-ranker only has to *order* 20 documents. The 568 M-parameter model never sees more than 20 documents per query.
+
+---
+
+## 3. Stage-by-stage flows
+
+### Stage 0 - Data and tokenizer
+
+```mermaid
+flowchart LR
+  A[Attribute rules<br/>category, brand, specs] --> B[Catalog 1000 docs<br/>SKU families]
+  B --> C[Query generator<br/>4 types]
+  C --> D[Graded qrels 0/1/3]
+  T[RTX-5090-OC] --> K[rtx-5090-oc + rtx + 5090 + oc]
+```
+1. Products get SKU, brand, price, stock, CTR, CVR, margin and attribute phrases in the description.
+2. SKUs come in families (same number, different suffix) so near-miss distractors exist.
+3. Queries: `exact_sku`, `semantic` (synonyms), `multi_constraint` (adds a price cap), `hard_negative` (3 attributes must match). Grades: 3 = all attributes (and price) match, 1 = off by one attribute, 0 = unrelated.
+4. The tokenizer emits the whole SKU **and** its parts, so an exact part number matches one rare token (high IDF) while sibling SKUs still match the parts, but score lower.
+
+### Stage 0b - Metadata pre-filter
+
+```mermaid
+flowchart LR
+  F[filters: category, brand,<br/>in_stock, max_price] --> M[Boolean allow-mask<br/>over docstore]
+  M --> B[BM25 scores masked to -inf]
+  M --> D[FAISS over-fetch until<br/>k eligible hits]
+  B --> OUT[only eligible docs reach RRF / CE]
+  D --> OUT
+```
+1. Build a boolean mask over the docstore from the request filters (validated; wrong types return HTTP 400).
+2. BM25: scores of masked docs are set to -inf. FAISS cannot filter natively on HNSW, so the search over-fetches (4x then widening) until k eligible hits are found, deterministic and unit-tested.
+3. Result: out-of-stock or over-budget items never consume GPU time.
+
+### Stage 1a - BM25 (lexical)
+
+```mermaid
+flowchart LR
+  Q[query] --> T[SKU-preserving tokenizer] --> S[BM25Okapi scoring] --> M[apply mask] --> TOP[top-N + rank]
+```
+`score(d,q) = sum_t IDF(t) * tf*(k1+1) / (tf + k1*(1 - b + b*|d|/avgdl))` rewards rare terms. Best at identifiers (NDCG@10 1.000 on exact SKUs), weakest at meaning (0.626 on semantic queries). 4.5 ms p50 on CPU.
+
+### Stage 1b - Dense retrieval (BGE-large + FAISS)
+
+```mermaid
+flowchart LR
+  Q[query + BGE instruction prefix] --> E[BGE-large FP16<br/>1024-d, L2-normalised] --> F[FAISS inner product<br/>GPU flat or CPU HNSW M=32] --> TOP[top-N + rank]
+```
+1. Documents are embedded once offline; only the query is embedded online (instruction prefix "Represent this sentence for searching relevant passages: ").
+2. Inner product of unit vectors = cosine similarity.
+3. Strong at synonyms and vocabulary gaps (Recall@100 0.996), weaker at near-identical strings (exact SKU NDCG 0.951). 17.6 ms p50 here (GPU embedding + CPU HNSW).
+
+### Stage 2 - Reciprocal Rank Fusion
+
+```mermaid
+flowchart LR
+  R1[BM25 ranking] --> F["RRF(d) = sum 1/(60 + rank)"]
+  R2[Dense ranking] --> F
+  F --> D[dedupe, tie-break by doc id] --> TOP[top stage2_top_k]
+```
+Worked example: doc X is BM25 #3 and dense #1 -> 1/63 + 1/61 = 0.0323; doc Y is BM25 #1 only -> 1/61 = 0.0164. Being found by both retrievers beats a single #1. It merges **ranks, not scores**, so BM25 (~35) and cosine (~0.65) need no calibration. Cost 0.12 ms. Output ordering is deterministic and invariant to the order of the input lists (tested).
+
+### Stage 2b - Dynamic bypass
+
+```mermaid
+flowchart LR
+  F[fused list] --> Q1{"exact SKU<br/>in docstore?"}
+  Q1 -- yes --> P[pin SKU docs to #1, skip CE]
+  Q1 -- no --> Q2{"top1 - top2 above<br/>0.005?"}
+  Q2 -- yes --> S[skip CE, return fused order]
+  Q2 -- no --> CE[run Cross-Encoder]
+```
+Exact-SKU queries are already solved by lexical matching, so the 30 ms Cross-Encoder adds only risk. Result: bypass rate 25%, MRR@10 0.931 -> 0.941, NDCG@10 0.901 -> 0.908, p50 -1.6 ms. Telemetry carries `stage3_bypassed` and the reason. The margin rule rarely fires at k=60 because RRF gaps are tiny; tune `bypass_margin_threshold` on real traffic.
+
+### Stage 3 - Cross-Encoder re-ranking
+
+```mermaid
+flowchart LR
+  P["top-20 (query, doc) pairs"] --> TK[joint tokenization, max 256] --> M[bge-reranker-v2-m3 FP16<br/>length-sorted batches] --> L[raw logit] --> S[sigmoid -> probability]
+```
+1. Each (query, document) pair is encoded **together**, so the model sees both texts at once: it distinguishes "144Hz" from "60Hz" and honours negation, which embeddings blur.
+2. Length-sorted batching minimises padding; `torch.inference_mode()`, FP16 on CUDA.
+3. Logits order the results; the sigmoid probability is human-readable confidence.
+4. Gain over RRF: NDCG@10 +0.083, MRR@10 +0.079 (largest on multi-constraint +0.15 and hard negatives +0.09). Median 30.6 ms for 20 pairs.
+5. Fallback chain if the model can't load: `bge-reranker-large` -> `ms-marco-MiniLM-L-6-v2`.
+
+### Stage 3 (alt) - ONNX Runtime path
+
+```mermaid
+flowchart LR
+  PT[PyTorch model] --> EX[export opset 17<br/>dynamic batch + seq axes] --> V{ORT loads?}
+  V -- FP16 graph invalid --> FP32[export FP32]
+  V -- ok --> ONNX[cross_encoder.onnx + .data]
+  FP32 --> ONNX --> RUN[ONNX Runtime CUDA / CPU EP] --> PAR[logit parity check]
+```
+Max |delta logit| 0.006 vs PyTorch; top-1 agreement 100%. Throughput is **lower** here (batch 20: 574 vs 1118 pairs/s) because the valid graph is FP32 while PyTorch runs FP16; ONNX is useful where PyTorch cannot be deployed. Models over 2 GB are stored as `.onnx` + one `.onnx.data` file.
+
+### Stage 3b - LightGBM business meta-ranker
+
+```mermaid
+flowchart LR
+  C[top-20 + CE scores] --> FE[10 features] --> L[LambdaMART<br/>200 trees, grouped by query] --> B[final score] --> R[re-sorted top-K]
+```
+Features: `ce_logit, ce_prob, rrf_score, bm25_rank_inv, dense_rank_inv, exact_sku_match, ctr_30d, cvr_30d, profit_margin, price_ratio_to_query_avg`. Feature gain: `ce_prob` 0.29, `ce_logit` 0.23, `rrf_score` 0.15; business features 0.03-0.08 each. Labels: graded relevance x2, +1 for perfect matches with above-median business value. Cost 2.6 ms. Effect: NDCG@10 -0.014, **Biz-NDCG +0.025**.
+
+### Qwen3-VL workflows (local LLM, off the hot path)
+
+```mermaid
+flowchart LR
+  subgraph Qwen3
+    G[1 Generate products + hard negatives]
+    W[2 Query rewrite / expansion]
+    J[3 LLM-as-a-Judge 0-3 + rationale]
+  end
+  G --> DATA[(catalog / qrels)]
+  W --> S1[Stage 1 query]
+  J --> AUD[audit of RRF vs CE top-5]
+```
+1. **Generator** writes products and hard-negative distractors as JSON (offline: deterministic template generator).
+2. **Rewriter** adds synonyms before Stage 1 (offline: synonym map). Measured: NDCG@10 +0.005 but p50 +193 ms (flow E), so it is optional.
+3. **Judge** grades the top-5 of RRF and of the Cross-Encoder 0-3 with one-line rationale: mean grade 1.72 -> 2.22, agreement with ground truth 94%.
+4. Calls use exponential backoff and a cached reachability probe (an offline server costs one timeout, not one per query); every response carries a `source` field.
+
+---
+
+## 4. Metrics
+
+### 4.1 Definitions
+
+| Metric | Definition | Notes |
+|---|---|---|
+| Recall@K | relevant items in top-K / all relevant | relevant = qrel grade >= 2 |
+| MRR@10 | mean of 1/rank of first relevant item (0 if none in top-10) | rewards one good answer early |
+| NDCG@10 | DCG / ideal DCG, gain = 2^grade - 1, discount 1/log2(rank+1) | uses graded 0/1/3 |
+| Biz-NDCG@10 | NDCG with each item's gain x (1 + business score) | business score = percentile of margin and CTR x CVR (synthetic) |
+| p50 / p95 / p99 | percentiles of per-query wall time | warm-up excluded, one request at a time |
+| Bypass rate | share of queries that skip Stage 3 | |
+
+### 4.2 Overall (all 100 queries) - see table in section 1
+
+Stage deltas: BM25 -> Dense **+0.117** NDCG; Dense -> RRF **-0.020**; RRF -> +CE **+0.083**; +CE -> +bypass **+0.007**; +CE -> +LTR **-0.014** NDCG but **+0.025** Biz-NDCG.
+
+### 4.3 NDCG@10 by query type (flow-level view of A-D)
+
+| Strategy | A Exact SKU | B Semantic | C Multi-constraint | D Hard negative |
+|---|---|---|---|---|
+| BM25 | **1.000** | 0.626 | 0.579 | 0.674 |
+| Dense | 0.951 | 0.894 | 0.753 | 0.750 |
+| Hybrid RRF | 0.984 | 0.801 | 0.735 | 0.750 |
+| Hybrid + CE | 0.969 | **0.911** | 0.886 | **0.836** |
+| Hybrid + CE (bypass) | 0.999 | 0.911 | 0.886 | 0.836 |
+| Hybrid + CE + LTR | 0.998 | 0.882 | 0.866 | 0.800 |
+
+Reading: lexical wins identifiers; dense wins vocabulary gaps; the Cross-Encoder wins wherever attributes interact (C, D); bypass makes A safe.
+
+### 4.4 Stage-level latency (p50 / p95 / p99 ms)
+
+| Stage | p50 | p95 | p99 | Share of hybrid+CE p50 |
+|---|---|---|---|---|
+| 1a BM25 | 4.51 | 5.46 | 6.54 | parallel with 1b |
+| 1b Dense | 17.56 | 23.30 | 32.66 | 36% |
+| 2 RRF | 0.12 | 0.15 | 0.17 | <1% |
+| 3 Cross-Encoder | 30.56 | 36.88 | 39.28 | 63% |
+| 3b LTR | 2.63 | 3.21 | 3.48 | - |
+| End-to-end hybrid + CE + LTR | 50.9 | 59.7 | 71.2 | - |
+
+Stage 1 runs BM25 and dense in parallel, so its wall time is the max of the two, not the sum.
+
+### 4.5 Stage-level and flow-level metrics
+Stage-level (NDCG@10 / MRR@10 after each stage, per flow cohort) and flow-level metrics (recall, MRR, NDCG, Biz-NDCG, bypass rate, p50/p95, gain vs RRF) for flows A-H are generated from `outputs/metrics/flows_report.json` in [section 7](#end-to-end-flows-1000-docs-100-eval-queries). Summary:
+
+| Flow | Cohort | Production-path NDCG@10 | Gain vs RRF | Bypass | e2e p50 |
+|---|---|---|---|---|---|
+| A Exact SKU | 25 | 0.999 | +0.015 | 100% | 61 ms |
+| B Semantic | 25 | 0.911 | +0.110 | 0% | 73 ms |
+| C Multi-constraint + filter | 25 | 0.886 | +0.151 | 0% | 62 ms |
+| D Hard negative | 25 | 0.836 | +0.086 | 0% | 60 ms |
+| F Business LTR | 100 | 0.886 (Biz 0.855) | +0.069 | 25% | 62 ms |
+| E Qwen3 expansion | 25 | 0.903 (delta +0.005) | - | - | 61 -> 254 ms |
+| G LLM judge | 12 | judge grade 1.72 -> 2.22, agreement 94.2% | - | - | - |
+| H ONNX | 20 | top-1 agreement 100% | - | - | ONNX 0.57x speed |
+
+(Flow latencies are slightly higher than section 1 because flows run with extra instrumentation.)
+
+---
+
+## 5. Model comparison
+
+All rows are measured on identical queries and candidates (`python scripts/compare_models.py` -> `outputs/metrics/model_comparison.json`).
+
+### 5.1 Model catalog
+
+| Model / component | Stage | Kind | Size | Runs on | Role |
+|---|---|---|---|---|---|
+| BM25Okapi (rank-bm25) | 1a | lexical | index only | CPU | exact tokens, SKUs |
+| BAAI/bge-large-en-v1.5 | 1b | bi-encoder | 335 M, 1024-d | GPU FP16 | semantic retrieval |
+| FAISS HNSW / GPU flat | 1b | ANN index | graph over vectors | CPU (GPU if faiss-gpu) | nearest neighbours |
+| RRF (k=60) | 2 | rank fusion | no params | CPU | merge BM25 + dense |
+| BAAI/bge-reranker-v2-m3 | 3 | cross-encoder | 568 M | GPU FP16 / ONNX | re-rank top-20 (default) |
+| LightGBM LambdaMART | 3b | learning-to-rank | 200 trees | CPU | business blend |
+| qwen3-vl-30b-a3b-instruct | LLM | MoE LLM, 30 B (3 B active) | | local server | generate, rewrite, judge |
+
+### 5.2 Cross-Encoder candidates (same RRF top-20)
+
+| Re-ranker | NDCG@10 | MRR@10 | Biz-NDCG | Params | p50 / 20 pairs | VRAM | A | B | C | D |
+|---|---|---|---|---|---|---|---|---|---|---|
+| none (RRF only) | 0.817 | 0.852 | 0.744 | - | - | - | 0.984 | 0.801 | 0.735 | 0.750 |
+| ms-marco-MiniLM-L-6-v2 | 0.864 | 0.882 | 0.793 | 23 M | 7.6 ms | 0.06 GB | **0.998** | 0.832 | 0.805 | 0.821 |
+| bge-reranker-large | 0.887 | 0.890 | 0.813 | 560 M | 16.8 ms | 1.07 GB | 0.968 | 0.910 | 0.868 | 0.802 |
+| **bge-reranker-v2-m3 (default)** | **0.901** | **0.931** | **0.830** | 568 M | 16.7 ms | 1.09 GB | 0.969 | **0.911** | **0.886** | **0.837** |
+
+* v2-m3 is the quality leader on every attribute-heavy type, and has the best MRR (0.931), i.e. the right item first.
+* MiniLM is 2.2x faster at 0.037 lower NDCG@10: the "fast first run" option, and as good on exact SKUs (where the lexical rank already carries the answer).
+* bge-reranker-large sits between them in quality at v2-m3's cost; its role is the automatic fallback.
+* (Micro-benchmark latency here is the model alone; the 30.6 ms in section 4.4 includes tokenization and pipeline overhead.)
+
+### 5.3 Bi-encoder candidates
+
+| Model | Dim | Params | Dense NDCG@10 | Hybrid NDCG@10 | Dense Recall@100 | Query p50 | Index build | VRAM |
+|---|---|---|---|---|---|---|---|---|
+| **bge-large-en-v1.5 (default)** | 1024 | 335 M | **0.837** | 0.817 | 0.996 | 14.0 ms | 0.7 s | 0.79 GB |
+| bge-small-en-v1.5 | 384 | 33 M | 0.768 | 0.806 | 0.990 | 7.6 ms | 0.2 s | 0.13 GB |
+
+The small model loses 0.070 dense NDCG@10 but only 0.012 in the hybrid, because BM25 compensates for a weaker embedder; after Cross-Encoder re-ranking the retriever difference matters even less. Spend GPU budget on the Cross-Encoder first.
+
+### 5.4 Strategy comparison across the pipeline
+
+| Strategy | Cost (p50) | Best at | Weak at | Choose when |
+|---|---|---|---|---|
+| BM25 | 4.5 ms | part numbers | synonyms, attributes | identifier lookups only |
+| Dense | 17.6 ms | meaning | near-identical strings | no exact-ID traffic |
+| Hybrid RRF | 17.7 ms | recall robustness | top-10 ordering | candidate generation |
+| + Cross-Encoder | 48 ms | multi-attribute, hard negatives | cost | quality matters (default) |
+| + Dynamic bypass | 47 ms | ID queries, latency | margin rule rarely fires | always on |
+| + LTR | 51 ms | revenue-aware order | pure NDCG (-0.014) | business signals are real |
+
+### 5.5 Qwen3-VL versus its offline fallback (same cohorts as flows E and G)
+
+| Workflow | Qwen3-VL (live) | Offline fallback | Reading |
+|---|---|---|---|
+| Query rewrite NDCG@10 delta | +0.005 | +0.018 | fallback synonym map shares the generator's vocabulary, so its number is optimistic |
+| Query rewrite added p50 | +193 ms | +0.02 ms | LLM call dominates |
+| Judge agreement with qrels | 94% | 65% (RRF) / 52% (CE) | token-overlap heuristic is a weak grader |
+| Judge mean grade RRF -> CE | 1.72 -> 2.22 | 1.35 -> 1.33 | only the LLM judge reproduces the true ordering |
+
+The fallbacks keep every flow runnable without a GPU-hosted LLM; they are a safety net, not a substitute for the judge.
+
+### 5.6 Which model for which job
+
+| Need | Choose | Because |
+|---|---|---|
+| Max ranking quality | bge-large + BM25 -> RRF -> bge-reranker-v2-m3 | NDCG@10 0.901, MRR 0.931 |
+| Tight latency budget | same retrieval + MiniLM-L6 re-ranker | 7.6 vs 16.7 ms, -0.037 NDCG |
+| Part-number lookups | BM25 + bypass | exact token; CE adds nothing |
+| Revenue-aware ranking | add LightGBM LTR | Biz-NDCG +0.025 for ~2 ms |
+| No PyTorch in production | ONNX export | parity within 0.006 logits (slower here) |
+| Quality audits at scale | Qwen3 judge | 94% agreement with ground truth |
+
+---
 
 ## Quickstart
 
@@ -818,8 +1181,28 @@ Screenshots are captured by `python scripts/capture_screenshots.py` (starts the 
 | ![Evaluation](outputs/screenshots/streamlit_tab3_evaluation.png) | ![Qwen3 studio](outputs/screenshots/streamlit_tab4_qwen3_studio.png) |
 | ![Diagnostics](outputs/screenshots/streamlit_tab5_index_diagnostics.png) | ![Swagger](outputs/screenshots/swagger_apidocs.png) |
 
+## Presentation deck
+`presentation/Hybrid_Retrieval_Reranking_Deck.pptx` (+ `.pdf`): 97 slides covering the end-to-end flow, all models and comparisons, overall / flow-level / stage-level metrics, flows A-H, a 10-scene Streamlit story, appendix and glossary. Rebuild steps are in `presentation/README.md`. `scripts/compare_models.py` produces the model-comparison data used in section 5.
+
+## Repository map
+| Path | Role |
+|---|---|
+| `configs/config.yaml` | all model names and hyper-parameters |
+| `src/config.py, logger.py` | settings, CUDA device manager, output paths, JSON logging |
+| `src/data_generator.py` | catalog, graded qrels, Qwen3 product generator |
+| `src/indexing/` | SKU-preserving BM25, BGE + FAISS index |
+| `src/retrieval/` | RRF + bypass, parallel Stage 1 with pre-filter |
+| `src/reranking/` | FP16 Cross-Encoder, ONNX export/runner, LightGBM LTR |
+| `src/pipeline.py` | `SearchEngine`: search, compare, health, telemetry |
+| `src/evaluation/` | metrics, benchmark and plots, LLM judge |
+| `src/flows.py` | eight end-to-end flows with stage/flow metrics |
+| `api/app.py`, `ui/streamlit_app.py` | Flask + Swagger API, 6-tab workbench |
+| `scripts/` | end-to-end run, model comparison, flows README renderer, screenshots |
+| `tests/` | 23 tests: RRF math, bypass, metrics, pipeline, filters, API, flows |
+
 ## Design notes
 * **Tokenizer:** full SKUs are kept as one token (`rtx-5090-oc`) and also split into parts, so exact part numbers match in BM25 while near-miss variants still score lower.
 * **Bypass:** exact SKU in the docstore (pinned to rank 1) or `top1 - top2 > bypass_margin_threshold` (default 0.005 in `config.yaml`; with k=60 RRF gaps are tiny, so tune this).
-* **LTR:** LambdaMART over 10 features (`ce_logit, ce_prob, rrf_score, bm25_rank_inv, dense_rank_inv, exact_sku_match, ctr_30d, cvr_30d, profit_margin, price_ratio_to_query_avg`), trained on queries disjoint from the evaluation set.
+* **LTR:** LambdaMART over 10 features, trained on queries disjoint from the evaluation set.
 * **Evaluation:** a qrel grade of 2 or more counts as relevant for Recall/MRR; NDCG uses gain 2^grade-1. Each query's structured constraints (for example max price) are applied as pre-filters during evaluation.
+* **Limitations:** synthetic catalog and ground truth; synthetic business signals; CPU FAISS measured here; ONNX slower than PyTorch FP16; Qwen3 query expansion did not improve ranking; 100 queries (25 per type), so differences below ~0.01-0.02 NDCG are within noise.
