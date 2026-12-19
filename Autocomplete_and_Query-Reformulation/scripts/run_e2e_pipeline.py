@@ -16,6 +16,7 @@ from src.data.synthetic_generator import generate_all
 from src.data.validator import validate_query_log, validate_splits
 from src.evaluation.evaluator import run_full_evaluation
 from src.evaluation.visualizer import make_all_plots
+from src.flows import build_flows_report
 from src.models.prefix_trie import PrefixTrie
 from src.models.semantic_matcher import SemanticMatcher
 from src.models.t5_rewriter import T5Rewriter
@@ -77,6 +78,10 @@ def main():
         "trie": {"n_queries": len(trie.records), "n_suppressed": len(trie.suppressed)},
         "t5_training": {k: v for k, v in json.loads(out_path("metrics", "t5_training_history.json").read_text()).items() if k != "history"}})
     timings["evaluation_s"] = time.time() - t
+
+    t = step("6b/7 end-to-end flow report (8 flows, examples, stage metrics)")
+    build_flows_report(svc, cfg, d["test"], d["qlog"])
+    timings["flows_s"] = time.time() - t
 
     t = step("7/7 plots")
     plots = make_all_plots()

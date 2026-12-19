@@ -1,0 +1,1729 @@
+{
+  "flows": {
+    "A": {
+      "stage_metrics": {
+        "normalize": {
+          "metric": "included in walk",
+          "latency_ms": null
+        },
+        "walk": {
+          "metric": "prefix coverage (\u22651 suggestion)",
+          "value": 1.0,
+          "latency_ms": {
+            "p50": 0.012699980288743973,
+            "p95": 0.01799996243789792,
+            "p99": 0.019507031538523727,
+            "mean": 0.011448832713843634,
+            "n": 600
+          }
+        },
+        "topk": {
+          "metric": "top-k precomputed \u2192 O(1) read",
+          "value": null,
+          "latency_ms": null
+        },
+        "guard": {
+          "metric": "queries suppressed at build",
+          "value": 2689,
+          "of": 25000,
+          "latency_ms": null
+        }
+      },
+      "overall": {
+        "Prefix MRR@5": 0.6467682610948021,
+        "NDCG@5": 0.6687594469532061,
+        "Keystroke savings": 0.6464282641001419,
+        "p50 ms": 0.008800008799880743,
+        "p95 ms": 0.04010001430287957,
+        "p99 ms": 0.05249099223874471
+      },
+      "examples": [
+        {
+          "input": "wireless head",
+          "suggestions": [
+            {
+              "suggestion": "wireless headphones",
+              "score": 7.1243,
+              "ctr": 0.2234,
+              "cvr": 0.0,
+              "impressions": 94,
+              "catalog_hit_count": 100,
+              "in_stock_ratio": 0.82,
+              "matched_prefix": "wireless head",
+              "fuzzy": false
+            }
+          ],
+          "exact_walk_hits": 1,
+          "latency_ms": 0.03660004585981369
+        },
+        {
+          "input": "trail run",
+          "suggestions": [
+            {
+              "suggestion": "trail running shoes",
+              "score": 8.6584,
+              "ctr": 0.5,
+              "cvr": 0.037,
+              "impressions": 54,
+              "catalog_hit_count": 130,
+              "in_stock_ratio": 0.854,
+              "matched_prefix": "trail run",
+              "fuzzy": false
+            }
+          ],
+          "exact_walk_hits": 1,
+          "latency_ms": 0.011500029359012842
+        }
+      ],
+      "name": "Typeahead \u2014 clean prefix",
+      "kind": "autocomplete",
+      "tier": "Tier 1",
+      "summary": "User types a correct prefix; the radix trie returns the precomputed CTR/CVR/stock-ranked top-k."
+    },
+    "B": {
+      "stage_metrics": {
+        "walk": {
+          "metric": "exact walk returns nothing",
+          "value": 0.998330550918197,
+          "latency_ms": {
+            "p50": 0.0022999593056738377,
+            "p95": 0.0031999661587178707,
+            "p99": 0.003602026263251899,
+            "mean": 0.0023637734624076764,
+            "n": 599
+          }
+        },
+        "fuzzy": {
+          "metric": "SymSpell + re-walk overhead (ms, full fuzzy path)",
+          "value": null,
+          "latency_ms": {
+            "p50": 0.02670002868399024,
+            "p95": 0.06101999897509814,
+            "p99": 0.07452404359355566,
+            "mean": 0.03125893246718311,
+            "n": 599
+          }
+        },
+        "rewalk": {
+          "metric": "typo-prefix recovery (fuzzy)",
+          "value": 0.9065108514190318,
+          "latency_ms": null
+        },
+        "topk": {
+          "metric": "recovery without fuzzy (baseline)",
+          "value": 0.001669449081803005,
+          "latency_ms": null
+        }
+      },
+      "overall": {
+        "Typo-prefix recovery (fuzzy)": 0.9065108514190318,
+        "Recovery without fuzzy": 0.001669449081803005,
+        "Exact-walk miss rate": 0.998330550918197,
+        "Trials": 599,
+        "p95 fuzzy path ms": 0.06101999897509814
+      },
+      "examples": [
+        {
+          "input": "wirles headp",
+          "suggestions": [
+            {
+              "suggestion": "wireless headphones",
+              "score": 7.1172,
+              "ctr": 0.2234,
+              "cvr": 0.0,
+              "impressions": 94,
+              "catalog_hit_count": 100,
+              "in_stock_ratio": 0.82,
+              "matched_prefix": "wireless headp",
+              "fuzzy": true
+            }
+          ],
+          "exact_walk_hits": 0,
+          "latency_ms": 0.048099958803504705
+        },
+        {
+          "input": "runnign sh",
+          "suggestions": [
+            {
+              "suggestion": "running shoes",
+              "score": 7.5278,
+              "ctr": 0.1875,
+              "cvr": 0.1667,
+              "impressions": 32,
+              "catalog_hit_count": 261,
+              "in_stock_ratio": 0.831,
+              "matched_prefix": "running sh",
+              "fuzzy": true
+            }
+          ],
+          "exact_walk_hits": 0,
+          "latency_ms": 0.027799978852272034
+        }
+      ],
+      "name": "Typeahead \u2014 typo prefix",
+      "kind": "autocomplete",
+      "tier": "Tier 1",
+      "summary": "Prefix is misspelled; exact walk misses, SymSpell repairs tokens (last token via prefix dictionary) and the trie is re-walked."
+    },
+    "C": {
+      "stage_metrics": {
+        "trie": {
+          "label": "1 \u00b7 Trie + SymSpell",
+          "description": "Compound-aware spelling / word-split correction against the query-log vocabulary",
+          "reached": 168,
+          "won": 165,
+          "win_rate_of_reached": 0.9821428571428571,
+          "avg_candidates": 1.0,
+          "rejected_no_hits": 0,
+          "rejected_by_drift_guardrail": 3,
+          "latency_ms": {
+            "p50": 0.27,
+            "p95": 0.4897500000000001,
+            "p99": 0.6095000000000006,
+            "mean": 0.28667261904761904,
+            "n": 168
+          }
+        },
+        "t5": {
+          "label": "2 \u00b7 T5-small (GPU)",
+          "description": "Fine-tuned seq2seq beam search (4 beams) \u2192 ranked rewrites with confidence",
+          "reached": 3,
+          "won": 0,
+          "win_rate_of_reached": 0.0,
+          "avg_candidates": 3.6666666666666665,
+          "rejected_no_hits": 6,
+          "rejected_by_drift_guardrail": 5,
+          "latency_ms": {
+            "p50": 68.909,
+            "p95": 72.914,
+            "p99": 73.27,
+            "mean": 65.821,
+            "n": 3
+          }
+        },
+        "faiss": {
+          "label": "3 \u00b7 FAISS nearest query",
+          "description": "BGE-small embedding \u2192 nearest proven high-yield query",
+          "reached": 3,
+          "won": 2,
+          "win_rate_of_reached": 0.6666666666666666,
+          "avg_candidates": 8.0,
+          "rejected_no_hits": 0,
+          "rejected_by_drift_guardrail": 14,
+          "latency_ms": {
+            "p50": 0.396,
+            "p95": 0.47519999999999996,
+            "p99": 0.48224,
+            "mean": 0.42133333333333334,
+            "n": 3
+          }
+        },
+        "llm": {
+          "label": "4 \u00b7 Qwen3-VL / rules",
+          "description": "Deep relaxation (typo_fix, relaxed_queries, synonyms); rule fallback when the server is offline",
+          "reached": 1,
+          "won": 0,
+          "win_rate_of_reached": 0.0,
+          "avg_candidates": 4.0,
+          "rejected_no_hits": 0,
+          "rejected_by_drift_guardrail": 4,
+          "latency_ms": {
+            "p50": 0.736,
+            "p95": 0.736,
+            "p99": 0.736,
+            "mean": 0.736,
+            "n": 1
+          }
+        }
+      },
+      "overall": {
+        "Queries": 168,
+        "Rescue rate": 0.9940476190476191,
+        "p50 ms (end-to-end)": 0.2785,
+        "p95 ms (end-to-end)": 0.51895,
+        "Throughput q/s": 673.4222678407882,
+        "Exact match": 0.9702380952380952,
+        "Token F1": 0.9861111111111113,
+        "Mean similarity": 0.8900784431137725,
+        "Stage attribution": {
+          "trie": 165,
+          "t5": 0,
+          "faiss": 2,
+          "llm": 0,
+          "unresolved": 1
+        }
+      },
+      "examples": [
+        {
+          "input": "bow flex dumb bells",
+          "result": {
+            "original_query": "bow flex dumb bells",
+            "original_hit_count": 0,
+            "zero_result_triggered": true,
+            "winning_stage": "trie",
+            "rewritten_query": "bowflex dumbbells",
+            "confidence": 1.0,
+            "semantic_similarity": 0.7368,
+            "rewritten_hit_count": 10,
+            "trace": [
+              {
+                "stage": "trie",
+                "latency_ms": 9.866,
+                "generate_ms": 0.264,
+                "n_candidates": 1,
+                "candidates": [
+                  {
+                    "candidate": "bowflex dumbbells",
+                    "score": 1.0,
+                    "hit_count": 10,
+                    "similarity": 0.7368,
+                    "accepted": true
+                  }
+                ],
+                "accepted": "bowflex dumbbells"
+              }
+            ],
+            "total_latency_ms": 9.886
+          }
+        },
+        {
+          "input": "noice canceling head phones",
+          "result": {
+            "original_query": "noice canceling head phones",
+            "original_hit_count": 0,
+            "zero_result_triggered": true,
+            "winning_stage": "trie",
+            "rewritten_query": "noise cancelling headphones",
+            "confidence": 1.0,
+            "semantic_similarity": 0.8225,
+            "rewritten_hit_count": 84,
+            "trace": [
+              {
+                "stage": "trie",
+                "latency_ms": 9.172,
+                "generate_ms": 0.642,
+                "n_candidates": 1,
+                "candidates": [
+                  {
+                    "candidate": "noise cancelling headphones",
+                    "score": 1.0,
+                    "hit_count": 84,
+                    "similarity": 0.8225,
+                    "accepted": true
+                  }
+                ],
+                "accepted": "noise cancelling headphones"
+              }
+            ],
+            "total_latency_ms": 9.19
+          }
+        }
+      ],
+      "name": "Voice-to-text / phonetic errors",
+      "kind": "cascade",
+      "tier": "Tier 2",
+      "summary": "Homophones and split/merged words ('bow flex dumb bells') are fixed by compound correction at stage 1."
+    },
+    "D": {
+      "stage_metrics": {
+        "trie": {
+          "label": "1 \u00b7 Trie + SymSpell",
+          "description": "Compound-aware spelling / word-split correction against the query-log vocabulary",
+          "reached": 269,
+          "won": 249,
+          "win_rate_of_reached": 0.9256505576208178,
+          "avg_candidates": 1.0,
+          "rejected_no_hits": 0,
+          "rejected_by_drift_guardrail": 20,
+          "latency_ms": {
+            "p50": 0.327,
+            "p95": 0.6172,
+            "p99": 0.6986399999999998,
+            "mean": 0.35831598513011154,
+            "n": 269
+          }
+        },
+        "t5": {
+          "label": "2 \u00b7 T5-small (GPU)",
+          "description": "Fine-tuned seq2seq beam search (4 beams) \u2192 ranked rewrites with confidence",
+          "reached": 20,
+          "won": 3,
+          "win_rate_of_reached": 0.15,
+          "avg_candidates": 3.95,
+          "rejected_no_hits": 23,
+          "rejected_by_drift_guardrail": 53,
+          "latency_ms": {
+            "p50": 54.231,
+            "p95": 71.7,
+            "p99": 74.07119999999999,
+            "mean": 55.51519999999999,
+            "n": 20
+          }
+        },
+        "faiss": {
+          "label": "3 \u00b7 FAISS nearest query",
+          "description": "BGE-small embedding \u2192 nearest proven high-yield query",
+          "reached": 17,
+          "won": 4,
+          "win_rate_of_reached": 0.23529411764705882,
+          "avg_candidates": 8.0,
+          "rejected_no_hits": 0,
+          "rejected_by_drift_guardrail": 122,
+          "latency_ms": {
+            "p50": 0.381,
+            "p95": 0.44699999999999995,
+            "p99": 0.4758,
+            "mean": 0.3911176470588235,
+            "n": 17
+          }
+        },
+        "llm": {
+          "label": "4 \u00b7 Qwen3-VL / rules",
+          "description": "Deep relaxation (typo_fix, relaxed_queries, synonyms); rule fallback when the server is offline",
+          "reached": 0,
+          "won": 0,
+          "win_rate_of_reached": null,
+          "avg_candidates": 0,
+          "rejected_no_hits": 0,
+          "rejected_by_drift_guardrail": 0,
+          "latency_ms": null
+        }
+      },
+      "overall": {
+        "Queries": 269,
+        "Rescue rate": 0.9516728624535316,
+        "p50 ms (end-to-end)": 0.34,
+        "p95 ms (end-to-end)": 49.07359999999999,
+        "Throughput q/s": 221.12747226342896,
+        "Exact match": 0.9144981412639405,
+        "Token F1": 0.9395291201982653,
+        "Mean similarity": 0.859403125,
+        "Stage attribution": {
+          "trie": 249,
+          "t5": 3,
+          "faiss": 4,
+          "llm": 0,
+          "unresolved": 13
+        }
+      },
+      "examples": [
+        {
+          "input": "runnign shos",
+          "result": {
+            "original_query": "runnign shos",
+            "original_hit_count": 0,
+            "zero_result_triggered": true,
+            "winning_stage": "trie",
+            "rewritten_query": "running shoes",
+            "confidence": 1.0,
+            "semantic_similarity": 0.7028,
+            "rewritten_hit_count": 261,
+            "trace": [
+              {
+                "stage": "trie",
+                "latency_ms": 8.95,
+                "generate_ms": 0.385,
+                "n_candidates": 1,
+                "candidates": [
+                  {
+                    "candidate": "running shoes",
+                    "score": 1.0,
+                    "hit_count": 261,
+                    "similarity": 0.7028,
+                    "accepted": true
+                  }
+                ],
+                "accepted": "running shoes"
+              }
+            ],
+            "total_latency_ms": 8.967
+          }
+        },
+        {
+          "input": "waterprof jaket mens",
+          "result": {
+            "original_query": "waterprof jaket mens",
+            "original_hit_count": 0,
+            "zero_result_triggered": true,
+            "winning_stage": "trie",
+            "rewritten_query": "waterproof jacket mens",
+            "confidence": 1.0,
+            "semantic_similarity": 0.8247,
+            "rewritten_hit_count": 8,
+            "trace": [
+              {
+                "stage": "trie",
+                "latency_ms": 9.665,
+                "generate_ms": 0.525,
+                "n_candidates": 1,
+                "candidates": [
+                  {
+                    "candidate": "waterproof jacket mens",
+                    "score": 1.0,
+                    "hit_count": 8,
+                    "similarity": 0.8247,
+                    "accepted": true
+                  }
+                ],
+                "accepted": "waterproof jacket mens"
+              }
+            ],
+            "total_latency_ms": 9.685
+          }
+        }
+      ],
+      "name": "Keyboard typos",
+      "kind": "cascade",
+      "tier": "Tier 2",
+      "summary": "Adjacent-key, swapped, dropped or doubled characters; mostly fixed by SymSpell, leftovers by T5 / FAISS."
+    },
+    "E": {
+      "stage_metrics": {
+        "trie": {
+          "label": "1 \u00b7 Trie + SymSpell",
+          "description": "Compound-aware spelling / word-split correction against the query-log vocabulary",
+          "reached": 200,
+          "won": 0,
+          "win_rate_of_reached": 0.0,
+          "avg_candidates": 0.99,
+          "rejected_no_hits": 198,
+          "rejected_by_drift_guardrail": 0,
+          "latency_ms": {
+            "p50": 0.6895,
+            "p95": 1.2272999999999996,
+            "p99": 1.4537199999999995,
+            "mean": 0.7480199999999999,
+            "n": 200
+          }
+        },
+        "t5": {
+          "label": "2 \u00b7 T5-small (GPU)",
+          "description": "Fine-tuned seq2seq beam search (4 beams) \u2192 ranked rewrites with confidence",
+          "reached": 200,
+          "won": 199,
+          "win_rate_of_reached": 0.995,
+          "avg_candidates": 3.685,
+          "rejected_no_hits": 276,
+          "rejected_by_drift_guardrail": 2,
+          "latency_ms": {
+            "p50": 66.4905,
+            "p95": 96.4912,
+            "p99": 112.08148999999992,
+            "mean": 69.29908,
+            "n": 200
+          }
+        },
+        "faiss": {
+          "label": "3 \u00b7 FAISS nearest query",
+          "description": "BGE-small embedding \u2192 nearest proven high-yield query",
+          "reached": 1,
+          "won": 1,
+          "win_rate_of_reached": 1.0,
+          "avg_candidates": 8.0,
+          "rejected_no_hits": 0,
+          "rejected_by_drift_guardrail": 0,
+          "latency_ms": {
+            "p50": 0.408,
+            "p95": 0.408,
+            "p99": 0.408,
+            "mean": 0.408,
+            "n": 1
+          }
+        },
+        "llm": {
+          "label": "4 \u00b7 Qwen3-VL / rules",
+          "description": "Deep relaxation (typo_fix, relaxed_queries, synonyms); rule fallback when the server is offline",
+          "reached": 0,
+          "won": 0,
+          "win_rate_of_reached": null,
+          "avg_candidates": 0,
+          "rejected_no_hits": 0,
+          "rejected_by_drift_guardrail": 0,
+          "latency_ms": null
+        }
+      },
+      "overall": {
+        "Queries": 200,
+        "Rescue rate": 1.0,
+        "p50 ms (end-to-end)": 67.1575,
+        "p95 ms (end-to-end)": 97.3775,
+        "Throughput q/s": 14.269783092123344,
+        "Exact match": 0.97,
+        "Token F1": 0.9946071428571429,
+        "Mean similarity": 0.858934,
+        "Stage attribution": {
+          "trie": 0,
+          "t5": 199,
+          "faiss": 1,
+          "llm": 0,
+          "unresolved": 0
+        }
+      },
+      "examples": [
+        {
+          "input": "mens size 11.5 waterproof neon yellow goretex trail running shoes under $40",
+          "result": {
+            "original_query": "mens size 11.5 waterproof neon yellow goretex trail running shoes under $40",
+            "original_hit_count": 0,
+            "zero_result_triggered": true,
+            "winning_stage": "t5",
+            "rewritten_query": "waterproof goretex trail running shoes",
+            "confidence": 1.0,
+            "semantic_similarity": 0.8597,
+            "rewritten_hit_count": 2,
+            "trace": [
+              {
+                "stage": "trie",
+                "latency_ms": 9.325,
+                "generate_ms": 1.299,
+                "n_candidates": 1,
+                "candidates": [
+                  {
+                    "candidate": "mens wide t t waterproof non yellow goretex trail running shoes alder 4k",
+                    "score": 1.0,
+                    "hit_count": 0,
+                    "similarity": 0.878,
+                    "accepted": false
+                  }
+                ],
+                "accepted": null
+              },
+              {
+                "stage": "t5",
+                "latency_ms": 114.411,
+                "generate_ms": 93.995,
+                "n_candidates": 4,
+                "candidates": [
+                  {
+                    "candidate": "waterproof goretex trail running shoes",
+                    "score": 1.0,
+                    "hit_count": 2,
+                    "similarity": 0.8597,
+                    "accepted": true
+                  },
+                  {
+                    "candidate": "waterproof goretex trails running shoes",
+                    "score": 0.2577,
+                    "hit_count": 2,
+                    "similarity": 0.8504,
+                    "accepted": true
+                  },
+                  {
+                    "candidate": "waterproof goretex trail run shoes",
+                    "score": 0.2508,
+                    "hit_count": 0,
+                    "similarity": 0.8598,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "waterproof goretex trail runners",
+                    "score": 0.1742,
+                    "hit_count": 0,
+                    "similarity": 0.8208,
+                    "accepted": false
+                  }
+                ],
+                "accepted": "waterproof goretex trail running shoes",
+                "gpu_ms": 93.29
+              }
+            ],
+            "total_latency_ms": 123.777
+          }
+        },
+        {
+          "input": "size 8 hot pink lightweight yoga mat under $20",
+          "result": {
+            "original_query": "size 8 hot pink lightweight yoga mat under $20",
+            "original_hit_count": 0,
+            "zero_result_triggered": true,
+            "winning_stage": "faiss",
+            "rewritten_query": "pink yoga mat",
+            "confidence": 0.8599,
+            "semantic_similarity": 0.8599,
+            "rewritten_hit_count": 7,
+            "trace": [
+              {
+                "stage": "trie",
+                "latency_ms": 8.619,
+                "generate_ms": 0.834,
+                "n_candidates": 1,
+                "candidates": [
+                  {
+                    "candidate": "wide t fit pink lightweight yoga mat alder t",
+                    "score": 1.0,
+                    "hit_count": 0,
+                    "similarity": 0.8669,
+                    "accepted": false
+                  }
+                ],
+                "accepted": null
+              },
+              {
+                "stage": "t5",
+                "latency_ms": 71.992,
+                "generate_ms": 62.156,
+                "n_candidates": 3,
+                "candidates": [
+                  {
+                    "candidate": "lightweight yoga mat",
+                    "score": 1.0,
+                    "hit_count": 0,
+                    "similarity": 0.8294,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "weight free yoga mat",
+                    "score": 0.065,
+                    "hit_count": 0,
+                    "similarity": 0.7884,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "slim lightweight yoga mat",
+                    "score": 0.0558,
+                    "hit_count": 0,
+                    "similarity": 0.7962,
+                    "accepted": false
+                  }
+                ],
+                "accepted": null,
+                "gpu_ms": 61.42
+              },
+              {
+                "stage": "faiss",
+                "latency_ms": 10.089,
+                "generate_ms": 0.294,
+                "n_candidates": 8,
+                "candidates": [
+                  {
+                    "candidate": "pink yoga mat",
+                    "score": 0.8599,
+                    "hit_count": 7,
+                    "similarity": 0.8599,
+                    "accepted": true
+                  },
+                  {
+                    "candidate": "yoga mat",
+                    "score": 0.8084,
+                    "hit_count": 104,
+                    "similarity": 0.8085,
+                    "accepted": true
+                  },
+                  {
+                    "candidate": "ultralight yoga mat",
+                    "score": 0.8081,
+                    "hit_count": 23,
+                    "similarity": 0.8081,
+                    "accepted": true
+                  },
+                  {
+                    "candidate": "brown yoga mat",
+                    "score": 0.7905,
+                    "hit_count": 8,
+                    "similarity": 0.7905,
+                    "accepted": true
+                  },
+                  {
+                    "candidate": "blue yoga mat",
+                    "score": 0.7866,
+                    "hit_count": 7,
+                    "similarity": 0.7866,
+                    "accepted": true
+                  },
+                  {
+                    "candidate": "navy yoga mat",
+                    "score": 0.7836,
+                    "hit_count": 13,
+                    "similarity": 0.7836,
+                    "accepted": true
+                  },
+                  {
+                    "candidate": "orange yoga mat",
+                    "score": 0.7827,
+                    "hit_count": 13,
+                    "similarity": 0.7827,
+                    "accepted": true
+                  },
+                  {
+                    "candidate": "peakgear ultralight yoga mat",
+                    "score": 0.7767,
+                    "hit_count": 7,
+                    "similarity": 0.7767,
+                    "accepted": true
+                  }
+                ],
+                "accepted": "pink yoga mat"
+              }
+            ],
+            "total_latency_ms": 90.737
+          }
+        }
+      ],
+      "name": "Over-constrained queries",
+      "kind": "cascade",
+      "tier": "Tier 2",
+      "summary": "Too many attributes (size, unusual colour, price) \u2192 zero hits. T5 learns to drop the unsatisfiable constraints."
+    },
+    "F": {
+      "stage_metrics": {
+        "trie": {
+          "label": "1 \u00b7 Trie + SymSpell",
+          "description": "Compound-aware spelling / word-split correction against the query-log vocabulary",
+          "reached": 130,
+          "won": 3,
+          "win_rate_of_reached": 0.023076923076923078,
+          "avg_candidates": 0.9923076923076923,
+          "rejected_no_hits": 126,
+          "rejected_by_drift_guardrail": 0,
+          "latency_ms": {
+            "p50": 0.8434999999999999,
+            "p95": 1.45355,
+            "p99": 1.6348399999999998,
+            "mean": 0.8812692307692309,
+            "n": 130
+          }
+        },
+        "t5": {
+          "label": "2 \u00b7 T5-small (GPU)",
+          "description": "Fine-tuned seq2seq beam search (4 beams) \u2192 ranked rewrites with confidence",
+          "reached": 127,
+          "won": 123,
+          "win_rate_of_reached": 0.968503937007874,
+          "avg_candidates": 3.826771653543307,
+          "rejected_no_hits": 209,
+          "rejected_by_drift_guardrail": 17,
+          "latency_ms": {
+            "p50": 70.951,
+            "p95": 116.02609999999993,
+            "p99": 145.06843999999987,
+            "mean": 75.2406377952756,
+            "n": 127
+          }
+        },
+        "faiss": {
+          "label": "3 \u00b7 FAISS nearest query",
+          "description": "BGE-small embedding \u2192 nearest proven high-yield query",
+          "reached": 4,
+          "won": 4,
+          "win_rate_of_reached": 1.0,
+          "avg_candidates": 8.0,
+          "rejected_no_hits": 0,
+          "rejected_by_drift_guardrail": 0,
+          "latency_ms": {
+            "p50": 0.477,
+            "p95": 0.5828,
+            "p99": 0.59576,
+            "mean": 0.49474999999999997,
+            "n": 4
+          }
+        },
+        "llm": {
+          "label": "4 \u00b7 Qwen3-VL / rules",
+          "description": "Deep relaxation (typo_fix, relaxed_queries, synonyms); rule fallback when the server is offline",
+          "reached": 0,
+          "won": 0,
+          "win_rate_of_reached": null,
+          "avg_candidates": 0,
+          "rejected_no_hits": 0,
+          "rejected_by_drift_guardrail": 0,
+          "latency_ms": null
+        }
+      },
+      "overall": {
+        "Queries": 130,
+        "Rescue rate": 1.0,
+        "p50 ms (end-to-end)": 71.67750000000001,
+        "p95 ms (end-to-end)": 116.02844999999998,
+        "Throughput q/s": 13.43559613411599,
+        "Exact match": 0.9153846153846154,
+        "Token F1": 0.966086691086691,
+        "Mean similarity": 0.8193361538461539,
+        "Stage attribution": {
+          "trie": 3,
+          "t5": 123,
+          "faiss": 4,
+          "llm": 0,
+          "unresolved": 0
+        }
+      },
+      "examples": [
+        {
+          "input": "womens size 8.5 trial runing shoes hot pink under $30",
+          "result": {
+            "original_query": "womens size 8.5 trial runing shoes hot pink under $30",
+            "original_hit_count": 0,
+            "zero_result_triggered": true,
+            "winning_stage": "t5",
+            "rewritten_query": "trail running shoes",
+            "confidence": 0.9896,
+            "semantic_similarity": 0.7216,
+            "rewritten_hit_count": 130,
+            "trace": [
+              {
+                "stage": "trie",
+                "latency_ms": 11.275,
+                "generate_ms": 1.24,
+                "n_candidates": 1,
+                "candidates": [
+                  {
+                    "candidate": "womens wide t t trail running shoes fit pink alder t",
+                    "score": 1.0,
+                    "hit_count": 0,
+                    "similarity": 0.7989,
+                    "accepted": false
+                  }
+                ],
+                "accepted": null
+              },
+              {
+                "stage": "t5",
+                "latency_ms": 70.751,
+                "generate_ms": 63.214,
+                "n_candidates": 4,
+                "candidates": [
+                  {
+                    "candidate": "trail running shoes",
+                    "score": 0.9896,
+                    "hit_count": 130,
+                    "similarity": 0.7216,
+                    "accepted": true
+                  },
+                  {
+                    "candidate": "trial running shoes",
+                    "score": 0.3997,
+                    "hit_count": 0,
+                    "similarity": 0.7874,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "womens running shoes",
+                    "score": 0.3002,
+                    "hit_count": 59,
+                    "similarity": 0.8355,
+                    "accepted": true
+                  },
+                  {
+                    "candidate": "running shoes",
+                    "score": 0.2003,
+                    "hit_count": 261,
+                    "similarity": 0.7571,
+                    "accepted": true
+                  }
+                ],
+                "accepted": "trail running shoes",
+                "gpu_ms": 61.95
+              }
+            ],
+            "total_latency_ms": 82.063
+          }
+        },
+        {
+          "input": "kids size 3 electrick blue hiking botts under $25",
+          "result": {
+            "original_query": "kids size 3 electrick blue hiking botts under $25",
+            "original_hit_count": 0,
+            "zero_result_triggered": true,
+            "winning_stage": "t5",
+            "rewritten_query": "hiking boots",
+            "confidence": 0.9996,
+            "semantic_similarity": 0.7042,
+            "rewritten_hit_count": 125,
+            "trace": [
+              {
+                "stage": "trie",
+                "latency_ms": 10.657,
+                "generate_ms": 1.113,
+                "n_candidates": 1,
+                "candidates": [
+                  {
+                    "candidate": "kids wide t blue stick blue hiking boots alder t",
+                    "score": 1.0,
+                    "hit_count": 0,
+                    "similarity": 0.8004,
+                    "accepted": false
+                  }
+                ],
+                "accepted": null
+              },
+              {
+                "stage": "t5",
+                "latency_ms": 61.739,
+                "generate_ms": 51.195,
+                "n_candidates": 4,
+                "candidates": [
+                  {
+                    "candidate": "hiking boots",
+                    "score": 0.9996,
+                    "hit_count": 125,
+                    "similarity": 0.7042,
+                    "accepted": true
+                  },
+                  {
+                    "candidate": "trekking poles",
+                    "score": 0.1167,
+                    "hit_count": 93,
+                    "similarity": 0.6236,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "trekking boots",
+                    "score": 0.0654,
+                    "hit_count": 0,
+                    "similarity": 0.6871,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "walking boots",
+                    "score": 0.0599,
+                    "hit_count": 0,
+                    "similarity": 0.635,
+                    "accepted": false
+                  }
+                ],
+                "accepted": "hiking boots",
+                "gpu_ms": 50.4
+              }
+            ],
+            "total_latency_ms": 72.43
+          }
+        }
+      ],
+      "name": "Over-constrained + typos",
+      "kind": "cascade",
+      "tier": "Tier 2",
+      "summary": "Both problems at once \u2014 the hardest realistic case."
+    },
+    "G": {
+      "stage_metrics": {
+        "trie": {
+          "label": "1 \u00b7 Trie + SymSpell",
+          "description": "Compound-aware spelling / word-split correction against the query-log vocabulary",
+          "reached": 40,
+          "won": 0,
+          "win_rate_of_reached": 0.0,
+          "avg_candidates": 0.95,
+          "rejected_no_hits": 35,
+          "rejected_by_drift_guardrail": 3,
+          "latency_ms": {
+            "p50": 8.957999999999998,
+            "p95": 13.392099999999996,
+            "p99": 17.146449999999998,
+            "mean": 9.10965,
+            "n": 40
+          }
+        },
+        "t5": {
+          "label": "2 \u00b7 T5-small (GPU)",
+          "description": "Fine-tuned seq2seq beam search (4 beams) \u2192 ranked rewrites with confidence",
+          "reached": 40,
+          "won": 1,
+          "win_rate_of_reached": 0.025,
+          "avg_candidates": 3.275,
+          "rejected_no_hits": 120,
+          "rejected_by_drift_guardrail": 10,
+          "latency_ms": {
+            "p50": 60.645,
+            "p95": 108.4171,
+            "p99": 115.90311999999999,
+            "mean": 66.5934,
+            "n": 40
+          }
+        },
+        "faiss": {
+          "label": "3 \u00b7 FAISS nearest query",
+          "description": "BGE-small embedding \u2192 nearest proven high-yield query",
+          "reached": 39,
+          "won": 3,
+          "win_rate_of_reached": 0.07692307692307693,
+          "avg_candidates": 8.0,
+          "rejected_no_hits": 0,
+          "rejected_by_drift_guardrail": 305,
+          "latency_ms": {
+            "p50": 8.905,
+            "p95": 14.5118,
+            "p99": 15.941099999999993,
+            "mean": 9.105615384615383,
+            "n": 39
+          }
+        },
+        "llm": {
+          "label": "4 \u00b7 Qwen3-VL / rules",
+          "description": "Deep relaxation (typo_fix, relaxed_queries, synonyms); rule fallback when the server is offline",
+          "reached": 0,
+          "won": 0,
+          "win_rate_of_reached": null,
+          "avg_candidates": 0,
+          "rejected_no_hits": 0,
+          "rejected_by_drift_guardrail": 0,
+          "latency_ms": null
+        }
+      },
+      "overall": {
+        "Queries": 40,
+        "Rescue rate": 0.1,
+        "p50 ms (end-to-end)": 77.526,
+        "p95 ms (end-to-end)": 128.04959999999997,
+        "Throughput q/s": 11.818671675364852,
+        "Correctly left unresolved": 0.9,
+        "Stage attribution": {
+          "trie": 0,
+          "t5": 1,
+          "faiss": 3,
+          "llm": 0,
+          "unresolved": 36
+        }
+      },
+      "examples": [
+        {
+          "input": "quantum flux capacitor",
+          "result": {
+            "original_query": "quantum flux capacitor",
+            "original_hit_count": 0,
+            "zero_result_triggered": true,
+            "winning_stage": "unresolved",
+            "rewritten_query": null,
+            "confidence": null,
+            "semantic_similarity": null,
+            "rewritten_hit_count": null,
+            "trace": [
+              {
+                "stage": "trie",
+                "latency_ms": 9.981,
+                "generate_ms": 0.487,
+                "n_candidates": 1,
+                "candidates": [
+                  {
+                    "candidate": "quantum blue capacitor",
+                    "score": 1.0,
+                    "hit_count": 0,
+                    "similarity": 0.8491,
+                    "accepted": false
+                  }
+                ],
+                "accepted": null
+              },
+              {
+                "stage": "t5",
+                "latency_ms": 60.185,
+                "generate_ms": 50.768,
+                "n_candidates": 3,
+                "candidates": [
+                  {
+                    "candidate": "quantum flow capacitor",
+                    "score": 0.5829,
+                    "hit_count": 0,
+                    "similarity": 0.8967,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "quantum power bank",
+                    "score": 0.311,
+                    "hit_count": 0,
+                    "similarity": 0.756,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "quantum fluid capacitor",
+                    "score": 0.2562,
+                    "hit_count": 0,
+                    "similarity": 0.9004,
+                    "accepted": false
+                  }
+                ],
+                "accepted": null,
+                "gpu_ms": 50.08
+              },
+              {
+                "stage": "faiss",
+                "latency_ms": 9.864,
+                "generate_ms": 0.256,
+                "n_candidates": 8,
+                "candidates": [
+                  {
+                    "candidate": "rgb power bank",
+                    "score": 0.6189,
+                    "hit_count": 7,
+                    "similarity": 0.6189,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "portable power bank",
+                    "score": 0.6169,
+                    "hit_count": 9,
+                    "similarity": 0.6169,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "fast charging mechanical keyboard",
+                    "score": 0.6163,
+                    "hit_count": 18,
+                    "similarity": 0.6163,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "rechargeable adjustable dumbbells",
+                    "score": 0.6152,
+                    "hit_count": 20,
+                    "similarity": 0.6152,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "rechargeable headlamp",
+                    "score": 0.6149,
+                    "hit_count": 22,
+                    "similarity": 0.6149,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "peakgear rechargeable headlamp",
+                    "score": 0.6132,
+                    "hit_count": 7,
+                    "similarity": 0.6132,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "kinetica rgb usb c charger",
+                    "score": 0.6121,
+                    "hit_count": 5,
+                    "similarity": 0.6121,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "insulated headlamp",
+                    "score": 0.6116,
+                    "hit_count": 14,
+                    "similarity": 0.6116,
+                    "accepted": false
+                  }
+                ],
+                "accepted": null
+              },
+              {
+                "stage": "llm",
+                "skipped": true,
+                "reason": "query not complex; set force_llm to override"
+              }
+            ],
+            "total_latency_ms": 80.058
+          }
+        },
+        {
+          "input": "baby stroller",
+          "result": {
+            "original_query": "baby stroller",
+            "original_hit_count": 0,
+            "zero_result_triggered": true,
+            "winning_stage": "unresolved",
+            "rewritten_query": null,
+            "confidence": null,
+            "semantic_similarity": null,
+            "rewritten_hit_count": null,
+            "trace": [
+              {
+                "stage": "trie",
+                "latency_ms": 7.683,
+                "generate_ms": 0.469,
+                "n_candidates": 1,
+                "candidates": [
+                  {
+                    "candidate": "navy t cooler",
+                    "score": 1.0,
+                    "hit_count": 0,
+                    "similarity": 0.5248,
+                    "accepted": false
+                  }
+                ],
+                "accepted": null
+              },
+              {
+                "stage": "t5",
+                "latency_ms": 55.73,
+                "generate_ms": 48.703,
+                "n_candidates": 3,
+                "candidates": [
+                  {
+                    "candidate": "baby blender",
+                    "score": 0.5862,
+                    "hit_count": 0,
+                    "similarity": 0.7698,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "babies stroller",
+                    "score": 0.1392,
+                    "hit_count": 0,
+                    "similarity": 0.9657,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "baby strollers",
+                    "score": 0.0958,
+                    "hit_count": 0,
+                    "similarity": 0.9483,
+                    "accepted": false
+                  }
+                ],
+                "accepted": null,
+                "gpu_ms": 48.02
+              },
+              {
+                "stage": "faiss",
+                "latency_ms": 8.242,
+                "generate_ms": 0.222,
+                "n_candidates": 8,
+                "candidates": [
+                  {
+                    "candidate": "stridewear kids fleece vest",
+                    "score": 0.6682,
+                    "hit_count": 5,
+                    "similarity": 0.6682,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "nimbus kids walking shoes",
+                    "score": 0.6571,
+                    "hit_count": 6,
+                    "similarity": 0.6571,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "kids cushioned walking shoes",
+                    "score": 0.6486,
+                    "hit_count": 9,
+                    "similarity": 0.6486,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "swiftstep kids walking shoes",
+                    "score": 0.6479,
+                    "hit_count": 7,
+                    "similarity": 0.6479,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "stridewear kids loafers",
+                    "score": 0.6463,
+                    "hit_count": 6,
+                    "similarity": 0.6463,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "stridewear kids sandals",
+                    "score": 0.6453,
+                    "hit_count": 5,
+                    "similarity": 0.6453,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "kids pink walking shoes",
+                    "score": 0.6442,
+                    "hit_count": 5,
+                    "similarity": 0.6442,
+                    "accepted": false
+                  },
+                  {
+                    "candidate": "campora cooler bag",
+                    "score": 0.6432,
+                    "hit_count": 16,
+                    "similarity": 0.6432,
+                    "accepted": false
+                  }
+                ],
+                "accepted": null
+              },
+              {
+                "stage": "llm",
+                "skipped": true,
+                "reason": "query not complex; set force_llm to override"
+              }
+            ],
+            "total_latency_ms": 71.677
+          }
+        }
+      ],
+      "name": "Off-catalog query (must stay unresolved)",
+      "kind": "cascade",
+      "tier": "Tier 2",
+      "summary": "Products the shop does not sell. The drift guardrail should refuse every rewrite instead of showing unrelated items."
+    },
+    "H": {
+      "stage_metrics": {
+        "trie": {
+          "label": "1 \u00b7 Trie + SymSpell",
+          "description": "Compound-aware spelling / word-split correction against the query-log vocabulary",
+          "reached": 300,
+          "won": 155,
+          "win_rate_of_reached": 0.5166666666666667,
+          "avg_candidates": 0.9933333333333333,
+          "rejected_no_hits": 127,
+          "rejected_by_drift_guardrail": 16,
+          "latency_ms": {
+            "p50": 9.357,
+            "p95": 14.52655,
+            "p99": 16.11832999999998,
+            "mean": 9.877146666666667,
+            "n": 300
+          }
+        },
+        "t5": {
+          "label": "2 \u00b7 T5-small (GPU)",
+          "description": "Fine-tuned seq2seq beam search (4 beams) \u2192 ranked rewrites with confidence",
+          "reached": 145,
+          "won": 129,
+          "win_rate_of_reached": 0.8896551724137931,
+          "avg_candidates": 3.786206896551724,
+          "rejected_no_hits": 208,
+          "rejected_by_drift_guardrail": 53,
+          "latency_ms": {
+            "p50": 89.172,
+            "p95": 134.71519999999998,
+            "p99": 161.01716000000002,
+            "mean": 93.39365517241379,
+            "n": 145
+          }
+        },
+        "faiss": {
+          "label": "3 \u00b7 FAISS nearest query",
+          "description": "BGE-small embedding \u2192 nearest proven high-yield query",
+          "reached": 16,
+          "won": 5,
+          "win_rate_of_reached": 0.3125,
+          "avg_candidates": 8.0,
+          "rejected_no_hits": 0,
+          "rejected_by_drift_guardrail": 100,
+          "latency_ms": {
+            "p50": 12.808499999999999,
+            "p95": 14.76975,
+            "p99": 14.80995,
+            "mean": 12.1801875,
+            "n": 16
+          }
+        },
+        "llm": {
+          "label": "4 \u00b7 Qwen3-VL / rules",
+          "description": "Deep relaxation (typo_fix, relaxed_queries, synonyms); rule fallback when the server is offline",
+          "reached": 0,
+          "won": 0,
+          "win_rate_of_reached": null,
+          "avg_candidates": 0,
+          "rejected_no_hits": 0,
+          "rejected_by_drift_guardrail": 0,
+          "latency_ms": null
+        }
+      },
+      "overall": {
+        "Queries": 300,
+        "Rescue rate": 0.9633333333333334,
+        "Throughput q/s": 17.95519124015858,
+        "p50 ms (end-to-end)": 15.0495,
+        "Exact match": 0.9133333333333333,
+        "Stage attribution": {
+          "trie": 155,
+          "t5": 129,
+          "faiss": 5,
+          "llm": 0,
+          "unresolved": 11
+        }
+      },
+      "examples": [
+        {
+          "input": [
+            "runnign shos",
+            "noice canceling head phones",
+            "size 9 neon green waterproof hiking boots under $50",
+            "quantum flux capacitor"
+          ],
+          "rows": [
+            {
+              "query": "runnign shos",
+              "stage": "trie",
+              "rewrite": "running shoes",
+              "similarity": 0.7028,
+              "ms": 0.47
+            },
+            {
+              "query": "noice canceling head phones",
+              "stage": "trie",
+              "rewrite": "noise cancelling headphones",
+              "similarity": 0.8225,
+              "ms": 0.622
+            },
+            {
+              "query": "size 9 neon green waterproof hiking boots under $50",
+              "stage": "t5",
+              "rewrite": "waterproof hiking boots",
+              "similarity": 0.8144,
+              "ms": 63.812
+            },
+            {
+              "query": "quantum flux capacitor",
+              "stage": "unresolved",
+              "rewrite": null,
+              "similarity": null,
+              "ms": 69.784
+            }
+          ]
+        },
+        {
+          "input": [
+            "bow flex dumb bells",
+            "bluetoth speker",
+            "womens size 7 hot pink yoga mat under $15",
+            "baby stroller"
+          ],
+          "rows": [
+            {
+              "query": "bow flex dumb bells",
+              "stage": "trie",
+              "rewrite": "bowflex dumbbells",
+              "similarity": 0.7368,
+              "ms": 0.346
+            },
+            {
+              "query": "bluetoth speker",
+              "stage": "unresolved",
+              "rewrite": null,
+              "similarity": null,
+              "ms": 92.963
+            },
+            {
+              "query": "womens size 7 hot pink yoga mat under $15",
+              "stage": "t5",
+              "rewrite": "yoga mat",
+              "similarity": 0.7707,
+              "ms": 68.751
+            },
+            {
+              "query": "baby stroller",
+              "stage": "unresolved",
+              "rewrite": null,
+              "similarity": null,
+              "ms": 59.268
+            }
+          ]
+        }
+      ],
+      "name": "Batch zero-result log analysis",
+      "kind": "batch",
+      "tier": "Tier 2",
+      "summary": "Replay a CSV of failed searches through the cascade, report rescue rate, stage mix and throughput."
+    }
+  },
+  "overall": {
+    "autocomplete": {
+      "n_queries": 2000,
+      "n_prefix_lookups": 59910,
+      "prefix_mrr_at_5": 0.6467682610948021,
+      "ndcg_at_5": 0.6687594469532061,
+      "keystroke_savings_rate": 0.6464282641001419,
+      "typo_prefix_recovery_rate_fuzzy": 0.9159159159159159,
+      "typo_prefix_recovery_rate_no_fuzzy": 0.0,
+      "typo_prefix_trials": 999,
+      "latency_ms": {
+        "p50": 0.008800008799880743,
+        "p95": 0.04010001430287957,
+        "p99": 0.05249099223874471,
+        "mean": 0.011625865477568963,
+        "n": 59910
+      }
+    },
+    "reformulation": {
+      "n_queries": 767,
+      "zrr_before": 1.0,
+      "zrr_after": 0.018252933507170794,
+      "zrr_reduction_pct": 98.17470664928291,
+      "zrr_curve": {
+        "baseline": 1.0,
+        "after_trie": 0.45632333767926986,
+        "after_t5": 0.03259452411994785,
+        "after_faiss": 0.018252933507170794,
+        "after_llm": 0.018252933507170794
+      },
+      "stage_attribution_pct": {
+        "trie": 54.367666232073006,
+        "t5": 42.3728813559322,
+        "faiss": 1.4341590612777053,
+        "llm": 0.0,
+        "unresolved": 1.8252933507170794
+      },
+      "stage_attribution_count": {
+        "trie": 417,
+        "t5": 325,
+        "faiss": 11,
+        "llm": 0,
+        "unresolved": 14
+      },
+      "exact_match_all": 0.9413298565840938,
+      "exact_match_rescued": 0.9588313413014609,
+      "token_f1_all": 0.9705511061443265,
+      "bleu_all": 96.94150950730935,
+      "bleu_baseline_no_rewrite": 10.035221024601633,
+      "semantic_drift": {
+        "p50": 0.8605,
+        "p95": 0.96022,
+        "p99": 0.980988,
+        "mean": 0.8591644090305446,
+        "n": 753,
+        "min": 0.7013,
+        "guardrail_threshold": 0.7,
+        "n_candidates_accepted": 1203,
+        "n_candidates_rejected_by_guardrail_or_hits": 1078
+      },
+      "llm_stage_sources": {
+        "rules": 1
+      }
+    },
+    "by_corruption": {
+      "overconstrained": {
+        "n": 200,
+        "rescue_rate": 1.0,
+        "exact_match_all": 0.97,
+        "stage_attribution": {
+          "trie": 0,
+          "t5": 199,
+          "faiss": 1,
+          "llm": 0,
+          "unresolved": 0
+        }
+      },
+      "overconstrained+typo": {
+        "n": 130,
+        "rescue_rate": 1.0,
+        "exact_match_all": 0.9153846153846154,
+        "stage_attribution": {
+          "trie": 3,
+          "t5": 123,
+          "faiss": 4,
+          "llm": 0,
+          "unresolved": 0
+        }
+      },
+      "phonetic": {
+        "n": 168,
+        "rescue_rate": 0.9940476190476191,
+        "exact_match_all": 0.9702380952380952,
+        "stage_attribution": {
+          "trie": 165,
+          "t5": 0,
+          "faiss": 2,
+          "llm": 0,
+          "unresolved": 1
+        }
+      },
+      "typo": {
+        "n": 269,
+        "rescue_rate": 0.9516728624535316,
+        "exact_match_all": 0.9144981412639405,
+        "stage_attribution": {
+          "trie": 249,
+          "t5": 3,
+          "faiss": 4,
+          "llm": 0,
+          "unresolved": 13
+        }
+      }
+    },
+    "sla": {
+      "autocomplete_p95_ms": 20,
+      "trie_lookup_p99_ms": 5,
+      "autocomplete_p95_met": true,
+      "trie_lookup_p99_met": true
+    }
+  },
+  "summary_rows": [
+    {
+      "flow": "A",
+      "name": "Typeahead \u2014 clean prefix",
+      "tier": "Tier 1",
+      "Prefix MRR@5": 0.6467682610948021,
+      "NDCG@5": 0.6687594469532061,
+      "Keystroke savings": 0.6464282641001419,
+      "p50 ms": 0.008800008799880743,
+      "p95 ms": 0.04010001430287957,
+      "p99 ms": 0.05249099223874471
+    },
+    {
+      "flow": "B",
+      "name": "Typeahead \u2014 typo prefix",
+      "tier": "Tier 1",
+      "Typo-prefix recovery (fuzzy)": 0.9065108514190318,
+      "Recovery without fuzzy": 0.001669449081803005,
+      "Exact-walk miss rate": 0.998330550918197,
+      "Trials": 599,
+      "p95 fuzzy path ms": 0.06101999897509814
+    },
+    {
+      "flow": "C",
+      "name": "Voice-to-text / phonetic errors",
+      "tier": "Tier 2",
+      "Queries": 168,
+      "Rescue rate": 0.9940476190476191,
+      "p50 ms (end-to-end)": 0.2785,
+      "p95 ms (end-to-end)": 0.51895,
+      "Throughput q/s": 673.4222678407882,
+      "Exact match": 0.9702380952380952,
+      "Token F1": 0.9861111111111113,
+      "Mean similarity": 0.8900784431137725
+    },
+    {
+      "flow": "D",
+      "name": "Keyboard typos",
+      "tier": "Tier 2",
+      "Queries": 269,
+      "Rescue rate": 0.9516728624535316,
+      "p50 ms (end-to-end)": 0.34,
+      "p95 ms (end-to-end)": 49.07359999999999,
+      "Throughput q/s": 221.12747226342896,
+      "Exact match": 0.9144981412639405,
+      "Token F1": 0.9395291201982653,
+      "Mean similarity": 0.859403125
+    },
+    {
+      "flow": "E",
+      "name": "Over-constrained queries",
+      "tier": "Tier 2",
+      "Queries": 200,
+      "Rescue rate": 1.0,
+      "p50 ms (end-to-end)": 67.1575,
+      "p95 ms (end-to-end)": 97.3775,
+      "Throughput q/s": 14.269783092123344,
+      "Exact match": 0.97,
+      "Token F1": 0.9946071428571429,
+      "Mean similarity": 0.858934
+    },
+    {
+      "flow": "F",
+      "name": "Over-constrained + typos",
+      "tier": "Tier 2",
+      "Queries": 130,
+      "Rescue rate": 1.0,
+      "p50 ms (end-to-end)": 71.67750000000001,
+      "p95 ms (end-to-end)": 116.02844999999998,
+      "Throughput q/s": 13.43559613411599,
+      "Exact match": 0.9153846153846154,
+      "Token F1": 0.966086691086691,
+      "Mean similarity": 0.8193361538461539
+    },
+    {
+      "flow": "G",
+      "name": "Off-catalog query (must stay unresolved)",
+      "tier": "Tier 2",
+      "Queries": 40,
+      "Rescue rate": 0.1,
+      "p50 ms (end-to-end)": 77.526,
+      "p95 ms (end-to-end)": 128.04959999999997,
+      "Throughput q/s": 11.818671675364852,
+      "Correctly left unresolved": 0.9
+    },
+    {
+      "flow": "H",
+      "name": "Batch zero-result log analysis",
+      "tier": "Tier 2",
+      "Queries": 300,
+      "Rescue rate": 0.9633333333333334,
+      "Throughput q/s": 17.95519124015858,
+      "p50 ms (end-to-end)": 15.0495,
+      "Exact match": 0.9133333333333333
+    }
+  ]
+}

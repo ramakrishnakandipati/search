@@ -14,6 +14,7 @@ import streamlit as st
 
 from src.config import out_path
 from src.models.prefix_trie import PrefixTrie
+from src.ui.flow_tab import render_flows_tab
 
 st.set_page_config(page_title="Autocomplete & Reformulation Workbench", layout="wide", page_icon="🔎")
 
@@ -43,7 +44,7 @@ c1.metric("GPU", __import__("torch").cuda.get_device_name(0) if __import__("torc
 c2.metric("Catalog / Trie / FAISS", f"{len(svc.idx.items):,} / {len(svc.trie.records):,} / {svc.matcher.index.ntotal:,}")
 c3.metric("Local Qwen3-VL", "online" if h["online"] else "offline → rule fallback")
 
-tabs = st.tabs(["1 · Typeahead & Search", "2 · Cascade X-Ray", "3 · Trie Explorer", "4 · Training & Evaluation", "5 · Batch Log Analyzer"])
+tabs = st.tabs(["1 · Typeahead & Search", "2 · Cascade X-Ray", "3 · Trie Explorer", "4 · Training & Evaluation", "5 · Batch Log Analyzer", "6 · End-to-End Flows"])
 
 # ---------------------------------------------------------------- Tab 1
 with tabs[0]:
@@ -227,3 +228,7 @@ with tabs[4]:
             st.download_button("Download enriched CSV", buf.getvalue(), "reformulated.csv", "text/csv")
     elif df_in is not None:
         st.error("CSV must contain a `query` column.")
+
+# ---------------------------------------------------------------- Tab 6
+with tabs[5]:
+    render_flows_tab(svc)

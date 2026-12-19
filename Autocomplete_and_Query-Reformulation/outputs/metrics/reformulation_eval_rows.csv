@@ -1,768 +1,768 @@
 source,target,corruption,stage,rewrite,similarity,confidence,hits,exact,f1,total_ms
-size 12 stridewear unsex running shoes under $20,stridewear unisex running shoes,overconstrained+typo,t5,stridewear unisex running shoes,0.8587,1.0,10.0,True,1.0,107.812
-mens altitude foldble headlamp under $40,altitude foldable headlamp,overconstrained+typo,t5,altitude foldable headlamp,0.8886,1.0,5.0,True,1.0,102.756
-womens size 11.5 waterproof neon green yoga mat,waterproof yoga mat,overconstrained,t5,waterproof yoga mat,0.8322,1.0,19.0,True,1.0,71.154
-mens size xl fast charging neon ywellow brown laptop under $40,fast charging brown laptop,overconstrained+typo,t5,fast charging brown laptop,0.8023,0.9999,5.0,True,1.0,83.543
-greyt shirt,grey t shirt,phonetic,trie,grey shirt,0.9406,1.0,15.0,False,0.8,10.147
-stridew ear mens loafers,stridewear mens loafers,phonetic,trie,stridewear mens loafers,0.9303,1.0,6.0,True,1.0,9.163
-womens wireless bronw tablte,wireless brown tablet,overconstrained+typo,faiss,womens sneakers,0.7488,0.7488,30.0,False,0.0,85.894
-womens size xl white metallic gold desk lamp under $30,white desk lamp,overconstrained,t5,white desk lamp,0.7891,1.0,6.0,True,1.0,65.33
-unisex brrathable fleece vest,unisex breathable fleece vest,typo,trie,unisex breathable fleece vest,0.9417,1.0,8.0,True,1.0,10.057
-mens ultralight neon green kayak paddle under $15,ultralight kayak paddle,overconstrained,t5,ultralight kayak paddle,0.8685,1.0,14.0,True,1.0,87.243
-unisex breathble loafers,unisex breathable loafers,typo,trie,unisex breathable loafers,0.9903,1.0,10.0,True,1.0,7.754
-mens size 10 trailhawk cooler bag,trailhawk cooler bag,overconstrained,t5,trailhawk cooler bag,0.8953,1.0,8.0,True,1.0,75.01
-size 12 cottoina kifds jeans under $10,cottonia kids jeans,overconstrained+typo,t5,cottonia kids jeans,0.7488,1.0,6.0,True,1.0,91.88
-kisd polo suirt,kids polo shirt,typo,unresolved,,,,,False,0.0,104.236
-orange hikking boots,orange hiking boots,typo,trie,orange hiking boots,0.89,1.0,9.0,True,1.0,7.866
-breathablepolo shirt,breathable polo shirt,phonetic,trie,breathable polo shirt,0.8417,1.0,16.0,True,1.0,8.996
-winter jaket,winter jacket,phonetic,trie,winter jacket,0.7507,1.0,106.0,True,1.0,7.99
-mens breathable hot pink rain jacket under $20,mens breathable rain jacket,overconstrained,t5,mens breathable rain jacket,0.8747,0.9182,9.0,True,1.0,89.817
-womens slim fit flees vest,womens slim fit fleece vest,phonetic,trie,womens slim fit fleece vest,0.8908,1.0,8.0,True,1.0,8.847
-womens size 11.5 trailhawk neon yellow basketball shoes,trailhawk basketball shoes,overconstrained,t5,trailhawk basketball shoes,0.8345,1.0,15.0,True,1.0,73.404
-water proof walking shoes,waterproof walking shoes,phonetic,trie,waterproof walking shoes,0.9569,1.0,27.0,True,1.0,7.225
-womens pufrple sandals,womens purple sandals,typo,trie,womens purple sandals,0.861,1.0,5.0,True,1.0,8.071
-bowtflex sleepiing bag,bowflex sleeping bag,typo,trie,bowflex sleeping bag,0.922,1.0,15.0,True,1.0,9.093
-green loaffers,green loafers,typo,trie,green loafers,0.8993,1.0,7.0,True,1.0,8.025
-womens waterproof wknter jacket,womens waterproof winter jacket,typo,trie,womens waterproof winter jacket,0.9276,1.0,5.0,True,1.0,8.936
-redwalking shoes,red walking shoes,phonetic,trie,red walking shoes,0.9104,1.0,16.0,True,1.0,8.485
-nexora neon green bluetooth speaker under $25,nexora bluetooth speaker,overconstrained,t5,nexora bluetooth speaker,0.887,1.0,12.0,True,1.0,100.111
-womens size 7 pixelon hot pink mechaanical keyboard under $15,pixelon mechanical keyboard,overconstrained+typo,t5,pixelon mechanical keyboard,0.7773,1.0,9.0,True,1.0,88.452
-womens size 11.5 trailhawk waterproof metallic gold camping tent under $15,trailhawk waterproof camping tent,overconstrained,t5,trailhawk waterproof camping tent,0.8236,1.0,5.0,True,1.0,86.552
-stridewear lime mens loafers under $25,stridewear mens loafers,overconstrained,t5,stridewear mens loafers,0.8569,1.0,6.0,True,1.0,97.576
-bron usb c charger,brown usb c charger,typo,trie,brown usb c charger,0.8391,1.0,8.0,True,1.0,9.868
-water proof brown sneekers,waterproof brown sneakers,phonetic,trie,waterproof brown sneakers,0.7654,1.0,6.0,True,1.0,12.951
-mens wide fit runnig shoes,mens wide fit running shoes,typo,trie,mens wide fit running shoes,0.961,1.0,13.0,True,1.0,11.31
-mnes cushioned lofaers,mens cushioned loafers,typo,trie,mens cushioned loafers,0.8012,1.0,5.0,True,1.0,13.076
-size 8.5 wireless hot pink brown tablet under $20,wireless brown tablet,overconstrained,t5,wireless brown tablet,0.8383,1.0,5.0,True,1.0,72.069
-unnisex neeon green winter jacket under $30,unisex winter jacket,overconstrained+typo,t5,unisex winter jacket,0.7878,0.9984,23.0,True,1.0,91.905
-greeen sleepign bag,green sleeping bag,typo,trie,green sleeping bag,0.8265,1.0,7.0,True,1.0,9.231
-coottonia kisds jeans,cottonia kids jeans,typo,trie,cottonia kids jeans,0.7713,1.0,6.0,True,1.0,7.621
-wilrdoam black sleeping bag,wildroam black sleeping bag,typo,trie,wildroam black sleeping bag,0.8991,1.0,5.0,True,1.0,7.064
-grye 4k monitor,grey 4k monitor,typo,trie,grey 4k monitor,0.8445,1.0,6.0,True,1.0,9.474
-adjustableair fryer,adjustable air fryer,phonetic,trie,adjustable air fryer,0.977,1.0,18.0,True,1.0,7.975
-mens whiyte running shooes,mens white running shoes,typo,trie,mens white running shoes,0.8249,1.0,12.0,True,1.0,11.26
-lime white headlamp under $30,white headlamp,overconstrained,t5,white headlamp,0.8382,1.0,6.0,True,1.0,66.771
-nelon yellow urbanfit leggings unddr $40,urbanfit leggings,overconstrained+typo,t5,urbanfit leggings,0.8417,1.0,13.0,True,1.0,86.447
-unisex burnt orange winter jacket,unisex winter jacket,overconstrained,t5,unisex winter jacket,0.9026,1.0,23.0,True,1.0,84.432
-womens grern shorst,womens green shorts,typo,trie,womens green shorts,0.7349,1.0,5.0,True,1.0,9.158
-alder tshirt,alder t shirt,phonetic,trie,alder shirt,0.9449,1.0,26.0,False,0.8,8.923
-swifsttep sneakers,swiftstep sneakers,typo,trie,swiftstep sneakers,0.8576,1.0,19.0,True,1.0,9.21
-womens waterproof hot pink walking shoes,waterproof walking shoes,overconstrained,t5,womens waterproof walking shoes,0.932,0.9999,5.0,False,0.8571428571428571,81.37
-ble usb c cahrger,blue usb c charger,typo,trie,blue usb c charger,0.7989,1.0,5.0,True,1.0,9.221
-slm fit hooodie,slim fit hoodie,typo,unresolved,,,,,False,0.0,105.536
-mens usb electric blue c charger unnder $10,usb c charger,overconstrained+typo,t5,usb c charger,0.7932,0.9831,71.0,True,1.0,118.527
-unisex slipresistant trail running shoes,unisex slip resistant trail running shoes,phonetic,trie,unisex slip resistant trail running shoes,0.9727,1.0,6.0,True,1.0,9.202
-mens size 9.5 orange hiking boots under $20,orange hiking boots,overconstrained,t5,orange hiking boots,0.861,1.0,9.0,True,1.0,75.711
-womens size 10 insulated burnt orange rain jacket under $30,insulated rain jacket,overconstrained,t5,insulated rain jacket,0.7949,1.0,22.0,True,1.0,84.817
-grreen kayak paddle,green kayak paddle,typo,trie,green kayak paddle,0.851,1.0,12.0,True,1.0,9.731
-kinertica 4k monitor,kinetica 4k monitor,typo,trie,kinetica 4k monitor,0.8865,1.0,8.0,True,1.0,10.18
-peakgear durable adjustable dumb bells,peakgear durable adjustable dumbbells,phonetic,trie,peakgear durable adjustable dumbbells,0.8613,1.0,5.0,True,1.0,10.079
-orane skmart watch,orange smart watch,typo,faiss,smart watch,0.7318,0.7318,72.0,False,0.8,81.716
-breathable navy lowfers,breathable navy loafers,phonetic,trie,breathable navy loafers,0.8531,1.0,5.0,True,1.0,7.281
-size 10 auralux electric blue smart watch,auralux smart watch,overconstrained,t5,auralux smart watch,0.8566,1.0,13.0,True,1.0,69.903
-size 9.5 wirelss hot pink brown tablet,wireless brown tablet,overconstrained+typo,t5,wireless brown tablet,0.8067,0.9999,5.0,True,1.0,65.557
-bre athable sweater,breathable sweater,phonetic,trie,breathable sweater,0.79,1.0,25.0,True,1.0,8.216
-uniswx lightweight wonter jacket,unisex lightweight winter jacket,typo,trie,unisex lightweight winter jacket,0.8694,1.0,5.0,True,1.0,9.032
-insulated trekking polres,insulated trekking poles,typo,trie,insulated trekking poles,0.9051,1.0,16.0,True,1.0,7.914
-mesn neon yeklow cottonia jeans under $40,cottonia jeans,overconstrained+typo,t5,cottonia jeans,0.8189,0.9988,11.0,True,1.0,88.921
-peakggear waterproof yoga mat,peakgear waterproof yoga mat,typo,trie,peakgear waterproof yoga mat,0.9591,1.0,5.0,True,1.0,8.218
-size 8.5 homecrest metallic gold vacuum cleaner under $20,homecrest vacuum cleaner,overconstrained,t5,homecrest vacuum cleaner,0.829,1.0,30.0,True,1.0,83.13
-trailhawk breathabe walking shoees,trailhawk breathable walking shoes,typo,trie,trailhawk breathable walking shoes,0.94,1.0,8.0,True,1.0,10.933
-size 8.5 burnt orange wireless earbuds under $30,wireless earbuds,overconstrained,t5,wireless earbuds,0.7722,1.0,71.0,True,1.0,90.368
-wlmens waterproof metallic gold rain jacket,womens waterproof rain jacket,overconstrained+typo,t5,womens waterproof rain jacket,0.8247,0.993,5.0,True,1.0,86.505
-bowgflex yloga mat,bowflex yoga mat,typo,trie,bowflex yoga mat,0.8498,1.0,13.0,True,1.0,10.213
-womens szie 8.5 voltix tablet,voltix tablet,overconstrained+typo,t5,voltix tablet,0.8367,1.0,6.0,True,1.0,76.485
-size 10 white sleeping bag,white sleeping bag,overconstrained,t5,white sleeping bag,0.9363,1.0,6.0,True,1.0,71.11
-kiids lightweight sandals,kids lightweight sandals,typo,trie,kids lightweight sandals,0.8462,1.0,6.0,True,1.0,9.164
-red hodie,red hoodie,typo,unresolved,,,,,False,0.0,102.102
-cushiomned hikibng boots,cushioned hiking boots,typo,trie,cushioned hiking boots,0.7167,1.0,24.0,True,1.0,11.042
-auralux wire less noise canceling head phones,auralux wireless noise cancelling headphones,phonetic,trie,auralux wireless noise cancelling headphones,0.8789,1.0,7.0,True,1.0,15.767
-campora insuplated sleeping bag,campora insulated sleeping bag,typo,trie,campora insulated sleeping bag,0.9613,1.0,5.0,True,1.0,10.53
-mens altitude waterproof sandals under $10,altitude waterproof sandals,overconstrained,t5,altitude waterproof sandals,0.888,1.0,5.0,True,1.0,98.028
-bpue lerggings,blue leggings,typo,unresolved,,,,,False,0.0,84.478
-oakline non sick air fryer,oakline non stick air fryer,typo,trie,oakline non stick air fryer,0.9544,1.0,5.0,True,1.0,8.352
-size xl womens lime green shorts under $25,womens green shorts,overconstrained,t5,womens green shorts,0.8492,1.0,5.0,True,1.0,82.431
-womens size 12 wireless tablet under $30,wireless tablet,overconstrained,t5,wireless tablet,0.7942,1.0,17.0,True,1.0,55.744
-size 9.5 grey neon green 4k monitor under $40,grey 4k monitor,overconstrained,t5,grey 4k monitor,0.8327,1.0,6.0,True,1.0,71.688
-yelilow air fryer,yellow air fryer,typo,trie,yellow air fryer,0.8112,1.0,10.0,True,1.0,8.159
-bow flex yoga mat,bowflex yoga mat,phonetic,trie,bowflex yoga mat,0.9127,1.0,13.0,True,1.0,6.808
-northpeak brearhable t shirt,northpeak breathable t shirt,typo,trie,northpeak breathable t shirt,0.8915,1.0,5.0,True,1.0,8.934
-white desklamp,white desk lamp,phonetic,trie,white desk lamp,0.9334,1.0,6.0,True,1.0,6.621
-womens size 11.5 lime urbanfit legginngs under $15,urbanfit leggings,overconstrained+typo,t5,urbanfit leggings,0.81,1.0,13.0,True,1.0,81.093
-size 11.5 campora metallic gold kayak paddle under $20,campora kayak paddle,overconstrained,t5,campora kayak paddle,0.8462,1.0,15.0,True,1.0,80.696
-kids slkim fit hooie,kids slim fit hoodie,typo,trie,kids slim fit hoodie,0.7871,1.0,6.0,True,1.0,8.826
-sise 9.5 neon green urbanfit leggings under $10,urbanfit leggings,overconstrained+typo,t5,urbanfit leggings,0.8564,1.0,13.0,True,1.0,71.985
-purple poloshirt,purple polo shirt,phonetic,trie,purple polo shirt,0.9523,1.0,11.0,True,1.0,8.751
-womens size xl trailhawk waterproof lime camping tent under $10,trailhawk waterproof camping tent,overconstrained,t5,trailhawk waterproof camping tent,0.843,1.0,5.0,True,1.0,81.362
-kids slim fit hodoie,kids slim fit hoodie,typo,trie,kids slim fit hoodie,0.8753,1.0,6.0,True,1.0,6.489
-tra ilhawk breathable walking shoes,trailhawk breathable walking shoes,phonetic,trie,trailhawk breathable walking shoes,0.9078,1.0,8.0,True,1.0,6.31
-size 7 brightway energy efficient bookshelf under $20,brightway energy efficient bookshelf,overconstrained,t5,brightway energy efficient bookshelf,0.9394,1.0,5.0,True,1.0,123.801
-wite headamp,white headlamp,typo,faiss,headlamp,0.734,0.734,98.0,False,0.6666666666666666,97.283
-bow flex durable water bottle,bowflex durable water bottle,phonetic,trie,bowflex durable water bottle,0.9174,1.0,6.0,True,1.0,11.68
-auraliux power bank,auralux power bank,typo,trie,auralux power bank,0.8947,1.0,10.0,True,1.0,14.216
-northpeak metallic gold kids leggings,northpeak kids leggings,overconstrained,t5,northpeak kids leggings,0.9466,1.0,6.0,True,1.0,141.677
-womens waterproof neno green rain jacket under $20,womens waterproof rain jacket,overconstrained+typo,t5,waterproof rain jacket,0.8078,0.9968,23.0,False,0.8571428571428571,74.756
-wire less tablet,wireless tablet,phonetic,trie,wireless tablet,0.8359,1.0,17.0,True,1.0,6.627
-purple hot pink polo shirt,purple polo shirt,overconstrained,t5,purple polo shirt,0.9385,1.0,11.0,True,1.0,79.994
-size 12 stridewear mens loafers,stridewear mens loafers,overconstrained,t5,stridewear mens loafers,0.9265,1.0,6.0,True,1.0,94.942
-kids brown lowfers,kids brown loafers,phonetic,trie,kids brown loafers,0.8517,1.0,6.0,True,1.0,7.138
-mens size 12 kickoff slip resistant burnt orange running showes under $10,kickoff slip resistant running shoes,overconstrained+typo,t5,kickoff slip resistant running shoes,0.8257,1.0,8.0,True,1.0,92.007
-kids slip resistant metallic gold basketball shoes under $15,kids slip resistant basketball shoes,overconstrained,t5,kids slip resistant basketball shoes,0.918,1.0,9.0,True,1.0,79.256
-mens size xl navy burnt orange storage bins,navy storage bins,overconstrained,t5,navy storage bins,0.7957,1.0,8.0,True,1.0,71.723
-swwiftstep kids sandals,swiftstep kids sandals,typo,trie,swiftstep kids sandals,0.9292,1.0,5.0,True,1.0,9.672
-woomens purple sandals,womens purple sandals,typo,trie,womens purple sandals,0.8825,1.0,5.0,True,1.0,7.03
-womens breathable felece vest,womens breathable fleece vest,overconstrained+typo,trie,womens breathable fleece vest,0.9405,1.0,5.0,True,1.0,8.196
-womens size 9.5 peakgear durable burnt orange adjustable dumbbells under $30,peakgear durable adjustable dumbbells,overconstrained,t5,peakgear durable adjustable dumbbells,0.8284,1.0,5.0,True,1.0,104.43
-alder mns ran jacket,alder mens rain jacket,typo,trie,alder mens rain jacket,0.8538,1.0,6.0,True,1.0,7.798
-size 8.5 northpeak metallic gold kids leggings,northpeak kids leggings,overconstrained,t5,northpeak kids leggings,0.8933,1.0,6.0,True,1.0,90.088
-womens size 7 swiftstep hot pink cushioned loafers under $25,swiftstep cushioned loafers,overconstrained,t5,swiftstep cushioned loafers,0.8422,1.0,6.0,True,1.0,96.911
-woemns jeans,womens jeans,typo,trie,womens jeans,0.8317,1.0,18.0,True,1.0,8.314
-breathable runmning shoees,breathable running shoes,typo,trie,breathable running shoes,0.9638,1.0,57.0,True,1.0,8.688
-mens size 8.5 brown lime polo shirt,brown polo shirt,overconstrained,t5,brown polo shirt,0.8446,1.0,6.0,True,1.0,106.463
-mnes crodless brown neon yellow bed sheets,cordless brown bed sheets,overconstrained+typo,t5,cordless brown bed sheets,0.8364,0.9999,5.0,True,1.0,80.675
-camora yoga mat,campora yoga mat,typo,trie,campora yoga mat,0.7975,1.0,17.0,True,1.0,7.678
-size 11.5 trailhawk bpa free sleeping bag under $25,trailhawk bpa free sleeping bag,overconstrained,t5,trailhawk bpa free sleeping bag,0.9031,1.0,6.0,True,1.0,114.965
-womens size 11.5 lime waterproof shorts,waterproof shorts,overconstrained,t5,waterproof shorts,0.8212,1.0,25.0,True,1.0,80.071
-mens size 11.5 hot pink lightweight leggings under $10,lightweight leggings,overconstrained,t5,lightweight leggings,0.7862,1.0,16.0,True,1.0,77.97
-brightway air freyr,brightway air fryer,typo,trie,brightway air fryer,0.8216,1.0,13.0,True,1.0,8.326
-nexora blutooth spwaker,nexora bluetooth speaker,typo,trie,nexora bluetooth speaker,0.8553,1.0,12.0,True,1.0,7.097
-mens size 8.5 waterproof lime brown sneakers under $25,waterproof brown sneakers,overconstrained,t5,waterproof brown sneakers,0.8454,1.0,6.0,True,1.0,61.765
-sgridewear orange trail running shoes,stridewear orange trail running shoes,typo,trie,stridewear orange trail running shoes,0.9127,1.0,5.0,True,1.0,8.923
-levant electric blue rain jacket,levant rain jacket,overconstrained,t5,levant rain jacket,0.9375,1.0,17.0,True,1.0,71.845
-purple hiking back pack,purple hiking backpack,phonetic,trie,purple hiking backpack,0.9478,1.0,6.0,True,1.0,7.644
-wpmens green shorgts,womens green shorts,typo,t5,mens green shorts,0.7351,0.2005,3.0,False,0.6666666666666666,77.958
-swi ftstep walking shoes,swiftstep walking shoes,phonetic,trie,swiftstep walking shoes,0.8747,1.0,24.0,True,1.0,8.307
-auralux wireless noise cancelling headhones,auralux wireless noise cancelling headphones,typo,trie,auralux wireless noise cancelling headphones,0.9674,1.0,7.0,True,1.0,6.378
-womens size xl usb neon green c charger,usb c charger,overconstrained,t5,usb c charger,0.7886,0.9996,71.0,True,1.0,86.131
-mens size xl lightweight green sandals under $20,lightweight green sandals,overconstrained,t5,lightweight green sandals,0.8418,1.0,6.0,True,1.0,76.176
-size 9.5 stridewear slim fit metallic gold winter jacket under $30,stridewear slim fit winter jacket,overconstrained,t5,stridewear slim fit winter jacket,0.8814,1.0,6.0,True,1.0,120.037
-habor womens sweater,harbor womens sweater,typo,trie,harbor womens sweater,0.8384,1.0,8.0,True,1.0,9.651
-harbor kidswinter jacket,harbor kids winter jacket,phonetic,trie,harbor kids winter jacket,0.9431,1.0,8.0,True,1.0,10.6
-size xl purple hot pink polo shirt,purple polo shirt,overconstrained,t5,purple polo shirt,0.8779,1.0,11.0,True,1.0,74.452
-kids hot pink cushioned loafers under $15,kids cushioned loafers,overconstrained,t5,kids cushioned loafers,0.8773,1.0,6.0,True,1.0,102.219
-mens insulated hoody,mens insulated hoodie,phonetic,trie,mens insulated hoodie,0.9706,1.0,9.0,True,1.0,7.008
-size 8.5 mens neon green winter jacket under $20,mens winter jacket,overconstrained,t5,mens winter jacket,0.8421,0.9999,18.0,True,1.0,72.29
-stridewear unisexrunning shoes,stridewear unisex running shoes,phonetic,trie,stridewear unisex running shoes,0.9735,1.0,10.0,True,1.0,8.213
-stridewear wde fit running shoes,stridewear wide fit running shoes,typo,trie,stridewear wide fit running shoes,0.9101,1.0,5.0,True,1.0,9.429
-size 11.5 waterproof electric blue yoga mat,waterproof yoga mat,overconstrained,t5,waterproof yoga mat,0.8704,1.0,19.0,True,1.0,71.646
-altit ude rechargeable slee ping bag,altitude rechargeable sleeping bag,phonetic,trie,altitude rechargeable sleeping bag,0.7529,1.0,5.0,True,1.0,8.525
-womens nimbus electric blue grey sneakers under $30,nimbus grey sneakers,overconstrained,t5,nimbus grey sneakers,0.8501,1.0,5.0,True,1.0,88.458
-greenkayak paddle,green kayak paddle,phonetic,trie,green kayak paddle,0.9087,1.0,12.0,True,1.0,9.357
-womens size 8.5 purple electric bpue polo sgirt under $40,purple polo shirt,overconstrained+typo,t5,purple polo shirt,0.7288,0.9999,11.0,True,1.0,89.983
-mens ultralight electric blue kayak paddle under $30,ultralight kayak paddle,overconstrained,t5,ultralight kayak paddle,0.8549,1.0,14.0,True,1.0,70.332
-breathable whitehiking boots,breathable white hiking boots,phonetic,trie,breathable white hiking boots,0.941,1.0,5.0,True,1.0,7.94
-white desk lmap,white desk lamp,typo,trie,white desk lamp,0.8444,1.0,6.0,True,1.0,7.012
-suize 10 mens metallic gold goretex sandzals,mens goretex sandals,overconstrained+typo,t5,mens goretex sandals,0.7788,0.9999,6.0,True,1.0,95.833
-baskwetball shores,basketball shoes,typo,unresolved,,,,,False,0.0,72.345
-womens size 11.5 lime white headlamp,white headlamp,overconstrained,t5,white headlamp,0.8104,1.0,6.0,True,1.0,54.528
-size 10 womens burnt oange cushioned sandals,womens cushioned sandals,overconstrained+typo,t5,womens cushioned sandals,0.8669,1.0,8.0,True,1.0,100.326
-adjustable air fryrer,adjustable air fryer,typo,trie,adjustable air fryer,0.9696,1.0,18.0,True,1.0,7.178
-mens insulated neon yellow fleece vest,insulated fleece vest,overconstrained,t5,mens insulated fleece vest,0.9338,0.9538,2.0,False,0.8571428571428571,86.114
-mens brightway lime air fryer,brightway air fryer,overconstrained,t5,brightway air fryer,0.8844,1.0,13.0,True,1.0,87.052
-zenbyte rgb wire less head phones,zenbyte rgb wireless headphones,phonetic,trie,zenbyte rgb wireless headphones,0.8976,1.0,7.0,True,1.0,8.708
-size 8.5 yellow blender,yellow blender,overconstrained,t5,yellow blender,0.8669,1.0,11.0,True,1.0,53.657
-luma navy memoryfoam pillow,luma navy memory foam pillow,phonetic,trie,luma navy memory foam pillow,0.9552,1.0,5.0,True,1.0,9.322
-unisex neon green breathable shorts under $40,unisex breathable shorts,overconstrained,t5,unisex breathable shorts,0.9027,1.0,5.0,True,1.0,105.56
-tailhawk breathable walking shoes,trailhawk breathable walking shoes,typo,trie,trailhawk breathable walking shoes,0.9329,1.0,8.0,True,1.0,6.685
-brightway energy eff icient bookshelf,brightway energy efficient bookshelf,phonetic,trie,brightway energy efficient bookshelf,0.8762,1.0,5.0,True,1.0,6.322
-unisex slim fit burnt orrange winter jacket under $20,unisex slim fit winter jacket,overconstrained+typo,t5,unisex slim fit winter jacket,0.8989,1.0,5.0,True,1.0,98.249
-pink flees vest,pink fleece vest,phonetic,trie,pink fleece vest,0.8707,1.0,7.0,True,1.0,7.94
-kids slim fit hoody,kids slim fit hoodie,phonetic,trie,kids slim fit hoodie,0.9744,1.0,6.0,True,1.0,7.21
-kinetica tablet under $15,kinetica tablet,overconstrained,t5,kinetica tablet,0.9096,1.0,10.0,True,1.0,75.505
-blaxk waater bottle,black water bottle,typo,trie,black water bottle,0.7707,1.0,5.0,True,1.0,9.495
-hoemcrest vacuum cleaner,homecrest vacuum cleaner,typo,trie,homecrest vacuum cleaner,0.9072,1.0,30.0,True,1.0,6.928
-blue rain jacet,blue rain jacket,typo,trie,blue rain jacket,0.8008,1.0,6.0,True,1.0,8.019
-nvay shorts,navy shorts,typo,trie,navy shorts,0.8023,1.0,6.0,True,1.0,7.868
-size 8.5 urbanfit lime mens leggings,urbanfit mens leggings,overconstrained,t5,urbanfit mens leggings,0.8919,1.0,6.0,True,1.0,103.537
-grewen camping tent,green camping tent,typo,trie,green camping tent,0.8479,1.0,8.0,True,1.0,8.8
-unisex lightweight winter jcket,unisex lightweight winter jacket,typo,trie,unisex lightweight winter jacket,0.8716,1.0,5.0,True,1.0,6.703
-altitude wateroroof sandals,altitude waterproof sandals,typo,trie,altitude waterproof sandals,0.9527,1.0,5.0,True,1.0,7.817
-womens organic cotton hodie,womens organic cotton hoodie,typo,trie,womens organic cotton hoodie,0.865,1.0,5.0,True,1.0,6.757
-size xl fast charging burnt orange brown laptop under $30,fast charging brown laptop,overconstrained,t5,fast charging brown laptop,0.824,0.9999,5.0,True,1.0,63.426
-size xl red ndeon green desk lamp,red desk lamp,overconstrained+typo,t5,red desk lamp,0.8313,1.0,10.0,True,1.0,63.012
-womenspurple sandals,womens purple sandals,phonetic,trie,womens purple sandals,0.8476,1.0,5.0,True,1.0,6.994
-mens brightway energy neon green efficient bookshelf,brightway energy efficient bookshelf,overconstrained,t5,brightway energy efficient bookshelf,0.9122,1.0,5.0,True,1.0,92.761
-stridewear slim fit winter jackt,stridewear slim fit winter jacket,typo,trie,stridewear slim fit winter jacket,0.9135,1.0,6.0,True,1.0,6.457
-red booshelf,red bookshelf,typo,trie,red bookshelf,0.7056,1.0,7.0,True,1.0,7.356
-wil droam black sleeping bag,wildroam black sleeping bag,phonetic,trie,wildroam black sleeping bag,0.8679,1.0,5.0,True,1.0,6.136
-size xl trailhawk metallic gold cooler bag,trailhawk cooler bag,overconstrained,t5,trailhawk cooler bag,0.8967,1.0,8.0,True,1.0,118.829
-bpa free brown adjusable dumbbells,bpa free brown adjustable dumbbells,typo,trie,bpa free brown adjustable dumbbells,0.9694,1.0,6.0,True,1.0,14.835
-insula ted camping tent,insulated camping tent,phonetic,trie,insulated camping tent,0.8382,1.0,23.0,True,1.0,8.86
-kids neon green waterproof hoodie under $25,kids waterproof hoodie,overconstrained,t5,kids waterproof hoodie,0.8835,1.0,6.0,True,1.0,101.815
-womens size 8.5 hot pink wterproof sjorts,waterproof shorts,overconstrained+typo,faiss,womens pink running shoes,0.7984,0.7984,5.0,False,0.0,94.51
-mens slim fit electric blue winter jacket undder $30,slim fit winter jacket,overconstrained+typo,t5,slim fit winter jacket,0.8207,0.9982,15.0,True,1.0,84.042
-cottn bookshelf,cotton bookshelf,typo,trie,cotton bookshelf,0.8132,1.0,20.0,True,1.0,10.107
-strideweear mens loafers,stridewear mens loafers,typo,trie,stridewear mens loafers,0.9441,1.0,6.0,True,1.0,7.71
-kids sliip resistant basketball shoes,kids slip resistant basketball shoes,typo,trie,kids slip resistant basketball shoes,0.931,1.0,9.0,True,1.0,7.623
-size 11.5 lightweight metallic gold green szndals,lightweight green sandals,overconstrained+typo,t5,lightweight green sandals,0.7907,1.0,6.0,True,1.0,73.352
-womens quoick dry rain jaacket,womens quick dry rain jacket,typo,trie,womens quick dry rain jacket,0.8305,1.0,6.0,True,1.0,9.795
-size 115 auralux wireless noiise burnt orange cancelling headphones under $10,auralux wireless noise cancelling headphones,overconstrained+typo,t5,auralux wireless noise cancelling headphones,0.8161,0.9999,7.0,True,1.0,105.064
-ultralight burnt orange kayak paddle under $40,ultralight kayak paddle,overconstrained,t5,ultralight kayak paddle,0.8834,1.0,14.0,True,1.0,87.041
-red waking shoes,red walking shoes,typo,trie,red walking shoes,0.8755,1.0,16.0,True,1.0,7.638
-mens size 8.5 brown lime adjustable dumbbells,brown adjustable dumbbells,overconstrained,t5,brown adjustable dumbbells,0.8859,1.0,22.0,True,1.0,95.566
-size 7 auralux smart waatch,auralux smart watch,overconstrained+typo,t5,auralux smart watch,0.7847,1.0,13.0,True,1.0,75.744
-breqthable sweaater,breathable sweater,typo,unresolved,,,,,False,0.0,88.409
-red smrat watch,red smart watch,typo,trie,red smart watch,0.8382,1.0,5.0,True,1.0,8.815
-brown usb c chrger,brown usb c charger,typo,trie,brown usb c charger,0.9448,1.0,8.0,True,1.0,7.712
-insulatedwinter jacket,insulated winter jacket,phonetic,trie,insulated winter jacket,0.9338,1.0,14.0,True,1.0,10.253
-stridewear orange trail runningshoes,stridewear orange trail running shoes,phonetic,trie,stridewear orange trail running shoes,0.9593,1.0,5.0,True,1.0,8.191
-mens size 7 breathable hot pink running shoes,breathable running shoes,overconstrained,t5,breathable running shoes,0.8305,1.0,57.0,True,1.0,95.686
-bereathable swater,breathable sweater,typo,unresolved,,,,,False,0.0,85.775
-size xl wide fit electric blue running shoes under $30,wide fit running shoes,overconstrained,t5,wide fit running shoes,0.7682,1.0,46.0,True,1.0,93.164
-neestwell vacum cleaner,nestwell vacuum cleaner,typo,trie,nestwell vacuum cleaner,0.7664,1.0,14.0,True,1.0,11.575
-oranhge air fryer,orange air fryer,typo,trie,orange air fryer,0.7865,1.0,10.0,True,1.0,10.202
-trailhawk koids wwalking shoes,trailhawk kids walking shoes,typo,trie,trailhawk kids walking shoes,0.8536,1.0,7.0,True,1.0,13.343
-mens size 10 red neon green desk lamp under $15,red desk lamp,overconstrained,t5,red desk lamp,0.7744,1.0,10.0,True,1.0,75.548
-size 9.5 lime waterprlof shorts,waterproof shorts,overconstrained+typo,t5,waterproof shorts,0.8033,1.0,25.0,True,1.0,72.324
-stridew ear water proof basketball shoes,stridewear waterproof basketball shoes,phonetic,trie,stridewear waterproof basketball shoes,0.9282,1.0,5.0,True,1.0,8.796
-levnt womens sweater,levant womens sweater,typo,trie,levant womens sweater,0.8683,1.0,8.0,True,1.0,7.649
-blue yogamat,blue yoga mat,phonetic,trie,blue yoga mat,0.9546,1.0,7.0,True,1.0,7.321
-mens sze 12 swiftstep walking shoes under $10,swiftstep walking shoes,overconstrained+typo,t5,swiftstep walking shoes,0.8313,1.0,24.0,True,1.0,68.903
-terrafoot goretex rubnning shooes,terrafoot goretex running shoes,typo,trie,terrafoot goretex running shoes,0.8478,1.0,7.0,True,1.0,9.005
-breathablesweater,breathable sweater,phonetic,trie,breathable sweater,0.7862,1.0,25.0,True,1.0,6.738
-brighway air fryer,brightway air fryer,typo,trie,brightway air fryer,0.7632,1.0,13.0,True,1.0,7.857
-winter jackwt,winter jacket,typo,trie,winter jacket,0.7625,1.0,106.0,True,1.0,6.494
-usb c charjer,usb c charger,phonetic,trie,usb c charger,0.8428,1.0,71.0,True,1.0,6.455
-red smartwatch,red smart watch,phonetic,trie,red smart watch,0.982,1.0,5.0,True,1.0,6.769
-kicds waterproof hooide,kids waterproof hoodie,typo,trie,kids waterproof hoodie,0.7153,1.0,6.0,True,1.0,7.163
-size 7 unisex quikc dry leggings,unisex quick dry leggings,overconstrained+typo,t5,unisex quick dry leggings,0.8745,1.0,6.0,True,1.0,105.362
-womens size 11.5 orange hot pink smart watch,orange smart watch,overconstrained,t5,orange smart watch,0.8363,1.0,8.0,True,1.0,61.021
-levantwomens sweater,levant womens sweater,phonetic,trie,levant womens sweater,0.9584,1.0,8.0,True,1.0,7.957
-orange smatt watch,orange smart watch,typo,trie,orange smart watch,0.8787,1.0,8.0,True,1.0,8.484
-wateroproof hiking boots,waterproof hiking boots,typo,trie,waterproof hiking boots,0.8945,1.0,26.0,True,1.0,10.124
-womens black neeon green trekking poles uner $25,black trekking poles,overconstrained+typo,t5,black trekking poles,0.7844,0.9999,5.0,True,1.0,111.285
-campora tfrekking poles,campora trekking poles,typo,trie,campora trekking poles,0.9265,1.0,18.0,True,1.0,14.615
-water proof shorts,waterproof shorts,phonetic,trie,waterproof shorts,0.9492,1.0,25.0,True,1.0,10.295
-womes pink hot pink fleece vest under $20,pink fleece vest,overconstrained+typo,t5,womens pink fleece vest,0.8703,0.9949,4.0,False,0.8571428571428571,78.075
-womens size 8.5 bpa free brown neon green adjustable dumbbells,bpa free brown adjustable dumbbells,overconstrained,t5,bpa free brown adjustable dumbbells,0.8821,1.0,6.0,True,1.0,135.824
-neon green breathable sweatrer,breathable sweater,overconstrained+typo,t5,breathable sweater,0.7453,0.9999,25.0,True,1.0,71.952
-trailhak bpa free sleepiing bag,trailhawk bpa free sleeping bag,typo,trie,trailhawk bpa free sleeping bag,0.9334,1.0,6.0,True,1.0,6.889
-size 8.5 mens burnt orange cushioned loafers under $25,mens cushioned loafers,overconstrained,t5,mens cushioned loafers,0.8332,1.0,5.0,True,1.0,103.145
-womens size xl cottonia organic lime cotton leggings under $10,cottonia organic cotton leggings,overconstrained,t5,cottonia organic cotton leggings,0.8424,1.0,6.0,True,1.0,120.136
-purple hiking bac kpack,purple hiking backpack,phonetic,trie,purple hiking backpack,0.8959,1.0,6.0,True,1.0,9.719
-blavck water bottle,black water bottle,typo,trie,black water bottle,0.8003,1.0,5.0,True,1.0,7.47
-electrci blue yellow blender,yellow blender,overconstrained+typo,t5,yellow blender,0.8864,1.0,11.0,True,1.0,46.661
-mens wide fit runnkng shloes,mens wide fit running shoes,typo,trie,mens wide fit running shoes,0.8775,1.0,13.0,True,1.0,6.98
-size 8.5 ultralight metallic gold kayak paddle,ultralight kayak paddle,overconstrained,t5,ultralight kayak paddle,0.8942,1.0,14.0,True,1.0,85.945
-cotyonia jeeans,cottonia jeans,typo,unresolved,,,,,False,0.0,103.713
-mens size 7 wireless burnt orange brpwn tablet under $25,wireless brown tablet,overconstrained+typo,t5,wireless brown tablet,0.7332,0.735,5.0,True,1.0,61.118
-womens size 10 yellow burnt orange polo shirt,yellow polo shirt,overconstrained,t5,yellow polo shirt,0.804,1.0,11.0,True,1.0,78.056
-black waterbottle,black water bottle,phonetic,trie,black water bottle,0.8607,1.0,5.0,True,1.0,6.555
-cushioend hiking boots,cushioned hiking boots,typo,trie,cushioned hiking boots,0.8116,1.0,24.0,True,1.0,6.291
-alder mrns seater,alder mens sweater,typo,trie,alder mens sweater,0.7145,1.0,5.0,True,1.0,6.889
-mens lightweight green sandals undr $20,lightweight green sandals,overconstrained+typo,t5,lightweight green sandals,0.8512,0.9985,6.0,True,1.0,85.524
-blue ypoga mat,blue yoga mat,typo,trie,blue yoga mat,0.8974,1.0,7.0,True,1.0,6.74
-red storaage bins,red storage bins,typo,trie,red storage bins,0.9168,1.0,11.0,True,1.0,7.167
-kinetixca tablet,kinetica tablet,typo,trie,kinetica tablet,0.7514,1.0,10.0,True,1.0,7.572
-size 10 stridewear breathable hot pink fleece veest uhder $20,stridewear breathable fleece vest,overconstrained+typo,t5,stridewear breathable fleece vest,0.7962,1.0,6.0,True,1.0,97.275
-size 7 mens organic cotton neon yellow polo shirt,mens organic cotton polo shirt,overconstrained,t5,mens organic cotton polo shirt,0.8998,0.9999,6.0,True,1.0,97.692
-nimbus grey sneekers,nimbus grey sneakers,phonetic,trie,nimbus grey sneakers,0.7168,1.0,5.0,True,1.0,6.619
-harbor wintrer jacket,harbor winter jacket,typo,trie,harbor winter jacket,0.8847,1.0,21.0,True,1.0,7.781
-mens size 12 kickoff slip resistant neon green running shoes,kickoff slip resistant running shoes,overconstrained,t5,kickoff slip resistant running shoes,0.9014,1.0,8.0,True,1.0,115.276
-northpeak breathabble t shirt,northpeak breathable t shirt,typo,trie,northpeak breathable t shirt,0.9877,1.0,5.0,True,1.0,9.276
-sliim fit hodie,slim fit hoodie,typo,t5,slim fit shorts,0.7015,0.2122,18.0,False,0.6666666666666666,81.487
-nvay shorys,navy shorts,typo,unresolved,,,,,False,0.0,99.388
-ins ulated rain jaket,insulated rain jacket,phonetic,trie,insulated rain jacket,0.7258,1.0,22.0,True,1.0,7.277
-mens gren trail running shoes,mens green trail running shoes,typo,trie,mens grey trail running shoes,0.8733,1.0,2.0,False,0.8000000000000002,10.391
-kdis organic cotton rqain jacket,kids organic cotton rain jacket,typo,trie,kids organic cotton rain jacket,0.8263,1.0,7.0,True,1.0,9.791
-womens bluetooth noise burnt orange cancelling headphones under $20,bluetooth noise cancelling headphones,overconstrained,t5,bluetooth noise cancelling headphones,0.8099,1.0,9.0,True,1.0,101.099
-size 8.5 kids electric blue lightweight sandals,kids lightweight sandals,overconstrained,t5,kids lightweight sandals,0.9056,1.0,6.0,True,1.0,82.071
-size 11.5 stridewear mens burnt orange running shoes under $15,stridewear mens running shoes,overconstrained,t5,stridewear mens running shoes,0.8329,1.0,9.0,True,1.0,102.539
-unisex light weight winter jaket,unisex lightweight winter jacket,phonetic,trie,unisex lightweight winter jacket,0.8618,1.0,5.0,True,1.0,6.632
-womens organic ctoton hooodie,womens organic cotton hoodie,typo,trie,womens organic cotton hoodie,0.7851,1.0,5.0,True,1.0,7.079
-size 12 peakgear durable adjustable dumbbells,peakgear durable adjustable dumbbells,overconstrained,t5,peakgear durable adjustable dumbbells,0.9488,1.0,5.0,True,1.0,98.814
-stroidewear waterproof basketball shoes,stridewear waterproof basketball shoes,typo,trie,stridewear waterproof basketball shoes,0.9091,1.0,5.0,True,1.0,7.588
-szie 1e1.5 green burnt orange kayak paddle under $40,green kayak paddle,overconstrained+typo,t5,green kayak paddle,0.8327,1.0,12.0,True,1.0,60.018
-size 8.5 unisex breathable trail hot pink running shoes,unisex breathable trail running shoes,overconstrained,t5,unisex breathable trail running shoes,0.9136,1.0,10.0,True,1.0,116.597
-nes twell cotton blender,nestwell cotton blender,phonetic,trie,nestwell cotton blender,0.8881,1.0,6.0,True,1.0,7.684
-northpdeak kids lggings,northpeak kids leggings,typo,trie,northpeak kids leggings,0.7807,1.0,6.0,True,1.0,6.938
-size 8.5 alder burnt orange mens sweater under $20,alder mens sweater,overconstrained,t5,alder mens sweater,0.8163,1.0,5.0,True,1.0,87.628
-swiftstpe lightweight sneakers,swiftstep lightweight sneakers,typo,trie,swiftstep lightweight sneakers,0.9591,1.0,5.0,True,1.0,7.929
-size 7 homecrest neon yellow air fryer,homecrest air fryer,overconstrained,t5,homecrest air fryer,0.8292,1.0,14.0,True,1.0,77.751
-mes cushioned loafers,mens cushioned loafers,typo,trie,mens cushioned loafers,0.9263,1.0,5.0,True,1.0,6.347
-mens size 9.5 blue lime rain jacket,blue rain jacket,overconstrained,t5,blue rain jacket,0.832,1.0,6.0,True,1.0,61.328
-size 11.5 kinetica tablet,kinetica tablet,overconstrained,t5,kinetica tablet,0.8752,1.0,10.0,True,1.0,69.219
-campora kayakpaddle,campora kayak paddle,phonetic,trie,campora kayak paddle,0.9657,1.0,15.0,True,1.0,7.211
-womens size 12 stridewwear navy sadals under $15,stridewear navy sandals,overconstrained+typo,t5,stridewear navy sandals,0.7797,0.9981,5.0,True,1.0,103.067
-wirelesstablet,wireless tablet,phonetic,trie,wireless tablet,0.8125,1.0,17.0,True,1.0,10.065
-womens size 11e.5 bluetooth noise neon yellow cancelling headphnes under $10,bluetooth noise cancelling headphones,overconstrained+typo,t5,bluetooth noise cancelling headphones,0.7499,1.0,9.0,True,1.0,82.32
-size 10 kids brown neon green running shoes under $15,kids brown running shoes,overconstrained,t5,kids brown running shoes,0.8596,1.0,5.0,True,1.0,79.437
-unisxe grey lafers,unisex grey loafers,typo,trie,unisex grey loafers,0.7838,1.0,5.0,True,1.0,8.59
-nwavy taablet,navy tablet,typo,unresolved,,,,,False,0.0,68.97
-mens size 8.5 wide fit neon yellow runnijng shoes,wide fit running shoes,overconstrained+typo,t5,wide fit running shoes,0.7821,0.9998,46.0,True,1.0,67.139
-womens organic cotton hoody,womens organic cotton hoodie,phonetic,trie,womens organic cotton hoodie,0.9719,1.0,5.0,True,1.0,6.184
-size 9.5 mens green trail electric blue running shoes,mens green trail running shoes,overconstrained,t5,mens green trail running shoes,0.8994,1.0,5.0,True,1.0,87.04
-womens green hot pink kayyak paddle under $20,green kayak paddle,overconstrained+typo,t5,green kayak paddle,0.8167,0.9999,12.0,True,1.0,61.918
-blacck water botle,black water bottle,typo,unresolved,,,,,False,0.0,75.154
-womens alder neoon yellwo t shirt,alder t shirt,overconstrained+typo,t5,alder navy t shirt,0.7805,0.6056,5.0,False,0.8571428571428571,127.042
-whitesleeping bag,white sleeping bag,phonetic,trie,white sleeping bag,0.852,1.0,6.0,True,1.0,7.21
-ornage air fyrer,orange air fryer,typo,faiss,navy air fryer,0.7053,0.7053,12.0,False,0.6666666666666666,79.08
-brightway energy effic ient bookshelf,brightway energy efficient bookshelf,phonetic,trie,brightway energy efficient bookshelf,0.9321,1.0,5.0,True,1.0,6.001
-breathable white neon yellow hiking boots,breathable white hiking boots,overconstrained,t5,breathable white hiking boots,0.9325,1.0,5.0,True,1.0,85.904
-womens burnt orange green shorts,womens green shorts,overconstrained,t5,womens green shorts,0.8627,1.0,5.0,True,1.0,76.166
-sizze 9.5 mens neon green goretex sandals under $40,mens goretex sandals,overconstrained+typo,t5,mens goretex sandals,0.8435,1.0,6.0,True,1.0,99.618
-stridewear wixde fit running shoes,stridewear wide fit running shoes,typo,trie,stridewear wide fit running shoes,0.8918,1.0,5.0,True,1.0,6.637
-mens insulqted hooodie,mens insulated hoodie,typo,trie,mens insulated hoodie,0.7463,1.0,9.0,True,1.0,7.077
-alti tude foldable headlamp,altitude foldable headlamp,phonetic,trie,altitude foldable headlamp,0.8823,1.0,5.0,True,1.0,6.836
-blie yioga mat,blue yoga mat,typo,trie,blue yoga mat,0.7821,1.0,7.0,True,1.0,7.211
-womens waterproof lime raain jacket,womens waterproof rain jacket,overconstrained+typo,t5,waterproof rain jacket,0.8294,0.886,23.0,False,0.8571428571428571,75.948
-alder mens rainjacket,alder mens rain jacket,phonetic,trie,alder mens rain jacket,0.9122,1.0,6.0,True,1.0,7.151
-size 10 alder electric blue mdns sweater under $15,alder mens sweater,overconstrained+typo,t5,alder mens sweater,0.8158,0.9998,5.0,True,1.0,81.138
-size 11.5 breathable neeon green winter jacket under $10,breathable winter jacket,overconstrained+typo,t5,breathable winter jacket,0.8114,1.0,26.0,True,1.0,80.174
-mens size 11.5 nexora waterproof lime mechanical keyboard under $10,nexora waterproof mechanical keyboard,overconstrained,t5,nexora waterproof mechanical keyboard,0.8204,1.0,5.0,True,1.0,105.227
-indulated trekking poles,insulated trekking poles,typo,trie,insulated trekking poles,0.9156,1.0,16.0,True,1.0,6.492
-womens size 12 energy efficient metallic gold cookware set ubder $10,energy efficient cookware set,overconstrained+typo,t5,energy efficient cookware set,0.8063,0.9999,16.0,True,1.0,80.342
-size 11.5 pixelon usb hot pink c charger,pixelon usb c charger,overconstrained,t5,pixelon usb c charger,0.8494,1.0,8.0,True,1.0,128.401
-womens slip resistant basketb all shoes,womens slip resistant basketball shoes,phonetic,trie,womens slip resistant basketball shoes,0.912,1.0,9.0,True,1.0,9.697
-waterkproof shorts,waterproof shorts,typo,trie,waterproof shorts,0.9622,1.0,25.0,True,1.0,7.841
-size 10 unisex quick neon geren dry leggings,unisex quick dry leggings,overconstrained+typo,t5,unisex quick dry leggings,0.9094,1.0,6.0,True,1.0,116.51
-blackwater bottle,black water bottle,phonetic,trie,black water bottle,0.8903,1.0,5.0,True,1.0,7.706
-insulated flees vest,insulated fleece vest,phonetic,trie,insulated fleece vest,0.8934,1.0,14.0,True,1.0,7.643
-slim fit hoody,slim fit hoodie,phonetic,trie,slim fit hoodie,0.9618,1.0,17.0,True,1.0,8.067
-alder mens rain jaket,alder mens rain jacket,phonetic,trie,alder mens rain jacket,0.8987,1.0,6.0,True,1.0,7.955
-insulated camping tnt,insulated camping tent,typo,trie,insulated camping tent,0.8044,1.0,23.0,True,1.0,7.967
-wojmens hoodie,womens hoodie,typo,trie,womens hoodie,0.8024,1.0,25.0,True,1.0,10.576
-harrbor winter jacket,harbor winter jacket,typo,trie,harbor winter jacket,0.8353,1.0,21.0,True,1.0,7.883
-kids breathabble t shirt,kids breathable t shirt,typo,trie,kids breathable t shirt,0.9807,1.0,8.0,True,1.0,8.475
-stridewear mens lofaers,stridewear mens loafers,typo,trie,stridewear mens loafers,0.8902,1.0,6.0,True,1.0,7.483
-purple poo shirt,purple polo shirt,typo,trie,purple polo shirt,0.8272,1.0,11.0,True,1.0,7.167
-mens size 8.5 insulated burnt orange camping tent,insulated camping tent,overconstrained,t5,insulated camping tent,0.8406,1.0,23.0,True,1.0,87.584
-kids poloshirt,kids polo shirt,phonetic,trie,kids polo shirt,0.9465,1.0,24.0,True,1.0,7.817
-yellowair fryer,yellow air fryer,phonetic,trie,yellow air fryer,0.9391,1.0,10.0,True,1.0,7.803
-unisex slim fit winterjacket,unisex slim fit winter jacket,phonetic,trie,unisex slim fit winter jacket,0.928,1.0,5.0,True,1.0,7.757
-blje leggins,blue leggings,typo,unresolved,,,,,False,0.0,93.8
-mens levant quick dry lime t shirt under $20,levant quick dry t shirt,overconstrained,t5,levant quick dry t shirt,0.8809,1.0,5.0,True,1.0,116.36
-trailhzawk cooler bag,trailhawk cooler bag,typo,trie,trailhawk cooler bag,0.9463,1.0,8.0,True,1.0,7.989
-hom ecrest vacuum cleaner,homecrest vacuum cleaner,phonetic,trie,homecrest vacuum cleaner,0.796,1.0,30.0,True,1.0,7.66
-wied fit runnnig shoes,wide fit running shoes,typo,trie,wide fit running shoes,0.8187,1.0,46.0,True,1.0,7.687
-pixelon usb c chaarger,pixelon usb c charger,typo,trie,pixelon usb c charger,0.896,1.0,8.0,True,1.0,7.619
-insulated neon yellow camping tent under $40,insulated camping tent,overconstrained,t5,insulated camping tent,0.8678,1.0,23.0,True,1.0,85.272
-green sleaping bag,green sleeping bag,phonetic,trie,green sleeping bag,0.8731,1.0,7.0,True,1.0,17.33
-red polo shitr,red polo shirt,typo,trie,red polo shirt,0.8598,1.0,9.0,True,1.0,9.068
-size 10 non stick memory metallic good foam pillow under $25,non stick memory foam pillow,overconstrained+typo,t5,non stick memory foam pillow,0.835,1.0,20.0,True,1.0,108.822
-non stick memory foampillow,non stick memory foam pillow,phonetic,trie,non stick memory foam pillow,0.8714,1.0,20.0,True,1.0,7.668
-size 11.5 mens lightweight burnt orange rain jacket under $20,mens lightweight rain jacket,overconstrained,t5,mens lightweight rain jacket,0.8454,0.9999,7.0,True,1.0,87.212
-size 8.5 mens insulated electric blue polo shirt under $20,mens insulated polo shirt,overconstrained,t5,kids insulated polo shirt,0.777,0.2744,4.0,False,0.75,108.303
-stridewearorange trail running shoes,stridewear orange trail running shoes,phonetic,trie,stridewear orange trail running shoes,0.921,1.0,5.0,True,1.0,6.74
-yellow blenedr,yellow blender,typo,trie,yellow blender,0.7291,1.0,11.0,True,1.0,6.539
-bpa free campoing tetn,bpa free camping tent,typo,trie,bpa free camping tent,0.8737,1.0,21.0,True,1.0,8.834
-red walkingshoes,red walking shoes,phonetic,trie,red walking shoes,0.9021,1.0,16.0,True,1.0,6.57
-siize 11.5 auralxu lime power bank,auralux power bank,overconstrained+typo,t5,auralux power bank,0.7907,0.9993,10.0,True,1.0,93.857
-mens green trail runnkng shoes,mens green trail running shoes,typo,trie,mens green trail running shoes,0.9744,1.0,5.0,True,1.0,6.42
-breahtable winter jacket under $30,breathable winter jacket,overconstrained+typo,t5,breathable winter jacket,0.8022,0.9998,26.0,True,1.0,80.173
-stridewear waterprloof basketball shoes,stridewear waterproof basketball shoes,typo,trie,stridewear waterproof basketball shoes,0.9509,1.0,5.0,True,1.0,8.058
-mens size xl nexora waterproof electric blue mechanical keyboard,nexora waterproof mechanical keyboard,overconstrained,t5,nexora waterproof mechanical keyboard,0.8417,1.0,5.0,True,1.0,106.917
-mes size 12 blue usb neon green c charger under $15,blue usb c charger,overconstrained+typo,t5,blue usb c charger,0.8048,1.0,5.0,True,1.0,87.548
-unisex breathable flees vest,unisex breathable fleece vest,phonetic,trie,unisex breathable fleece vest,0.9335,1.0,8.0,True,1.0,7.072
-womens size 9.5 burnt orange altitude sneakers under $40,altitude sneakers,overconstrained,t5,altitude sneakers,0.791,1.0,12.0,True,1.0,63.156
-size 11.5 mens neon yellow goretex sandals under $25,mens goretex sandals,overconstrained,t5,mens goretex sandals,0.8629,1.0,6.0,True,1.0,90.226
-size 9.5 hot pink womens hoodiie under $20,womens hoodie,overconstrained+typo,t5,womens hoodie,0.7745,1.0,25.0,True,1.0,92.951
-size xl kids breathable lime t shirt,kids breathable t shirt,overconstrained,t5,kids breathable t shirt,0.8984,1.0,8.0,True,1.0,95.441
-size 10 womens hoodie,womens hoodie,overconstrained,t5,womens hoodie,0.8893,1.0,25.0,True,1.0,78.296
-nestwell booksuelf,nestwell bookshelf,typo,trie,nestwell bookshelf,0.9138,1.0,15.0,True,1.0,7.566
-voltixtablet,voltix tablet,phonetic,trie,voltix tablet,0.7298,1.0,6.0,True,1.0,7.019
-size 8.5 kids breathable t shirt,kids breathable t shirt,overconstrained,t5,kids breathable t shirt,0.9347,1.0,8.0,True,1.0,110.675
-peakgear durable adj ustable dumbbe lls,peakgear durable adjustable dumbbells,phonetic,trie,peakgear durable adjustable dumbbells,0.763,1.0,5.0,True,1.0,8.082
-koids brown loaferrs,kids brown loafers,typo,trie,kids brown loafers,0.8304,1.0,6.0,True,1.0,8.818
-size 8.5 breathable pllo shirt,breathable polo shirt,overconstrained+typo,t5,breathable polo shirt,0.8015,0.9827,16.0,True,1.0,97.039
-menns size 8.5 orange hot pink smart watch undre $25,orange smart watch,overconstrained+typo,t5,orange smart watch,0.8013,1.0,8.0,True,1.0,57.197
-peakgear water proof yoga mat,peakgear waterproof yoga mat,phonetic,trie,peakgear waterproof yoga mat,0.9791,1.0,5.0,True,1.0,6.796
-altitude orange running shods under $25,altitude orange running shoes,overconstrained+typo,t5,altitude orange running shoes,0.8618,1.0,7.0,True,1.0,88.337
-size 11.5 waterproof hot pink yoga mat under $15,waterproof yoga mat,overconstrained,t5,waterproof yoga mat,0.8205,1.0,19.0,True,1.0,63.283
-size 7 mens goretex sandals unser $40,mens goretex sandals,overconstrained+typo,t5,mens goretex sandals,0.8768,1.0,6.0,True,1.0,95.645
-size 9.5 yellow neon yellow air fryer under $15,yellow air fryer,overconstrained,t5,yellow air fryer,0.849,1.0,10.0,True,1.0,70.619
-mens wide fit running shores,mens wide fit running shoes,typo,trie,mens wide fit running shoes,0.8708,1.0,13.0,True,1.0,7.094
-burnt orange swiftstep sneakers,swiftstep sneakers,overconstrained,t5,swiftstep sneakers,0.831,1.0,19.0,True,1.0,71.926
-size 11.5 altitude oarnge running shoes under $25,altitude orange running shoes,overconstrained+typo,t5,altitude orange running shoes,0.84,0.9999,7.0,True,1.0,89.174
-womens size 10 stridewear orange trail metallic gold running shos under $40,stridewear orange trail running shoes,overconstrained+typo,t5,stridewear orange trail running shoes,0.82,1.0,5.0,True,1.0,106.281
-womens size 10 portable neon green 4k monitor under $15,portable 4k monitor,overconstrained,t5,portable 4k monitor,0.8197,1.0,16.0,True,1.0,71.136
-stridewar hiking boogts,stridewear hiking boots,typo,trie,stridewear hiking boots,0.8395,1.0,19.0,True,1.0,8.107
-womens size 9.5 green lime sleeping bag,green sleeping bag,overconstrained,t5,green sleeping bag,0.8431,1.0,7.0,True,1.0,61.35
-breat hable running shoes,breathable running shoes,phonetic,trie,breathable running shoes,0.8242,1.0,57.0,True,1.0,6.655
-navytablet,navy tablet,phonetic,trie,navy tablet,0.8315,1.0,5.0,True,1.0,7.855
-foldableorange headlamp,foldable orange headlamp,phonetic,trie,foldable orange headlamp,0.9123,1.0,5.0,True,1.0,8.703
-unisex slip resistant trail neon yellow running shoes under $40,unisex slip resistant trail running shoes,overconstrained,t5,unisex slip resistant trail running shoes,0.8891,1.0,6.0,True,1.0,100.891
-womns size 10 portable neon yellow 4k monitor under $15,portable 4k monitor,overconstrained+typo,t5,portable 4k monitor,0.8282,1.0,16.0,True,1.0,64.447
-mens auralux wireless noise metsallic gold cancelling headphones uder $10,auralux wireless noise cancelling headphones,overconstrained+typo,t5,auralux wireless noise cancelling headphones,0.8382,1.0,7.0,True,1.0,97.187
-womens burnt orsnge puurple sandals,womens purple sandals,overconstrained+typo,t5,womens purple sandals,0.7842,0.997,5.0,True,1.0,82.608
-womens size 10 neon yellow green loafers under $10,green loafers,overconstrained,t5,green loafers,0.7947,1.0,7.0,True,1.0,63.094
-mens size 10 hot pink winter jacket under $25,winter jacket,overconstrained,t5,winter jacket,0.8039,0.9999,106.0,True,1.0,68.019
-terrafloot hkiking boots,terrafoot hiking boots,typo,trie,terrafoot hiking boots,0.8518,1.0,18.0,True,1.0,8.47
-oakline hot pkink storage bins,oakline storage bins,overconstrained+typo,t5,oakline storage bins,0.8771,0.9998,16.0,True,1.0,87.683
-womens cushioned sneakkers,womens cushioned sneakers,typo,trie,womens cushioned sneakers,0.9596,1.0,7.0,True,1.0,7.714
-womens size xl brown metallic gold polo shirt,brown polo shirt,overconstrained,t5,brown polo shirt,0.8323,1.0,6.0,True,1.0,76.935
-size 10 portable lime wireless headphones under $30,portable wireless headphones,overconstrained,t5,portable wireless headphones,0.8247,1.0,17.0,True,1.0,66.202
-mens insulated lime rain jacket under $15,insulated rain jacket,overconstrained,t5,insulated rain jacket,0.8392,0.9175,22.0,True,1.0,82.484
-womens size 9.5 harbor waterproof neon yellow rain jacket,harbor waterproof rain jacket,overconstrained,t5,harbor waterproof rain jacket,0.8592,1.0,5.0,True,1.0,79.447
-size 11.5 wide fit electric blue basketball shoes,wide fit basketball shoes,overconstrained,t5,wide fit basketball shoes,0.8635,1.0,22.0,True,1.0,72.261
-mensorganic cotton polo shirt,mens organic cotton polo shirt,phonetic,trie,mens organic cotton polo shirt,0.8757,1.0,6.0,True,1.0,6.413
-womens size 10 fast charging brown laptop under $15,fast charging brown laptop,overconstrained,t5,fast charging brown laptop,0.8412,1.0,5.0,True,1.0,68.287
-wire less brown tablet,wireless brown tablet,phonetic,trie,wireless brown tablet,0.881,1.0,5.0,True,1.0,9.284
-wmens bklue basketball shoes,womens blue basketball shoes,typo,trie,womens blue basketball shoes,0.8435,1.0,7.0,True,1.0,13.222
-mesn lightweight rain jackt,mens lightweight rain jacket,typo,trie,mens lightweight rain jacket,0.8139,1.0,7.0,True,1.0,7.376
-size 12 oakline non stick eleectric blue air fryer,oakline non stick air fryer,overconstrained+typo,t5,oakline non stick air fryer,0.8743,1.0,5.0,True,1.0,97.773
-nestwell vcauum claner,nestwell vacuum cleaner,typo,trie,nestwell vacuum cleaner,0.7241,1.0,14.0,True,1.0,7.154
-size 8.5 non stkick memory neon green foam pillow,non stick memory foam pillow,overconstrained+typo,t5,non stick memory foam pillow,0.8031,1.0,20.0,True,1.0,90.906
-adjustable air frywer,adjustable air fryer,typo,trie,adjustable air fryer,0.9472,1.0,18.0,True,1.0,7.078
-auralux smartwatch,auralux smart watch,phonetic,trie,auralux smart watch,0.9861,1.0,13.0,True,1.0,0.445
-size 7 breathable white neon green hiking boots under $40,breathable white hiking boots,overconstrained,t5,breathable white hiking boots,0.8799,1.0,5.0,True,1.0,92.402
-trailhawk coolerbag,trailhawk cooler bag,phonetic,trie,trailhawk cooler bag,0.9746,1.0,8.0,True,1.0,6.878
-size 12 insulated fleece vest under $20,insulated fleece vest,overconstrained,t5,insulated fleece vest,0.875,1.0,14.0,True,1.0,81.882
-womens size 8.5 stridewear hking boost under $40,stridewear hiking boots,overconstrained+typo,t5,stridewear walking shoes,0.7541,0.5564,29.0,False,0.3333333333333333,86.157
-womens lime lightweight loafers under $20,womens lightweight loafers,overconstrained,t5,lightweight loafers,0.8498,0.9978,21.0,False,0.8,80.132
-size 12 kids electric bljue lightweight sandals,kids lightweight sandals,overconstrained+typo,t5,kids lightweight sandals,0.896,1.0,6.0,True,1.0,75.255
-altitude sneakers under $25,altitude sneakers,overconstrained,t5,altitude sneakers,0.9111,1.0,12.0,True,1.0,57.618
-size 8.5 trailhawk cooler bag,trailhawk cooler bag,overconstrained,t5,trailhawk cooler bag,0.9245,1.0,8.0,True,1.0,61.069
-size 11.5 kids burnt orange cushioned loafers under $15,kids cushioned loafers,overconstrained,t5,kids cushioned loafers,0.8471,1.0,6.0,True,1.0,93.845
-size 10 hzrbor womens sweater under $20,harbor womens sweater,overconstrained+typo,t5,harbor womens sweater,0.7924,0.9999,8.0,True,1.0,84.102
-mes insulated hoodie,mens insulated hoodie,typo,trie,mens insulated hoodie,0.9255,1.0,9.0,True,1.0,7.55
-striddewear mehns winter jacket,stridewear mens winter jacket,typo,trie,stridewear mens winter jacket,0.8255,1.0,6.0,True,1.0,10.056
-womens size 10 slim fit burnt orange winter jacket under $20,slim fit winter jacket,overconstrained,t5,slim fit winter jacket,0.8175,1.0,15.0,True,1.0,69.357
-mens size 11.5 auralux wireless noise hot pink cancelling headphones under $25,auralux wireless noise cancelling headphones,overconstrained,t5,auralux wireless noise cancelling headphones,0.8022,1.0,7.0,True,1.0,90.337
-insulated camping tennt,insulated camping tent,typo,trie,insulated camping tent,0.8938,1.0,23.0,True,1.0,7.383
-ins ulated camping tent,insulated camping tent,phonetic,trie,insulated camping tent,0.8651,1.0,23.0,True,1.0,6.651
-brwn usb c chargre,brown usb c charger,typo,trie,brown usb c charger,0.7851,1.0,8.0,True,1.0,7.278
-size 9.5 harbor winter jacket under $30,harbor winter jacket,overconstrained,t5,harbor winter jacket,0.8781,1.0,21.0,True,1.0,66.718
-unisex brea thable lowfers,unisex breathable loafers,phonetic,trie,unisex breathable loafers,0.7497,1.0,10.0,True,1.0,6.75
-mens size xl yellow trail electric blue running shoes,yellow trail running shoes,overconstrained,t5,yellow trail running shoes,0.8616,1.0,12.0,True,1.0,73.947
-mens innsulated hoocdie,mens insulated hoodie,typo,trie,mens insulated hoodie,0.7299,1.0,9.0,True,1.0,7.344
-brown raoin jacket,brown rain jacket,typo,trie,brown rain jacket,0.9095,1.0,9.0,True,1.0,7.668
-size 10 lightweight polo shirt under $15,lightweight polo shirt,overconstrained,t5,lightweight polo shirt,0.8657,1.0,18.0,True,1.0,79.804
-size 7 grey ndeon grren t shirt,grey t shirt,overconstrained+typo,faiss,grey t shirt,0.8178,0.8178,9.0,True,1.0,138.1
-sonaris waterporof webdam,sonaris waterproof webcam,typo,trie,sonaris waterproof webcam,0.8053,1.0,5.0,True,1.0,9.544
-bowfelx yoga mat,bowflex yoga mat,typo,trie,bowflex yoga mat,0.9208,1.0,13.0,True,1.0,6.843
-nexora bluwetooth spekaer,nexora bluetooth speaker,typo,trie,nexora bluetooth speaker,0.8108,1.0,12.0,True,1.0,7.156
-size 11.5 waterproof walking shoes,waterproof walking shoes,overconstrained,t5,waterproof walking shoes,0.8767,1.0,27.0,True,1.0,64.194
-mens cordless brown neon greeen bed sheets under $15,cordless brown bed sheets,overconstrained+typo,t5,cordless brown bed sheets,0.8813,1.0,5.0,True,1.0,91.702
-zenbytegaming mouse,zenbyte gaming mouse,phonetic,trie,zenbyte gaming mouse,0.9684,1.0,8.0,True,1.0,8.155
-kids brown running shles,kids brown running shoes,typo,trie,kids brown running shoes,0.9043,1.0,5.0,True,1.0,7.057
-altitude wpmens loafers,altitude womens loafers,typo,trie,altitude womens loafers,0.9159,1.0,8.0,True,1.0,11.063
-kickoff slip rwsistant running shooes,kickoff slip resistant running shoes,typo,trie,kickoff slip resistant running shoes,0.8577,1.0,8.0,True,1.0,7.892
-bas ketball shoes,basketball shoes,phonetic,trie,basketball shoes,0.8492,1.0,118.0,True,1.0,7.847
-insulated campingtent,insulated camping tent,phonetic,trie,insulated camping tent,0.9232,1.0,23.0,True,1.0,7.134
-nestewll cotton blender,nestwell cotton blender,typo,trie,nestwell cotton blender,0.9525,1.0,6.0,True,1.0,7.042
-auralux witeless noise cancelling headphones,auralux wireless noise cancelling headphones,typo,trie,auralux wireless noise cancelling headphones,0.9413,1.0,7.0,True,1.0,7.468
-lightweight lergings,lightweight leggings,typo,trie,lightweight leggings,0.7315,1.0,16.0,True,1.0,6.637
-navy storage bibns,navy storage bins,typo,trie,navy storage bins,0.8873,1.0,8.0,True,1.0,6.745
-energy efficient cookwareset,energy efficient cookware set,phonetic,trie,energy efficient cookware set,0.9842,1.0,16.0,True,1.0,6.392
-swiftstep unisex trail burrnt orange running shoes under $25,swiftstep unisex trail running shoes,overconstrained+typo,t5,swiftstep unisex trail running shoes,0.8811,1.0,6.0,True,1.0,114.826
-auralux powre bank,auralux power bank,typo,trie,auralux power bank,0.8605,1.0,10.0,True,1.0,8.369
-size xl grey neon green t shirt,grey t shirt,overconstrained,t5,grey t shirt,0.8221,0.9999,9.0,True,1.0,97.027
-insulatedcamping tent,insulated camping tent,phonetic,trie,insulated camping tent,0.9626,1.0,23.0,True,1.0,9.273
-wireless brwn tablet,wireless brown tablet,typo,trie,wireless brown tablet,0.8714,1.0,5.0,True,1.0,8.131
-summitco slreeping bag,summitco sleeping bag,typo,trie,summitco sleeping bag,0.86,1.0,18.0,True,1.0,17.617
-terrafoot kids basketball syhoes,terrafoot kids basketball shoes,typo,trie,terrafoot kids basketball shoes,0.9389,1.0,5.0,True,1.0,15.756
-szie 11.5 brown usb neon green c charger under $25,brown usb c charger,overconstrained+typo,t5,brown usb c charger,0.8246,1.0,8.0,True,1.0,115.365
-womens size 8.5 cushionned green running shoes uner $30,cushioned green running shoes,overconstrained+typo,t5,cushioned green running shoes,0.8252,1.0,5.0,True,1.0,111.402
-whitestorage bins,white storage bins,phonetic,trie,white storage bins,0.913,1.0,8.0,True,1.0,13.693
-red booksehlf,red bookshelf,typo,trie,red bookshelf,0.8725,1.0,7.0,True,1.0,8.746
-breatthable navy loafers,breathable navy loafers,typo,trie,breathable navy loafers,0.8748,1.0,5.0,True,1.0,8.671
-ultrali ght kayak paddle,ultralight kayak paddle,phonetic,trie,ultralight kayak paddle,0.9221,1.0,14.0,True,1.0,7.696
-mens suze 9.5 kinetica 4k monitor,kinetica 4k monitor,overconstrained+typo,t5,kinetica 4k monitor,0.9154,1.0,8.0,True,1.0,106.741
-redhoodie,red hoodie,phonetic,trie,red hoodie,0.7454,1.0,7.0,True,1.0,8.614
-size 8.5 stridewear waterproof lime basketball shoes,stridewear waterproof basketball shoes,overconstrained,t5,stridewear waterproof basketball shoes,0.9202,1.0,5.0,True,1.0,98.899
-kickoff light weight hiking boots,kickoff lightweight hiking boots,phonetic,trie,kickoff lightweight hiking boots,0.9683,1.0,7.0,True,1.0,9.119
-ter rafoot mens lowfers,terrafoot mens loafers,phonetic,trie,terrafoot mens loafers,0.7043,1.0,6.0,True,1.0,10.474
-fast chargig brown laptop,fast charging brown laptop,typo,trie,fast charging brown laptop,0.8725,1.0,5.0,True,1.0,8.438
-swifts tep breathable trail running shoes,swiftstep breathable trail running shoes,phonetic,trie,swiftstep breathable trail running shoes,0.963,1.0,5.0,True,1.0,10.441
-trailhawk waterproof cammping tent,trailhawk waterproof camping tent,typo,trie,trailhawk waterproof camping tent,0.9397,1.0,5.0,True,1.0,7.818
-seiftstep kids sandals,swiftstep kids sandals,typo,trie,swiftstep kids sandals,0.8793,1.0,5.0,True,1.0,8.327
-wihte headlamp,white headlamp,typo,trie,white headlamp,0.8292,1.0,6.0,True,1.0,8.238
-size xl nexora ultra slim wireless earbuds,nexora ultra slim wireless earbuds,overconstrained,t5,nexora ultra slim wireless earbuds,0.9211,1.0,5.0,True,1.0,155.275
-whiteheadlamp,white headlamp,phonetic,faiss,headlamp,0.7261,0.7261,98.0,False,0.6666666666666666,77.193
-size 12 unisex breathable hot pink fleece vest under $25,unisex breathable fleece vest,overconstrained,t5,unisex breathable fleece vest,0.8835,1.0,8.0,True,1.0,103.71
-womens swiftstep neln green lightweight snneakers under $15,swiftstep lightweight sneakers,overconstrained+typo,t5,swiftstep lightweight sneakers,0.7725,0.9999,5.0,True,1.0,88.213
-striidewear mens loafers,stridewear mens loafers,typo,trie,stridewear mens loafers,0.866,1.0,6.0,True,1.0,8.506
-cottoniajeans,cottonia jeans,phonetic,trie,cottonia jeans,0.8167,1.0,11.0,True,1.0,7.399
-womens size 11.5 auralux wireless nioise cancelling headphones,auralux wireless noise cancelling headphones,overconstrained+typo,t5,auralux noise cancelling headphones,0.8117,0.3357,20.0,False,0.888888888888889,101.383
-geeen campig tent,green camping tent,typo,trie,green camping tent,0.7885,1.0,8.0,True,1.0,6.934
-purple lime hiking backpack under $10,purple hiking backpack,overconstrained,t5,purple hiking backpack,0.8602,1.0,6.0,True,1.0,69.24
-brlown poolo shirt,brown polo shirt,typo,trie,brown polo shirt,0.7206,1.0,6.0,True,1.0,6.983
-portable neon green 4k monitor under $10,portable 4k monitor,overconstrained,t5,portable 4k monitor,0.8853,1.0,16.0,True,1.0,68.919
-size 12 terrzfoot mens loafers under $15,terrafoot mens loafers,overconstrained+typo,t5,terrafoot mens loafers,0.8126,1.0,6.0,True,1.0,112.588
-wlmens purrple sandals,womens purple sandals,typo,trie,womens purple sandals,0.7598,1.0,5.0,True,1.0,7.03
-siftstep cushionred loafers,swiftstep cushioned loafers,typo,trie,swiftstep cushioned loafers,0.9094,1.0,6.0,True,1.0,7.352
-energy efficient cookwrae set,energy efficient cookware set,typo,trie,energy efficient cookware set,0.9611,1.0,16.0,True,1.0,7.11
-campora kaayk paddle,campora kayak paddle,typo,trie,campora kayak paddle,0.9052,1.0,15.0,True,1.0,6.973
-size 10 womens blue basketball shoes under $10,womens blue basketball shoes,overconstrained,t5,womens blue basketball shoes,0.9133,1.0,7.0,True,1.0,86.055
-unisex brea thable shorts,unisex breathable shorts,phonetic,trie,unisex breathable shorts,0.8931,1.0,5.0,True,1.0,7.258
-gren kayak padele,green kayak paddle,typo,trie,grey kayak paddle,0.787,1.0,6.0,False,0.6666666666666666,7.784
-enerrgy efficient blender,energy efficient blender,typo,trie,energy efficient blender,0.9505,1.0,20.0,True,1.0,8.204
-wlidroam trekking poles,wildroam trekking poles,typo,trie,wildroam trekking poles,0.9098,1.0,10.0,True,1.0,8.552
-unisex slip resistant trail runningshoes,unisex slip resistant trail running shoes,phonetic,trie,unisex slip resistant trail running shoes,0.9497,1.0,6.0,True,1.0,7.241
-red hoody,red hoodie,phonetic,trie,red hoodie,0.959,1.0,7.0,True,1.0,6.736
-mens size 7 navy trekking poles under $25,navy trekking poles,overconstrained,t5,navy trekking poles,0.8258,1.0,7.0,True,1.0,76.18
-sonaruis waterprloof webcam,sonaris waterproof webcam,typo,trie,sonaris waterproof webcam,0.9043,1.0,5.0,True,1.0,7.678
-womens size 8.5 terarfoot goretex neon green running shoes under $10,terrafoot goretex running shoes,overconstrained+typo,t5,terrafoot goretex running shoes,0.7941,1.0,7.0,True,1.0,114.001
-kids slim fit hooeie,kids slim fit hoodie,typo,trie,kids slim fit hoodie,0.8864,1.0,6.0,True,1.0,6.625
-camoora insulatred sleeping bag,campora insulated sleeping bag,typo,trie,campora insulated sleeping bag,0.8438,1.0,5.0,True,1.0,6.777
-womens lightweight lime polo shirt under $20,lightweight polo shirt,overconstrained,t5,lightweight polo shirt,0.825,0.9999,18.0,True,1.0,215.8
-size 10 terraeoot neon green mens loafers under $15,terrafoot mens loafers,overconstrained+typo,t5,terrafoot mens loafers,0.8642,1.0,6.0,True,1.0,269.338
-mens size xl yellow trail running shoes under $20,yellow trail running shoes,overconstrained,t5,yellow trail running shoes,0.8569,1.0,12.0,True,1.0,169.732
-whuite desk laamp,white desk lamp,typo,trie,white desk lamp,0.719,1.0,6.0,True,1.0,20.114
-energy effic ient cookware set,energy efficient cookware set,phonetic,trie,energy efficient cookware set,0.9355,1.0,16.0,True,1.0,18.527
-cottonia organic cotton legings,cottonia organic cotton leggings,phonetic,trie,cottonia organic cotton leggings,0.9096,1.0,6.0,True,1.0,18.401
-swiftstepkids sandals,swiftstep kids sandals,phonetic,trie,swiftstep kids sandals,0.9614,1.0,5.0,True,1.0,18.933
-mens size 10 lime waterproof sandals under $10,waterproof sandals,overconstrained,t5,waterproof sandals,0.8178,1.0,28.0,True,1.0,209.353
-size 8.5 womens breathable neon green fleece vest under $10,womens breathable fleece vest,overconstrained,t5,womens breathable fleece vest,0.8761,1.0,5.0,True,1.0,220.066
-sze 10 terrafoot kids basketball shoes,terrafoot kids basketball shoes,overconstrained+typo,t5,terrafoot kids basketball shoes,0.9491,1.0,5.0,True,1.0,209.592
-size 10 unisex slip resistant trail neon green running shoes,unisex slip resistant trail running shoes,overconstrained,t5,unisex slip resistant trail running shoes,0.9229,1.0,6.0,True,1.0,234.323
-swiftstep neon green kids sandals unfder $30,swiftstep kids sandals,overconstrained+typo,t5,swiftstep kids sandals,0.8674,1.0,5.0,True,1.0,221.726
-womens breatnhable polo shirt,womens breathable polo shirt,typo,trie,womens breathable polo shirt,0.9039,1.0,6.0,True,1.0,20.58
-mens size 12 cushioned nen green hiking boots under $15,cushioned hiking boots,overconstrained+typo,t5,cushioned hiking boots,0.8142,1.0,24.0,True,1.0,213.393
-womens siize 11.5 electric blue cottonia jeans,cottonia jeans,overconstrained+typo,t5,cottonia jeans,0.8645,1.0,11.0,True,1.0,254.47
-size 9.5 cottonia hot pink kids jeans under $10,cottonia kids jeans,overconstrained,t5,cottonia kids jeans,0.8878,1.0,6.0,True,1.0,217.71
-blue lgegings,blue leggings,typo,trie,blue leggings,0.8036,1.0,9.0,True,1.0,16.654
-traklhawk cooler bag,trailhawk cooler bag,typo,trie,trailhawk cooler bag,0.9218,1.0,8.0,True,1.0,18.308
-wonmens siaze 8.5 alder t shirt under $40,alder t shirt,overconstrained+typo,t5,alder t shirt,0.7776,1.0,18.0,True,1.0,238.642
-unisex electric blue winter jacket under $10,unisex winter jacket,overconstrained,t5,unisex winter jacket,0.8716,1.0,23.0,True,1.0,198.855
-black waater botlte,black water bottle,typo,trie,black water bottle,0.7149,1.0,5.0,True,1.0,17.916
-swiftstep unisex trail neon yellow runing shoes under $30,swiftstep unisex trail running shoes,overconstrained+typo,t5,swiftstep unisex trail running shoes,0.8942,1.0,6.0,True,1.0,284.968
-mens size 12 pixelon usb metallic gold c charger under $40,pixelon usb c charger,overconstrained,t5,pixelon usb c charger,0.7867,1.0,8.0,True,1.0,294.044
-campora ins ulated sleaping bag,campora insulated sleeping bag,phonetic,trie,campora insulated sleeping bag,0.8331,1.0,5.0,True,1.0,16.927
-waterproof sandasl,waterproof sandals,typo,trie,waterproof sandals,0.8175,1.0,28.0,True,1.0,15.9
-waterpeoof shortts,waterproof shorts,typo,t5,waterproof short shorts,0.7131,0.0752,25.0,False,0.8,184.393
-menswinter jacket,mens winter jacket,phonetic,trie,mens winter jacket,0.8797,1.0,18.0,True,1.0,19.128
-mens purple neon green wireless earbuds under $10,purple wireless earbuds,overconstrained,t5,purple wireless earbuds,0.8676,1.0,5.0,True,1.0,259.87
-womens green coowkare set under $20,green cookware set,overconstrained+typo,faiss,womens green shorts,0.7352,0.7353,5.0,False,0.3333333333333333,244.414
-kids lightw eight sandals,kids lightweight sandals,phonetic,trie,kids lightweight sandals,0.8712,1.0,6.0,True,1.0,17.113
-electric blue womens hoodie,womens hoodie,overconstrained,t5,womens hoodie,0.8446,0.9999,25.0,True,1.0,244.003
-pixdelon fast charging webcam,pixelon fast charging webcam,typo,trie,pixelon fast charging webcam,0.9238,1.0,5.0,True,1.0,27.068
-camoora brown adjusstable dumbbells,campora brown adjustable dumbbells,typo,trie,campora brown adjustable dumbbells,0.8244,1.0,5.0,True,1.0,28.663
-womens greenshorts,womens green shorts,phonetic,trie,womens green shorts,0.9064,1.0,5.0,True,1.0,20.646
-mens size 11.5 orange electric blie air fryer,orange air fryer,overconstrained+typo,t5,orange air fryer,0.7852,1.0,10.0,True,1.0,220.381
-northpeak breathaboe t sgirt,northpeak breathable t shirt,typo,trie,northpeak breathable t shirt,0.8201,1.0,5.0,True,1.0,18.884
-size 10 kids hot pink lightweight sandals under $30,kids lightweight sandals,overconstrained,t5,kids lightweight sandals,0.8596,1.0,6.0,True,1.0,167.598
-womens organic cottion hoodie,womens organic cotton hoodie,typo,trie,womens organic cotton hoodie,0.9556,1.0,5.0,True,1.0,18.879
-womens sllip resistant basketball shoes,womens slip resistant basketball shoes,typo,trie,womens slip resistant basketball shoes,0.9282,1.0,9.0,True,1.0,18.331
-mens loightweight rain jackket,mens lightweight rain jacket,typo,trie,mens lightweight rain jacket,0.7894,1.0,7.0,True,1.0,19.698
-size xl insulated eiectric blue camping tent,insulated camping tent,overconstrained+typo,t5,insulated camping tent,0.8752,1.0,23.0,True,1.0,218.483
-lightweight electric blue green sandals under $40,lightweight green sandals,overconstrained,t5,lightweight green sandals,0.8737,1.0,6.0,True,1.0,195.545
-trailhawk kis walkinng shoes,trailhawk kids walking shoes,typo,trie,trailhawk kids walking shoes,0.8724,1.0,7.0,True,1.0,19.38
-mwens winter jacet under $30,mens winter jacket,overconstrained+typo,t5,mens winter jacket,0.7317,0.9596,18.0,True,1.0,167.041
-size 8.5 unisex slim fit winter jacket,unisex slim fit winter jacket,overconstrained,t5,unisex slim fit winter jacket,0.9377,1.0,5.0,True,1.0,256.602
-insulated rain jackte,insulated rain jacket,typo,trie,insulated rain jacket,0.8729,1.0,22.0,True,1.0,18.697
-size 9.5 nofthpeak breathable t shirt,northpeak breathable t shirt,overconstrained+typo,t5,northpeak breathable t shirt,0.8524,0.9999,5.0,True,1.0,283.838
-oakline burnt orange stporage bins under $30,oakline storage bins,overconstrained+typo,t5,oakline storage bins,0.8032,1.0,16.0,True,1.0,227.729
-yellowpolo shirt,yellow polo shirt,phonetic,trie,yellow polo shirt,0.8252,1.0,11.0,True,1.0,15.063
-terrafot goretex running shoes,terrafoot goretex running shoes,typo,trie,terrafoot goretex running shoes,0.958,1.0,7.0,True,1.0,17.608
-yellow airfryer,yellow air fryer,phonetic,trie,yellow air fryer,0.8478,1.0,10.0,True,1.0,16.851
-sliim fit winter jacket,slim fit winter jacket,typo,trie,slim fit winter jacket,0.857,1.0,15.0,True,1.0,18.363
-green hiking back pack,green hiking backpack,phonetic,trie,green hiking backpack,0.9407,1.0,9.0,True,1.0,21.222
-uniex breathable running sboes,unisex breathable running shoes,typo,trie,unisex breathable running shoes,0.8759,1.0,20.0,True,1.0,29.144
-trail hawk brea thable walking shoes,trailhawk breathable walking shoes,phonetic,trie,trailhawk breathable walking shoes,0.8599,1.0,8.0,True,1.0,22.853
-size 10 unisex burnt orange breathable loafers under $40,unisex breathable loafers,overconstrained,t5,unisex breathable loafers,0.8721,1.0,10.0,True,1.0,296.331
-bightway energy efficient bookshellf,brightway energy efficient bookshelf,typo,trie,brightway energy efficient bookshelf,0.866,1.0,5.0,True,1.0,24.231
-size 8.5 waterproof electric blue brown sneakers,waterproof brown sneakers,overconstrained,t5,waterproof brown sneakers,0.9069,1.0,6.0,True,1.0,168.094
-womens size 9.5 green lime camping tent under $40,green camping tent,overconstrained,t5,green camping tent,0.8105,1.0,8.0,True,1.0,184.097
-mens size 8.5 breathable electric blue running shoes under $15,breathable running shoes,overconstrained,t5,breathable running shoes,0.796,1.0,57.0,True,1.0,191.704
-mens insuklated hoodie,mens insulated hoodie,typo,trie,mens insulated hoodie,0.8941,1.0,9.0,True,1.0,24.072
-bruightway programmable air fryeer,brightway programmable air fryer,typo,trie,brightway programmable air fryer,0.9088,1.0,6.0,True,1.0,25.734
-hwarbor winter jacket,harbor winter jacket,typo,trie,harbor winter jacket,0.8441,1.0,21.0,True,1.0,19.927
-slim fit winter jaket,slim fit winter jacket,phonetic,trie,slim fit winter jacket,0.8978,1.0,15.0,True,1.0,20.506
-nexora waterproof mecahnical keyboafrd,nexora waterproof mechanical keyboard,typo,trie,nexora waterproof mechanical keyboard,0.9234,1.0,5.0,True,1.0,16.407
-nonstick blender,non stick blender,phonetic,trie,non stick blender,0.9467,1.0,23.0,True,1.0,16.846
-purple wire less ear buds,purple wireless earbuds,phonetic,trie,purple wireless earbuds,0.8554,1.0,5.0,True,1.0,18.245
-size 7 mens winter jakcet,mens winter jacket,overconstrained+typo,t5,mens winter jacket,0.8073,0.9999,18.0,True,1.0,176.473
-levatn quick dry t sihrt,levant quick dry t shirt,typo,trie,levant quick dry t shirt,0.783,1.0,5.0,True,1.0,18.053
-size 7 womens organic neon green cotton hoodie unnder $15,womens organic cotton hoodie,overconstrained+typo,t5,womens organic cotton hoodie,0.8297,1.0,5.0,True,1.0,270.035
-urb anfit mens leg gings,urbanfit mens leggings,phonetic,trie,urbanfit mens leggings,0.7644,1.0,6.0,True,1.0,19.673
-size 9.5 stridewear metallic gold mens loafers,stridewear mens loafers,overconstrained,t5,stridewear mens loafers,0.8782,1.0,6.0,True,1.0,329.714
-campora treking poles,campora trekking poles,phonetic,trie,campora trekking poles,0.9881,1.0,18.0,True,1.0,22.94
-womens size 8.5 ponk electric blue wireless earbuds,pink wireless earbuds,overconstrained+typo,t5,pink wireless earbuds,0.794,0.9999,5.0,True,1.0,263.599
-size 7 stridewear slim fit metallic gold winter jacket,stridewear slim fit winter jacket,overconstrained,t5,stridewear slim fit winter jacket,0.9237,1.0,6.0,True,1.0,263.979
-nestwellvacuum cleaner,nestwell vacuum cleaner,phonetic,trie,nestwell vacuum cleaner,0.9143,1.0,14.0,True,1.0,18.348
-womens stridewear hot pink hiking boots under $10,stridewear hiking boots,overconstrained,t5,stridewear hiking boots,0.8291,1.0,19.0,True,1.0,219.087
-swiftstep braethable trail running sjoes,swiftstep breathable trail running shoes,typo,trie,swiftstep breathable trail running shoes,0.8003,1.0,5.0,True,1.0,16.25
-strridewear wide fit running sjhoes,stridewear wide fit running shoes,typo,trie,stridewear wide fit running shoes,0.8224,1.0,5.0,True,1.0,16.431
-womens size 9.5 kickoff lightweight burnt orange hiking boots,kickoff lightweight hiking boots,overconstrained,t5,kickoff lightweight hiking boots,0.8582,1.0,7.0,True,1.0,242.596
-wireless taablet,wireless tablet,typo,trie,wireless tablet,0.78,1.0,17.0,True,1.0,26.535
-yellowblender,yellow blender,phonetic,trie,yellow blender,0.7665,1.0,11.0,True,1.0,21.994
-size 7 insulated metallic gold camping tent,insulated camping tent,overconstrained,t5,insulated camping tent,0.8694,1.0,23.0,True,1.0,236.611
-wiide fit running shose,wide fit running shoes,typo,faiss,swiftstep goretex running shoes,0.7258,0.7258,9.0,False,0.5,239.837
-wild roam camping tent,wildroam camping tent,phonetic,trie,wildroam camping tent,0.8729,1.0,16.0,True,1.0,29.18
-womens size 10 blue usb electric blue c charger under $30,blue usb c charger,overconstrained,t5,blue usb c charger,0.8027,1.0,5.0,True,1.0,253.486
-stride wear water proof baske tball shoes,stridewear waterproof basketball shoes,phonetic,trie,stridewear waterproof basketball shoes,0.8806,1.0,5.0,True,1.0,16.911
-mens siize 10 trailhawk waterproof lime camping tent under $25,trailhawk waterproof camping tent,overconstrained+typo,t5,trailhawk waterproof camping tent,0.8439,1.0,5.0,True,1.0,228.766
-mens siez 7 nayv hoodie under $40,navy hoodie,overconstrained+typo,t5,navy hoodie,0.7216,1.0,6.0,True,1.0,247.921
-womrens blue neon yellow basketball shoes,womens blue basketball shoes,overconstrained+typo,t5,womens blue basketball shoes,0.855,0.9881,7.0,True,1.0,243.571
-womens size 8.5 adjustable metallic gold air fryer under $20,adjustable air fryer,overconstrained,t5,adjustable air fryer,0.8112,1.0,18.0,True,1.0,262.158
-swkiftstep sneakers,swiftstep sneakers,typo,trie,swiftstep sneakers,0.8981,1.0,19.0,True,1.0,16.785
-adj ustable grey vacuum cleaner,adjustable grey vacuum cleaner,phonetic,trie,adjustable grey vacuum cleaner,0.8672,1.0,5.0,True,1.0,23.069
-memns breathable rain jacket,mens breathable rain jacket,typo,trie,mens breathable rain jacket,0.8999,1.0,9.0,True,1.0,20.429
-swiftstep unisex tral riunning shoes,swiftstep unisex trail running shoes,typo,trie,swiftstep unisex trail running shoes,0.8622,1.0,6.0,True,1.0,19.834
-slim fit wintwr jacket,slim fit winter jacket,typo,trie,slim fit winter jacket,0.8892,1.0,15.0,True,1.0,19.753
-size 9.5 fast charging brown laptop under $40,fast charging brown laptop,overconstrained,t5,fast charging brown laptop,0.897,0.9999,5.0,True,1.0,171.953
-waaterproof walking shoes,waterproof walking shoes,typo,trie,waterproof walking shoes,0.8935,1.0,27.0,True,1.0,20.42
-altitude water proof sandals,altitude waterproof sandals,phonetic,trie,altitude waterproof sandals,0.9739,1.0,5.0,True,1.0,16.312
-womens size 11.5 harbor winter jacket,harbor winter jacket,overconstrained,t5,harbor winter jacket,0.8703,1.0,21.0,True,1.0,130.069
-mens widefit running shoes,mens wide fit running shoes,phonetic,trie,mens wide fit running shoes,0.9597,1.0,13.0,True,1.0,17.331
-trailhawk bpa free slepeing bag,trailhawk bpa free sleeping bag,typo,trie,trailhawk bpa free sleeping bag,0.9188,1.0,6.0,True,1.0,17.344
-pixelon usb c charjer,pixelon usb c charger,phonetic,trie,pixelon usb c charger,0.8974,1.0,8.0,True,1.0,15.429
-altitufde womesn loafers,altitude womens loafers,typo,trie,altitude womens loafers,0.7813,1.0,8.0,True,1.0,15.697
-womens size xl bpa free brown metallic gold adjustable dumbbells under $20,bpa free brown adjustable dumbbells,overconstrained,t5,bpa free brown adjustable dumbbells,0.8246,1.0,6.0,True,1.0,275.064
-altitude rechargeble sleeping bag,altitude rechargeable sleeping bag,typo,trie,altitude rechargeable sleeping bag,0.9998,1.0,5.0,True,1.0,13.923
-size xl alder mens neon green rain jacket under $20,alder mens rain jacket,overconstrained,t5,alder mens rain jacket,0.8531,1.0,6.0,True,1.0,184.039
-size xl altitude electric blue womens loafers,altitude womens loafers,overconstrained,t5,altitude womens loafers,0.8795,1.0,8.0,True,1.0,194.399
-navy runningshoes,navy running shoes,phonetic,trie,navy running shoes,0.9014,1.0,22.0,True,1.0,19.58
-mens size 10 kickoff slip rseistant neon green running shoes under $20,kickoff slip resistant running shoes,overconstrained+typo,t5,kickoff slip resistant running shoes,0.8216,1.0,8.0,True,1.0,203.216
-bleu usb c chzrger,blue usb c charger,typo,trie,blue usb c charger,0.831,1.0,5.0,True,1.0,13.533
-purppe polo shirt,purple polo shirt,typo,trie,purple polo shirt,0.7956,1.0,11.0,True,1.0,13.571
-mens size xl wireless electric blue brown tablet under $15,wireless brown tablet,overconstrained,t5,wireless brown tablet,0.793,1.0,5.0,True,1.0,123.805
-camporadurable kayak paddle,campora durable kayak paddle,phonetic,trie,campora durable kayak paddle,0.8991,1.0,5.0,True,1.0,15.563
-meens wointer jacket,mens winter jacket,typo,trie,mens winter jacket,0.7877,1.0,18.0,True,1.0,14.175
-kiids polo shirt,kids polo shirt,typo,trie,kids polo shirt,0.8083,1.0,24.0,True,1.0,14.344
-kin etica 4k monitor,kinetica 4k monitor,phonetic,trie,kinetica 4k monitor,0.8593,1.0,8.0,True,1.0,13.798
-size 10 kids neon green brown loafers under $30,kids brown loafers,overconstrained,t5,kids brown loafers,0.8702,1.0,6.0,True,1.0,147.642
-breathable rumnning shoes,breathable running shoes,typo,trie,breathable running shoes,0.8984,1.0,57.0,True,1.0,14.737
-mens size 11.5 insulated camping tent,insulated camping tent,overconstrained,t5,insulated camping tent,0.8524,1.0,23.0,True,1.0,189.392
-poixelon usb c chager,pixelon usb c charger,overconstrained+typo,trie,pixelon usb c charger,0.784,1.0,8.0,True,1.0,13.881
-mens insulaed hoodie,mens insulated hoodie,typo,trie,mens insulated hoodie,0.9069,1.0,9.0,True,1.0,14.034
-terr afoot hiking boots,terrafoot hiking boots,phonetic,trie,terrafoot hiking boots,0.843,1.0,18.0,True,1.0,13.68
-levant womens sweter,levant womens sweater,typo,trie,levant womens sweater,0.8554,1.0,8.0,True,1.0,18.266
-womensblue basketball shoes,womens blue basketball shoes,phonetic,trie,womens blue basketball shoes,0.9305,1.0,7.0,True,1.0,16.127
-pixelon fast charging wrbcam,pixelon fast charging webcam,typo,trie,pixelon fast charging webcam,0.8789,1.0,5.0,True,1.0,15.238
-size 8.5 metallic gold cottonia leggings,cottonia leggings,overconstrained,t5,cottonia leggings,0.855,1.0,16.0,True,1.0,200.758
-unisex quicck dry leggings,unisex quick dry leggings,typo,trie,unisex quick dry leggings,0.9202,1.0,6.0,True,1.0,18.168
-menns size 9.5 cushioned hot pink hiking boots under $40,cushioned hiking boots,overconstrained+typo,t5,cushioned hiking boots,0.8267,1.0,24.0,True,1.0,196.585
-mens navy eectric blue running shoes under $10,navy running shoes,overconstrained+typo,t5,mens navy running shoes,0.8418,0.9995,5.0,False,0.8571428571428571,171.526
-wate rproof yoga mat,waterproof yoga mat,phonetic,trie,waterproof yoga mat,0.8935,1.0,19.0,True,1.0,13.706
-cott onia kids jeans,cottonia kids jeans,phonetic,trie,cottonia kids jeans,0.9241,1.0,6.0,True,1.0,15.574
-womens size 9.5 hot pink orange sweatter,orange sweater,overconstrained+typo,t5,orange sweater,0.7128,1.0,10.0,True,1.0,140.436
-mnes wniter jacket,mens winter jacket,typo,trie,mens winter jacket,0.8306,1.0,18.0,True,1.0,19.634
-briown winter jacket,brown winter jacket,typo,trie,brown winter jacket,0.8457,1.0,5.0,True,1.0,19.375
-broqn usb c cahrger,brown usb c charger,typo,trie,brown usb c charger,0.7506,1.0,8.0,True,1.0,14.467
-womens size xl metallic gold wireless earbuds under $15,wireless earbuds,overconstrained,t5,wireless earbuds,0.7687,1.0,71.0,True,1.0,188.362
-mens altitude neoon green waterproof sandals under $30,altitude waterproof sandals,overconstrained+typo,t5,altitude waterproof sandals,0.8543,1.0,5.0,True,1.0,194.229
-breatable navy loafees,breathable navy loafers,typo,trie,breathable navy loafers,0.8753,1.0,5.0,True,1.0,19.575
-altitude rechargeable sleaping bag,altitude rechargeable sleeping bag,phonetic,trie,altitude rechargeable sleeping bag,0.9092,1.0,5.0,True,1.0,15.858
-mens lime kinetica tablet under $20,kinetica tablet,overconstrained,t5,kinetica tablet,0.8271,1.0,10.0,True,1.0,165.861
-altitude waetrproof sandals,altitude waterproof sandals,typo,trie,altitude waterproof sandals,0.8996,1.0,5.0,True,1.0,15.57
-trailhawk kids walkingshoes,trailhawk kids walking shoes,phonetic,trie,trailhawk kids walking shoes,0.9276,1.0,7.0,True,1.0,14.252
-size 8.5 unisex lime grey loafwrs under $40,unisex grey loafers,overconstrained+typo,t5,unisex grey loafers,0.8489,1.0,5.0,True,1.0,195.931
-twrrafoot kids basketball shoes,terrafoot kids basketball shoes,typo,trie,terrafoot kids basketball shoes,0.9193,1.0,5.0,True,1.0,13.579
-size xl trailhawk waterproof metallic gold camping tent,trailhawk waterproof camping tent,overconstrained,t5,trailhawk waterproof camping tent,0.8992,1.0,5.0,True,1.0,170.459
-nonstick memory foam pillow,non stick memory foam pillow,phonetic,trie,non stick memory foam pillow,0.9597,1.0,20.0,True,1.0,18.096
-mens metallic gold purple shorts under $40,purple shorts,overconstrained,t5,purple shorts,0.8305,0.999,8.0,True,1.0,165.85
-harbor kiws winter jacket,harbor kids winter jacket,typo,trie,harbor kids winter jacket,0.9043,1.0,8.0,True,1.0,13.699
-greeen cookwae set,green cookware set,typo,trie,green cookware set,0.7906,1.0,14.0,True,1.0,14.503
-nimubs unisex trail running shoes,nimbus unisex trail running shoes,typo,trie,nimbus unisex trail running shoes,0.9661,1.0,5.0,True,1.0,15.259
-struidewear navy sandals,stridewear navy sandals,typo,trie,stridewear navy sandals,0.852,1.0,5.0,True,1.0,14.064
-womens slim fit fleece vedst,womens slim fit fleece vest,typo,trie,womens slim fit fleece vest,0.9138,1.0,8.0,True,1.0,13.507
-uniisex quick hot pink dry leggings under $25,unisex quick dry leggings,overconstrained+typo,t5,unisex quick dry leggings,0.8789,1.0,6.0,True,1.0,247.596
-bowflex durable lime water bottle,bowflex durable water bottle,overconstrained,t5,bowflex durable water bottle,0.9505,1.0,6.0,True,1.0,216.751
-nestwell book shelf,nestwell bookshelf,phonetic,trie,nestwell bookshelf,0.9399,1.0,15.0,True,1.0,16.239
-size xl campira lime kayak pzddle under $25,campora kayak paddle,overconstrained+typo,t5,campora kayak paddle,0.7187,0.99,15.0,True,1.0,202.661
-green cooikware set,green cookware set,typo,trie,green cookware set,0.9029,1.0,14.0,True,1.0,15.837
-light weight green sandals,lightweight green sandals,phonetic,trie,lightweight green sandals,0.9676,1.0,6.0,True,1.0,15.718
-size 10 unisex neon green grey loafers under $30,unisex grey loafers,overconstrained,t5,unisex grey loafers,0.8583,1.0,5.0,True,1.0,206.094
-size 11.5 alder mens neon green rain jacket uder $15,alder mens rain jacket,overconstrained+typo,t5,alder mens rain jacket,0.8291,1.0,6.0,True,1.0,221.962
-mens summitco neon green sleeping bag under $40,summitco sleeping bag,overconstrained,t5,summitco sleeping bag,0.8771,1.0,18.0,True,1.0,204.438
-foldable metalllic gold orange headlammp,foldable orange headlamp,overconstrained+typo,t5,foldable orange headlamp,0.9117,1.0,5.0,True,1.0,201.345
-harbor kids winter jaket,harbor kids winter jacket,phonetic,trie,harbor kids winter jacket,0.873,1.0,8.0,True,1.0,17.379
-size 12 brightway programmable hot pink air fryer under $30,brightway programmable air fryer,overconstrained,t5,brightway programmable air fryer,0.852,1.0,6.0,True,1.0,253.53
-trailhawk electric blue cooler bag under $20,trailhawk cooler bag,overconstrained,t5,trailhawk cooler bag,0.8796,1.0,8.0,True,1.0,146.185
-breatghable navy loafers,breathable navy loafers,typo,trie,breathable navy loafers,0.9119,1.0,5.0,True,1.0,14.937
-wireless earbds,wireless earbuds,typo,trie,wireless earbuds,0.9263,1.0,71.0,True,1.0,14.046
-szie 7 electric blue red hoodie under $10,red hoodie,overconstrained+typo,t5,red hoodie,0.7604,1.0,7.0,True,1.0,178.428
-bow flex sleaping bag,bowflex sleeping bag,phonetic,trie,bowflex sleeping bag,0.7913,1.0,15.0,True,1.0,14.864
-womens size 12 cottonia organic cotton leggings,cottonia organic cotton leggings,overconstrained,t5,cottonia organic cotton leggings,0.9043,1.0,6.0,True,1.0,217.255
-womens size 10 nestwell bookshelf,nestwell bookshelf,overconstrained,t5,nestwell bookshelf,0.8334,1.0,15.0,True,1.0,166.001
-mens size 8.5 yellow neon gren polo shirt under $25,yellow polo shirt,overconstrained+typo,t5,yellow polo shirt,0.8075,0.9998,11.0,True,1.0,173.581
-womens pink neon green running shoes,womens pink running shoes,overconstrained,t5,womens pink running shoes,0.9515,0.9965,5.0,True,1.0,189.798
-womens organic burnt orange cotton hoodie under $30,womens organic cotton hoodie,overconstrained,t5,organic cotton hoodie,0.8256,0.9617,20.0,False,0.8571428571428571,246.091
-terrafoot mens lowfers,terrafoot mens loafers,phonetic,trie,terrafoot mens loafers,0.8821,1.0,6.0,True,1.0,18.137
-campora brown adjutsable dumbbells,campora brown adjustable dumbbells,typo,trie,campora brown adjustable dumbbells,0.9435,1.0,5.0,True,1.0,19.87
-red wqlking soes,red walking shoes,typo,trie,red walking shoes,0.7288,1.0,16.0,True,1.0,23.215
-kids burnt orange waterproof hoodie,kids waterproof hoodie,overconstrained,t5,kids waterproof hoodie,0.8867,1.0,6.0,True,1.0,240.421
-breathable winter jaket,breathable winter jacket,phonetic,trie,breathable winter jacket,0.8853,1.0,26.0,True,1.0,18.837
-mens size 10 non stick memory foam pillow under $25,non stick memory foam pillow,overconstrained,t5,non stick memory foam pillow,0.814,1.0,20.0,True,1.0,198.458
-mens size 10 yellow neon yellow polo shkrt under $10,yellow polo shirt,overconstrained+typo,t5,yellow polo shirt,0.7686,1.0,11.0,True,1.0,197.47
-womens auuralux power bank under $20,auralux power bank,overconstrained+typo,t5,auralux power bank,0.7152,1.0,10.0,True,1.0,188.415
-womens stridewear slim fit lime winter jacket under $10,stridewear slim fit winter jacket,overconstrained,t5,stridewear slim fit winter jacket,0.8809,1.0,6.0,True,1.0,212.848
-levant qiuck dry t shirt,levant quick dry t shirt,typo,trie,levant quick dry t shirt,0.9132,1.0,5.0,True,1.0,15.735
-mens bpa free brown electric blue adjustable dumbbells under $20,bpa free brown adjustable dumbbells,overconstrained,t5,bpa free brown adjustable dumbbells,0.9066,1.0,6.0,True,1.0,297.058
-womens brown basketball shoes under $15,womens brown basketball shoes,overconstrained,t5,womens brown basketball shoes,0.9168,0.9995,5.0,True,1.0,249.271
-waterproof wirelless headphones,waterproof wireless headphones,typo,trie,waterproof wireless headphones,0.9201,1.0,14.0,True,1.0,23.656
-menswide fit running shoes,mens wide fit running shoes,phonetic,trie,mens wide fit running shoes,0.8852,1.0,13.0,True,1.0,19.006
-size 10 mens lightweight lime rain jaacket under $10,mens lightweight rain jacket,overconstrained+typo,t5,mens lightweight rain jacket,0.7725,0.9989,7.0,True,1.0,237.558
-womens breathablefleece vest,womens breathable fleece vest,phonetic,trie,womens breathable fleece vest,0.9409,1.0,5.0,True,1.0,18.386
-unisex breath able lowfers,unisex breathable loafers,phonetic,trie,unisex breathable loafers,0.8099,1.0,10.0,True,1.0,19.236
-womens size xl homecrest adjustable neon green vacuum cleaner under $15,homecrest adjustable vacuum cleaner,overconstrained,t5,homecrest adjustable vacuum cleaner,0.8255,1.0,7.0,True,1.0,240.215
-lightweight polo shhirt,lightweight polo shirt,typo,trie,lightweight polo shirt,0.9641,1.0,18.0,True,1.0,17.138
-swif tstep light weight sneekers,swiftstep lightweight sneakers,phonetic,unresolved,,,,,False,0.0,283.332
-womens size 7 bpa freee brown adjustable dumbbells under $10,bpa free brown adjustable dumbbells,overconstrained+typo,t5,bpa free brown adjustable dumbbells,0.8459,1.0,6.0,True,1.0,316.939
-size 12 bpa free brown nreon gren adjustable dumbbells under $10,bpa free brown adjustable dumbbells,overconstrained+typo,t5,bpa free brown adjustable dumbbells,0.8841,0.3599,6.0,True,1.0,322.614
-red booksgelf,red bookshelf,typo,trie,red bookshelf,0.8834,1.0,7.0,True,1.0,18.411
-peakgear durable adjustable dumbbelsl,peakgear durable adjustable dumbbells,typo,trie,peakgear durable adjustable dumbbells,0.8884,1.0,5.0,True,1.0,19.506
-blue usb c charjer,blue usb c charger,phonetic,trie,blue usb c charger,0.9021,1.0,5.0,True,1.0,20.808
-size 7 womens sluim fit fleece vest,womens slim fit fleece vest,overconstrained+typo,t5,womens slim fit fleece vest,0.8435,0.9999,8.0,True,1.0,228.154
-sixe 7 kids brown lime running shose under $20,kids brown running shoes,overconstrained+typo,t5,kids brown running shoes,0.7591,1.0,5.0,True,1.0,221.577
-insulated fleece vset,insulated fleece vest,typo,trie,insulated fleece vest,0.8674,1.0,14.0,True,1.0,17.018
-kitchenly vaccuum cleaner,kitchenly vacuum cleaner,overconstrained+typo,trie,kitchenly vacuum cleaner,0.9058,1.0,13.0,True,1.0,21.484
-size 8.5 altitude insulated hot pink yoga mat under $30,altitude insulated yoga mat,overconstrained,t5,altitude insulated yoga mat,0.8603,1.0,5.0,True,1.0,277.648
-energy effi cient blender,energy efficient blender,phonetic,trie,energy efficient blender,0.898,1.0,20.0,True,1.0,17.419
-bpafree yoga mat,bpa free yoga mat,phonetic,trie,bpa free yoga mat,0.8658,1.0,24.0,True,1.0,19.715
-wihte sleeping bag,white sleeping bag,typo,trie,white sleeping bag,0.8633,1.0,6.0,True,1.0,19.69
-mens size xl wildroam lime camping tebnt under $20,wildroam camping tent,overconstrained+typo,t5,wildroam camping tent,0.7775,1.0,16.0,True,1.0,244.547
-brown adjust able dumbbe lls,brown adjustable dumbbells,phonetic,trie,brown adjustable dumbbells,0.8188,1.0,22.0,True,1.0,18.975
-sonaris water proof webcam,sonaris waterproof webcam,phonetic,trie,sonaris waterproof webcam,0.9813,1.0,5.0,True,1.0,16.792
-altitude womensloafers,altitude womens loafers,phonetic,trie,altitude womens loafers,0.8223,1.0,8.0,True,1.0,17.323
-terrafoothiking boots,terrafoot hiking boots,phonetic,trie,terrafoot hiking boots,0.9189,1.0,18.0,True,1.0,17.156
-womens sizze 8.5 brown burnt orange walking shoes,brown walking shoes,overconstrained+typo,t5,brown walking shoes,0.803,1.0,12.0,True,1.0,164.128
-size 7 brunt orange black jeeans,black jeans,overconstrained+typo,t5,black jeans,0.7013,0.9997,8.0,True,1.0,133.792
-mens organic cltton polo shift,mens organic cotton polo shirt,typo,trie,mens organic cotton polo shirt,0.8067,1.0,6.0,True,1.0,20.24
-womens sze 9.5 levant nelon green rain jacket,levant rain jacket,overconstrained+typo,t5,levant rain jacket,0.832,1.0,17.0,True,1.0,226.202
-borwn rain jacket,brown rain jacket,typo,trie,brown rain jacket,0.8509,1.0,9.0,True,1.0,19.531
-orange smart wathc,orange smart watch,typo,trie,orange smart watch,0.8493,1.0,8.0,True,1.0,16.675
-peakg ear durable adju stable dumb bells,peakgear durable adjustable dumbbells,phonetic,trie,peakgear durable adjustable dumbbells,0.7949,1.0,5.0,True,1.0,18.949
-size 11.5 swiftstep walkinng shoes under $25,swiftstep walking shoes,overconstrained+typo,t5,swiftstep walking shoes,0.8465,1.0,24.0,True,1.0,212.467
-unisex bre athable flees vest,unisex breathable fleece vest,phonetic,trie,unisex breathable fleece vest,0.7973,1.0,8.0,True,1.0,15.296
-brown winter jaket,brown winter jacket,phonetic,trie,brown winter jacket,0.8089,1.0,5.0,True,1.0,15.019
-mens size 7 summitco lime sleeping bag under $30,summitco sleeping bag,overconstrained,t5,summitco sleeping bag,0.8425,1.0,18.0,True,1.0,174.644
-pixelon mechanicle key board,pixelon mechanical keyboard,phonetic,trie,pixelon mechanical keyboard,0.8907,1.0,9.0,True,1.0,15.601
-kids breathable walkingshoes,kids breathable walking shoes,phonetic,trie,kids breathable walking shoes,0.9313,1.0,10.0,True,1.0,17.658
-mens size 7 stridewear neon green hiking boots under $15,stridewear hiking boots,overconstrained,t5,stridewear hiking boots,0.8424,1.0,19.0,True,1.0,188.247
-kitcchenly vacumu cleaner,kitchenly vacuum cleaner,typo,trie,kitchenly vacuum cleaner,0.7851,1.0,13.0,True,1.0,8.837
-whiite storage bins,white storage bins,typo,trie,white storage bins,0.8564,1.0,8.0,True,1.0,15.029
-womens size 11.5 hot pink black jeans under $10,black jeans,overconstrained,t5,black jeans,0.7825,1.0,8.0,True,1.0,137.131
-bplue sneakrrs,blue sneakers,typo,trie,blue sneakers,0.706,1.0,12.0,True,1.0,19.534
-zennyte gajing mouse,zenbyte gaming mouse,typo,trie,zenbyte gaming mouse,0.8509,1.0,8.0,True,1.0,17.208
-cottonia legggings,cottonia leggings,typo,trie,cottonia leggings,0.953,1.0,16.0,True,1.0,18.504
-voltix tabllet,voltix tablet,typo,trie,voltix tablet,0.8275,1.0,6.0,True,1.0,18.858
-voitix tabelt,voltix tablet,typo,unresolved,,,,,False,0.0,180.808
-aldermens sweater,alder mens sweater,phonetic,trie,alder mens sweater,0.9517,1.0,5.0,True,1.0,23.308
-size xl womens pink burnt orange running shoes under $30,womens pink running shoes,overconstrained,t5,womens pink running shoes,0.813,1.0,5.0,True,1.0,195.623
-mens size 12 burnt orange breathable sweater under $20,breathable sweater,overconstrained,t5,breathable sweater,0.8038,1.0,25.0,True,1.0,192.785
-homecrestadjustable vacuum cleaner,homecrest adjustable vacuum cleaner,phonetic,trie,homecrest adjustable vacuum cleaner,0.939,1.0,7.0,True,1.0,18.775
-yelllow blendeer,yellow blender,typo,trie,yellow blender,0.7092,1.0,11.0,True,1.0,16.817
-redpolo shirt,red polo shirt,phonetic,trie,red polo shirt,0.794,1.0,9.0,True,1.0,15.344
-waterproof shors,waterproof shorts,typo,trie,waterproof shoes,0.8403,1.0,92.0,False,0.5,21.458
-whkte sleeping bag,white sleeping bag,typo,trie,white sleeping bag,0.8718,1.0,6.0,True,1.0,19.093
-kids breat hable walking shoes,kids breathable walking shoes,phonetic,trie,kids breathable walking shoes,0.9008,1.0,10.0,True,1.0,16.403
-size xl breathable lime running shoes,breathable running shoes,overconstrained,t5,breathable running shoes,0.845,1.0,57.0,True,1.0,185.957
-harbor kiids winter jacket,harbor kids winter jacket,typo,trie,harbor kids winter jacket,0.8996,1.0,8.0,True,1.0,16.399
-size 11.5 altitude hot pink womens loafers under $15,altitude womens loafers,overconstrained,t5,altitude womens loafers,0.8511,1.0,8.0,True,1.0,258.381
-womens size 7 summitco electric blue sleeping bag under $40,summitco sleeping bag,overconstrained,t5,summitco sleeping bag,0.8466,1.0,18.0,True,1.0,179.446
-campora brwon adjustable dumbbells,campora brown adjustable dumbbells,typo,trie,campora brown adjustable dumbbells,0.9423,1.0,5.0,True,1.0,14.907
-insulated trekikng polles,insulated trekking poles,typo,trie,insulated trekking poles,0.881,1.0,16.0,True,1.0,15.962
-wirelless earbuds,wireless earbuds,typo,trie,wireless earbuds,0.8365,1.0,71.0,True,1.0,14.94
-brown walkingshoes,brown walking shoes,phonetic,trie,brown walking shoes,0.9024,1.0,12.0,True,1.0,14.089
-water proof hiking boots,waterproof hiking boots,phonetic,trie,waterproof hiking boots,0.9482,1.0,26.0,True,1.0,16.476
-kids metallic gold brown loafers under $25,kids brown loafers,overconstrained,t5,kids brown loafers,0.8673,1.0,6.0,True,1.0,165.38
-bleu usb c chharger,blue usb c charger,typo,trie,blue usb c charger,0.8097,1.0,5.0,True,1.0,14.654
-breat hable navy lowfers,breathable navy loafers,phonetic,faiss,navy shorts,0.7444,0.7443,6.0,False,0.4,206.702
-size 10 alder neon yellow mens sweater,alder mens sweater,overconstrained,t5,alder mens sweater,0.8467,1.0,5.0,True,1.0,203.65
-alti tude water proof sandals,altitude waterproof sandals,phonetic,trie,altitude waterproof sandals,0.8478,1.0,5.0,True,1.0,15.131
-wonmens green shortts,womens green shorts,typo,trie,womens green shorts,0.7239,1.0,5.0,True,1.0,15.312
-size 8.5 womens orgganic cotton hooie under $10,womens organic cotton hoodie,overconstrained+typo,t5,womens organic cotton shorts,0.7313,0.4244,4.0,False,0.75,244.258
-mens hot pink cushioned loafers,mens cushioned loafers,overconstrained,t5,cushioned loafers,0.8661,0.9919,26.0,False,0.8,207.73
-size 12 cottonia burnt orange kids jeans under $15,cottonia kids jeans,overconstrained,t5,cottonia kids jeans,0.857,1.0,6.0,True,1.0,238.349
-auralux smart warch,auralux smart watch,typo,trie,auralux smart watch,0.8566,1.0,13.0,True,1.0,23.636
-navy hoody,navy hoodie,phonetic,trie,navy hoodie,0.9716,1.0,6.0,True,1.0,19.004
-size 10 yellow metallic gold polo shirt under $25,yellow polo shirt,overconstrained,faiss,yellow polo shirt,0.8294,0.8294,11.0,True,1.0,185.232
-orangeair fryer,orange air fryer,phonetic,trie,orange air fryer,0.9593,1.0,10.0,True,1.0,17.324
-mens luma navy memory neon yellwo foam pillow,luma navy memory foam pillow,overconstrained+typo,t5,luma navy memory foam pillow,0.9035,1.0,5.0,True,1.0,240.44
-size 10 northpeak breathwble t shirt under $15,northpeak breathable t shirt,overconstrained+typo,t5,northpeak breathable t shirt,0.879,1.0,5.0,True,1.0,276.131
-mens sixe 11.5 electric blue wireless tablet,wireless tablet,overconstrained+typo,t5,wireless tablet,0.8306,1.0,17.0,True,1.0,123.178
-mens brown lime winter jacket under $25,brown winter jacket,overconstrained,t5,brown winter jacket,0.8355,0.9999,5.0,True,1.0,222.344
+size 12 stridewear unsex running shoes under $20,stridewear unisex running shoes,overconstrained+typo,t5,stridewear unisex running shoes,0.8587,1.0,10.0,True,1.0,120.361
+mens altitude foldble headlamp under $40,altitude foldable headlamp,overconstrained+typo,t5,altitude foldable headlamp,0.8886,1.0,5.0,True,1.0,93.951
+womens size 11.5 waterproof neon green yoga mat,waterproof yoga mat,overconstrained,t5,waterproof yoga mat,0.8322,1.0,19.0,True,1.0,74.429
+mens size xl fast charging neon ywellow brown laptop under $40,fast charging brown laptop,overconstrained+typo,t5,fast charging brown laptop,0.8023,0.9999,5.0,True,1.0,83.897
+greyt shirt,grey t shirt,phonetic,trie,grey shirt,0.9406,1.0,15.0,False,0.8,9.692
+stridew ear mens loafers,stridewear mens loafers,phonetic,trie,stridewear mens loafers,0.9303,1.0,6.0,True,1.0,13.455
+womens wireless bronw tablte,wireless brown tablet,overconstrained+typo,faiss,womens sneakers,0.7488,0.7488,30.0,False,0.0,104.958
+womens size xl white metallic gold desk lamp under $30,white desk lamp,overconstrained,t5,white desk lamp,0.7891,1.0,6.0,True,1.0,69.651
+unisex brrathable fleece vest,unisex breathable fleece vest,typo,trie,unisex breathable fleece vest,0.9417,1.0,8.0,True,1.0,9.939
+mens ultralight neon green kayak paddle under $15,ultralight kayak paddle,overconstrained,t5,ultralight kayak paddle,0.8685,1.0,14.0,True,1.0,122.267
+unisex breathble loafers,unisex breathable loafers,typo,trie,unisex breathable loafers,0.9903,1.0,10.0,True,1.0,15.507
+mens size 10 trailhawk cooler bag,trailhawk cooler bag,overconstrained,t5,trailhawk cooler bag,0.8953,1.0,8.0,True,1.0,82.753
+size 12 cottoina kifds jeans under $10,cottonia kids jeans,overconstrained+typo,t5,cottonia kids jeans,0.7488,1.0,6.0,True,1.0,114.636
+kisd polo suirt,kids polo shirt,typo,unresolved,,,,,False,0.0,179.559
+orange hikking boots,orange hiking boots,typo,trie,orange hiking boots,0.89,1.0,9.0,True,1.0,14.363
+breathablepolo shirt,breathable polo shirt,phonetic,trie,breathable polo shirt,0.8417,1.0,16.0,True,1.0,16.119
+winter jaket,winter jacket,phonetic,trie,winter jacket,0.7507,1.0,106.0,True,1.0,12.03
+mens breathable hot pink rain jacket under $20,mens breathable rain jacket,overconstrained,t5,mens breathable rain jacket,0.8747,0.9182,9.0,True,1.0,110.93
+womens slim fit flees vest,womens slim fit fleece vest,phonetic,trie,womens slim fit fleece vest,0.8908,1.0,8.0,True,1.0,8.671
+womens size 11.5 trailhawk neon yellow basketball shoes,trailhawk basketball shoes,overconstrained,t5,trailhawk basketball shoes,0.8345,1.0,15.0,True,1.0,78.494
+water proof walking shoes,waterproof walking shoes,phonetic,trie,waterproof walking shoes,0.9569,1.0,27.0,True,1.0,6.492
+womens pufrple sandals,womens purple sandals,typo,trie,womens purple sandals,0.861,1.0,5.0,True,1.0,7.726
+bowtflex sleepiing bag,bowflex sleeping bag,typo,trie,bowflex sleeping bag,0.922,1.0,15.0,True,1.0,8.213
+green loaffers,green loafers,typo,trie,green loafers,0.8993,1.0,7.0,True,1.0,10.886
+womens waterproof wknter jacket,womens waterproof winter jacket,typo,trie,womens waterproof winter jacket,0.9276,1.0,5.0,True,1.0,8.037
+redwalking shoes,red walking shoes,phonetic,trie,red walking shoes,0.9104,1.0,16.0,True,1.0,7.784
+nexora neon green bluetooth speaker under $25,nexora bluetooth speaker,overconstrained,t5,nexora bluetooth speaker,0.887,1.0,12.0,True,1.0,91.535
+womens size 7 pixelon hot pink mechaanical keyboard under $15,pixelon mechanical keyboard,overconstrained+typo,t5,pixelon mechanical keyboard,0.7773,1.0,9.0,True,1.0,86.115
+womens size 11.5 trailhawk waterproof metallic gold camping tent under $15,trailhawk waterproof camping tent,overconstrained,t5,trailhawk waterproof camping tent,0.8236,1.0,5.0,True,1.0,77.882
+stridewear lime mens loafers under $25,stridewear mens loafers,overconstrained,t5,stridewear mens loafers,0.8569,1.0,6.0,True,1.0,114.061
+bron usb c charger,brown usb c charger,typo,trie,brown usb c charger,0.8391,1.0,8.0,True,1.0,7.67
+water proof brown sneekers,waterproof brown sneakers,phonetic,trie,waterproof brown sneakers,0.7654,1.0,6.0,True,1.0,12.346
+mens wide fit runnig shoes,mens wide fit running shoes,typo,trie,mens wide fit running shoes,0.961,1.0,13.0,True,1.0,9.294
+mnes cushioned lofaers,mens cushioned loafers,typo,trie,mens cushioned loafers,0.8012,1.0,5.0,True,1.0,12.8
+size 8.5 wireless hot pink brown tablet under $20,wireless brown tablet,overconstrained,t5,wireless brown tablet,0.8383,1.0,5.0,True,1.0,68.747
+unnisex neeon green winter jacket under $30,unisex winter jacket,overconstrained+typo,t5,unisex winter jacket,0.7878,0.9984,23.0,True,1.0,86.452
+greeen sleepign bag,green sleeping bag,typo,trie,green sleeping bag,0.8265,1.0,7.0,True,1.0,12.105
+coottonia kisds jeans,cottonia kids jeans,typo,trie,cottonia kids jeans,0.7713,1.0,6.0,True,1.0,9.47
+wilrdoam black sleeping bag,wildroam black sleeping bag,typo,trie,wildroam black sleeping bag,0.8991,1.0,5.0,True,1.0,11.995
+grye 4k monitor,grey 4k monitor,typo,trie,grey 4k monitor,0.8445,1.0,6.0,True,1.0,12.528
+adjustableair fryer,adjustable air fryer,phonetic,trie,adjustable air fryer,0.977,1.0,18.0,True,1.0,7.521
+mens whiyte running shooes,mens white running shoes,typo,trie,mens white running shoes,0.8249,1.0,12.0,True,1.0,8.594
+lime white headlamp under $30,white headlamp,overconstrained,t5,white headlamp,0.8382,1.0,6.0,True,1.0,60.231
+nelon yellow urbanfit leggings unddr $40,urbanfit leggings,overconstrained+typo,t5,urbanfit leggings,0.8417,1.0,13.0,True,1.0,94.622
+unisex burnt orange winter jacket,unisex winter jacket,overconstrained,t5,unisex winter jacket,0.9026,1.0,23.0,True,1.0,88.73
+womens grern shorst,womens green shorts,typo,trie,womens green shorts,0.7349,1.0,5.0,True,1.0,10.416
+alder tshirt,alder t shirt,phonetic,trie,alder shirt,0.9449,1.0,26.0,False,0.8,7.473
+swifsttep sneakers,swiftstep sneakers,typo,trie,swiftstep sneakers,0.8576,1.0,19.0,True,1.0,7.771
+womens waterproof hot pink walking shoes,waterproof walking shoes,overconstrained,t5,womens waterproof walking shoes,0.932,0.9999,5.0,False,0.8571428571428571,86.635
+ble usb c cahrger,blue usb c charger,typo,trie,blue usb c charger,0.7989,1.0,5.0,True,1.0,8.377
+slm fit hooodie,slim fit hoodie,typo,unresolved,,,,,False,0.0,94.645
+mens usb electric blue c charger unnder $10,usb c charger,overconstrained+typo,t5,usb c charger,0.7932,0.9831,71.0,True,1.0,124.901
+unisex slipresistant trail running shoes,unisex slip resistant trail running shoes,phonetic,trie,unisex slip resistant trail running shoes,0.9727,1.0,6.0,True,1.0,8.134
+mens size 9.5 orange hiking boots under $20,orange hiking boots,overconstrained,t5,orange hiking boots,0.861,1.0,9.0,True,1.0,70.433
+womens size 10 insulated burnt orange rain jacket under $30,insulated rain jacket,overconstrained,t5,insulated rain jacket,0.7949,1.0,22.0,True,1.0,98.008
+grreen kayak paddle,green kayak paddle,typo,trie,green kayak paddle,0.851,1.0,12.0,True,1.0,10.7
+kinertica 4k monitor,kinetica 4k monitor,typo,trie,kinetica 4k monitor,0.8865,1.0,8.0,True,1.0,11.431
+peakgear durable adjustable dumb bells,peakgear durable adjustable dumbbells,phonetic,trie,peakgear durable adjustable dumbbells,0.8613,1.0,5.0,True,1.0,8.146
+orane skmart watch,orange smart watch,typo,faiss,smart watch,0.7318,0.7318,72.0,False,0.8,79.803
+breathable navy lowfers,breathable navy loafers,phonetic,trie,breathable navy loafers,0.8531,1.0,5.0,True,1.0,6.933
+size 10 auralux electric blue smart watch,auralux smart watch,overconstrained,t5,auralux smart watch,0.8566,1.0,13.0,True,1.0,65.38
+size 9.5 wirelss hot pink brown tablet,wireless brown tablet,overconstrained+typo,t5,wireless brown tablet,0.8067,0.9999,5.0,True,1.0,65.63
+bre athable sweater,breathable sweater,phonetic,trie,breathable sweater,0.79,1.0,25.0,True,1.0,9.594
+uniswx lightweight wonter jacket,unisex lightweight winter jacket,typo,trie,unisex lightweight winter jacket,0.8694,1.0,5.0,True,1.0,13.754
+insulated trekking polres,insulated trekking poles,typo,trie,insulated trekking poles,0.9051,1.0,16.0,True,1.0,13.446
+mesn neon yeklow cottonia jeans under $40,cottonia jeans,overconstrained+typo,t5,cottonia jeans,0.8189,0.9988,11.0,True,1.0,93.735
+peakggear waterproof yoga mat,peakgear waterproof yoga mat,typo,trie,peakgear waterproof yoga mat,0.9591,1.0,5.0,True,1.0,10.862
+size 8.5 homecrest metallic gold vacuum cleaner under $20,homecrest vacuum cleaner,overconstrained,t5,homecrest vacuum cleaner,0.829,1.0,30.0,True,1.0,75.066
+trailhawk breathabe walking shoees,trailhawk breathable walking shoes,typo,trie,trailhawk breathable walking shoes,0.94,1.0,8.0,True,1.0,8.513
+size 8.5 burnt orange wireless earbuds under $30,wireless earbuds,overconstrained,t5,wireless earbuds,0.7722,1.0,71.0,True,1.0,96.501
+wlmens waterproof metallic gold rain jacket,womens waterproof rain jacket,overconstrained+typo,t5,womens waterproof rain jacket,0.8247,0.993,5.0,True,1.0,88.98
+bowgflex yloga mat,bowflex yoga mat,typo,trie,bowflex yoga mat,0.8498,1.0,13.0,True,1.0,8.671
+womens szie 8.5 voltix tablet,voltix tablet,overconstrained+typo,t5,voltix tablet,0.8367,1.0,6.0,True,1.0,71.137
+size 10 white sleeping bag,white sleeping bag,overconstrained,t5,white sleeping bag,0.9363,1.0,6.0,True,1.0,63.068
+kiids lightweight sandals,kids lightweight sandals,typo,trie,kids lightweight sandals,0.8462,1.0,6.0,True,1.0,7.973
+red hodie,red hoodie,typo,unresolved,,,,,False,0.0,90.104
+cushiomned hikibng boots,cushioned hiking boots,typo,trie,cushioned hiking boots,0.7167,1.0,24.0,True,1.0,9.164
+auralux wire less noise canceling head phones,auralux wireless noise cancelling headphones,phonetic,trie,auralux wireless noise cancelling headphones,0.8789,1.0,7.0,True,1.0,14.886
+campora insuplated sleeping bag,campora insulated sleeping bag,typo,trie,campora insulated sleeping bag,0.9613,1.0,5.0,True,1.0,15.066
+mens altitude waterproof sandals under $10,altitude waterproof sandals,overconstrained,t5,altitude waterproof sandals,0.888,1.0,5.0,True,1.0,85.709
+bpue lerggings,blue leggings,typo,unresolved,,,,,False,0.0,88.215
+oakline non sick air fryer,oakline non stick air fryer,typo,trie,oakline non stick air fryer,0.9544,1.0,5.0,True,1.0,6.91
+size xl womens lime green shorts under $25,womens green shorts,overconstrained,t5,womens green shorts,0.8492,1.0,5.0,True,1.0,82.792
+womens size 12 wireless tablet under $30,wireless tablet,overconstrained,t5,wireless tablet,0.7942,1.0,17.0,True,1.0,79.111
+size 9.5 grey neon green 4k monitor under $40,grey 4k monitor,overconstrained,t5,grey 4k monitor,0.8327,1.0,6.0,True,1.0,76.019
+yelilow air fryer,yellow air fryer,typo,trie,yellow air fryer,0.8112,1.0,10.0,True,1.0,10.574
+bow flex yoga mat,bowflex yoga mat,phonetic,trie,bowflex yoga mat,0.9127,1.0,13.0,True,1.0,10.444
+northpeak brearhable t shirt,northpeak breathable t shirt,typo,trie,northpeak breathable t shirt,0.8915,1.0,5.0,True,1.0,9.816
+white desklamp,white desk lamp,phonetic,trie,white desk lamp,0.9334,1.0,6.0,True,1.0,9.43
+womens size 11.5 lime urbanfit legginngs under $15,urbanfit leggings,overconstrained+typo,t5,urbanfit leggings,0.81,1.0,13.0,True,1.0,83.271
+size 11.5 campora metallic gold kayak paddle under $20,campora kayak paddle,overconstrained,t5,campora kayak paddle,0.8462,1.0,15.0,True,1.0,95.612
+kids slkim fit hooie,kids slim fit hoodie,typo,trie,kids slim fit hoodie,0.7871,1.0,6.0,True,1.0,12.459
+sise 9.5 neon green urbanfit leggings under $10,urbanfit leggings,overconstrained+typo,t5,urbanfit leggings,0.8564,1.0,13.0,True,1.0,69.939
+purple poloshirt,purple polo shirt,phonetic,trie,purple polo shirt,0.9523,1.0,11.0,True,1.0,8.42
+womens size xl trailhawk waterproof lime camping tent under $10,trailhawk waterproof camping tent,overconstrained,t5,trailhawk waterproof camping tent,0.843,1.0,5.0,True,1.0,80.079
+kids slim fit hodoie,kids slim fit hoodie,typo,trie,kids slim fit hoodie,0.8753,1.0,6.0,True,1.0,8.934
+tra ilhawk breathable walking shoes,trailhawk breathable walking shoes,phonetic,trie,trailhawk breathable walking shoes,0.9078,1.0,8.0,True,1.0,6.772
+size 7 brightway energy efficient bookshelf under $20,brightway energy efficient bookshelf,overconstrained,t5,brightway energy efficient bookshelf,0.9394,1.0,5.0,True,1.0,96.404
+wite headamp,white headlamp,typo,faiss,headlamp,0.734,0.734,98.0,False,0.6666666666666666,80.707
+bow flex durable water bottle,bowflex durable water bottle,phonetic,trie,bowflex durable water bottle,0.9174,1.0,6.0,True,1.0,9.009
+auraliux power bank,auralux power bank,typo,trie,auralux power bank,0.8947,1.0,10.0,True,1.0,10.319
+northpeak metallic gold kids leggings,northpeak kids leggings,overconstrained,t5,northpeak kids leggings,0.9466,1.0,6.0,True,1.0,103.862
+womens waterproof neno green rain jacket under $20,womens waterproof rain jacket,overconstrained+typo,t5,waterproof rain jacket,0.8078,0.9968,23.0,False,0.8571428571428571,85.9
+wire less tablet,wireless tablet,phonetic,trie,wireless tablet,0.8359,1.0,17.0,True,1.0,8.385
+purple hot pink polo shirt,purple polo shirt,overconstrained,t5,purple polo shirt,0.9385,1.0,11.0,True,1.0,91.555
+size 12 stridewear mens loafers,stridewear mens loafers,overconstrained,t5,stridewear mens loafers,0.9265,1.0,6.0,True,1.0,97.121
+kids brown lowfers,kids brown loafers,phonetic,trie,kids brown loafers,0.8517,1.0,6.0,True,1.0,6.891
+mens size 12 kickoff slip resistant burnt orange running showes under $10,kickoff slip resistant running shoes,overconstrained+typo,t5,kickoff slip resistant running shoes,0.8257,1.0,8.0,True,1.0,100.158
+kids slip resistant metallic gold basketball shoes under $15,kids slip resistant basketball shoes,overconstrained,t5,kids slip resistant basketball shoes,0.918,1.0,9.0,True,1.0,95.344
+mens size xl navy burnt orange storage bins,navy storage bins,overconstrained,t5,navy storage bins,0.7957,1.0,8.0,True,1.0,128.779
+swwiftstep kids sandals,swiftstep kids sandals,typo,trie,swiftstep kids sandals,0.9292,1.0,5.0,True,1.0,11.687
+woomens purple sandals,womens purple sandals,typo,trie,womens purple sandals,0.8825,1.0,5.0,True,1.0,10.091
+womens breathable felece vest,womens breathable fleece vest,overconstrained+typo,trie,womens breathable fleece vest,0.9405,1.0,5.0,True,1.0,11.898
+womens size 9.5 peakgear durable burnt orange adjustable dumbbells under $30,peakgear durable adjustable dumbbells,overconstrained,t5,peakgear durable adjustable dumbbells,0.8284,1.0,5.0,True,1.0,169.433
+alder mns ran jacket,alder mens rain jacket,typo,trie,alder mens rain jacket,0.8538,1.0,6.0,True,1.0,9.219
+size 8.5 northpeak metallic gold kids leggings,northpeak kids leggings,overconstrained,t5,northpeak kids leggings,0.8933,1.0,6.0,True,1.0,148.427
+womens size 7 swiftstep hot pink cushioned loafers under $25,swiftstep cushioned loafers,overconstrained,t5,swiftstep cushioned loafers,0.8422,1.0,6.0,True,1.0,119.277
+woemns jeans,womens jeans,typo,trie,womens jeans,0.8317,1.0,18.0,True,1.0,12.082
+breathable runmning shoees,breathable running shoes,typo,trie,breathable running shoes,0.9638,1.0,57.0,True,1.0,12.687
+mens size 8.5 brown lime polo shirt,brown polo shirt,overconstrained,t5,brown polo shirt,0.8446,1.0,6.0,True,1.0,118.398
+mnes crodless brown neon yellow bed sheets,cordless brown bed sheets,overconstrained+typo,t5,cordless brown bed sheets,0.8364,0.9999,5.0,True,1.0,126.968
+camora yoga mat,campora yoga mat,typo,trie,campora yoga mat,0.7975,1.0,17.0,True,1.0,8.464
+size 11.5 trailhawk bpa free sleeping bag under $25,trailhawk bpa free sleeping bag,overconstrained,t5,trailhawk bpa free sleeping bag,0.9031,1.0,6.0,True,1.0,175.335
+womens size 11.5 lime waterproof shorts,waterproof shorts,overconstrained,t5,waterproof shorts,0.8212,1.0,25.0,True,1.0,107.703
+mens size 11.5 hot pink lightweight leggings under $10,lightweight leggings,overconstrained,t5,lightweight leggings,0.7862,1.0,16.0,True,1.0,141.255
+brightway air freyr,brightway air fryer,typo,trie,brightway air fryer,0.8216,1.0,13.0,True,1.0,10.235
+nexora blutooth spwaker,nexora bluetooth speaker,typo,trie,nexora bluetooth speaker,0.8553,1.0,12.0,True,1.0,12.036
+mens size 8.5 waterproof lime brown sneakers under $25,waterproof brown sneakers,overconstrained,t5,waterproof brown sneakers,0.8454,1.0,6.0,True,1.0,126.493
+sgridewear orange trail running shoes,stridewear orange trail running shoes,typo,trie,stridewear orange trail running shoes,0.9127,1.0,5.0,True,1.0,14.187
+levant electric blue rain jacket,levant rain jacket,overconstrained,t5,levant rain jacket,0.9375,1.0,17.0,True,1.0,132.983
+purple hiking back pack,purple hiking backpack,phonetic,trie,purple hiking backpack,0.9478,1.0,6.0,True,1.0,13.853
+wpmens green shorgts,womens green shorts,typo,t5,mens green shorts,0.7351,0.2005,3.0,False,0.6666666666666666,137.211
+swi ftstep walking shoes,swiftstep walking shoes,phonetic,trie,swiftstep walking shoes,0.8747,1.0,24.0,True,1.0,9.459
+auralux wireless noise cancelling headhones,auralux wireless noise cancelling headphones,typo,trie,auralux wireless noise cancelling headphones,0.9674,1.0,7.0,True,1.0,17.161
+womens size xl usb neon green c charger,usb c charger,overconstrained,t5,usb c charger,0.7886,0.9996,71.0,True,1.0,132.019
+mens size xl lightweight green sandals under $20,lightweight green sandals,overconstrained,t5,lightweight green sandals,0.8418,1.0,6.0,True,1.0,91.759
+size 9.5 stridewear slim fit metallic gold winter jacket under $30,stridewear slim fit winter jacket,overconstrained,t5,stridewear slim fit winter jacket,0.8814,1.0,6.0,True,1.0,153.525
+habor womens sweater,harbor womens sweater,typo,trie,harbor womens sweater,0.8384,1.0,8.0,True,1.0,13.014
+harbor kidswinter jacket,harbor kids winter jacket,phonetic,trie,harbor kids winter jacket,0.9431,1.0,8.0,True,1.0,11.761
+size xl purple hot pink polo shirt,purple polo shirt,overconstrained,t5,purple polo shirt,0.8779,1.0,11.0,True,1.0,97.06
+kids hot pink cushioned loafers under $15,kids cushioned loafers,overconstrained,t5,kids cushioned loafers,0.8773,1.0,6.0,True,1.0,149.772
+mens insulated hoody,mens insulated hoodie,phonetic,trie,mens insulated hoodie,0.9706,1.0,9.0,True,1.0,7.777
+size 8.5 mens neon green winter jacket under $20,mens winter jacket,overconstrained,t5,mens winter jacket,0.8421,0.9999,18.0,True,1.0,120.278
+stridewear unisexrunning shoes,stridewear unisex running shoes,phonetic,trie,stridewear unisex running shoes,0.9735,1.0,10.0,True,1.0,9.573
+stridewear wde fit running shoes,stridewear wide fit running shoes,typo,trie,stridewear wide fit running shoes,0.9101,1.0,5.0,True,1.0,8.979
+size 11.5 waterproof electric blue yoga mat,waterproof yoga mat,overconstrained,t5,waterproof yoga mat,0.8704,1.0,19.0,True,1.0,100.045
+altit ude rechargeable slee ping bag,altitude rechargeable sleeping bag,phonetic,trie,altitude rechargeable sleeping bag,0.7529,1.0,5.0,True,1.0,11.322
+womens nimbus electric blue grey sneakers under $30,nimbus grey sneakers,overconstrained,t5,nimbus grey sneakers,0.8501,1.0,5.0,True,1.0,129.48
+greenkayak paddle,green kayak paddle,phonetic,trie,green kayak paddle,0.9087,1.0,12.0,True,1.0,9.944
+womens size 8.5 purple electric bpue polo sgirt under $40,purple polo shirt,overconstrained+typo,t5,purple polo shirt,0.7288,0.9999,11.0,True,1.0,116.534
+mens ultralight electric blue kayak paddle under $30,ultralight kayak paddle,overconstrained,t5,ultralight kayak paddle,0.8549,1.0,14.0,True,1.0,100.987
+breathable whitehiking boots,breathable white hiking boots,phonetic,trie,breathable white hiking boots,0.941,1.0,5.0,True,1.0,8.21
+white desk lmap,white desk lamp,typo,trie,white desk lamp,0.8444,1.0,6.0,True,1.0,10.819
+suize 10 mens metallic gold goretex sandzals,mens goretex sandals,overconstrained+typo,t5,mens goretex sandals,0.7788,0.9999,6.0,True,1.0,141.658
+baskwetball shores,basketball shoes,typo,unresolved,,,,,False,0.0,101.622
+womens size 11.5 lime white headlamp,white headlamp,overconstrained,t5,white headlamp,0.8104,1.0,6.0,True,1.0,99.168
+size 10 womens burnt oange cushioned sandals,womens cushioned sandals,overconstrained+typo,t5,womens cushioned sandals,0.8669,1.0,8.0,True,1.0,144.061
+adjustable air fryrer,adjustable air fryer,typo,trie,adjustable air fryer,0.9696,1.0,18.0,True,1.0,8.429
+mens insulated neon yellow fleece vest,insulated fleece vest,overconstrained,t5,mens insulated fleece vest,0.9338,0.9538,2.0,False,0.8571428571428571,120.237
+mens brightway lime air fryer,brightway air fryer,overconstrained,t5,brightway air fryer,0.8844,1.0,13.0,True,1.0,109.795
+zenbyte rgb wire less head phones,zenbyte rgb wireless headphones,phonetic,trie,zenbyte rgb wireless headphones,0.8976,1.0,7.0,True,1.0,13.597
+size 8.5 yellow blender,yellow blender,overconstrained,t5,yellow blender,0.8669,1.0,11.0,True,1.0,77.027
+luma navy memoryfoam pillow,luma navy memory foam pillow,phonetic,trie,luma navy memory foam pillow,0.9552,1.0,5.0,True,1.0,12.19
+unisex neon green breathable shorts under $40,unisex breathable shorts,overconstrained,t5,unisex breathable shorts,0.9027,1.0,5.0,True,1.0,154.947
+tailhawk breathable walking shoes,trailhawk breathable walking shoes,typo,trie,trailhawk breathable walking shoes,0.9329,1.0,8.0,True,1.0,11.168
+brightway energy eff icient bookshelf,brightway energy efficient bookshelf,phonetic,trie,brightway energy efficient bookshelf,0.8762,1.0,5.0,True,1.0,8.669
+unisex slim fit burnt orrange winter jacket under $20,unisex slim fit winter jacket,overconstrained+typo,t5,unisex slim fit winter jacket,0.8989,1.0,5.0,True,1.0,118.656
+pink flees vest,pink fleece vest,phonetic,trie,pink fleece vest,0.8707,1.0,7.0,True,1.0,11.531
+kids slim fit hoody,kids slim fit hoodie,phonetic,trie,kids slim fit hoodie,0.9744,1.0,6.0,True,1.0,6.96
+kinetica tablet under $15,kinetica tablet,overconstrained,t5,kinetica tablet,0.9096,1.0,10.0,True,1.0,97.296
+blaxk waater bottle,black water bottle,typo,trie,black water bottle,0.7707,1.0,5.0,True,1.0,14.151
+hoemcrest vacuum cleaner,homecrest vacuum cleaner,typo,trie,homecrest vacuum cleaner,0.9072,1.0,30.0,True,1.0,10.461
+blue rain jacet,blue rain jacket,typo,trie,blue rain jacket,0.8008,1.0,6.0,True,1.0,12.645
+nvay shorts,navy shorts,typo,trie,navy shorts,0.8023,1.0,6.0,True,1.0,10.031
+size 8.5 urbanfit lime mens leggings,urbanfit mens leggings,overconstrained,t5,urbanfit mens leggings,0.8919,1.0,6.0,True,1.0,153.417
+grewen camping tent,green camping tent,typo,trie,green camping tent,0.8479,1.0,8.0,True,1.0,7.599
+unisex lightweight winter jcket,unisex lightweight winter jacket,typo,trie,unisex lightweight winter jacket,0.8716,1.0,5.0,True,1.0,8.587
+altitude wateroroof sandals,altitude waterproof sandals,typo,trie,altitude waterproof sandals,0.9527,1.0,5.0,True,1.0,10.19
+womens organic cotton hodie,womens organic cotton hoodie,typo,trie,womens organic cotton hoodie,0.865,1.0,5.0,True,1.0,10.164
+size xl fast charging burnt orange brown laptop under $30,fast charging brown laptop,overconstrained,t5,fast charging brown laptop,0.824,0.9999,5.0,True,1.0,79.717
+size xl red ndeon green desk lamp,red desk lamp,overconstrained+typo,t5,red desk lamp,0.8313,1.0,10.0,True,1.0,77.318
+womenspurple sandals,womens purple sandals,phonetic,trie,womens purple sandals,0.8476,1.0,5.0,True,1.0,9.638
+mens brightway energy neon green efficient bookshelf,brightway energy efficient bookshelf,overconstrained,t5,brightway energy efficient bookshelf,0.9122,1.0,5.0,True,1.0,97.776
+stridewear slim fit winter jackt,stridewear slim fit winter jacket,typo,trie,stridewear slim fit winter jacket,0.9135,1.0,6.0,True,1.0,7.182
+red booshelf,red bookshelf,typo,trie,red bookshelf,0.7056,1.0,7.0,True,1.0,10.44
+wil droam black sleeping bag,wildroam black sleeping bag,phonetic,trie,wildroam black sleeping bag,0.8679,1.0,5.0,True,1.0,8.664
+size xl trailhawk metallic gold cooler bag,trailhawk cooler bag,overconstrained,t5,trailhawk cooler bag,0.8967,1.0,8.0,True,1.0,73.364
+bpa free brown adjusable dumbbells,bpa free brown adjustable dumbbells,typo,trie,bpa free brown adjustable dumbbells,0.9694,1.0,6.0,True,1.0,9.247
+insula ted camping tent,insulated camping tent,phonetic,trie,insulated camping tent,0.8382,1.0,23.0,True,1.0,12.509
+kids neon green waterproof hoodie under $25,kids waterproof hoodie,overconstrained,t5,kids waterproof hoodie,0.8835,1.0,6.0,True,1.0,151.304
+womens size 8.5 hot pink wterproof sjorts,waterproof shorts,overconstrained+typo,faiss,womens pink running shoes,0.7984,0.7984,5.0,False,0.0,118.665
+mens slim fit electric blue winter jacket undder $30,slim fit winter jacket,overconstrained+typo,t5,slim fit winter jacket,0.8207,0.9982,15.0,True,1.0,87.641
+cottn bookshelf,cotton bookshelf,typo,trie,cotton bookshelf,0.8132,1.0,20.0,True,1.0,14.233
+strideweear mens loafers,stridewear mens loafers,typo,trie,stridewear mens loafers,0.9441,1.0,6.0,True,1.0,14.583
+kids sliip resistant basketball shoes,kids slip resistant basketball shoes,typo,trie,kids slip resistant basketball shoes,0.931,1.0,9.0,True,1.0,11.344
+size 11.5 lightweight metallic gold green szndals,lightweight green sandals,overconstrained+typo,t5,lightweight green sandals,0.7907,1.0,6.0,True,1.0,78.432
+womens quoick dry rain jaacket,womens quick dry rain jacket,typo,trie,womens quick dry rain jacket,0.8305,1.0,6.0,True,1.0,10.674
+size 115 auralux wireless noiise burnt orange cancelling headphones under $10,auralux wireless noise cancelling headphones,overconstrained+typo,t5,auralux wireless noise cancelling headphones,0.8161,0.9999,7.0,True,1.0,176.475
+ultralight burnt orange kayak paddle under $40,ultralight kayak paddle,overconstrained,t5,ultralight kayak paddle,0.8834,1.0,14.0,True,1.0,128.666
+red waking shoes,red walking shoes,typo,trie,red walking shoes,0.8755,1.0,16.0,True,1.0,7.144
+mens size 8.5 brown lime adjustable dumbbells,brown adjustable dumbbells,overconstrained,t5,brown adjustable dumbbells,0.8859,1.0,22.0,True,1.0,138.524
+size 7 auralux smart waatch,auralux smart watch,overconstrained+typo,t5,auralux smart watch,0.7847,1.0,13.0,True,1.0,99.754
+breqthable sweaater,breathable sweater,typo,unresolved,,,,,False,0.0,109.027
+red smrat watch,red smart watch,typo,trie,red smart watch,0.8382,1.0,5.0,True,1.0,11.635
+brown usb c chrger,brown usb c charger,typo,trie,brown usb c charger,0.9448,1.0,8.0,True,1.0,13.743
+insulatedwinter jacket,insulated winter jacket,phonetic,trie,insulated winter jacket,0.9338,1.0,14.0,True,1.0,13.743
+stridewear orange trail runningshoes,stridewear orange trail running shoes,phonetic,trie,stridewear orange trail running shoes,0.9593,1.0,5.0,True,1.0,10.062
+mens size 7 breathable hot pink running shoes,breathable running shoes,overconstrained,t5,breathable running shoes,0.8305,1.0,57.0,True,1.0,112.507
+bereathable swater,breathable sweater,typo,unresolved,,,,,False,0.0,109.752
+size xl wide fit electric blue running shoes under $30,wide fit running shoes,overconstrained,t5,wide fit running shoes,0.7682,1.0,46.0,True,1.0,131.997
+neestwell vacum cleaner,nestwell vacuum cleaner,typo,trie,nestwell vacuum cleaner,0.7664,1.0,14.0,True,1.0,10.359
+oranhge air fryer,orange air fryer,typo,trie,orange air fryer,0.7865,1.0,10.0,True,1.0,14.496
+trailhawk koids wwalking shoes,trailhawk kids walking shoes,typo,trie,trailhawk kids walking shoes,0.8536,1.0,7.0,True,1.0,10.433
+mens size 10 red neon green desk lamp under $15,red desk lamp,overconstrained,t5,red desk lamp,0.7744,1.0,10.0,True,1.0,60.722
+size 9.5 lime waterprlof shorts,waterproof shorts,overconstrained+typo,t5,waterproof shorts,0.8033,1.0,25.0,True,1.0,109.096
+stridew ear water proof basketball shoes,stridewear waterproof basketball shoes,phonetic,trie,stridewear waterproof basketball shoes,0.9282,1.0,5.0,True,1.0,13.488
+levnt womens sweater,levant womens sweater,typo,trie,levant womens sweater,0.8683,1.0,8.0,True,1.0,13.385
+blue yogamat,blue yoga mat,phonetic,trie,blue yoga mat,0.9546,1.0,7.0,True,1.0,11.334
+mens sze 12 swiftstep walking shoes under $10,swiftstep walking shoes,overconstrained+typo,t5,swiftstep walking shoes,0.8313,1.0,24.0,True,1.0,112.71
+terrafoot goretex rubnning shooes,terrafoot goretex running shoes,typo,trie,terrafoot goretex running shoes,0.8478,1.0,7.0,True,1.0,10.556
+breathablesweater,breathable sweater,phonetic,trie,breathable sweater,0.7862,1.0,25.0,True,1.0,8.24
+brighway air fryer,brightway air fryer,typo,trie,brightway air fryer,0.7632,1.0,13.0,True,1.0,8.187
+winter jackwt,winter jacket,typo,trie,winter jacket,0.7625,1.0,106.0,True,1.0,7.459
+usb c charjer,usb c charger,phonetic,trie,usb c charger,0.8428,1.0,71.0,True,1.0,7.709
+red smartwatch,red smart watch,phonetic,trie,red smart watch,0.982,1.0,5.0,True,1.0,7.352
+kicds waterproof hooide,kids waterproof hoodie,typo,trie,kids waterproof hoodie,0.7153,1.0,6.0,True,1.0,8.016
+size 7 unisex quikc dry leggings,unisex quick dry leggings,overconstrained+typo,t5,unisex quick dry leggings,0.8745,1.0,6.0,True,1.0,130.674
+womens size 11.5 orange hot pink smart watch,orange smart watch,overconstrained,t5,orange smart watch,0.8363,1.0,8.0,True,1.0,67.068
+levantwomens sweater,levant womens sweater,phonetic,trie,levant womens sweater,0.9584,1.0,8.0,True,1.0,7.774
+orange smatt watch,orange smart watch,typo,trie,orange smart watch,0.8787,1.0,8.0,True,1.0,7.816
+wateroproof hiking boots,waterproof hiking boots,typo,trie,waterproof hiking boots,0.8945,1.0,26.0,True,1.0,9.454
+womens black neeon green trekking poles uner $25,black trekking poles,overconstrained+typo,t5,black trekking poles,0.7844,0.9999,5.0,True,1.0,175.939
+campora tfrekking poles,campora trekking poles,typo,trie,campora trekking poles,0.9265,1.0,18.0,True,1.0,13.206
+water proof shorts,waterproof shorts,phonetic,trie,waterproof shorts,0.9492,1.0,25.0,True,1.0,9.227
+womes pink hot pink fleece vest under $20,pink fleece vest,overconstrained+typo,t5,womens pink fleece vest,0.8703,0.9949,4.0,False,0.8571428571428571,175.905
+womens size 8.5 bpa free brown neon green adjustable dumbbells,bpa free brown adjustable dumbbells,overconstrained,t5,bpa free brown adjustable dumbbells,0.8821,1.0,6.0,True,1.0,126.569
+neon green breathable sweatrer,breathable sweater,overconstrained+typo,t5,breathable sweater,0.7453,0.9999,25.0,True,1.0,85.478
+trailhak bpa free sleepiing bag,trailhawk bpa free sleeping bag,typo,trie,trailhawk bpa free sleeping bag,0.9334,1.0,6.0,True,1.0,6.885
+size 8.5 mens burnt orange cushioned loafers under $25,mens cushioned loafers,overconstrained,t5,mens cushioned loafers,0.8332,1.0,5.0,True,1.0,119.022
+womens size xl cottonia organic lime cotton leggings under $10,cottonia organic cotton leggings,overconstrained,t5,cottonia organic cotton leggings,0.8424,1.0,6.0,True,1.0,112.632
+purple hiking bac kpack,purple hiking backpack,phonetic,trie,purple hiking backpack,0.8959,1.0,6.0,True,1.0,6.354
+blavck water bottle,black water bottle,typo,trie,black water bottle,0.8003,1.0,5.0,True,1.0,7.229
+electrci blue yellow blender,yellow blender,overconstrained+typo,t5,yellow blender,0.8864,1.0,11.0,True,1.0,50.081
+mens wide fit runnkng shloes,mens wide fit running shoes,typo,trie,mens wide fit running shoes,0.8775,1.0,13.0,True,1.0,6.993
+size 8.5 ultralight metallic gold kayak paddle,ultralight kayak paddle,overconstrained,t5,ultralight kayak paddle,0.8942,1.0,14.0,True,1.0,77.492
+cotyonia jeeans,cottonia jeans,typo,unresolved,,,,,False,0.0,82.082
+mens size 7 wireless burnt orange brpwn tablet under $25,wireless brown tablet,overconstrained+typo,t5,wireless brown tablet,0.7332,0.735,5.0,True,1.0,59.067
+womens size 10 yellow burnt orange polo shirt,yellow polo shirt,overconstrained,t5,yellow polo shirt,0.804,1.0,11.0,True,1.0,88.967
+black waterbottle,black water bottle,phonetic,trie,black water bottle,0.8607,1.0,5.0,True,1.0,8.25
+cushioend hiking boots,cushioned hiking boots,typo,trie,cushioned hiking boots,0.8116,1.0,24.0,True,1.0,6.674
+alder mrns seater,alder mens sweater,typo,trie,alder mens sweater,0.7145,1.0,5.0,True,1.0,7.685
+mens lightweight green sandals undr $20,lightweight green sandals,overconstrained+typo,t5,lightweight green sandals,0.8512,0.9985,6.0,True,1.0,105.795
+blue ypoga mat,blue yoga mat,typo,trie,blue yoga mat,0.8974,1.0,7.0,True,1.0,6.674
+red storaage bins,red storage bins,typo,trie,red storage bins,0.9168,1.0,11.0,True,1.0,10.772
+kinetixca tablet,kinetica tablet,typo,trie,kinetica tablet,0.7514,1.0,10.0,True,1.0,6.596
+size 10 stridewear breathable hot pink fleece veest uhder $20,stridewear breathable fleece vest,overconstrained+typo,t5,stridewear breathable fleece vest,0.7962,1.0,6.0,True,1.0,113.652
+size 7 mens organic cotton neon yellow polo shirt,mens organic cotton polo shirt,overconstrained,t5,mens organic cotton polo shirt,0.8998,0.9999,6.0,True,1.0,108.727
+nimbus grey sneekers,nimbus grey sneakers,phonetic,trie,nimbus grey sneakers,0.7168,1.0,5.0,True,1.0,7.424
+harbor wintrer jacket,harbor winter jacket,typo,trie,harbor winter jacket,0.8847,1.0,21.0,True,1.0,7.668
+mens size 12 kickoff slip resistant neon green running shoes,kickoff slip resistant running shoes,overconstrained,t5,kickoff slip resistant running shoes,0.9014,1.0,8.0,True,1.0,95.741
+northpeak breathabble t shirt,northpeak breathable t shirt,typo,trie,northpeak breathable t shirt,0.9877,1.0,5.0,True,1.0,6.828
+sliim fit hodie,slim fit hoodie,typo,t5,slim fit shorts,0.7015,0.2122,18.0,False,0.6666666666666666,66.401
+nvay shorys,navy shorts,typo,unresolved,,,,,False,0.0,68.984
+ins ulated rain jaket,insulated rain jacket,phonetic,trie,insulated rain jacket,0.7258,1.0,22.0,True,1.0,7.44
+mens gren trail running shoes,mens green trail running shoes,typo,trie,mens grey trail running shoes,0.8733,1.0,2.0,False,0.8000000000000002,12.749
+kdis organic cotton rqain jacket,kids organic cotton rain jacket,typo,trie,kids organic cotton rain jacket,0.8263,1.0,7.0,True,1.0,14.49
+womens bluetooth noise burnt orange cancelling headphones under $20,bluetooth noise cancelling headphones,overconstrained,t5,bluetooth noise cancelling headphones,0.8099,1.0,9.0,True,1.0,81.192
+size 8.5 kids electric blue lightweight sandals,kids lightweight sandals,overconstrained,t5,kids lightweight sandals,0.9056,1.0,6.0,True,1.0,83.703
+size 11.5 stridewear mens burnt orange running shoes under $15,stridewear mens running shoes,overconstrained,t5,stridewear mens running shoes,0.8329,1.0,9.0,True,1.0,112.638
+unisex light weight winter jaket,unisex lightweight winter jacket,phonetic,trie,unisex lightweight winter jacket,0.8618,1.0,5.0,True,1.0,9.442
+womens organic ctoton hooodie,womens organic cotton hoodie,typo,trie,womens organic cotton hoodie,0.7851,1.0,5.0,True,1.0,7.336
+size 12 peakgear durable adjustable dumbbells,peakgear durable adjustable dumbbells,overconstrained,t5,peakgear durable adjustable dumbbells,0.9488,1.0,5.0,True,1.0,129.519
+stroidewear waterproof basketball shoes,stridewear waterproof basketball shoes,typo,trie,stridewear waterproof basketball shoes,0.9091,1.0,5.0,True,1.0,10.904
+szie 1e1.5 green burnt orange kayak paddle under $40,green kayak paddle,overconstrained+typo,t5,green kayak paddle,0.8327,1.0,12.0,True,1.0,87.925
+size 8.5 unisex breathable trail hot pink running shoes,unisex breathable trail running shoes,overconstrained,t5,unisex breathable trail running shoes,0.9136,1.0,10.0,True,1.0,132.387
+nes twell cotton blender,nestwell cotton blender,phonetic,trie,nestwell cotton blender,0.8881,1.0,6.0,True,1.0,13.537
+northpdeak kids lggings,northpeak kids leggings,typo,trie,northpeak kids leggings,0.7807,1.0,6.0,True,1.0,10.64
+size 8.5 alder burnt orange mens sweater under $20,alder mens sweater,overconstrained,t5,alder mens sweater,0.8163,1.0,5.0,True,1.0,117.441
+swiftstpe lightweight sneakers,swiftstep lightweight sneakers,typo,trie,swiftstep lightweight sneakers,0.9591,1.0,5.0,True,1.0,7.248
+size 7 homecrest neon yellow air fryer,homecrest air fryer,overconstrained,t5,homecrest air fryer,0.8292,1.0,14.0,True,1.0,78.903
+mes cushioned loafers,mens cushioned loafers,typo,trie,mens cushioned loafers,0.9263,1.0,5.0,True,1.0,6.878
+mens size 9.5 blue lime rain jacket,blue rain jacket,overconstrained,t5,blue rain jacket,0.832,1.0,6.0,True,1.0,82.148
+size 11.5 kinetica tablet,kinetica tablet,overconstrained,t5,kinetica tablet,0.8752,1.0,10.0,True,1.0,83.06
+campora kayakpaddle,campora kayak paddle,phonetic,trie,campora kayak paddle,0.9657,1.0,15.0,True,1.0,7.28
+womens size 12 stridewwear navy sadals under $15,stridewear navy sandals,overconstrained+typo,t5,stridewear navy sandals,0.7797,0.9981,5.0,True,1.0,104.451
+wirelesstablet,wireless tablet,phonetic,trie,wireless tablet,0.8125,1.0,17.0,True,1.0,6.742
+womens size 11e.5 bluetooth noise neon yellow cancelling headphnes under $10,bluetooth noise cancelling headphones,overconstrained+typo,t5,bluetooth noise cancelling headphones,0.7499,1.0,9.0,True,1.0,80.907
+size 10 kids brown neon green running shoes under $15,kids brown running shoes,overconstrained,t5,kids brown running shoes,0.8596,1.0,5.0,True,1.0,78.076
+unisxe grey lafers,unisex grey loafers,typo,trie,unisex grey loafers,0.7838,1.0,5.0,True,1.0,13.447
+nwavy taablet,navy tablet,typo,unresolved,,,,,False,0.0,81.314
+mens size 8.5 wide fit neon yellow runnijng shoes,wide fit running shoes,overconstrained+typo,t5,wide fit running shoes,0.7821,0.9998,46.0,True,1.0,101.79
+womens organic cotton hoody,womens organic cotton hoodie,phonetic,trie,womens organic cotton hoodie,0.9719,1.0,5.0,True,1.0,6.915
+size 9.5 mens green trail electric blue running shoes,mens green trail running shoes,overconstrained,t5,mens green trail running shoes,0.8994,1.0,5.0,True,1.0,87.749
+womens green hot pink kayyak paddle under $20,green kayak paddle,overconstrained+typo,t5,green kayak paddle,0.8167,0.9999,12.0,True,1.0,69.712
+blacck water botle,black water bottle,typo,unresolved,,,,,False,0.0,75.699
+womens alder neoon yellwo t shirt,alder t shirt,overconstrained+typo,t5,alder navy t shirt,0.7805,0.6056,5.0,False,0.8571428571428571,131.569
+whitesleeping bag,white sleeping bag,phonetic,trie,white sleeping bag,0.852,1.0,6.0,True,1.0,10.523
+ornage air fyrer,orange air fryer,typo,faiss,navy air fryer,0.7053,0.7053,12.0,False,0.6666666666666666,82.501
+brightway energy effic ient bookshelf,brightway energy efficient bookshelf,phonetic,trie,brightway energy efficient bookshelf,0.9321,1.0,5.0,True,1.0,6.489
+breathable white neon yellow hiking boots,breathable white hiking boots,overconstrained,t5,breathable white hiking boots,0.9325,1.0,5.0,True,1.0,91.244
+womens burnt orange green shorts,womens green shorts,overconstrained,t5,womens green shorts,0.8627,1.0,5.0,True,1.0,75.499
+sizze 9.5 mens neon green goretex sandals under $40,mens goretex sandals,overconstrained+typo,t5,mens goretex sandals,0.8435,1.0,6.0,True,1.0,99.892
+stridewear wixde fit running shoes,stridewear wide fit running shoes,typo,trie,stridewear wide fit running shoes,0.8918,1.0,5.0,True,1.0,8.593
+mens insulqted hooodie,mens insulated hoodie,typo,trie,mens insulated hoodie,0.7463,1.0,9.0,True,1.0,9.854
+alti tude foldable headlamp,altitude foldable headlamp,phonetic,trie,altitude foldable headlamp,0.8823,1.0,5.0,True,1.0,6.607
+blie yioga mat,blue yoga mat,typo,trie,blue yoga mat,0.7821,1.0,7.0,True,1.0,6.628
+womens waterproof lime raain jacket,womens waterproof rain jacket,overconstrained+typo,t5,waterproof rain jacket,0.8294,0.886,23.0,False,0.8571428571428571,84.436
+alder mens rainjacket,alder mens rain jacket,phonetic,trie,alder mens rain jacket,0.9122,1.0,6.0,True,1.0,7.939
+size 10 alder electric blue mdns sweater under $15,alder mens sweater,overconstrained+typo,t5,alder mens sweater,0.8158,0.9998,5.0,True,1.0,82.806
+size 11.5 breathable neeon green winter jacket under $10,breathable winter jacket,overconstrained+typo,t5,breathable winter jacket,0.8114,1.0,26.0,True,1.0,97.29
+mens size 11.5 nexora waterproof lime mechanical keyboard under $10,nexora waterproof mechanical keyboard,overconstrained,t5,nexora waterproof mechanical keyboard,0.8204,1.0,5.0,True,1.0,111.773
+indulated trekking poles,insulated trekking poles,typo,trie,insulated trekking poles,0.9156,1.0,16.0,True,1.0,7.314
+womens size 12 energy efficient metallic gold cookware set ubder $10,energy efficient cookware set,overconstrained+typo,t5,energy efficient cookware set,0.8063,0.9999,16.0,True,1.0,91.967
+size 11.5 pixelon usb hot pink c charger,pixelon usb c charger,overconstrained,t5,pixelon usb c charger,0.8494,1.0,8.0,True,1.0,137.427
+womens slip resistant basketb all shoes,womens slip resistant basketball shoes,phonetic,trie,womens slip resistant basketball shoes,0.912,1.0,9.0,True,1.0,9.139
+waterkproof shorts,waterproof shorts,typo,trie,waterproof shorts,0.9622,1.0,25.0,True,1.0,6.964
+size 10 unisex quick neon geren dry leggings,unisex quick dry leggings,overconstrained+typo,t5,unisex quick dry leggings,0.9094,1.0,6.0,True,1.0,107.985
+blackwater bottle,black water bottle,phonetic,trie,black water bottle,0.8903,1.0,5.0,True,1.0,6.759
+insulated flees vest,insulated fleece vest,phonetic,trie,insulated fleece vest,0.8934,1.0,14.0,True,1.0,6.624
+slim fit hoody,slim fit hoodie,phonetic,trie,slim fit hoodie,0.9618,1.0,17.0,True,1.0,6.434
+alder mens rain jaket,alder mens rain jacket,phonetic,trie,alder mens rain jacket,0.8987,1.0,6.0,True,1.0,6.513
+insulated camping tnt,insulated camping tent,typo,trie,insulated camping tent,0.8044,1.0,23.0,True,1.0,6.565
+wojmens hoodie,womens hoodie,typo,trie,womens hoodie,0.8024,1.0,25.0,True,1.0,11.621
+harrbor winter jacket,harbor winter jacket,typo,trie,harbor winter jacket,0.8353,1.0,21.0,True,1.0,8.965
+kids breathabble t shirt,kids breathable t shirt,typo,trie,kids breathable t shirt,0.9807,1.0,8.0,True,1.0,7.877
+stridewear mens lofaers,stridewear mens loafers,typo,trie,stridewear mens loafers,0.8902,1.0,6.0,True,1.0,6.662
+purple poo shirt,purple polo shirt,typo,trie,purple polo shirt,0.8272,1.0,11.0,True,1.0,6.173
+mens size 8.5 insulated burnt orange camping tent,insulated camping tent,overconstrained,t5,insulated camping tent,0.8406,1.0,23.0,True,1.0,87.624
+kids poloshirt,kids polo shirt,phonetic,trie,kids polo shirt,0.9465,1.0,24.0,True,1.0,7.176
+yellowair fryer,yellow air fryer,phonetic,trie,yellow air fryer,0.9391,1.0,10.0,True,1.0,6.962
+unisex slim fit winterjacket,unisex slim fit winter jacket,phonetic,trie,unisex slim fit winter jacket,0.928,1.0,5.0,True,1.0,6.629
+blje leggins,blue leggings,typo,unresolved,,,,,False,0.0,96.898
+mens levant quick dry lime t shirt under $20,levant quick dry t shirt,overconstrained,t5,levant quick dry t shirt,0.8809,1.0,5.0,True,1.0,155.023
+trailhzawk cooler bag,trailhawk cooler bag,typo,trie,trailhawk cooler bag,0.9463,1.0,8.0,True,1.0,7.077
+hom ecrest vacuum cleaner,homecrest vacuum cleaner,phonetic,trie,homecrest vacuum cleaner,0.796,1.0,30.0,True,1.0,6.23
+wied fit runnnig shoes,wide fit running shoes,typo,trie,wide fit running shoes,0.8187,1.0,46.0,True,1.0,6.676
+pixelon usb c chaarger,pixelon usb c charger,typo,trie,pixelon usb c charger,0.896,1.0,8.0,True,1.0,6.5
+insulated neon yellow camping tent under $40,insulated camping tent,overconstrained,t5,insulated camping tent,0.8678,1.0,23.0,True,1.0,102.556
+green sleaping bag,green sleeping bag,phonetic,trie,green sleeping bag,0.8731,1.0,7.0,True,1.0,11.834
+red polo shitr,red polo shirt,typo,trie,red polo shirt,0.8598,1.0,9.0,True,1.0,14.519
+size 10 non stick memory metallic good foam pillow under $25,non stick memory foam pillow,overconstrained+typo,t5,non stick memory foam pillow,0.835,1.0,20.0,True,1.0,112.716
+non stick memory foampillow,non stick memory foam pillow,phonetic,trie,non stick memory foam pillow,0.8714,1.0,20.0,True,1.0,7.512
+size 11.5 mens lightweight burnt orange rain jacket under $20,mens lightweight rain jacket,overconstrained,t5,mens lightweight rain jacket,0.8454,0.9999,7.0,True,1.0,92.021
+size 8.5 mens insulated electric blue polo shirt under $20,mens insulated polo shirt,overconstrained,t5,kids insulated polo shirt,0.777,0.2744,4.0,False,0.75,151.198
+stridewearorange trail running shoes,stridewear orange trail running shoes,phonetic,trie,stridewear orange trail running shoes,0.921,1.0,5.0,True,1.0,12.379
+yellow blenedr,yellow blender,typo,trie,yellow blender,0.7291,1.0,11.0,True,1.0,11.029
+bpa free campoing tetn,bpa free camping tent,typo,trie,bpa free camping tent,0.8737,1.0,21.0,True,1.0,15.685
+red walkingshoes,red walking shoes,phonetic,trie,red walking shoes,0.9021,1.0,16.0,True,1.0,11.95
+siize 11.5 auralxu lime power bank,auralux power bank,overconstrained+typo,t5,auralux power bank,0.7907,0.9993,10.0,True,1.0,99.121
+mens green trail runnkng shoes,mens green trail running shoes,typo,trie,mens green trail running shoes,0.9744,1.0,5.0,True,1.0,12.033
+breahtable winter jacket under $30,breathable winter jacket,overconstrained+typo,t5,breathable winter jacket,0.8022,0.9998,26.0,True,1.0,124.379
+stridewear waterprloof basketball shoes,stridewear waterproof basketball shoes,typo,trie,stridewear waterproof basketball shoes,0.9509,1.0,5.0,True,1.0,11.845
+mens size xl nexora waterproof electric blue mechanical keyboard,nexora waterproof mechanical keyboard,overconstrained,t5,nexora waterproof mechanical keyboard,0.8417,1.0,5.0,True,1.0,166.672
+mes size 12 blue usb neon green c charger under $15,blue usb c charger,overconstrained+typo,t5,blue usb c charger,0.8048,1.0,5.0,True,1.0,139.694
+unisex breathable flees vest,unisex breathable fleece vest,phonetic,trie,unisex breathable fleece vest,0.9335,1.0,8.0,True,1.0,10.724
+womens size 9.5 burnt orange altitude sneakers under $40,altitude sneakers,overconstrained,t5,altitude sneakers,0.791,1.0,12.0,True,1.0,99.271
+size 11.5 mens neon yellow goretex sandals under $25,mens goretex sandals,overconstrained,t5,mens goretex sandals,0.8629,1.0,6.0,True,1.0,116.426
+size 9.5 hot pink womens hoodiie under $20,womens hoodie,overconstrained+typo,t5,womens hoodie,0.7745,1.0,25.0,True,1.0,139.443
+size xl kids breathable lime t shirt,kids breathable t shirt,overconstrained,t5,kids breathable t shirt,0.8984,1.0,8.0,True,1.0,141.275
+size 10 womens hoodie,womens hoodie,overconstrained,t5,womens hoodie,0.8893,1.0,25.0,True,1.0,97.101
+nestwell booksuelf,nestwell bookshelf,typo,trie,nestwell bookshelf,0.9138,1.0,15.0,True,1.0,10.959
+voltixtablet,voltix tablet,phonetic,trie,voltix tablet,0.7298,1.0,6.0,True,1.0,10.456
+size 8.5 kids breathable t shirt,kids breathable t shirt,overconstrained,t5,kids breathable t shirt,0.9347,1.0,8.0,True,1.0,161.749
+peakgear durable adj ustable dumbbe lls,peakgear durable adjustable dumbbells,phonetic,trie,peakgear durable adjustable dumbbells,0.763,1.0,5.0,True,1.0,11.786
+koids brown loaferrs,kids brown loafers,typo,trie,kids brown loafers,0.8304,1.0,6.0,True,1.0,10.899
+size 8.5 breathable pllo shirt,breathable polo shirt,overconstrained+typo,t5,breathable polo shirt,0.8015,0.9827,16.0,True,1.0,152.757
+menns size 8.5 orange hot pink smart watch undre $25,orange smart watch,overconstrained+typo,t5,orange smart watch,0.8013,1.0,8.0,True,1.0,74.201
+peakgear water proof yoga mat,peakgear waterproof yoga mat,phonetic,trie,peakgear waterproof yoga mat,0.9791,1.0,5.0,True,1.0,9.615
+altitude orange running shods under $25,altitude orange running shoes,overconstrained+typo,t5,altitude orange running shoes,0.8618,1.0,7.0,True,1.0,117.917
+size 11.5 waterproof hot pink yoga mat under $15,waterproof yoga mat,overconstrained,t5,waterproof yoga mat,0.8205,1.0,19.0,True,1.0,65.362
+size 7 mens goretex sandals unser $40,mens goretex sandals,overconstrained+typo,t5,mens goretex sandals,0.8768,1.0,6.0,True,1.0,118.251
+size 9.5 yellow neon yellow air fryer under $15,yellow air fryer,overconstrained,t5,yellow air fryer,0.849,1.0,10.0,True,1.0,100.898
+mens wide fit running shores,mens wide fit running shoes,typo,trie,mens wide fit running shoes,0.8708,1.0,13.0,True,1.0,10.471
+burnt orange swiftstep sneakers,swiftstep sneakers,overconstrained,t5,swiftstep sneakers,0.831,1.0,19.0,True,1.0,109.002
+size 11.5 altitude oarnge running shoes under $25,altitude orange running shoes,overconstrained+typo,t5,altitude orange running shoes,0.84,0.9999,7.0,True,1.0,114.751
+womens size 10 stridewear orange trail metallic gold running shos under $40,stridewear orange trail running shoes,overconstrained+typo,t5,stridewear orange trail running shoes,0.82,1.0,5.0,True,1.0,152.622
+womens size 10 portable neon green 4k monitor under $15,portable 4k monitor,overconstrained,t5,portable 4k monitor,0.8197,1.0,16.0,True,1.0,97.768
+stridewar hiking boogts,stridewear hiking boots,typo,trie,stridewear hiking boots,0.8395,1.0,19.0,True,1.0,10.594
+womens size 9.5 green lime sleeping bag,green sleeping bag,overconstrained,t5,green sleeping bag,0.8431,1.0,7.0,True,1.0,83.587
+breat hable running shoes,breathable running shoes,phonetic,trie,breathable running shoes,0.8242,1.0,57.0,True,1.0,9.66
+navytablet,navy tablet,phonetic,trie,navy tablet,0.8315,1.0,5.0,True,1.0,9.565
+foldableorange headlamp,foldable orange headlamp,phonetic,trie,foldable orange headlamp,0.9123,1.0,5.0,True,1.0,11.539
+unisex slip resistant trail neon yellow running shoes under $40,unisex slip resistant trail running shoes,overconstrained,t5,unisex slip resistant trail running shoes,0.8891,1.0,6.0,True,1.0,150.632
+womns size 10 portable neon yellow 4k monitor under $15,portable 4k monitor,overconstrained+typo,t5,portable 4k monitor,0.8282,1.0,16.0,True,1.0,97.235
+mens auralux wireless noise metsallic gold cancelling headphones uder $10,auralux wireless noise cancelling headphones,overconstrained+typo,t5,auralux wireless noise cancelling headphones,0.8382,1.0,7.0,True,1.0,132.956
+womens burnt orsnge puurple sandals,womens purple sandals,overconstrained+typo,t5,womens purple sandals,0.7842,0.997,5.0,True,1.0,123.596
+womens size 10 neon yellow green loafers under $10,green loafers,overconstrained,t5,green loafers,0.7947,1.0,7.0,True,1.0,82.544
+mens size 10 hot pink winter jacket under $25,winter jacket,overconstrained,t5,winter jacket,0.8039,0.9999,106.0,True,1.0,103.755
+terrafloot hkiking boots,terrafoot hiking boots,typo,trie,terrafoot hiking boots,0.8518,1.0,18.0,True,1.0,11.942
+oakline hot pkink storage bins,oakline storage bins,overconstrained+typo,t5,oakline storage bins,0.8771,0.9998,16.0,True,1.0,131.27
+womens cushioned sneakkers,womens cushioned sneakers,typo,trie,womens cushioned sneakers,0.9596,1.0,7.0,True,1.0,11.476
+womens size xl brown metallic gold polo shirt,brown polo shirt,overconstrained,t5,brown polo shirt,0.8323,1.0,6.0,True,1.0,111.336
+size 10 portable lime wireless headphones under $30,portable wireless headphones,overconstrained,t5,portable wireless headphones,0.8247,1.0,17.0,True,1.0,88.973
+mens insulated lime rain jacket under $15,insulated rain jacket,overconstrained,t5,insulated rain jacket,0.8392,0.9175,22.0,True,1.0,99.342
+womens size 9.5 harbor waterproof neon yellow rain jacket,harbor waterproof rain jacket,overconstrained,t5,harbor waterproof rain jacket,0.8592,1.0,5.0,True,1.0,103.762
+size 11.5 wide fit electric blue basketball shoes,wide fit basketball shoes,overconstrained,t5,wide fit basketball shoes,0.8635,1.0,22.0,True,1.0,93.721
+mensorganic cotton polo shirt,mens organic cotton polo shirt,phonetic,trie,mens organic cotton polo shirt,0.8757,1.0,6.0,True,1.0,7.841
+womens size 10 fast charging brown laptop under $15,fast charging brown laptop,overconstrained,t5,fast charging brown laptop,0.8412,1.0,5.0,True,1.0,74.571
+wire less brown tablet,wireless brown tablet,phonetic,trie,wireless brown tablet,0.881,1.0,5.0,True,1.0,10.521
+wmens bklue basketball shoes,womens blue basketball shoes,typo,trie,womens blue basketball shoes,0.8435,1.0,7.0,True,1.0,8.682
+mesn lightweight rain jackt,mens lightweight rain jacket,typo,trie,mens lightweight rain jacket,0.8139,1.0,7.0,True,1.0,6.958
+size 12 oakline non stick eleectric blue air fryer,oakline non stick air fryer,overconstrained+typo,t5,oakline non stick air fryer,0.8743,1.0,5.0,True,1.0,141.087
+nestwell vcauum claner,nestwell vacuum cleaner,typo,trie,nestwell vacuum cleaner,0.7241,1.0,14.0,True,1.0,10.303
+size 8.5 non stkick memory neon green foam pillow,non stick memory foam pillow,overconstrained+typo,t5,non stick memory foam pillow,0.8031,1.0,20.0,True,1.0,115.487
+adjustable air frywer,adjustable air fryer,typo,trie,adjustable air fryer,0.9472,1.0,18.0,True,1.0,13.741
+auralux smartwatch,auralux smart watch,phonetic,trie,auralux smart watch,0.9861,1.0,13.0,True,1.0,0.407
+size 7 breathable white neon green hiking boots under $40,breathable white hiking boots,overconstrained,t5,breathable white hiking boots,0.8799,1.0,5.0,True,1.0,140.017
+trailhawk coolerbag,trailhawk cooler bag,phonetic,trie,trailhawk cooler bag,0.9746,1.0,8.0,True,1.0,10.342
+size 12 insulated fleece vest under $20,insulated fleece vest,overconstrained,t5,insulated fleece vest,0.875,1.0,14.0,True,1.0,113.017
+womens size 8.5 stridewear hking boost under $40,stridewear hiking boots,overconstrained+typo,t5,stridewear walking shoes,0.7541,0.5564,29.0,False,0.3333333333333333,113.842
+womens lime lightweight loafers under $20,womens lightweight loafers,overconstrained,t5,lightweight loafers,0.8498,0.9978,21.0,False,0.8,95.876
+size 12 kids electric bljue lightweight sandals,kids lightweight sandals,overconstrained+typo,t5,kids lightweight sandals,0.896,1.0,6.0,True,1.0,85.291
+altitude sneakers under $25,altitude sneakers,overconstrained,t5,altitude sneakers,0.9111,1.0,12.0,True,1.0,88.678
+size 8.5 trailhawk cooler bag,trailhawk cooler bag,overconstrained,t5,trailhawk cooler bag,0.9245,1.0,8.0,True,1.0,70.574
+size 11.5 kids burnt orange cushioned loafers under $15,kids cushioned loafers,overconstrained,t5,kids cushioned loafers,0.8471,1.0,6.0,True,1.0,114.311
+size 10 hzrbor womens sweater under $20,harbor womens sweater,overconstrained+typo,t5,harbor womens sweater,0.7924,0.9999,8.0,True,1.0,93.434
+mes insulated hoodie,mens insulated hoodie,typo,trie,mens insulated hoodie,0.9255,1.0,9.0,True,1.0,10.153
+striddewear mehns winter jacket,stridewear mens winter jacket,typo,trie,stridewear mens winter jacket,0.8255,1.0,6.0,True,1.0,12.468
+womens size 10 slim fit burnt orange winter jacket under $20,slim fit winter jacket,overconstrained,t5,slim fit winter jacket,0.8175,1.0,15.0,True,1.0,82.139
+mens size 11.5 auralux wireless noise hot pink cancelling headphones under $25,auralux wireless noise cancelling headphones,overconstrained,t5,auralux wireless noise cancelling headphones,0.8022,1.0,7.0,True,1.0,165.354
+insulated camping tennt,insulated camping tent,typo,trie,insulated camping tent,0.8938,1.0,23.0,True,1.0,12.366
+ins ulated camping tent,insulated camping tent,phonetic,trie,insulated camping tent,0.8651,1.0,23.0,True,1.0,12.412
+brwn usb c chargre,brown usb c charger,typo,trie,brown usb c charger,0.7851,1.0,8.0,True,1.0,11.846
+size 9.5 harbor winter jacket under $30,harbor winter jacket,overconstrained,t5,harbor winter jacket,0.8781,1.0,21.0,True,1.0,114.632
+unisex brea thable lowfers,unisex breathable loafers,phonetic,trie,unisex breathable loafers,0.7497,1.0,10.0,True,1.0,12.799
+mens size xl yellow trail electric blue running shoes,yellow trail running shoes,overconstrained,t5,yellow trail running shoes,0.8616,1.0,12.0,True,1.0,141.766
+mens innsulated hoocdie,mens insulated hoodie,typo,trie,mens insulated hoodie,0.7299,1.0,9.0,True,1.0,7.705
+brown raoin jacket,brown rain jacket,typo,trie,brown rain jacket,0.9095,1.0,9.0,True,1.0,14.395
+size 10 lightweight polo shirt under $15,lightweight polo shirt,overconstrained,t5,lightweight polo shirt,0.8657,1.0,18.0,True,1.0,156.531
+size 7 grey ndeon grren t shirt,grey t shirt,overconstrained+typo,faiss,grey t shirt,0.8178,0.8178,9.0,True,1.0,204.423
+sonaris waterporof webdam,sonaris waterproof webcam,typo,trie,sonaris waterproof webcam,0.8053,1.0,5.0,True,1.0,13.486
+bowfelx yoga mat,bowflex yoga mat,typo,trie,bowflex yoga mat,0.9208,1.0,13.0,True,1.0,11.007
+nexora bluwetooth spekaer,nexora bluetooth speaker,typo,trie,nexora bluetooth speaker,0.8108,1.0,12.0,True,1.0,7.958
+size 11.5 waterproof walking shoes,waterproof walking shoes,overconstrained,t5,waterproof walking shoes,0.8767,1.0,27.0,True,1.0,79.097
+mens cordless brown neon greeen bed sheets under $15,cordless brown bed sheets,overconstrained+typo,t5,cordless brown bed sheets,0.8813,1.0,5.0,True,1.0,142.683
+zenbytegaming mouse,zenbyte gaming mouse,phonetic,trie,zenbyte gaming mouse,0.9684,1.0,8.0,True,1.0,8.261
+kids brown running shles,kids brown running shoes,typo,trie,kids brown running shoes,0.9043,1.0,5.0,True,1.0,5.948
+altitude wpmens loafers,altitude womens loafers,typo,trie,altitude womens loafers,0.9159,1.0,8.0,True,1.0,7.925
+kickoff slip rwsistant running shooes,kickoff slip resistant running shoes,typo,trie,kickoff slip resistant running shoes,0.8577,1.0,8.0,True,1.0,6.173
+bas ketball shoes,basketball shoes,phonetic,trie,basketball shoes,0.8492,1.0,118.0,True,1.0,6.298
+insulated campingtent,insulated camping tent,phonetic,trie,insulated camping tent,0.9232,1.0,23.0,True,1.0,5.993
+nestewll cotton blender,nestwell cotton blender,typo,trie,nestwell cotton blender,0.9525,1.0,6.0,True,1.0,5.822
+auralux witeless noise cancelling headphones,auralux wireless noise cancelling headphones,typo,trie,auralux wireless noise cancelling headphones,0.9413,1.0,7.0,True,1.0,6.471
+lightweight lergings,lightweight leggings,typo,trie,lightweight leggings,0.7315,1.0,16.0,True,1.0,5.843
+navy storage bibns,navy storage bins,typo,trie,navy storage bins,0.8873,1.0,8.0,True,1.0,6.043
+energy efficient cookwareset,energy efficient cookware set,phonetic,trie,energy efficient cookware set,0.9842,1.0,16.0,True,1.0,6.121
+swiftstep unisex trail burrnt orange running shoes under $25,swiftstep unisex trail running shoes,overconstrained+typo,t5,swiftstep unisex trail running shoes,0.8811,1.0,6.0,True,1.0,105.754
+auralux powre bank,auralux power bank,typo,trie,auralux power bank,0.8605,1.0,10.0,True,1.0,7.2
+size xl grey neon green t shirt,grey t shirt,overconstrained,t5,grey t shirt,0.8221,0.9999,9.0,True,1.0,85.557
+insulatedcamping tent,insulated camping tent,phonetic,trie,insulated camping tent,0.9626,1.0,23.0,True,1.0,7.13
+wireless brwn tablet,wireless brown tablet,typo,trie,wireless brown tablet,0.8714,1.0,5.0,True,1.0,7.729
+summitco slreeping bag,summitco sleeping bag,typo,trie,summitco sleeping bag,0.86,1.0,18.0,True,1.0,7.987
+terrafoot kids basketball syhoes,terrafoot kids basketball shoes,typo,trie,terrafoot kids basketball shoes,0.9389,1.0,5.0,True,1.0,7.815
+szie 11.5 brown usb neon green c charger under $25,brown usb c charger,overconstrained+typo,t5,brown usb c charger,0.8246,1.0,8.0,True,1.0,94.714
+womens size 8.5 cushionned green running shoes uner $30,cushioned green running shoes,overconstrained+typo,t5,cushioned green running shoes,0.8252,1.0,5.0,True,1.0,95.646
+whitestorage bins,white storage bins,phonetic,trie,white storage bins,0.913,1.0,8.0,True,1.0,7.78
+red booksehlf,red bookshelf,typo,trie,red bookshelf,0.8725,1.0,7.0,True,1.0,7.788
+breatthable navy loafers,breathable navy loafers,typo,trie,breathable navy loafers,0.8748,1.0,5.0,True,1.0,6.661
+ultrali ght kayak paddle,ultralight kayak paddle,phonetic,trie,ultralight kayak paddle,0.9221,1.0,14.0,True,1.0,6.405
+mens suze 9.5 kinetica 4k monitor,kinetica 4k monitor,overconstrained+typo,t5,kinetica 4k monitor,0.9154,1.0,8.0,True,1.0,90.942
+redhoodie,red hoodie,phonetic,trie,red hoodie,0.7454,1.0,7.0,True,1.0,6.816
+size 8.5 stridewear waterproof lime basketball shoes,stridewear waterproof basketball shoes,overconstrained,t5,stridewear waterproof basketball shoes,0.9202,1.0,5.0,True,1.0,94.973
+kickoff light weight hiking boots,kickoff lightweight hiking boots,phonetic,trie,kickoff lightweight hiking boots,0.9683,1.0,7.0,True,1.0,12.035
+ter rafoot mens lowfers,terrafoot mens loafers,phonetic,trie,terrafoot mens loafers,0.7043,1.0,6.0,True,1.0,8.41
+fast chargig brown laptop,fast charging brown laptop,typo,trie,fast charging brown laptop,0.8725,1.0,5.0,True,1.0,7.165
+swifts tep breathable trail running shoes,swiftstep breathable trail running shoes,phonetic,trie,swiftstep breathable trail running shoes,0.963,1.0,5.0,True,1.0,13.068
+trailhawk waterproof cammping tent,trailhawk waterproof camping tent,typo,trie,trailhawk waterproof camping tent,0.9397,1.0,5.0,True,1.0,6.644
+seiftstep kids sandals,swiftstep kids sandals,typo,trie,swiftstep kids sandals,0.8793,1.0,5.0,True,1.0,6.707
+wihte headlamp,white headlamp,typo,trie,white headlamp,0.8292,1.0,6.0,True,1.0,6.891
+size xl nexora ultra slim wireless earbuds,nexora ultra slim wireless earbuds,overconstrained,t5,nexora ultra slim wireless earbuds,0.9211,1.0,5.0,True,1.0,170.865
+whiteheadlamp,white headlamp,phonetic,faiss,headlamp,0.7261,0.7261,98.0,False,0.6666666666666666,66.633
+size 12 unisex breathable hot pink fleece vest under $25,unisex breathable fleece vest,overconstrained,t5,unisex breathable fleece vest,0.8835,1.0,8.0,True,1.0,93.675
+womens swiftstep neln green lightweight snneakers under $15,swiftstep lightweight sneakers,overconstrained+typo,t5,swiftstep lightweight sneakers,0.7725,0.9999,5.0,True,1.0,77.962
+striidewear mens loafers,stridewear mens loafers,typo,trie,stridewear mens loafers,0.866,1.0,6.0,True,1.0,9.115
+cottoniajeans,cottonia jeans,phonetic,trie,cottonia jeans,0.8167,1.0,11.0,True,1.0,6.576
+womens size 11.5 auralux wireless nioise cancelling headphones,auralux wireless noise cancelling headphones,overconstrained+typo,t5,auralux noise cancelling headphones,0.8117,0.3357,20.0,False,0.888888888888889,93.904
+geeen campig tent,green camping tent,typo,trie,green camping tent,0.7885,1.0,8.0,True,1.0,7.417
+purple lime hiking backpack under $10,purple hiking backpack,overconstrained,t5,purple hiking backpack,0.8602,1.0,6.0,True,1.0,65.193
+brlown poolo shirt,brown polo shirt,typo,trie,brown polo shirt,0.7206,1.0,6.0,True,1.0,6.595
+portable neon green 4k monitor under $10,portable 4k monitor,overconstrained,t5,portable 4k monitor,0.8853,1.0,16.0,True,1.0,65.71
+size 12 terrzfoot mens loafers under $15,terrafoot mens loafers,overconstrained+typo,t5,terrafoot mens loafers,0.8126,1.0,6.0,True,1.0,117.885
+wlmens purrple sandals,womens purple sandals,typo,trie,womens purple sandals,0.7598,1.0,5.0,True,1.0,6.881
+siftstep cushionred loafers,swiftstep cushioned loafers,typo,trie,swiftstep cushioned loafers,0.9094,1.0,6.0,True,1.0,9.339
+energy efficient cookwrae set,energy efficient cookware set,typo,trie,energy efficient cookware set,0.9611,1.0,16.0,True,1.0,9.87
+campora kaayk paddle,campora kayak paddle,typo,trie,campora kayak paddle,0.9052,1.0,15.0,True,1.0,6.65
+size 10 womens blue basketball shoes under $10,womens blue basketball shoes,overconstrained,t5,womens blue basketball shoes,0.9133,1.0,7.0,True,1.0,84.002
+unisex brea thable shorts,unisex breathable shorts,phonetic,trie,unisex breathable shorts,0.8931,1.0,5.0,True,1.0,6.951
+gren kayak padele,green kayak paddle,typo,trie,grey kayak paddle,0.787,1.0,6.0,False,0.6666666666666666,10.892
+enerrgy efficient blender,energy efficient blender,typo,trie,energy efficient blender,0.9505,1.0,20.0,True,1.0,11.124
+wlidroam trekking poles,wildroam trekking poles,typo,trie,wildroam trekking poles,0.9098,1.0,10.0,True,1.0,8.841
+unisex slip resistant trail runningshoes,unisex slip resistant trail running shoes,phonetic,trie,unisex slip resistant trail running shoes,0.9497,1.0,6.0,True,1.0,7.51
+red hoody,red hoodie,phonetic,trie,red hoodie,0.959,1.0,7.0,True,1.0,10.028
+mens size 7 navy trekking poles under $25,navy trekking poles,overconstrained,t5,navy trekking poles,0.8258,1.0,7.0,True,1.0,71.824
+sonaruis waterprloof webcam,sonaris waterproof webcam,typo,trie,sonaris waterproof webcam,0.9043,1.0,5.0,True,1.0,7.094
+womens size 8.5 terarfoot goretex neon green running shoes under $10,terrafoot goretex running shoes,overconstrained+typo,t5,terrafoot goretex running shoes,0.7941,1.0,7.0,True,1.0,165.997
+kids slim fit hooeie,kids slim fit hoodie,typo,trie,kids slim fit hoodie,0.8864,1.0,6.0,True,1.0,6.635
+camoora insulatred sleeping bag,campora insulated sleeping bag,typo,trie,campora insulated sleeping bag,0.8438,1.0,5.0,True,1.0,8.972
+womens lightweight lime polo shirt under $20,lightweight polo shirt,overconstrained,t5,lightweight polo shirt,0.825,0.9999,18.0,True,1.0,98.599
+size 10 terraeoot neon green mens loafers under $15,terrafoot mens loafers,overconstrained+typo,t5,terrafoot mens loafers,0.8642,1.0,6.0,True,1.0,165.034
+mens size xl yellow trail running shoes under $20,yellow trail running shoes,overconstrained,t5,yellow trail running shoes,0.8569,1.0,12.0,True,1.0,76.749
+whuite desk laamp,white desk lamp,typo,trie,white desk lamp,0.719,1.0,6.0,True,1.0,8.701
+energy effic ient cookware set,energy efficient cookware set,phonetic,trie,energy efficient cookware set,0.9355,1.0,16.0,True,1.0,6.043
+cottonia organic cotton legings,cottonia organic cotton leggings,phonetic,trie,cottonia organic cotton leggings,0.9096,1.0,6.0,True,1.0,6.664
+swiftstepkids sandals,swiftstep kids sandals,phonetic,trie,swiftstep kids sandals,0.9614,1.0,5.0,True,1.0,6.165
+mens size 10 lime waterproof sandals under $10,waterproof sandals,overconstrained,t5,waterproof sandals,0.8178,1.0,28.0,True,1.0,81.679
+size 8.5 womens breathable neon green fleece vest under $10,womens breathable fleece vest,overconstrained,t5,womens breathable fleece vest,0.8761,1.0,5.0,True,1.0,102.842
+sze 10 terrafoot kids basketball shoes,terrafoot kids basketball shoes,overconstrained+typo,t5,terrafoot kids basketball shoes,0.9491,1.0,5.0,True,1.0,89.694
+size 10 unisex slip resistant trail neon green running shoes,unisex slip resistant trail running shoes,overconstrained,t5,unisex slip resistant trail running shoes,0.9229,1.0,6.0,True,1.0,94.237
+swiftstep neon green kids sandals unfder $30,swiftstep kids sandals,overconstrained+typo,t5,swiftstep kids sandals,0.8674,1.0,5.0,True,1.0,91.765
+womens breatnhable polo shirt,womens breathable polo shirt,typo,trie,womens breathable polo shirt,0.9039,1.0,6.0,True,1.0,8.216
+mens size 12 cushioned nen green hiking boots under $15,cushioned hiking boots,overconstrained+typo,t5,cushioned hiking boots,0.8142,1.0,24.0,True,1.0,158.624
+womens siize 11.5 electric blue cottonia jeans,cottonia jeans,overconstrained+typo,t5,cottonia jeans,0.8645,1.0,11.0,True,1.0,136.872
+size 9.5 cottonia hot pink kids jeans under $10,cottonia kids jeans,overconstrained,t5,cottonia kids jeans,0.8878,1.0,6.0,True,1.0,113.647
+blue lgegings,blue leggings,typo,trie,blue leggings,0.8036,1.0,9.0,True,1.0,9.732
+traklhawk cooler bag,trailhawk cooler bag,typo,trie,trailhawk cooler bag,0.9218,1.0,8.0,True,1.0,9.155
+wonmens siaze 8.5 alder t shirt under $40,alder t shirt,overconstrained+typo,t5,alder t shirt,0.7776,1.0,18.0,True,1.0,101.51
+unisex electric blue winter jacket under $10,unisex winter jacket,overconstrained,t5,unisex winter jacket,0.8716,1.0,23.0,True,1.0,103.182
+black waater botlte,black water bottle,typo,trie,black water bottle,0.7149,1.0,5.0,True,1.0,7.23
+swiftstep unisex trail neon yellow runing shoes under $30,swiftstep unisex trail running shoes,overconstrained+typo,t5,swiftstep unisex trail running shoes,0.8942,1.0,6.0,True,1.0,159.913
+mens size 12 pixelon usb metallic gold c charger under $40,pixelon usb c charger,overconstrained,t5,pixelon usb c charger,0.7867,1.0,8.0,True,1.0,145.137
+campora ins ulated sleaping bag,campora insulated sleeping bag,phonetic,trie,campora insulated sleeping bag,0.8331,1.0,5.0,True,1.0,10.716
+waterproof sandasl,waterproof sandals,typo,trie,waterproof sandals,0.8175,1.0,28.0,True,1.0,10.223
+waterpeoof shortts,waterproof shorts,typo,t5,waterproof short shorts,0.7131,0.0752,25.0,False,0.8,102.051
+menswinter jacket,mens winter jacket,phonetic,trie,mens winter jacket,0.8797,1.0,18.0,True,1.0,10.262
+mens purple neon green wireless earbuds under $10,purple wireless earbuds,overconstrained,t5,purple wireless earbuds,0.8676,1.0,5.0,True,1.0,122.4
+womens green coowkare set under $20,green cookware set,overconstrained+typo,faiss,womens green shorts,0.7352,0.7353,5.0,False,0.3333333333333333,116.898
+kids lightw eight sandals,kids lightweight sandals,phonetic,trie,kids lightweight sandals,0.8712,1.0,6.0,True,1.0,7.573
+electric blue womens hoodie,womens hoodie,overconstrained,t5,womens hoodie,0.8446,0.9999,25.0,True,1.0,108.502
+pixdelon fast charging webcam,pixelon fast charging webcam,typo,trie,pixelon fast charging webcam,0.9238,1.0,5.0,True,1.0,12.099
+camoora brown adjusstable dumbbells,campora brown adjustable dumbbells,typo,trie,campora brown adjustable dumbbells,0.8244,1.0,5.0,True,1.0,13.517
+womens greenshorts,womens green shorts,phonetic,trie,womens green shorts,0.9064,1.0,5.0,True,1.0,8.414
+mens size 11.5 orange electric blie air fryer,orange air fryer,overconstrained+typo,t5,orange air fryer,0.7852,1.0,10.0,True,1.0,102.045
+northpeak breathaboe t sgirt,northpeak breathable t shirt,typo,trie,northpeak breathable t shirt,0.8201,1.0,5.0,True,1.0,7.204
+size 10 kids hot pink lightweight sandals under $30,kids lightweight sandals,overconstrained,t5,kids lightweight sandals,0.8596,1.0,6.0,True,1.0,86.182
+womens organic cottion hoodie,womens organic cotton hoodie,typo,trie,womens organic cotton hoodie,0.9556,1.0,5.0,True,1.0,10.474
+womens sllip resistant basketball shoes,womens slip resistant basketball shoes,typo,trie,womens slip resistant basketball shoes,0.9282,1.0,9.0,True,1.0,10.98
+mens loightweight rain jackket,mens lightweight rain jacket,typo,trie,mens lightweight rain jacket,0.7894,1.0,7.0,True,1.0,11.451
+size xl insulated eiectric blue camping tent,insulated camping tent,overconstrained+typo,t5,insulated camping tent,0.8752,1.0,23.0,True,1.0,122.018
+lightweight electric blue green sandals under $40,lightweight green sandals,overconstrained,t5,lightweight green sandals,0.8737,1.0,6.0,True,1.0,121.314
+trailhawk kis walkinng shoes,trailhawk kids walking shoes,typo,trie,trailhawk kids walking shoes,0.8724,1.0,7.0,True,1.0,12.179
+mwens winter jacet under $30,mens winter jacket,overconstrained+typo,t5,mens winter jacket,0.7317,0.9596,18.0,True,1.0,120.756
+size 8.5 unisex slim fit winter jacket,unisex slim fit winter jacket,overconstrained,t5,unisex slim fit winter jacket,0.9377,1.0,5.0,True,1.0,106.781
+insulated rain jackte,insulated rain jacket,typo,trie,insulated rain jacket,0.8729,1.0,22.0,True,1.0,7.022
+size 9.5 nofthpeak breathable t shirt,northpeak breathable t shirt,overconstrained+typo,t5,northpeak breathable t shirt,0.8524,0.9999,5.0,True,1.0,164.619
+oakline burnt orange stporage bins under $30,oakline storage bins,overconstrained+typo,t5,oakline storage bins,0.8032,1.0,16.0,True,1.0,113.397
+yellowpolo shirt,yellow polo shirt,phonetic,trie,yellow polo shirt,0.8252,1.0,11.0,True,1.0,7.9
+terrafot goretex running shoes,terrafoot goretex running shoes,typo,trie,terrafoot goretex running shoes,0.958,1.0,7.0,True,1.0,7.727
+yellow airfryer,yellow air fryer,phonetic,trie,yellow air fryer,0.8478,1.0,10.0,True,1.0,7.606
+sliim fit winter jacket,slim fit winter jacket,typo,trie,slim fit winter jacket,0.857,1.0,15.0,True,1.0,7.968
+green hiking back pack,green hiking backpack,phonetic,trie,green hiking backpack,0.9407,1.0,9.0,True,1.0,9.538
+uniex breathable running sboes,unisex breathable running shoes,typo,trie,unisex breathable running shoes,0.8759,1.0,20.0,True,1.0,15.582
+trail hawk brea thable walking shoes,trailhawk breathable walking shoes,phonetic,trie,trailhawk breathable walking shoes,0.8599,1.0,8.0,True,1.0,8.895
+size 10 unisex burnt orange breathable loafers under $40,unisex breathable loafers,overconstrained,t5,unisex breathable loafers,0.8721,1.0,10.0,True,1.0,122.496
+bightway energy efficient bookshellf,brightway energy efficient bookshelf,typo,trie,brightway energy efficient bookshelf,0.866,1.0,5.0,True,1.0,12.477
+size 8.5 waterproof electric blue brown sneakers,waterproof brown sneakers,overconstrained,t5,waterproof brown sneakers,0.9069,1.0,6.0,True,1.0,77.579
+womens size 9.5 green lime camping tent under $40,green camping tent,overconstrained,t5,green camping tent,0.8105,1.0,8.0,True,1.0,96.138
+mens size 8.5 breathable electric blue running shoes under $15,breathable running shoes,overconstrained,t5,breathable running shoes,0.796,1.0,57.0,True,1.0,120.282
+mens insuklated hoodie,mens insulated hoodie,typo,trie,mens insulated hoodie,0.8941,1.0,9.0,True,1.0,10.401
+bruightway programmable air fryeer,brightway programmable air fryer,typo,trie,brightway programmable air fryer,0.9088,1.0,6.0,True,1.0,12.734
+hwarbor winter jacket,harbor winter jacket,typo,trie,harbor winter jacket,0.8441,1.0,21.0,True,1.0,9.574
+slim fit winter jaket,slim fit winter jacket,phonetic,trie,slim fit winter jacket,0.8978,1.0,15.0,True,1.0,9.943
+nexora waterproof mecahnical keyboafrd,nexora waterproof mechanical keyboard,typo,trie,nexora waterproof mechanical keyboard,0.9234,1.0,5.0,True,1.0,10.67
+nonstick blender,non stick blender,phonetic,trie,non stick blender,0.9467,1.0,23.0,True,1.0,9.091
+purple wire less ear buds,purple wireless earbuds,phonetic,trie,purple wireless earbuds,0.8554,1.0,5.0,True,1.0,12.934
+size 7 mens winter jakcet,mens winter jacket,overconstrained+typo,t5,mens winter jacket,0.8073,0.9999,18.0,True,1.0,122.26
+levatn quick dry t sihrt,levant quick dry t shirt,typo,trie,levant quick dry t shirt,0.783,1.0,5.0,True,1.0,7.289
+size 7 womens organic neon green cotton hoodie unnder $15,womens organic cotton hoodie,overconstrained+typo,t5,womens organic cotton hoodie,0.8297,1.0,5.0,True,1.0,126.473
+urb anfit mens leg gings,urbanfit mens leggings,phonetic,trie,urbanfit mens leggings,0.7644,1.0,6.0,True,1.0,11.49
+size 9.5 stridewear metallic gold mens loafers,stridewear mens loafers,overconstrained,t5,stridewear mens loafers,0.8782,1.0,6.0,True,1.0,139.742
+campora treking poles,campora trekking poles,phonetic,trie,campora trekking poles,0.9881,1.0,18.0,True,1.0,10.451
+womens size 8.5 ponk electric blue wireless earbuds,pink wireless earbuds,overconstrained+typo,t5,pink wireless earbuds,0.794,0.9999,5.0,True,1.0,103.405
+size 7 stridewear slim fit metallic gold winter jacket,stridewear slim fit winter jacket,overconstrained,t5,stridewear slim fit winter jacket,0.9237,1.0,6.0,True,1.0,96.428
+nestwellvacuum cleaner,nestwell vacuum cleaner,phonetic,trie,nestwell vacuum cleaner,0.9143,1.0,14.0,True,1.0,8.132
+womens stridewear hot pink hiking boots under $10,stridewear hiking boots,overconstrained,t5,stridewear hiking boots,0.8291,1.0,19.0,True,1.0,81.57
+swiftstep braethable trail running sjoes,swiftstep breathable trail running shoes,typo,trie,swiftstep breathable trail running shoes,0.8003,1.0,5.0,True,1.0,6.925
+strridewear wide fit running sjhoes,stridewear wide fit running shoes,typo,trie,stridewear wide fit running shoes,0.8224,1.0,5.0,True,1.0,7.276
+womens size 9.5 kickoff lightweight burnt orange hiking boots,kickoff lightweight hiking boots,overconstrained,t5,kickoff lightweight hiking boots,0.8582,1.0,7.0,True,1.0,82.813
+wireless taablet,wireless tablet,typo,trie,wireless tablet,0.78,1.0,17.0,True,1.0,6.481
+yellowblender,yellow blender,phonetic,trie,yellow blender,0.7665,1.0,11.0,True,1.0,7.681
+size 7 insulated metallic gold camping tent,insulated camping tent,overconstrained,t5,insulated camping tent,0.8694,1.0,23.0,True,1.0,70.349
+wiide fit running shose,wide fit running shoes,typo,faiss,swiftstep goretex running shoes,0.7258,0.7258,9.0,False,0.5,92.81
+wild roam camping tent,wildroam camping tent,phonetic,trie,wildroam camping tent,0.8729,1.0,16.0,True,1.0,9.105
+womens size 10 blue usb electric blue c charger under $30,blue usb c charger,overconstrained,t5,blue usb c charger,0.8027,1.0,5.0,True,1.0,88.729
+stride wear water proof baske tball shoes,stridewear waterproof basketball shoes,phonetic,trie,stridewear waterproof basketball shoes,0.8806,1.0,5.0,True,1.0,6.915
+mens siize 10 trailhawk waterproof lime camping tent under $25,trailhawk waterproof camping tent,overconstrained+typo,t5,trailhawk waterproof camping tent,0.8439,1.0,5.0,True,1.0,90.349
+mens siez 7 nayv hoodie under $40,navy hoodie,overconstrained+typo,t5,navy hoodie,0.7216,1.0,6.0,True,1.0,89.106
+womrens blue neon yellow basketball shoes,womens blue basketball shoes,overconstrained+typo,t5,womens blue basketball shoes,0.855,0.9881,7.0,True,1.0,92.4
+womens size 8.5 adjustable metallic gold air fryer under $20,adjustable air fryer,overconstrained,t5,adjustable air fryer,0.8112,1.0,18.0,True,1.0,117.622
+swkiftstep sneakers,swiftstep sneakers,typo,trie,swiftstep sneakers,0.8981,1.0,19.0,True,1.0,6.496
+adj ustable grey vacuum cleaner,adjustable grey vacuum cleaner,phonetic,trie,adjustable grey vacuum cleaner,0.8672,1.0,5.0,True,1.0,11.347
+memns breathable rain jacket,mens breathable rain jacket,typo,trie,mens breathable rain jacket,0.8999,1.0,9.0,True,1.0,10.539
+swiftstep unisex tral riunning shoes,swiftstep unisex trail running shoes,typo,trie,swiftstep unisex trail running shoes,0.8622,1.0,6.0,True,1.0,10.716
+slim fit wintwr jacket,slim fit winter jacket,typo,trie,slim fit winter jacket,0.8892,1.0,15.0,True,1.0,6.115
+size 9.5 fast charging brown laptop under $40,fast charging brown laptop,overconstrained,t5,fast charging brown laptop,0.897,0.9999,5.0,True,1.0,82.078
+waaterproof walking shoes,waterproof walking shoes,typo,trie,waterproof walking shoes,0.8935,1.0,27.0,True,1.0,9.03
+altitude water proof sandals,altitude waterproof sandals,phonetic,trie,altitude waterproof sandals,0.9739,1.0,5.0,True,1.0,6.407
+womens size 11.5 harbor winter jacket,harbor winter jacket,overconstrained,t5,harbor winter jacket,0.8703,1.0,21.0,True,1.0,58.694
+mens widefit running shoes,mens wide fit running shoes,phonetic,trie,mens wide fit running shoes,0.9597,1.0,13.0,True,1.0,6.787
+trailhawk bpa free slepeing bag,trailhawk bpa free sleeping bag,typo,trie,trailhawk bpa free sleeping bag,0.9188,1.0,6.0,True,1.0,6.594
+pixelon usb c charjer,pixelon usb c charger,phonetic,trie,pixelon usb c charger,0.8974,1.0,8.0,True,1.0,6.528
+altitufde womesn loafers,altitude womens loafers,typo,trie,altitude womens loafers,0.7813,1.0,8.0,True,1.0,7.125
+womens size xl bpa free brown metallic gold adjustable dumbbells under $20,bpa free brown adjustable dumbbells,overconstrained,t5,bpa free brown adjustable dumbbells,0.8246,1.0,6.0,True,1.0,138.746
+altitude rechargeble sleeping bag,altitude rechargeable sleeping bag,typo,trie,altitude rechargeable sleeping bag,0.9998,1.0,5.0,True,1.0,6.792
+size xl alder mens neon green rain jacket under $20,alder mens rain jacket,overconstrained,t5,alder mens rain jacket,0.8531,1.0,6.0,True,1.0,96.374
+size xl altitude electric blue womens loafers,altitude womens loafers,overconstrained,t5,altitude womens loafers,0.8795,1.0,8.0,True,1.0,130.02
+navy runningshoes,navy running shoes,phonetic,trie,navy running shoes,0.9014,1.0,22.0,True,1.0,8.469
+mens size 10 kickoff slip rseistant neon green running shoes under $20,kickoff slip resistant running shoes,overconstrained+typo,t5,kickoff slip resistant running shoes,0.8216,1.0,8.0,True,1.0,91.458
+bleu usb c chzrger,blue usb c charger,typo,trie,blue usb c charger,0.831,1.0,5.0,True,1.0,7.189
+purppe polo shirt,purple polo shirt,typo,trie,purple polo shirt,0.7956,1.0,11.0,True,1.0,7.346
+mens size xl wireless electric blue brown tablet under $15,wireless brown tablet,overconstrained,t5,wireless brown tablet,0.793,1.0,5.0,True,1.0,62.419
+camporadurable kayak paddle,campora durable kayak paddle,phonetic,trie,campora durable kayak paddle,0.8991,1.0,5.0,True,1.0,7.613
+meens wointer jacket,mens winter jacket,typo,trie,mens winter jacket,0.7877,1.0,18.0,True,1.0,8.833
+kiids polo shirt,kids polo shirt,typo,trie,kids polo shirt,0.8083,1.0,24.0,True,1.0,8.852
+kin etica 4k monitor,kinetica 4k monitor,phonetic,trie,kinetica 4k monitor,0.8593,1.0,8.0,True,1.0,11.041
+size 10 kids neon green brown loafers under $30,kids brown loafers,overconstrained,t5,kids brown loafers,0.8702,1.0,6.0,True,1.0,110.207
+breathable rumnning shoes,breathable running shoes,typo,trie,breathable running shoes,0.8984,1.0,57.0,True,1.0,9.51
+mens size 11.5 insulated camping tent,insulated camping tent,overconstrained,t5,insulated camping tent,0.8524,1.0,23.0,True,1.0,94.216
+poixelon usb c chager,pixelon usb c charger,overconstrained+typo,trie,pixelon usb c charger,0.784,1.0,8.0,True,1.0,10.626
+mens insulaed hoodie,mens insulated hoodie,typo,trie,mens insulated hoodie,0.9069,1.0,9.0,True,1.0,10.931
+terr afoot hiking boots,terrafoot hiking boots,phonetic,trie,terrafoot hiking boots,0.843,1.0,18.0,True,1.0,7.113
+levant womens sweter,levant womens sweater,typo,trie,levant womens sweater,0.8554,1.0,8.0,True,1.0,6.804
+womensblue basketball shoes,womens blue basketball shoes,phonetic,trie,womens blue basketball shoes,0.9305,1.0,7.0,True,1.0,6.994
+pixelon fast charging wrbcam,pixelon fast charging webcam,typo,trie,pixelon fast charging webcam,0.8789,1.0,5.0,True,1.0,6.742
+size 8.5 metallic gold cottonia leggings,cottonia leggings,overconstrained,t5,cottonia leggings,0.855,1.0,16.0,True,1.0,106.422
+unisex quicck dry leggings,unisex quick dry leggings,typo,trie,unisex quick dry leggings,0.9202,1.0,6.0,True,1.0,9.547
+menns size 9.5 cushioned hot pink hiking boots under $40,cushioned hiking boots,overconstrained+typo,t5,cushioned hiking boots,0.8267,1.0,24.0,True,1.0,86.531
+mens navy eectric blue running shoes under $10,navy running shoes,overconstrained+typo,t5,mens navy running shoes,0.8418,0.9995,5.0,False,0.8571428571428571,86.404
+wate rproof yoga mat,waterproof yoga mat,phonetic,trie,waterproof yoga mat,0.8935,1.0,19.0,True,1.0,7.001
+cott onia kids jeans,cottonia kids jeans,phonetic,trie,cottonia kids jeans,0.9241,1.0,6.0,True,1.0,6.653
+womens size 9.5 hot pink orange sweatter,orange sweater,overconstrained+typo,t5,orange sweater,0.7128,1.0,10.0,True,1.0,71.409
+mnes wniter jacket,mens winter jacket,typo,trie,mens winter jacket,0.8306,1.0,18.0,True,1.0,8.266
+briown winter jacket,brown winter jacket,typo,trie,brown winter jacket,0.8457,1.0,5.0,True,1.0,8.168
+broqn usb c cahrger,brown usb c charger,typo,trie,brown usb c charger,0.7506,1.0,8.0,True,1.0,7.107
+womens size xl metallic gold wireless earbuds under $15,wireless earbuds,overconstrained,t5,wireless earbuds,0.7687,1.0,71.0,True,1.0,106.256
+mens altitude neoon green waterproof sandals under $30,altitude waterproof sandals,overconstrained+typo,t5,altitude waterproof sandals,0.8543,1.0,5.0,True,1.0,91.811
+breatable navy loafees,breathable navy loafers,typo,trie,breathable navy loafers,0.8753,1.0,5.0,True,1.0,7.909
+altitude rechargeable sleaping bag,altitude rechargeable sleeping bag,phonetic,trie,altitude rechargeable sleeping bag,0.9092,1.0,5.0,True,1.0,6.566
+mens lime kinetica tablet under $20,kinetica tablet,overconstrained,t5,kinetica tablet,0.8271,1.0,10.0,True,1.0,85.367
+altitude waetrproof sandals,altitude waterproof sandals,typo,trie,altitude waterproof sandals,0.8996,1.0,5.0,True,1.0,6.884
+trailhawk kids walkingshoes,trailhawk kids walking shoes,phonetic,trie,trailhawk kids walking shoes,0.9276,1.0,7.0,True,1.0,6.997
+size 8.5 unisex lime grey loafwrs under $40,unisex grey loafers,overconstrained+typo,t5,unisex grey loafers,0.8489,1.0,5.0,True,1.0,95.81
+twrrafoot kids basketball shoes,terrafoot kids basketball shoes,typo,trie,terrafoot kids basketball shoes,0.9193,1.0,5.0,True,1.0,6.676
+size xl trailhawk waterproof metallic gold camping tent,trailhawk waterproof camping tent,overconstrained,t5,trailhawk waterproof camping tent,0.8992,1.0,5.0,True,1.0,84.232
+nonstick memory foam pillow,non stick memory foam pillow,phonetic,trie,non stick memory foam pillow,0.9597,1.0,20.0,True,1.0,8.582
+mens metallic gold purple shorts under $40,purple shorts,overconstrained,t5,purple shorts,0.8305,0.999,8.0,True,1.0,88.537
+harbor kiws winter jacket,harbor kids winter jacket,typo,trie,harbor kids winter jacket,0.9043,1.0,8.0,True,1.0,6.925
+greeen cookwae set,green cookware set,typo,trie,green cookware set,0.7906,1.0,14.0,True,1.0,9.125
+nimubs unisex trail running shoes,nimbus unisex trail running shoes,typo,trie,nimbus unisex trail running shoes,0.9661,1.0,5.0,True,1.0,7.67
+struidewear navy sandals,stridewear navy sandals,typo,trie,stridewear navy sandals,0.852,1.0,5.0,True,1.0,7.507
+womens slim fit fleece vedst,womens slim fit fleece vest,typo,trie,womens slim fit fleece vest,0.9138,1.0,8.0,True,1.0,9.192
+uniisex quick hot pink dry leggings under $25,unisex quick dry leggings,overconstrained+typo,t5,unisex quick dry leggings,0.8789,1.0,6.0,True,1.0,125.963
+bowflex durable lime water bottle,bowflex durable water bottle,overconstrained,t5,bowflex durable water bottle,0.9505,1.0,6.0,True,1.0,93.435
+nestwell book shelf,nestwell bookshelf,phonetic,trie,nestwell bookshelf,0.9399,1.0,15.0,True,1.0,6.414
+size xl campira lime kayak pzddle under $25,campora kayak paddle,overconstrained+typo,t5,campora kayak paddle,0.7187,0.99,15.0,True,1.0,108.573
+green cooikware set,green cookware set,typo,trie,green cookware set,0.9029,1.0,14.0,True,1.0,6.653
+light weight green sandals,lightweight green sandals,phonetic,trie,lightweight green sandals,0.9676,1.0,6.0,True,1.0,6.961
+size 10 unisex neon green grey loafers under $30,unisex grey loafers,overconstrained,t5,unisex grey loafers,0.8583,1.0,5.0,True,1.0,84.113
+size 11.5 alder mens neon green rain jacket uder $15,alder mens rain jacket,overconstrained+typo,t5,alder mens rain jacket,0.8291,1.0,6.0,True,1.0,122.556
+mens summitco neon green sleeping bag under $40,summitco sleeping bag,overconstrained,t5,summitco sleeping bag,0.8771,1.0,18.0,True,1.0,105.038
+foldable metalllic gold orange headlammp,foldable orange headlamp,overconstrained+typo,t5,foldable orange headlamp,0.9117,1.0,5.0,True,1.0,81.726
+harbor kids winter jaket,harbor kids winter jacket,phonetic,trie,harbor kids winter jacket,0.873,1.0,8.0,True,1.0,7.047
+size 12 brightway programmable hot pink air fryer under $30,brightway programmable air fryer,overconstrained,t5,brightway programmable air fryer,0.852,1.0,6.0,True,1.0,137.528
+trailhawk electric blue cooler bag under $20,trailhawk cooler bag,overconstrained,t5,trailhawk cooler bag,0.8796,1.0,8.0,True,1.0,82.504
+breatghable navy loafers,breathable navy loafers,typo,trie,breathable navy loafers,0.9119,1.0,5.0,True,1.0,7.251
+wireless earbds,wireless earbuds,typo,trie,wireless earbuds,0.9263,1.0,71.0,True,1.0,6.825
+szie 7 electric blue red hoodie under $10,red hoodie,overconstrained+typo,t5,red hoodie,0.7604,1.0,7.0,True,1.0,123.313
+bow flex sleaping bag,bowflex sleeping bag,phonetic,trie,bowflex sleeping bag,0.7913,1.0,15.0,True,1.0,8.263
+womens size 12 cottonia organic cotton leggings,cottonia organic cotton leggings,overconstrained,t5,cottonia organic cotton leggings,0.9043,1.0,6.0,True,1.0,107.949
+womens size 10 nestwell bookshelf,nestwell bookshelf,overconstrained,t5,nestwell bookshelf,0.8334,1.0,15.0,True,1.0,89.548
+mens size 8.5 yellow neon gren polo shirt under $25,yellow polo shirt,overconstrained+typo,t5,yellow polo shirt,0.8075,0.9998,11.0,True,1.0,84.421
+womens pink neon green running shoes,womens pink running shoes,overconstrained,t5,womens pink running shoes,0.9515,0.9965,5.0,True,1.0,113.953
+womens organic burnt orange cotton hoodie under $30,womens organic cotton hoodie,overconstrained,t5,organic cotton hoodie,0.8256,0.9617,20.0,False,0.8571428571428571,124.697
+terrafoot mens lowfers,terrafoot mens loafers,phonetic,trie,terrafoot mens loafers,0.8821,1.0,6.0,True,1.0,7.668
+campora brown adjutsable dumbbells,campora brown adjustable dumbbells,typo,trie,campora brown adjustable dumbbells,0.9435,1.0,5.0,True,1.0,7.652
+red wqlking soes,red walking shoes,typo,trie,red walking shoes,0.7288,1.0,16.0,True,1.0,8.067
+kids burnt orange waterproof hoodie,kids waterproof hoodie,overconstrained,t5,kids waterproof hoodie,0.8867,1.0,6.0,True,1.0,106.554
+breathable winter jaket,breathable winter jacket,phonetic,trie,breathable winter jacket,0.8853,1.0,26.0,True,1.0,7.429
+mens size 10 non stick memory foam pillow under $25,non stick memory foam pillow,overconstrained,t5,non stick memory foam pillow,0.814,1.0,20.0,True,1.0,93.555
+mens size 10 yellow neon yellow polo shkrt under $10,yellow polo shirt,overconstrained+typo,t5,yellow polo shirt,0.7686,1.0,11.0,True,1.0,101.286
+womens auuralux power bank under $20,auralux power bank,overconstrained+typo,t5,auralux power bank,0.7152,1.0,10.0,True,1.0,126.378
+womens stridewear slim fit lime winter jacket under $10,stridewear slim fit winter jacket,overconstrained,t5,stridewear slim fit winter jacket,0.8809,1.0,6.0,True,1.0,103.491
+levant qiuck dry t shirt,levant quick dry t shirt,typo,trie,levant quick dry t shirt,0.9132,1.0,5.0,True,1.0,6.602
+mens bpa free brown electric blue adjustable dumbbells under $20,bpa free brown adjustable dumbbells,overconstrained,t5,bpa free brown adjustable dumbbells,0.9066,1.0,6.0,True,1.0,124.937
+womens brown basketball shoes under $15,womens brown basketball shoes,overconstrained,t5,womens brown basketball shoes,0.9168,0.9995,5.0,True,1.0,100.429
+waterproof wirelless headphones,waterproof wireless headphones,typo,trie,waterproof wireless headphones,0.9201,1.0,14.0,True,1.0,15.162
+menswide fit running shoes,mens wide fit running shoes,phonetic,trie,mens wide fit running shoes,0.8852,1.0,13.0,True,1.0,11.573
+size 10 mens lightweight lime rain jaacket under $10,mens lightweight rain jacket,overconstrained+typo,t5,mens lightweight rain jacket,0.7725,0.9989,7.0,True,1.0,85.341
+womens breathablefleece vest,womens breathable fleece vest,phonetic,trie,womens breathable fleece vest,0.9409,1.0,5.0,True,1.0,7.304
+unisex breath able lowfers,unisex breathable loafers,phonetic,trie,unisex breathable loafers,0.8099,1.0,10.0,True,1.0,6.642
+womens size xl homecrest adjustable neon green vacuum cleaner under $15,homecrest adjustable vacuum cleaner,overconstrained,t5,homecrest adjustable vacuum cleaner,0.8255,1.0,7.0,True,1.0,87.369
+lightweight polo shhirt,lightweight polo shirt,typo,trie,lightweight polo shirt,0.9641,1.0,18.0,True,1.0,6.571
+swif tstep light weight sneekers,swiftstep lightweight sneakers,phonetic,unresolved,,,,,False,0.0,112.167
+womens size 7 bpa freee brown adjustable dumbbells under $10,bpa free brown adjustable dumbbells,overconstrained+typo,t5,bpa free brown adjustable dumbbells,0.8459,1.0,6.0,True,1.0,152.289
+size 12 bpa free brown nreon gren adjustable dumbbells under $10,bpa free brown adjustable dumbbells,overconstrained+typo,t5,bpa free brown adjustable dumbbells,0.8841,0.3599,6.0,True,1.0,175.406
+red booksgelf,red bookshelf,typo,trie,red bookshelf,0.8834,1.0,7.0,True,1.0,8.476
+peakgear durable adjustable dumbbelsl,peakgear durable adjustable dumbbells,typo,trie,peakgear durable adjustable dumbbells,0.8884,1.0,5.0,True,1.0,10.257
+blue usb c charjer,blue usb c charger,phonetic,trie,blue usb c charger,0.9021,1.0,5.0,True,1.0,10.233
+size 7 womens sluim fit fleece vest,womens slim fit fleece vest,overconstrained+typo,t5,womens slim fit fleece vest,0.8435,0.9999,8.0,True,1.0,150.676
+sixe 7 kids brown lime running shose under $20,kids brown running shoes,overconstrained+typo,t5,kids brown running shoes,0.7591,1.0,5.0,True,1.0,106.754
+insulated fleece vset,insulated fleece vest,typo,trie,insulated fleece vest,0.8674,1.0,14.0,True,1.0,9.418
+kitchenly vaccuum cleaner,kitchenly vacuum cleaner,overconstrained+typo,trie,kitchenly vacuum cleaner,0.9058,1.0,13.0,True,1.0,12.844
+size 8.5 altitude insulated hot pink yoga mat under $30,altitude insulated yoga mat,overconstrained,t5,altitude insulated yoga mat,0.8603,1.0,5.0,True,1.0,137.789
+energy effi cient blender,energy efficient blender,phonetic,trie,energy efficient blender,0.898,1.0,20.0,True,1.0,9.757
+bpafree yoga mat,bpa free yoga mat,phonetic,trie,bpa free yoga mat,0.8658,1.0,24.0,True,1.0,9.184
+wihte sleeping bag,white sleeping bag,typo,trie,white sleeping bag,0.8633,1.0,6.0,True,1.0,8.94
+mens size xl wildroam lime camping tebnt under $20,wildroam camping tent,overconstrained+typo,t5,wildroam camping tent,0.7775,1.0,16.0,True,1.0,123.018
+brown adjust able dumbbe lls,brown adjustable dumbbells,phonetic,trie,brown adjustable dumbbells,0.8188,1.0,22.0,True,1.0,10.05
+sonaris water proof webcam,sonaris waterproof webcam,phonetic,trie,sonaris waterproof webcam,0.9813,1.0,5.0,True,1.0,8.679
+altitude womensloafers,altitude womens loafers,phonetic,trie,altitude womens loafers,0.8223,1.0,8.0,True,1.0,9.652
+terrafoothiking boots,terrafoot hiking boots,phonetic,trie,terrafoot hiking boots,0.9189,1.0,18.0,True,1.0,10.445
+womens sizze 8.5 brown burnt orange walking shoes,brown walking shoes,overconstrained+typo,t5,brown walking shoes,0.803,1.0,12.0,True,1.0,87.985
+size 7 brunt orange black jeeans,black jeans,overconstrained+typo,t5,black jeans,0.7013,0.9997,8.0,True,1.0,78.546
+mens organic cltton polo shift,mens organic cotton polo shirt,typo,trie,mens organic cotton polo shirt,0.8067,1.0,6.0,True,1.0,10.245
+womens sze 9.5 levant nelon green rain jacket,levant rain jacket,overconstrained+typo,t5,levant rain jacket,0.832,1.0,17.0,True,1.0,124.966
+borwn rain jacket,brown rain jacket,typo,trie,brown rain jacket,0.8509,1.0,9.0,True,1.0,7.872
+orange smart wathc,orange smart watch,typo,trie,orange smart watch,0.8493,1.0,8.0,True,1.0,8.927
+peakg ear durable adju stable dumb bells,peakgear durable adjustable dumbbells,phonetic,trie,peakgear durable adjustable dumbbells,0.7949,1.0,5.0,True,1.0,9.889
+size 11.5 swiftstep walkinng shoes under $25,swiftstep walking shoes,overconstrained+typo,t5,swiftstep walking shoes,0.8465,1.0,24.0,True,1.0,124.61
+unisex bre athable flees vest,unisex breathable fleece vest,phonetic,trie,unisex breathable fleece vest,0.7973,1.0,8.0,True,1.0,6.908
+brown winter jaket,brown winter jacket,phonetic,trie,brown winter jacket,0.8089,1.0,5.0,True,1.0,10.101
+mens size 7 summitco lime sleeping bag under $30,summitco sleeping bag,overconstrained,t5,summitco sleeping bag,0.8425,1.0,18.0,True,1.0,128.252
+pixelon mechanicle key board,pixelon mechanical keyboard,phonetic,trie,pixelon mechanical keyboard,0.8907,1.0,9.0,True,1.0,10.725
+kids breathable walkingshoes,kids breathable walking shoes,phonetic,trie,kids breathable walking shoes,0.9313,1.0,10.0,True,1.0,10.422
+mens size 7 stridewear neon green hiking boots under $15,stridewear hiking boots,overconstrained,t5,stridewear hiking boots,0.8424,1.0,19.0,True,1.0,137.121
+kitcchenly vacumu cleaner,kitchenly vacuum cleaner,typo,trie,kitchenly vacuum cleaner,0.7851,1.0,13.0,True,1.0,10.935
+whiite storage bins,white storage bins,typo,trie,white storage bins,0.8564,1.0,8.0,True,1.0,9.486
+womens size 11.5 hot pink black jeans under $10,black jeans,overconstrained,t5,black jeans,0.7825,1.0,8.0,True,1.0,96.823
+bplue sneakrrs,blue sneakers,typo,trie,blue sneakers,0.706,1.0,12.0,True,1.0,8.324
+zennyte gajing mouse,zenbyte gaming mouse,typo,trie,zenbyte gaming mouse,0.8509,1.0,8.0,True,1.0,10.42
+cottonia legggings,cottonia leggings,typo,trie,cottonia leggings,0.953,1.0,16.0,True,1.0,6.723
+voltix tabllet,voltix tablet,typo,trie,voltix tablet,0.8275,1.0,6.0,True,1.0,9.498
+voitix tabelt,voltix tablet,typo,unresolved,,,,,False,0.0,107.864
+aldermens sweater,alder mens sweater,phonetic,trie,alder mens sweater,0.9517,1.0,5.0,True,1.0,8.922
+size xl womens pink burnt orange running shoes under $30,womens pink running shoes,overconstrained,t5,womens pink running shoes,0.813,1.0,5.0,True,1.0,109.014
+mens size 12 burnt orange breathable sweater under $20,breathable sweater,overconstrained,t5,breathable sweater,0.8038,1.0,25.0,True,1.0,123.089
+homecrestadjustable vacuum cleaner,homecrest adjustable vacuum cleaner,phonetic,trie,homecrest adjustable vacuum cleaner,0.939,1.0,7.0,True,1.0,10.357
+yelllow blendeer,yellow blender,typo,trie,yellow blender,0.7092,1.0,11.0,True,1.0,8.844
+redpolo shirt,red polo shirt,phonetic,trie,red polo shirt,0.794,1.0,9.0,True,1.0,6.284
+waterproof shors,waterproof shorts,typo,trie,waterproof shoes,0.8403,1.0,92.0,False,0.5,11.196
+whkte sleeping bag,white sleeping bag,typo,trie,white sleeping bag,0.8718,1.0,6.0,True,1.0,9.122
+kids breat hable walking shoes,kids breathable walking shoes,phonetic,trie,kids breathable walking shoes,0.9008,1.0,10.0,True,1.0,8.245
+size xl breathable lime running shoes,breathable running shoes,overconstrained,t5,breathable running shoes,0.845,1.0,57.0,True,1.0,107.441
+harbor kiids winter jacket,harbor kids winter jacket,typo,trie,harbor kids winter jacket,0.8996,1.0,8.0,True,1.0,10.388
+size 11.5 altitude hot pink womens loafers under $15,altitude womens loafers,overconstrained,t5,altitude womens loafers,0.8511,1.0,8.0,True,1.0,129.779
+womens size 7 summitco electric blue sleeping bag under $40,summitco sleeping bag,overconstrained,t5,summitco sleeping bag,0.8466,1.0,18.0,True,1.0,116.088
+campora brwon adjustable dumbbells,campora brown adjustable dumbbells,typo,trie,campora brown adjustable dumbbells,0.9423,1.0,5.0,True,1.0,7.851
+insulated trekikng polles,insulated trekking poles,typo,trie,insulated trekking poles,0.881,1.0,16.0,True,1.0,6.927
+wirelless earbuds,wireless earbuds,typo,trie,wireless earbuds,0.8365,1.0,71.0,True,1.0,6.403
+brown walkingshoes,brown walking shoes,phonetic,trie,brown walking shoes,0.9024,1.0,12.0,True,1.0,6.34
+water proof hiking boots,waterproof hiking boots,phonetic,trie,waterproof hiking boots,0.9482,1.0,26.0,True,1.0,6.084
+kids metallic gold brown loafers under $25,kids brown loafers,overconstrained,t5,kids brown loafers,0.8673,1.0,6.0,True,1.0,104.913
+bleu usb c chharger,blue usb c charger,typo,trie,blue usb c charger,0.8097,1.0,5.0,True,1.0,10.894
+breat hable navy lowfers,breathable navy loafers,phonetic,faiss,navy shorts,0.7444,0.7443,6.0,False,0.4,123.239
+size 10 alder neon yellow mens sweater,alder mens sweater,overconstrained,t5,alder mens sweater,0.8467,1.0,5.0,True,1.0,102.157
+alti tude water proof sandals,altitude waterproof sandals,phonetic,trie,altitude waterproof sandals,0.8478,1.0,5.0,True,1.0,9.06
+wonmens green shortts,womens green shorts,typo,trie,womens green shorts,0.7239,1.0,5.0,True,1.0,8.916
+size 8.5 womens orgganic cotton hooie under $10,womens organic cotton hoodie,overconstrained+typo,t5,womens organic cotton shorts,0.7313,0.4244,4.0,False,0.75,133.295
+mens hot pink cushioned loafers,mens cushioned loafers,overconstrained,t5,cushioned loafers,0.8661,0.9919,26.0,False,0.8,123.774
+size 12 cottonia burnt orange kids jeans under $15,cottonia kids jeans,overconstrained,t5,cottonia kids jeans,0.857,1.0,6.0,True,1.0,107.402
+auralux smart warch,auralux smart watch,typo,trie,auralux smart watch,0.8566,1.0,13.0,True,1.0,9.813
+navy hoody,navy hoodie,phonetic,trie,navy hoodie,0.9716,1.0,6.0,True,1.0,9.857
+size 10 yellow metallic gold polo shirt under $25,yellow polo shirt,overconstrained,faiss,yellow polo shirt,0.8294,0.8294,11.0,True,1.0,115.551
+orangeair fryer,orange air fryer,phonetic,trie,orange air fryer,0.9593,1.0,10.0,True,1.0,10.464
+mens luma navy memory neon yellwo foam pillow,luma navy memory foam pillow,overconstrained+typo,t5,luma navy memory foam pillow,0.9035,1.0,5.0,True,1.0,139.655
+size 10 northpeak breathwble t shirt under $15,northpeak breathable t shirt,overconstrained+typo,t5,northpeak breathable t shirt,0.879,1.0,5.0,True,1.0,163.736
+mens sixe 11.5 electric blue wireless tablet,wireless tablet,overconstrained+typo,t5,wireless tablet,0.8306,1.0,17.0,True,1.0,85.053
+mens brown lime winter jacket under $25,brown winter jacket,overconstrained,t5,brown winter jacket,0.8355,0.9999,5.0,True,1.0,105.757

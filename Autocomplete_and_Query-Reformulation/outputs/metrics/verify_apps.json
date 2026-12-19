@@ -128,5 +128,50 @@
     "check": "UI batch rescue rate",
     "pass": true,
     "detail": ""
+  },
+  {
+    "check": "UI tab6_end_to_end_flows renders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow A renders with examples",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow B renders with examples",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow C renders with examples",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow D renders with examples",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow E renders with examples",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow F renders with examples",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow G renders with examples",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "UI flow H renders with examples",
+    "pass": true,
+    "detail": ""
   }
 ]

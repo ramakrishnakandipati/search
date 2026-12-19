@@ -3,44 +3,44 @@
 WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
  * Running on http://127.0.0.1:5055
 Press CTRL+C to quit
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3881.75it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3710.04it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/131 [00:00<?, ?it/s]Loading weights:  40%|███▉      | 52/131 [00:00<00:00, 390.37it/s]Loading weights: 100%|██████████| 131/131 [00:00<00:00, 947.85it/s]
-17:14:27 | INFO    | api | GET /health 200 3532.93ms
-17:14:27 | INFO    | api | GET /health 200 8064.62ms
-127.0.0.1 - - [18/Dec/2026 17:14:27] "GET /health HTTP/1.1" 200 -
-127.0.0.1 - - [18/Dec/2026 17:14:27] "GET /health HTTP/1.1" 200 -
-17:14:29 | INFO    | api | GET /health 200 1014.48ms
-127.0.0.1 - - [18/Dec/2026 17:14:29] "GET /health HTTP/1.1" 200 -
-17:14:30 | INFO    | api | GET /health 200 1007.77ms
-127.0.0.1 - - [18/Dec/2026 17:14:30] "GET /health HTTP/1.1" 200 -
-17:14:30 | INFO    | api | GET /api/v1/autocomplete 200 0.42ms
-127.0.0.1 - - [18/Dec/2026 17:14:30] "GET /api/v1/autocomplete?q=wirles+headp&k=5&fuzzy=true HTTP/1.1" 200 -
-17:14:30 | INFO    | api | GET /api/v1/autocomplete 200 0.09ms
-127.0.0.1 - - [18/Dec/2026 17:14:30] "GET /api/v1/autocomplete?q=wirles+headp&fuzzy=false HTTP/1.1" 200 -
-17:14:30 | INFO    | api | GET /api/v1/autocomplete 400 0.18ms
-127.0.0.1 - - [18/Dec/2026 17:14:30] "GET /api/v1/autocomplete?q=a&k=0 HTTP/1.1" 400 -
-17:14:30 | INFO    | api | POST /api/v1/search 200 128.83ms
-127.0.0.1 - - [18/Dec/2026 17:14:30] "POST /api/v1/search HTTP/1.1" 200 -
-17:14:30 | INFO    | api | POST /api/v1/search 400 0.20ms
-127.0.0.1 - - [18/Dec/2026 17:14:30] "POST /api/v1/search HTTP/1.1" 400 -
-17:14:30 | INFO    | api | POST /api/v1/reformulate 200 9.03ms
-127.0.0.1 - - [18/Dec/2026 17:14:30] "POST /api/v1/reformulate HTTP/1.1" 200 -
-17:14:30 | INFO    | api | POST /api/v1/reformulate 200 83.62ms
-127.0.0.1 - - [18/Dec/2026 17:14:30] "POST /api/v1/reformulate HTTP/1.1" 200 -
-17:14:30 | INFO    | api | POST /api/v1/reformulate 200 14.19ms
-127.0.0.1 - - [18/Dec/2026 17:14:30] "POST /api/v1/reformulate HTTP/1.1" 200 -
-17:14:30 | INFO    | api | POST /api/v1/reformulate 200 1.46ms
-127.0.0.1 - - [18/Dec/2026 17:14:30] "POST /api/v1/reformulate HTTP/1.1" 200 -
-17:14:30 | INFO    | api | POST /api/v1/reformulate 200 1.16ms
-127.0.0.1 - - [18/Dec/2026 17:14:30] "POST /api/v1/reformulate HTTP/1.1" 200 -
-17:14:30 | INFO    | api | GET /api/v1/metrics 200 1.04ms
-127.0.0.1 - - [18/Dec/2026 17:14:30] "GET /api/v1/metrics HTTP/1.1" 200 -
-127.0.0.1 - - [18/Dec/2026 17:14:30] "GET /apidocs/ HTTP/1.1" 200 -
-127.0.0.1 - - [18/Dec/2026 17:14:30] "GET /apispec_1.json HTTP/1.1" 200 -
-127.0.0.1 - - [18/Dec/2026 17:14:30] "GET /apidocs/ HTTP/1.1" 200 -
-127.0.0.1 - - [18/Dec/2026 17:14:30] "GET /flasgger_static/swagger-ui.css HTTP/1.1" 200 -
-127.0.0.1 - - [18/Dec/2026 17:14:30] "GET /flasgger_static/swagger-ui-bundle.js HTTP/1.1" 200 -
-127.0.0.1 - - [18/Dec/2026 17:14:30] "GET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1" 200 -
-127.0.0.1 - - [18/Dec/2026 17:14:30] "GET /flasgger_static/lib/jquery.min.js HTTP/1.1" 200 -
-127.0.0.1 - - [18/Dec/2026 17:14:31] "GET /apispec_1.json HTTP/1.1" 200 -
+Loading weights:   0%|          | 0/131 [00:00<?, ?it/s]Loading weights:  75%|███████▍  | 98/131 [00:00<00:00, 755.97it/s]Loading weights: 100%|██████████| 131/131 [00:00<00:00, 987.29it/s]
+17:35:43 | INFO    | api | GET /health 200 2934.46ms
+127.0.0.1 - - [18/Dec/2026 17:35:43] "GET /health HTTP/1.1" 200 -
+17:35:43 | INFO    | api | GET /health 200 7637.01ms
+127.0.0.1 - - [18/Dec/2026 17:35:43] "GET /health HTTP/1.1" 200 -
+17:35:46 | INFO    | api | GET /health 200 1014.36ms
+127.0.0.1 - - [18/Dec/2026 17:35:46] "GET /health HTTP/1.1" 200 -
+17:35:47 | INFO    | api | GET /health 200 1009.12ms
+127.0.0.1 - - [18/Dec/2026 17:35:47] "GET /health HTTP/1.1" 200 -
+17:35:47 | INFO    | api | GET /api/v1/autocomplete 200 0.43ms
+127.0.0.1 - - [18/Dec/2026 17:35:47] "GET /api/v1/autocomplete?q=wirles+headp&k=5&fuzzy=true HTTP/1.1" 200 -
+17:35:47 | INFO    | api | GET /api/v1/autocomplete 200 0.12ms
+127.0.0.1 - - [18/Dec/2026 17:35:47] "GET /api/v1/autocomplete?q=wirles+headp&fuzzy=false HTTP/1.1" 200 -
+17:35:47 | INFO    | api | GET /api/v1/autocomplete 400 0.19ms
+127.0.0.1 - - [18/Dec/2026 17:35:47] "GET /api/v1/autocomplete?q=a&k=0 HTTP/1.1" 400 -
+17:35:47 | INFO    | api | POST /api/v1/search 200 99.30ms
+127.0.0.1 - - [18/Dec/2026 17:35:47] "POST /api/v1/search HTTP/1.1" 200 -
+17:35:47 | INFO    | api | POST /api/v1/search 400 0.19ms
+127.0.0.1 - - [18/Dec/2026 17:35:47] "POST /api/v1/search HTTP/1.1" 400 -
+17:35:47 | INFO    | api | POST /api/v1/reformulate 200 10.28ms
+127.0.0.1 - - [18/Dec/2026 17:35:47] "POST /api/v1/reformulate HTTP/1.1" 200 -
+17:35:47 | INFO    | api | POST /api/v1/reformulate 200 85.72ms
+127.0.0.1 - - [18/Dec/2026 17:35:47] "POST /api/v1/reformulate HTTP/1.1" 200 -
+17:35:47 | INFO    | api | POST /api/v1/reformulate 200 12.21ms
+127.0.0.1 - - [18/Dec/2026 17:35:47] "POST /api/v1/reformulate HTTP/1.1" 200 -
+17:35:47 | INFO    | api | POST /api/v1/reformulate 200 1.06ms
+127.0.0.1 - - [18/Dec/2026 17:35:47] "POST /api/v1/reformulate HTTP/1.1" 200 -
+17:35:47 | INFO    | api | POST /api/v1/reformulate 200 0.85ms
+127.0.0.1 - - [18/Dec/2026 17:35:47] "POST /api/v1/reformulate HTTP/1.1" 200 -
+17:35:47 | INFO    | api | GET /api/v1/metrics 200 0.50ms
+127.0.0.1 - - [18/Dec/2026 17:35:47] "GET /api/v1/metrics HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 17:35:47] "GET /apidocs/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 17:35:47] "GET /apispec_1.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 17:35:47] "GET /apidocs/ HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 17:35:47] "GET /flasgger_static/swagger-ui.css HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 17:35:47] "GET /flasgger_static/swagger-ui-bundle.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 17:35:47] "GET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 17:35:47] "GET /flasgger_static/lib/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 17:35:48] "GET /apispec_1.json HTTP/1.1" 200 -

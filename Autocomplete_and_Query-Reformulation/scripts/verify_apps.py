@@ -60,6 +60,18 @@ def test_api():
     check("GET /apispec_1.json", "/api/v1/reformulate" in requests.get(f"{API}/apispec_1.json").json()["paths"])
 
 
+def snap(pg, path):
+    """Full-content screenshot: tall viewport (Streamlit scrolls an inner container), scrolled to top, trailing whitespace trimmed."""
+    pg.evaluate("() => { const m = document.querySelector('[data-testid=stMain]'); if (m) m.scrollTo(0, 0); window.scrollTo(0, 0); }")
+    time.sleep(0.5)
+    pg.screenshot(path=str(path))
+    from PIL import Image, ImageChops
+    im = Image.open(path).convert("RGB")
+    bbox = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).getbbox()
+    if bbox:
+        im.crop((0, 0, im.width, min(im.height, bbox[3] + 40))).save(path)
+
+
 def screenshots():
     from playwright.sync_api import sync_playwright
     shots = out_path("screenshots")
@@ -68,11 +80,12 @@ def screenshots():
         pg = b.new_page(viewport={"width": 1500, "height": 1000})
         pg.goto(f"{API}/apidocs/", wait_until="networkidle"); pg.locator(".opblock").first.wait_for(timeout=30000)
         pg.screenshot(path=str(shots / "swagger_apidocs.png"), full_page=True)
+        pg.set_viewport_size({"width": 1500, "height": 3000})
         pg.goto(UI, wait_until="domcontentloaded")
         pg.wait_for_selector("text=Autocomplete & Query Reformulation Workbench", timeout=120000)
         pg.wait_for_selector("[role=tab]", timeout=120000)
         time.sleep(2)
-        names = ["tab1_typeahead", "tab2_cascade_xray", "tab3_trie_explorer", "tab4_evaluation", "tab5_batch_analyzer"]
+        names = ["tab1_typeahead", "tab2_cascade_xray", "tab3_trie_explorer", "tab4_evaluation", "tab5_batch_analyzer", "tab6_end_to_end_flows"]
         for i, n in enumerate(names):
             pg.locator("[role=tab]").nth(i).click(); time.sleep(1.5)
             if i == 0:
@@ -82,7 +95,7 @@ def screenshots():
                 pg.get_by_role("button", name="Run all tiers").click(); time.sleep(6)
             if i == 4:
                 pg.get_by_role("button", name="Reformulate batch").click(); pg.wait_for_selector("text=Rescue rate", timeout=180000); time.sleep(2)
-            pg.screenshot(path=str(shots / f"streamlit_{n}.png"), full_page=True)
+            snap(pg, shots / f"streamlit_{n}.png")
             body = pg.inner_text("body")
             check(f"UI {n} renders", "Traceback" not in body and "StreamlitAPIException" not in body)
             if i == 0:
@@ -91,6 +104,14 @@ def screenshots():
                 check("UI X-Ray shows 3 tiers", all(s in body for s in ("T5-small", "FAISS", "Qwen3-VL")))
             if i == 4:
                 check("UI batch rescue rate", "Rescue rate" in body)
+        # tab 6: one screenshot per flow (A-H), each with stage-level metrics and worked examples
+        pg.locator("[role=tab]").nth(5).click(); time.sleep(2)
+        for fid in "ABCDEFGH":
+            pg.locator("label", has_text=f"{fid} · ").first.click(); time.sleep(3.5)
+            pg.wait_for_selector("text=Worked examples", timeout=60000)
+            snap(pg, shots / f"streamlit_flow_{fid}.png")
+            body = pg.inner_text("body")
+            check(f"UI flow {fid} renders with examples", "Traceback" not in body and "Example 2" in body and "Flow-level metrics" in body)
         b.close()
 
 

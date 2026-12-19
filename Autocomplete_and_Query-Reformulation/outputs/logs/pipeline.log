@@ -125,3 +125,25 @@
 {"ts": "2026-12-18T17:13:55", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\zrr_reduction_waterfall.png"}
 {"ts": "2026-12-18T17:13:55", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\latency_percentiles.png"}
 {"ts": "2026-12-18T17:13:55", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\semantic_drift_histogram.png"}
+{"ts": "2026-12-18T17:31:37", "level": "INFO", "logger": "datagen", "msg": "catalog=1500 queries=3000 pairs train/val/test=392/56/52"}
+{"ts": "2026-12-18T17:31:57", "level": "INFO", "logger": "pipeline", "msg": "hardware: {'cuda_available': True, 'torch': '2.15.0+cu132', 'cuda_version': '13.2', 'device': 'NVIDIA GeForce RTX 3090', 'total_vram_gb': 25.77, 'allocated_vram_mb': 0.0, 'bf16_supported': True}"}
+{"ts": "2026-12-18T17:31:57", "level": "INFO", "logger": "pipeline", "msg": "=== 1/7 generate synthetic data ==="}
+{"ts": "2026-12-18T17:32:43", "level": "INFO", "logger": "datagen", "msg": "catalog=5200 queries=25000 pairs train/val/test=6431/802/767"}
+{"ts": "2026-12-18T17:32:43", "level": "INFO", "logger": "pipeline", "msg": "=== 2/7 validation gates ==="}
+{"ts": "2026-12-18T17:32:43", "level": "INFO", "logger": "pipeline", "msg": "validation passed: {'ok': True, 'overlaps': {'train-val': {'targets': 0, 'sources': 0}, 'train-test': {'targets': 0, 'sources': 0}, 'val-test': {'targets': 0, 'sources': 0}}, 'sizes': {'train': 6431, 'val': 802, 'test': 767}}"}
+{"ts": "2026-12-18T17:32:43", "level": "INFO", "logger": "pipeline", "msg": "=== 3/7 train T5-small (GPU) ==="}
+{"ts": "2026-12-18T17:32:43", "level": "INFO", "logger": "pipeline", "msg": "skipping training (reusing checkpoint)"}
+{"ts": "2026-12-18T17:32:43", "level": "INFO", "logger": "pipeline", "msg": "=== 4/7 build CTR trie ==="}
+{"ts": "2026-12-18T17:32:44", "level": "INFO", "logger": "pipeline", "msg": "trie: 25000 queries, 2689 suppressed by guardrail"}
+{"ts": "2026-12-18T17:32:44", "level": "INFO", "logger": "pipeline", "msg": "=== 5/7 build FAISS index (GPU encode) ==="}
+{"ts": "2026-12-18T17:32:46", "level": "INFO", "logger": "semantic", "msg": "FAISS index built: {'n_indexed': 2670, 'dim': 384, 'encode_ms': 2067.0, 'index_type': 'IndexFlatIP'}"}
+{"ts": "2026-12-18T17:32:46", "level": "INFO", "logger": "pipeline", "msg": "=== 6/7 offline evaluation ==="}
+{"ts": "2026-12-18T17:32:48", "level": "INFO", "logger": "eval", "msg": "evaluating autocomplete ..."}
+{"ts": "2026-12-18T17:32:49", "level": "INFO", "logger": "eval", "msg": "evaluating reformulation cascade ..."}
+{"ts": "2026-12-18T17:33:56", "level": "INFO", "logger": "pipeline", "msg": "=== 6b/7 end-to-end flow report (8 flows, examples, stage metrics) ==="}
+{"ts": "2026-12-18T17:34:42", "level": "INFO", "logger": "pipeline", "msg": "=== 7/7 plots ==="}
+{"ts": "2026-12-18T17:34:43", "level": "INFO", "logger": "pipeline", "msg": "DONE in 166s | MRR@5=0.647 KSR=0.646 ZRR 100%->1.8% p95 autocomplete=0.040ms"}
+{"ts": "2026-12-18T17:34:43", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\t5_training_curves.png"}
+{"ts": "2026-12-18T17:34:43", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\zrr_reduction_waterfall.png"}
+{"ts": "2026-12-18T17:34:43", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\latency_percentiles.png"}
+{"ts": "2026-12-18T17:34:43", "level": "INFO", "logger": "pipeline", "msg": "plot: D:\\Ramakrishna_D\\Python\\GitProjects\\search\\Autocomplete_and_Query-Reformulation\\outputs\\plots\\semantic_drift_histogram.png"}
